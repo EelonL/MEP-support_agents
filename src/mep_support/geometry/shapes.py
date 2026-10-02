@@ -1,0 +1,47 @@
+"""IfcOpenShell geometry access with a single documented coordinate convention.
+
+Coordinate system: the IFC project's global Cartesian system obtained by composing the
+``IfcLocalPlacement`` chain of each product (``use-world-coords``), expressed in metres.
+IfcOpenShell's tessellation output is already in metres whatever the project unit is;
+placement matrices read via ``ifcopenshell.util.placement`` are in project units and are
+scaled here explicitly. No georeferencing (``IfcMapConversion``) is applied.
+"""
+
+from __future__ import annotations
+
+import ifcopenshell
+import ifcopenshell.geom
+import ifcopenshell.util.placement
+import numpy as np
+
+from ..provenance import Vec3
+
+COORDINATE_SYSTEM = (
+    "IFC project global Cartesian system (IfcLocalPlacement chain composed to world), "
+    "metres, axes as authored (normally X east / Y north / Z up). "
+    "IfcMapConversion / true-north are NOT applied."
+)
+
+
+def make_settings() -> ifcopenshell.geom.settings:
+    settings = ifcopenshell.geom.settings()
+    settings.set("use-world-coords", True)
+    return settings
+
+
+def element_vertices(settings, entity) -> np.ndarray:
+    """World-space mesh vertices (N,3) in metres. Raises on failure or empty result."""
+    shape = ifcopenshell.geom.create_shape(settings, entity)
+    verts = np.asarray(shape.geometry.verts, dtype=float).reshape(-1, 3)
+    if verts.size == 0:
+        raise ValueError("empty mesh")
+    return verts
+
+
+def placement_origin_m(placement, scale_to_metre: float) -> Vec3 | None:
+    """World position of an IfcObjectPlacement in metres, or None if absent."""
+    if placement is None:
+        return None
+    matrix = ifcopenshell.util.placement.get_local_placement(placement)
+    xyz = np.asarray(matrix)[:3, 3] * scale_to_metre
+    return (float(xyz[0]), float(xyz[1]), float(xyz[2]))

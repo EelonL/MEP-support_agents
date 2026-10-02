@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mep-support-agent"
+version = "0.1.0"
+description = "Research software: hybrid agentic workflow for MEP support (hanger/bracket/trapeze) design from IFC models. Sprints 0-2: IFC extraction and network topology."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "ifcopenshell>=0.8.4",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "networkx>=3.2",
+    "pydantic>=2.6",
+    "rich>=13",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+viz = ["plotly>=5.18"]
+dev = ["pytest>=8", "plotly>=5.18"]
+# Reserved for later sprints; NOT required now:
+# optimisation = ["ortools"]
+# agents = ["openai-agents"]
+
+[project.scripts]
+mep-support = "mep_support.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: needs an external IFC model in data/ifc (skipped when absent)"]
