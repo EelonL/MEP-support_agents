@@ -1,0 +1,1188 @@
+[
+ {
+  "component_id": "4125001",
+  "chosen": {
+   "product_id": "4125001",
+   "component_id": "4125001",
+   "geometry_source": {
+    "type": "SIMPLIFIED_PROXY",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 box",
+    "parameter_sources": {
+     "envelope_height": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-web-bracket-rect-ductwork-page",
+      "page": null,
+      "table": null,
+      "locator": "height of article 4125001 as quoted in a web-search summary",
+      "quote": null,
+      "extraction_method": "SECONDARY_WEB_SUMMARY",
+      "verification_status": "UNKNOWN"
+     },
+     "envelope_width": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-web-bracket-rect-ductwork-page",
+      "page": null,
+      "table": null,
+      "locator": "width of article 4125001 as quoted in a web-search summary",
+      "quote": null,
+      "extraction_method": "SECONDARY_WEB_SUMMARY",
+      "verification_status": "UNKNOWN"
+     },
+     "envelope_depth": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-web-bracket-rect-ductwork-page",
+      "page": null,
+      "table": null,
+      "locator": "depth of article 4125001 as quoted in a web-search summary",
+      "quote": null,
+      "extraction_method": "SECONDARY_WEB_SUMMARY",
+      "verification_status": "UNKNOWN"
+     }
+    },
+    "non_manufacturing": true,
+    "notes": "Bounding envelope for spatial analysis only. Envelope dimensions come only from a web-search summary of a manufacturer page that could not be fetched; unverified."
+   },
+   "parameters": {
+    "envelope_height": {
+     "name": "envelope_height",
+     "value": 100.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-web-bracket-rect-ductwork-page",
+      "page": null,
+      "table": null,
+      "locator": "height of article 4125001 as quoted in a web-search summary",
+      "quote": null,
+      "extraction_method": "SECONDARY_WEB_SUMMARY",
+      "verification_status": "UNKNOWN"
+     }
+    },
+    "envelope_width": {
+     "name": "envelope_width",
+     "value": 30.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-web-bracket-rect-ductwork-page",
+      "page": null,
+      "table": null,
+      "locator": "width of article 4125001 as quoted in a web-search summary",
+      "quote": null,
+      "extraction_method": "SECONDARY_WEB_SUMMARY",
+      "verification_status": "UNKNOWN"
+     }
+    },
+    "envelope_depth": {
+     "name": "envelope_depth",
+     "value": 40.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-web-bracket-rect-ductwork-page",
+      "page": null,
+      "table": null,
+      "locator": "depth of article 4125001 as quoted in a web-search summary",
+      "quote": null,
+      "extraction_method": "SECONDARY_WEB_SUMMARY",
+      "verification_status": "UNKNOWN"
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "height": 100.0,
+    "width": 30.0,
+    "depth": 40.0
+   },
+   "label": "SIMPLIFIED PROXY - NOT MANUFACTURING GEOMETRY",
+   "n_vertices": 8,
+   "n_faces": 12
+  },
+  "chosen_source": "SIMPLIFIED_PROXY",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 4125001 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 4125001 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for BRACKET: the documented dimensions (['depth', 'height', 'width']) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "overall envelope dimensions documented (secondary, unverified source)",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 4125001 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 4125001 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for BRACKET: the documented dimensions (['depth', 'height', 'width']) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY used: overall envelope dimensions documented (secondary, unverified source)",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS Support Bracket Rectangular Ductwork Type L"
+ },
+ {
+  "component_id": "4125003",
+  "chosen": {
+   "product_id": "4125003",
+   "component_id": "4125003",
+   "geometry_source": {
+    "type": "SIMPLIFIED_PROXY",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 box",
+    "parameter_sources": {
+     "envelope_height": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-web-bracket-rect-ductwork-page",
+      "page": null,
+      "table": null,
+      "locator": "height of article 4125003 as quoted in a web-search summary",
+      "quote": null,
+      "extraction_method": "SECONDARY_WEB_SUMMARY",
+      "verification_status": "UNKNOWN"
+     },
+     "envelope_width": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-web-bracket-rect-ductwork-page",
+      "page": null,
+      "table": null,
+      "locator": "width of article 4125003 as quoted in a web-search summary",
+      "quote": null,
+      "extraction_method": "SECONDARY_WEB_SUMMARY",
+      "verification_status": "UNKNOWN"
+     },
+     "envelope_depth": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-web-bracket-rect-ductwork-page",
+      "page": null,
+      "table": null,
+      "locator": "depth of article 4125003 as quoted in a web-search summary",
+      "quote": null,
+      "extraction_method": "SECONDARY_WEB_SUMMARY",
+      "verification_status": "UNKNOWN"
+     }
+    },
+    "non_manufacturing": true,
+    "notes": "Bounding envelope for spatial analysis only. Envelope dimensions come only from a web-search summary of a manufacturer page that could not be fetched; unverified."
+   },
+   "parameters": {
+    "envelope_height": {
+     "name": "envelope_height",
+     "value": 63.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-web-bracket-rect-ductwork-page",
+      "page": null,
+      "table": null,
+      "locator": "height of article 4125003 as quoted in a web-search summary",
+      "quote": null,
+      "extraction_method": "SECONDARY_WEB_SUMMARY",
+      "verification_status": "UNKNOWN"
+     }
+    },
+    "envelope_width": {
+     "name": "envelope_width",
+     "value": 30.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-web-bracket-rect-ductwork-page",
+      "page": null,
+      "table": null,
+      "locator": "width of article 4125003 as quoted in a web-search summary",
+      "quote": null,
+      "extraction_method": "SECONDARY_WEB_SUMMARY",
+      "verification_status": "UNKNOWN"
+     }
+    },
+    "envelope_depth": {
+     "name": "envelope_depth",
+     "value": 76.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-web-bracket-rect-ductwork-page",
+      "page": null,
+      "table": null,
+      "locator": "depth of article 4125003 as quoted in a web-search summary",
+      "quote": null,
+      "extraction_method": "SECONDARY_WEB_SUMMARY",
+      "verification_status": "UNKNOWN"
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "height": 63.0,
+    "width": 30.0,
+    "depth": 76.0
+   },
+   "label": "SIMPLIFIED PROXY - NOT MANUFACTURING GEOMETRY",
+   "n_vertices": 8,
+   "n_faces": 12
+  },
+  "chosen_source": "SIMPLIFIED_PROXY",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 4125003 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 4125003 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for BRACKET: the documented dimensions (['depth', 'height', 'width']) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "overall envelope dimensions documented (secondary, unverified source)",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 4125003 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 4125003 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for BRACKET: the documented dimensions (['depth', 'height', 'width']) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY used: overall envelope dimensions documented (secondary, unverified source)",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS Support Bracket Rectangular Ductwork Type Z"
+ },
+ {
+  "component_id": "6303010",
+  "chosen": {
+   "product_id": "6303010",
+   "component_id": "6303010",
+   "geometry_source": {
+    "type": "PARAMETRIC_GENERATED",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 cadquery cylinder",
+    "parameter_sources": {
+     "rod_diameter": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 17,
+      "table": "BIS Threaded Rods",
+      "locator": "designation 'M10' of 630 3 010",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED"
+     },
+     "length": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: the documented 1 m stock length of article 630 3 010; not a design result",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN"
+     }
+    },
+    "non_manufacturing": false,
+    "notes": "Plain cylinder at the nominal thread diameter; the thread form is not modelled. Length is a design choice."
+   },
+   "parameters": {
+    "rod_diameter": {
+     "name": "rod_diameter",
+     "value": 10.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 17,
+      "table": "BIS Threaded Rods",
+      "locator": "designation 'M10' of 630 3 010",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED"
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: the documented 1 m stock length of article 630 3 010; not a design result",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN"
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "diameter": 10.0,
+    "length": 1000.0
+   },
+   "label": "PARAMETRIC (cylinder at nominal diameter, thread not modelled)",
+   "n_vertices": 506,
+   "n_faces": 500
+  },
+  "chosen_source": "PARAMETRIC_GENERATED",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 6303010 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 6303010 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": true,
+    "reason": "all recipe parameters documented (rod diameter from the M10 designation) + caller length",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "cylinder envelope",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 6303010 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 6303010 in the geometry directory",
+   "PARAMETRIC_GENERATED used: all recipe parameters documented (rod diameter from the M10 designation) + caller length",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: the documented 1 m stock length of article 630 3 010; not a design result"
+   }
+  ],
+  "name": "BIS Threaded Rod M10 1 m"
+ },
+ {
+  "component_id": "6303210",
+  "chosen": {
+   "product_id": "6303210",
+   "component_id": "6303210",
+   "geometry_source": {
+    "type": "PARAMETRIC_GENERATED",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 cadquery cylinder",
+    "parameter_sources": {
+     "rod_diameter": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 17,
+      "table": "BIS Threaded Rods",
+      "locator": "designation 'M10' of 630 3 210",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED"
+     },
+     "length": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: the documented 1 m stock length of article 630 3 010; not a design result",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN"
+     }
+    },
+    "non_manufacturing": false,
+    "notes": "Plain cylinder at the nominal thread diameter; the thread form is not modelled. Length is a design choice."
+   },
+   "parameters": {
+    "rod_diameter": {
+     "name": "rod_diameter",
+     "value": 10.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 17,
+      "table": "BIS Threaded Rods",
+      "locator": "designation 'M10' of 630 3 210",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED"
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: the documented 1 m stock length of article 630 3 010; not a design result",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN"
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "diameter": 10.0,
+    "length": 1000.0
+   },
+   "label": "PARAMETRIC (cylinder at nominal diameter, thread not modelled)",
+   "n_vertices": 506,
+   "n_faces": 500
+  },
+  "chosen_source": "PARAMETRIC_GENERATED",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 6303210 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 6303210 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": true,
+    "reason": "all recipe parameters documented (rod diameter from the M10 designation) + caller length",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "cylinder envelope",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 6303210 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 6303210 in the geometry directory",
+   "PARAMETRIC_GENERATED used: all recipe parameters documented (rod diameter from the M10 designation) + caller length",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: the documented 1 m stock length of article 630 3 010; not a design result"
+   }
+  ],
+  "name": "BIS Threaded Rod M10 2 m"
+ },
+ {
+  "component_id": "6502210",
+  "chosen": {
+   "product_id": "6502210",
+   "component_id": "6502210",
+   "geometry_source": {
+    "type": "SIMPLIFIED_PROXY",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 box",
+    "parameter_sources": {
+     "section_a": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 3,
+      "table": "BIS Aero Rail",
+      "locator": "row 650 2 210",
+      "quote": "25 x 20 x 1,0",
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     },
+     "section_b": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 3,
+      "table": "BIS Aero Rail",
+      "locator": "row 650 2 210",
+      "quote": "25 x 20 x 1,0",
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     },
+     "length": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN"
+     }
+    },
+    "non_manufacturing": true,
+    "notes": "Bounding envelope for spatial analysis only. Which printed number is width/height is not documented; wall thickness and lip geometry are ignored."
+   },
+   "parameters": {
+    "section_a": {
+     "name": "section_a",
+     "value": 25.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 3,
+      "table": "BIS Aero Rail",
+      "locator": "row 650 2 210",
+      "quote": "25 x 20 x 1,0",
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     }
+    },
+    "section_b": {
+     "name": "section_b",
+     "value": 20.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 3,
+      "table": "BIS Aero Rail",
+      "locator": "row 650 2 210",
+      "quote": "25 x 20 x 1,0",
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN"
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "section_a": 25.0,
+    "section_b": 20.0,
+    "length": 1000.0
+   },
+   "label": "SIMPLIFIED PROXY - NOT MANUFACTURING GEOMETRY",
+   "n_vertices": 8,
+   "n_faces": 12
+  },
+  "chosen_source": "SIMPLIFIED_PROXY",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 6502210 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 6502210 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for RAIL: the documented dimensions (none) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "section numbers printed but axis labels and lip geometry not documented -> bounding box only",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 6502210 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 6502210 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for RAIL: the documented dimensions (none) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY used: section numbers printed but axis labels and lip geometry not documented -> bounding box only",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS Aero Rail 10"
+ },
+ {
+  "component_id": "6502220",
+  "chosen": {
+   "product_id": "6502220",
+   "component_id": "6502220",
+   "geometry_source": {
+    "type": "SIMPLIFIED_PROXY",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 box",
+    "parameter_sources": {
+     "section_a": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 3,
+      "table": "BIS Aero Rail",
+      "locator": "row 650 2 220",
+      "quote": "25 x 40 x 1,2",
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     },
+     "section_b": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 3,
+      "table": "BIS Aero Rail",
+      "locator": "row 650 2 220",
+      "quote": "25 x 40 x 1,2",
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     },
+     "length": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN"
+     }
+    },
+    "non_manufacturing": true,
+    "notes": "Bounding envelope for spatial analysis only. Which printed number is width/height is not documented; wall thickness and lip geometry are ignored."
+   },
+   "parameters": {
+    "section_a": {
+     "name": "section_a",
+     "value": 25.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 3,
+      "table": "BIS Aero Rail",
+      "locator": "row 650 2 220",
+      "quote": "25 x 40 x 1,2",
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     }
+    },
+    "section_b": {
+     "name": "section_b",
+     "value": 40.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 3,
+      "table": "BIS Aero Rail",
+      "locator": "row 650 2 220",
+      "quote": "25 x 40 x 1,2",
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN"
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "section_a": 25.0,
+    "section_b": 40.0,
+    "length": 1000.0
+   },
+   "label": "SIMPLIFIED PROXY - NOT MANUFACTURING GEOMETRY",
+   "n_vertices": 8,
+   "n_faces": 12
+  },
+  "chosen_source": "SIMPLIFIED_PROXY",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 6502220 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 6502220 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for RAIL: the documented dimensions (none) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "section numbers printed but axis labels and lip geometry not documented -> bounding box only",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 6502220 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 6502220 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for RAIL: the documented dimensions (none) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY used: section numbers printed but axis labels and lip geometry not documented -> bounding box only",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS Aero Rail 20"
+ },
+ {
+  "component_id": "6502310",
+  "chosen": {
+   "product_id": "6502310",
+   "component_id": "6502310",
+   "geometry_source": {
+    "type": "SIMPLIFIED_PROXY",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 box",
+    "parameter_sources": {
+     "section_a": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 3,
+      "table": "BIS Aero Rail",
+      "locator": "row 650 2 310",
+      "quote": "25 x 20 x 1,0",
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     },
+     "section_b": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 3,
+      "table": "BIS Aero Rail",
+      "locator": "row 650 2 310",
+      "quote": "25 x 20 x 1,0",
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     },
+     "length": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN"
+     }
+    },
+    "non_manufacturing": true,
+    "notes": "Bounding envelope for spatial analysis only. Which printed number is width/height is not documented; wall thickness and lip geometry are ignored."
+   },
+   "parameters": {
+    "section_a": {
+     "name": "section_a",
+     "value": 25.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 3,
+      "table": "BIS Aero Rail",
+      "locator": "row 650 2 310",
+      "quote": "25 x 20 x 1,0",
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     }
+    },
+    "section_b": {
+     "name": "section_b",
+     "value": 20.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 3,
+      "table": "BIS Aero Rail",
+      "locator": "row 650 2 310",
+      "quote": "25 x 20 x 1,0",
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN"
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "section_a": 25.0,
+    "section_b": 20.0,
+    "length": 1000.0
+   },
+   "label": "SIMPLIFIED PROXY - NOT MANUFACTURING GEOMETRY",
+   "n_vertices": 8,
+   "n_faces": 12
+  },
+  "chosen_source": "SIMPLIFIED_PROXY",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 6502310 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 6502310 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for RAIL: the documented dimensions (none) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "section numbers printed but axis labels and lip geometry not documented -> bounding box only",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 6502310 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 6502310 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for RAIL: the documented dimensions (none) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY used: section numbers printed but axis labels and lip geometry not documented -> bounding box only",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS Aero Rail 10"
+ },
+ {
+  "component_id": "6502320",
+  "chosen": {
+   "product_id": "6502320",
+   "component_id": "6502320",
+   "geometry_source": {
+    "type": "SIMPLIFIED_PROXY",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 box",
+    "parameter_sources": {
+     "section_a": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 3,
+      "table": "BIS Aero Rail",
+      "locator": "row 650 2 320",
+      "quote": "25 x 40 x 1,2",
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     },
+     "section_b": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 3,
+      "table": "BIS Aero Rail",
+      "locator": "row 650 2 320",
+      "quote": "25 x 40 x 1,2",
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     },
+     "length": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN"
+     }
+    },
+    "non_manufacturing": true,
+    "notes": "Bounding envelope for spatial analysis only. Which printed number is width/height is not documented; wall thickness and lip geometry are ignored."
+   },
+   "parameters": {
+    "section_a": {
+     "name": "section_a",
+     "value": 25.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 3,
+      "table": "BIS Aero Rail",
+      "locator": "row 650 2 320",
+      "quote": "25 x 40 x 1,2",
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     }
+    },
+    "section_b": {
+     "name": "section_b",
+     "value": 40.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 3,
+      "table": "BIS Aero Rail",
+      "locator": "row 650 2 320",
+      "quote": "25 x 40 x 1,2",
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN"
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "section_a": 25.0,
+    "section_b": 40.0,
+    "length": 1000.0
+   },
+   "label": "SIMPLIFIED PROXY - NOT MANUFACTURING GEOMETRY",
+   "n_vertices": 8,
+   "n_faces": 12
+  },
+  "chosen_source": "SIMPLIFIED_PROXY",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 6502320 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 6502320 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for RAIL: the documented dimensions (none) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "section numbers printed but axis labels and lip geometry not documented -> bounding box only",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 6502320 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 6502320 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for RAIL: the documented dimensions (none) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY used: section numbers printed but axis labels and lip geometry not documented -> bounding box only",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS Aero Rail 20"
+ }
+]

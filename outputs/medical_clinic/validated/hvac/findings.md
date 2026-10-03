@@ -11,13 +11,13 @@
 | MEP (flow) elements | 3704 |
 | Segments (linear) | 1548 |
 | Geometry failures | 0 |
-| LOW-quality centre lines | 170 |
+| LOW-quality centre lines | 167 |
 | IfcSystem instances | 0 |
 | Exact IFC classes | {'IfcFlowFitting': 1590, 'IfcFlowSegment': 1548, 'IfcFlowTerminal': 440, 'IfcFlowController': 115, 'IfcFlowMovingDevice': 8, 'IfcEnergyConversionDevice': 3, 'IfcCableCarrierSegment': 0, 'IfcDistributionSystem': 0, 'IfcDuctFitting': 0, 'IfcDuctSegment': 0, 'IfcPipeFitting': 0, 'IfcPipeSegment': 0} |
 | Categories | {'EQUIPMENT': 11, 'CONTROLLER': 115, 'FITTING': 1590, 'SEGMENT': 1548, 'TERMINAL': 440} |
 | Domain/category (from class or type) | {'UNKNOWN/EQUIPMENT': 11, 'UNKNOWN/CONTROLLER': 115, 'PIPE/FITTING': 38, 'DUCT/FITTING': 1552, 'DUCT/SEGMENT': 1509, 'PIPE/SEGMENT': 39, 'UNKNOWN/TERMINAL': 440} |
 | Geometry status | {'OK': 3704} |
-| Missing-data counts (summed over elements) | {'predefined_type': 3704, 'system': 3704, 'ports': 4, 'ifc_length_quantity': 1548, 'cross_section_dimensions': 209} |
+| Missing-data counts (summed over elements) | {'predefined_type': 3704, 'system': 3704, 'ports': 4, 'ifc_length_quantity': 1548, 'cross_section_dimensions': 284} |
 | Connections by source | {'IFC_PORT': 3695} |
 | Inferred connection kinds / confidence | {} / {} |
 | Ambiguous edges / ambiguous open points | 0 / 0 |
@@ -37,7 +37,7 @@
 
 - No IfcSlab/IfcBeam/IfcWall/IfcColumn in this file: supports cannot be anchored to structure without an additional architecture/structure IFC.
 - 3700/3704 elements have ports; 3700 have at least one IfcRelConnectsPorts link.
-- 170 linear elements have an uncertain axis (short vs. cross-section).
-- 209/1548 segments have no IFC cross-section dimension; sizes would be unknown for load/catalogue steps.
+- 167 linear elements have an uncertain axis (short vs. cross-section).
+- 284/1548 segments have no IFC cross-section dimension; sizes would be unknown for load/catalogue steps.
 - 1548/1548 segments are not assigned to any system.
 - Schema IFC2X3 lacks classes: IfcPipeSegment, IfcPipeFitting, IfcDuctSegment, IfcDuctFitting, IfcCableCarrierSegment, IfcDistributionSystem.

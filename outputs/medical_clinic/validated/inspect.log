@@ -78,7 +78,7 @@ Missing data (count of elements lacking the field)
 | IfcFlowSegment            |     5952 | predefined_type=5952, system=5952,   |
 |                           |          | ports=5952,                          |
 |                           |          | ifc_length_quantity=5952,            |
-|                           |          | cross_section_dimensions=464         |
+|                           |          | cross_section_dimensions=421         |
 | IfcFlowStorageDevice      |        1 | predefined_type=1, system=1, ports=1 |
 | IfcFlowTerminal           |     3053 | predefined_type=3053, system=3053,   |
 |                           |          | ports=3053                           |
@@ -89,8 +89,8 @@ Findings relevant to support design
 anchored to structure without an additional architecture/structure IFC.
   - No IfcDistributionPort on any element: IFC connectivity is unavailable, 
 topology will be geometric only.
-  - 640 linear elements have an uncertain axis (short vs. cross-section).
-  - 464/5952 segments have no IFC cross-section dimension; sizes would be 
+  - 634 linear elements have an uncertain axis (short vs. cross-section).
+  - 421/5952 segments have no IFC cross-section dimension; sizes would be 
 unknown for load/catalogue steps.
   - 5952/5952 segments are not assigned to any system.
   - Schema IFC2X3 lacks classes: IfcPipeSegment, IfcPipeFitting, 

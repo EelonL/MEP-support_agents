@@ -97,7 +97,7 @@
       "without_geometry_guids_sample": {}
     }
   },
-  "eligible_horizontal_segments": 2922,
+  "eligible_horizontal_segments": 2923,
   "sampled": 60,
   "distance_method": "minimum over 7 stations along the derived centre-line of the distance to host triangles (slab above = first upward ray hit); an upper bound of the true minimum",
   "summary": {
@@ -108,7 +108,7 @@
       "distance_m": {
         "n": 60,
         "min": 0.1,
-        "median": 0.867,
+        "median": 0.905,
         "p90": 1.398,
         "max": 4.38
       }
@@ -120,7 +120,7 @@
       "distance_m": {
         "n": 60,
         "min": 0.03,
-        "median": 0.741,
+        "median": 0.786,
         "p90": 4.413,
         "max": 4.586
       }
@@ -132,8 +132,8 @@
       "distance_m": {
         "n": 60,
         "min": 0.003,
-        "median": 0.128,
-        "p90": 0.674,
+        "median": 0.16,
+        "p90": 0.836,
         "max": 1.235
       }
     },
@@ -144,7 +144,7 @@
       "distance_m": {
         "n": 60,
         "min": 0.18,
-        "median": 2.014,
+        "median": 2.075,
         "p90": 3.65,
         "max": 4.572
       }
@@ -181,8 +181,8 @@
         ],
         "length_m": 1.381870725,
         "cross_section_extents_m": [
-          0.2500000000000005,
-          0.2499999999999929
+          0.24786121534345318,
+          0.24786121534345174
         ],
         "provenance": "DERIVED"
       },
@@ -208,7 +208,7 @@
           "vertical_offset_m": 1.218,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 1.093
+          "clearance_from_mep_top_m": 1.0941
         },
         "beam": {
           "status": "OK",
@@ -309,8 +309,8 @@
         ],
         "length_m": 0.42017259,
         "cross_section_extents_m": [
-          0.01269958421577335,
-          0.012699584215776473
+          0.012591349739447727,
+          0.012591349739447416
         ],
         "provenance": "DERIVED"
       },
@@ -565,8 +565,8 @@
         ],
         "length_m": 1.87672891,
         "cross_section_extents_m": [
-          0.06349999999999903,
-          0.06350000000000477
+          0.06295674869723908,
+          0.06295674869723408
         ],
         "provenance": "DERIVED"
       },
@@ -592,7 +592,7 @@
           "vertical_offset_m": 1.398,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 1.3663
+          "clearance_from_mep_top_m": 1.3665
         },
         "beam": {
           "status": "OK",
@@ -693,8 +693,8 @@
         ],
         "length_m": 0.8393625,
         "cross_section_extents_m": [
-          0.16827499999999418,
-          0.16827499999999954
+          0.16683538404768278,
+          0.16683538404767773
         ],
         "provenance": "DERIVED"
       },
@@ -720,7 +720,7 @@
           "vertical_offset_m": 0.905,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 0.8209
+          "clearance_from_mep_top_m": 0.8216
         },
         "beam": {
           "status": "OK",
@@ -792,7 +792,7 @@
       "geometry_query_status": "OK"
     },
     {
-      "mep_guid": "3ofLC7zfX7SOclHCh3X1X9",
+      "mep_guid": "3nwC23q2zAd9qTIaDTClq9",
       "model_id": "NBU_MedicalClinic_Eng-MEP",
       "mep_class": "IfcFlowSegment",
       "mep_type_domain": "DUCT",
@@ -801,119 +801,119 @@
       "dimensions": {
         "diameter": null,
         "width": 0.25,
-        "height": 0.25
+        "height": 0.15000000000000002
       },
       "centreline": {
         "start": [
-          -12.146595007,
-          37.5379792,
-          3.709498394
+          -25.458051867,
+          0.703675324,
+          3.79
         ],
         "end": [
-          -12.146595007,
-          39.977623861,
-          3.709498394
+          -25.458051867,
+          1.223675324,
+          3.79
         ],
         "midpoint": [
-          -12.146595007,
-          38.757801530500004,
-          3.709498394
+          -25.458051867,
+          0.963675324,
+          3.79
         ],
-        "length_m": 2.439644661,
+        "length_m": 0.52,
         "cross_section_extents_m": [
-          0.25236298824124753,
-          0.2523629882412356
+          0.25000000000000355,
+          0.1500000000000008
         ],
         "provenance": "DERIVED"
       },
       "hosts": {
         "slab_above": {
           "status": "OK",
-          "host_guid": "3yX498NoH6cAogvPd4Mk$Y",
+          "host_guid": "2oJ$jhEMn3nhAqn0NbtYKu",
           "host_model": "NBU_MedicalClinic_Eng-CON",
           "host_class": "IfcSlab",
-          "host_name": "Floor:64mm Concrete With 38mm Metal Deck:164823",
+          "host_name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:192254",
           "host_storey": "Second Floor",
-          "distance_m": 0.7585,
+          "distance_m": 0.678,
           "closest_point": [
-            -12.1466,
-            37.538,
+            -25.4581,
+            0.7037,
             4.468
           ],
           "station": [
-            -12.1466,
-            37.538,
-            3.7095
+            -25.4581,
+            0.7037,
+            3.79
           ],
-          "vertical_offset_m": 0.7585,
+          "vertical_offset_m": 0.678,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 0.6323
+          "clearance_from_mep_top_m": 0.553
         },
         "beam": {
           "status": "OK",
-          "host_guid": "0NwXg6Ayr9z88KpqSjw_5x",
+          "host_guid": "0NwXg6Ayr9z88KpqSjw_9t",
           "host_model": "NBU_MedicalClinic_Eng-CON",
           "host_class": "IfcBeam",
-          "host_name": "M_K-Series Bar Joist-Rod Web:14K1:14K1:186018",
+          "host_name": "M_K-Series Bar Joist-Rod Web:14K1:14K1:185774",
           "host_storey": "First Floor",
-          "distance_m": 0.4103,
+          "distance_m": 0.3238,
           "closest_point": [
-            -12.0667,
-            37.538,
+            -25.4918,
+            0.7037,
             4.112
           ],
           "station": [
-            -12.1466,
-            37.538,
-            3.7095
+            -25.4581,
+            0.7037,
+            3.79
           ],
-          "vertical_offset_m": 0.4025,
-          "horizontal_offset_m": 0.0799,
+          "vertical_offset_m": 0.322,
+          "horizontal_offset_m": 0.0338,
           "provenance": "DERIVED"
         },
         "wall": {
           "status": "OK",
-          "host_guid": "3Egy$LBd99weR14rW4bpeQ",
+          "host_guid": "3Egy$LBd99weR14rW4bszE",
           "host_model": "NBU_MedicalClinic_Arch",
           "host_class": "IfcWallStandardCase",
-          "host_name": "Basic Wall:Interior - Partition (92mm Stud):176488",
+          "host_name": "Basic Wall:Interior - Partition (92mm Stud):189500",
           "host_storey": "First Floor",
-          "distance_m": 0.4134,
+          "distance_m": 0.5919,
           "closest_point": [
-            -12.56,
-            37.538,
-            3.7095
+            -26.05,
+            0.7037,
+            3.79
           ],
           "station": [
-            -12.1466,
-            37.538,
-            3.7095
+            -25.4581,
+            0.7037,
+            3.79
           ],
           "vertical_offset_m": 0.0,
-          "horizontal_offset_m": 0.4134,
+          "horizontal_offset_m": 0.5919,
           "provenance": "DERIVED"
         },
         "column": {
           "status": "OK",
-          "host_guid": "3saVcraO9CJRqkF0xoeCKm",
+          "host_guid": "3saVcraO9CJRqkF0xoeCu3",
           "host_model": "NBU_MedicalClinic_Eng-CON",
           "host_class": "IfcColumn",
-          "host_name": "M_W-Wide Flange-Column:W250X67:W250X67:159810",
+          "host_name": "M_W-Wide Flange-Column:W250X67:W250X67:162673",
           "host_storey": "TOF Footing",
-          "distance_m": 3.5611,
+          "distance_m": 1.0442,
           "closest_point": [
-            -14.778,
-            35.1385,
-            3.7095
+            -26.3115,
+            0.102,
+            3.79
           ],
           "station": [
-            -12.1466,
-            37.538,
-            3.7095
+            -25.4581,
+            0.7037,
+            3.79
           ],
           "vertical_offset_m": 0.0,
-          "horizontal_offset_m": 3.5611,
+          "horizontal_offset_m": 1.0442,
           "provenance": "DERIVED"
         }
       },
@@ -949,8 +949,8 @@
         ],
         "length_m": 2.4866625,
         "cross_section_extents_m": [
-          0.05080000000000062,
-          0.050800000000000026
+          0.050365398957790825,
+          0.05036539895778904
         ],
         "provenance": "DERIVED"
       },
@@ -976,7 +976,7 @@
           "vertical_offset_m": 0.25,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 0.2246
+          "clearance_from_mep_top_m": 0.2248
         },
         "beam": {
           "status": "OK",
@@ -1078,7 +1078,7 @@
         "length_m": 1.475,
         "cross_section_extents_m": [
           0.24999999999999828,
-          0.20000000000001358
+          0.20000000000001356
         ],
         "provenance": "DERIVED"
       },
@@ -1205,8 +1205,8 @@
         ],
         "length_m": 0.529934706,
         "cross_section_extents_m": [
-          0.07619997426061274,
-          0.07619997426060812
+          0.07554809843668536,
+          0.07554809843668522
         ],
         "provenance": "DERIVED"
       },
@@ -1232,7 +1232,7 @@
           "vertical_offset_m": 1.6948,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 1.6567
+          "clearance_from_mep_top_m": 1.657
         },
         "beam": {
           "status": "OK",
@@ -1333,8 +1333,8 @@
         ],
         "length_m": 1.236932631,
         "cross_section_extents_m": [
-          0.11429999999999829,
-          0.11430000000000007
+          0.11332214765502645,
+          0.11332214765502156
         ],
         "provenance": "DERIVED"
       },
@@ -1360,7 +1360,7 @@
           "vertical_offset_m": 0.444,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 0.3869
+          "clearance_from_mep_top_m": 0.3873
         },
         "beam": {
           "status": "OK",
@@ -1462,7 +1462,7 @@
         "length_m": 3.890354845,
         "cross_section_extents_m": [
           0.4500000000000028,
-          0.25000000000000044
+          0.2500000000000004
         ],
         "provenance": "DERIVED"
       },
@@ -1589,8 +1589,8 @@
         ],
         "length_m": 1.465075,
         "cross_section_extents_m": [
-          0.019049999980530002,
-          0.019049999980521416
+          0.018887024609175414,
+          0.01888702460917416
         ],
         "provenance": "DERIVED"
       },
@@ -1616,7 +1616,7 @@
           "vertical_offset_m": 0.25,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 0.2405
+          "clearance_from_mep_top_m": 0.2406
         },
         "beam": {
           "status": "OK",
@@ -1717,8 +1717,8 @@
         ],
         "length_m": 3.12505467,
         "cross_section_extents_m": [
-          0.2500000000000218,
-          0.1500000000000012
+          0.2500000000000213,
+          0.15000000000000036
         ],
         "provenance": "DERIVED"
       },
@@ -1845,8 +1845,8 @@
         ],
         "length_m": 1.15698125,
         "cross_section_extents_m": [
-          0.038099998941584966,
-          0.038099998941582225
+          0.03777404921834232,
+          0.03777404921834217
         ],
         "provenance": "DERIVED"
       },
@@ -1872,7 +1872,7 @@
           "vertical_offset_m": 1.695,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 1.676
+          "clearance_from_mep_top_m": 1.6761
         },
         "beam": {
           "status": "OK",
@@ -1973,8 +1973,8 @@
         ],
         "length_m": 0.929531384,
         "cross_section_extents_m": [
-          0.11429999999999829,
-          0.11430000000000007
+          0.11332214765502643,
+          0.11332214765502155
         ],
         "provenance": "DERIVED"
       },
@@ -2000,7 +2000,7 @@
           "vertical_offset_m": 0.905,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 0.8479
+          "clearance_from_mep_top_m": 0.8483
         },
         "beam": {
           "status": "OK",
@@ -2072,7 +2072,7 @@
       "geometry_query_status": "OK"
     },
     {
-      "mep_guid": "3Ugx$GosLDzfN8EeCGycld",
+      "mep_guid": "3UbyOr_jv9nACMaOPnZckI",
       "model_id": "NBU_MedicalClinic_Eng-MEP",
       "mep_class": "IfcFlowSegment",
       "mep_type_domain": "DUCT",
@@ -2080,29 +2080,29 @@
       "storey": "Level 1",
       "dimensions": {
         "diameter": null,
-        "width": 0.3999999999999999,
-        "height": 0.30000000000000004
+        "width": 0.2,
+        "height": 0.2
       },
       "centreline": {
         "start": [
-          -19.28085,
-          16.9276,
-          3.699506699
+          -44.71585,
+          16.14603871,
+          3.299979539
         ],
         "end": [
-          -19.28085,
-          17.542244661,
-          3.699525
+          -44.71585,
+          17.385683371,
+          3.300004539
         ],
         "midpoint": [
-          -19.28085,
-          17.2349223305,
-          3.6995158495
+          -44.71585,
+          16.7658610405,
+          3.299992039
         ],
-        "length_m": 0.614644661,
+        "length_m": 1.239644661,
         "cross_section_extents_m": [
-          0.40000000000000924,
-          0.30000000000000215
+          0.20000000000001705,
+          0.20000000000000018
         ],
         "provenance": "DERIVED"
       },
@@ -2114,86 +2114,86 @@
           "host_class": "IfcSlab",
           "host_name": "Floor:64mm Concrete With 38mm Metal Deck:164823",
           "host_storey": "Second Floor",
-          "distance_m": 0.7685,
+          "distance_m": 1.168,
           "closest_point": [
-            -19.2809,
-            17.5422,
+            -44.7159,
+            17.3857,
             4.468
           ],
           "station": [
-            -19.2809,
-            17.5422,
-            3.6995
+            -44.7159,
+            17.3857,
+            3.3
           ],
-          "vertical_offset_m": 0.7685,
+          "vertical_offset_m": 1.168,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 0.5685
+          "clearance_from_mep_top_m": 1.068
         },
         "beam": {
           "status": "OK",
-          "host_guid": "0NwXg6Ayr9z88KpqSjwzQ1",
+          "host_guid": "0NwXg6Ayr9z88KpqSjw_CD",
           "host_model": "NBU_MedicalClinic_Eng-CON",
           "host_class": "IfcBeam",
-          "host_name": "M_K-Series Bar Joist-Rod Web:14K1:14K1:188760",
+          "host_name": "M_K-Series Bar Joist-Rod Web:14K1:14K1:185556",
           "host_storey": "First Floor",
-          "distance_m": 0.4136,
+          "distance_m": 0.9035,
           "closest_point": [
-            -19.2505,
-            17.5422,
+            -44.3196,
+            17.3857,
             4.112
           ],
           "station": [
-            -19.2809,
-            17.5422,
-            3.6995
+            -44.7159,
+            17.3857,
+            3.3
           ],
-          "vertical_offset_m": 0.4125,
-          "horizontal_offset_m": 0.0303,
+          "vertical_offset_m": 0.812,
+          "horizontal_offset_m": 0.3962,
           "provenance": "DERIVED"
         },
         "wall": {
           "status": "OK",
-          "host_guid": "3Egy$LBd99weR14rW4bmEA",
+          "host_guid": "0bk1ZfURb7DB4FOIglu8mD",
           "host_model": "NBU_MedicalClinic_Arch",
           "host_class": "IfcWallStandardCase",
-          "host_name": "Basic Wall:Interior - Partition (92mm Stud):166136",
+          "host_name": "Basic Wall:Interior - Partition (92mm Stud):163280",
           "host_storey": "First Floor",
-          "distance_m": 0.5492,
+          "distance_m": 1.1403,
           "closest_point": [
-            -19.83,
-            16.9276,
-            3.6995
+            -44.7159,
+            18.526,
+            3.3
           ],
           "station": [
-            -19.2809,
-            16.9276,
-            3.6995
+            -44.7159,
+            17.3857,
+            3.3
           ],
           "vertical_offset_m": 0.0,
-          "horizontal_offset_m": 0.5492,
+          "horizontal_offset_m": 1.1403,
           "provenance": "DERIVED"
         },
         "column": {
           "status": "OK",
-          "host_guid": "3saVcraO9CJRqkF0xoeC2i",
+          "host_guid": "3saVcraO9CJRqkF0xoeC5V",
           "host_model": "NBU_MedicalClinic_Eng-CON",
           "host_class": "IfcColumn",
-          "host_name": "M_W-Wide Flange-Column:W250X67:W250X67:161246",
+          "host_name": "M_W-Wide Flange-Column:W250X67:W250X67:160813",
           "host_storey": "TOF Footing",
-          "distance_m": 1.1579,
+          "distance_m": 2.4418,
           "closest_point": [
-            -19.958,
+            -46.898,
             18.4815,
-            3.6995
+            3.3
           ],
           "station": [
-            -19.2809,
-            17.5422,
-            3.6995
+            -44.7159,
+            17.3857,
+            3.3
           ],
-          "vertical_offset_m": 0.0,
-          "horizontal_offset_m": 1.1579,
+          "vertical_offset_m": -0.0,
+          "horizontal_offset_m": 2.4418,
           "provenance": "DERIVED"
         }
       },
@@ -2229,8 +2229,8 @@
         ],
         "length_m": 0.91828402,
         "cross_section_extents_m": [
-          0.019049342859585913,
-          0.019049342859581035
+          0.01888702460917282,
+          0.01888702460917202
         ],
         "provenance": "DERIVED"
       },
@@ -2256,7 +2256,7 @@
           "vertical_offset_m": 0.25,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 0.2405
+          "clearance_from_mep_top_m": 0.2406
         },
         "beam": {
           "status": "OK",
@@ -2358,7 +2358,7 @@
         "length_m": 0.783226015,
         "cross_section_extents_m": [
           0.25,
-          0.2499999999999982
+          0.24999999999999817
         ],
         "provenance": "DERIVED"
       },
@@ -2485,8 +2485,8 @@
         ],
         "length_m": 1.130345986,
         "cross_section_extents_m": [
-          0.06349120590515236,
-          0.06349120590516555
+          0.06295674869723725,
+          0.0629567486972363
         ],
         "provenance": "DERIVED"
       },
@@ -2512,7 +2512,7 @@
           "vertical_offset_m": 1.398,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 1.3663
+          "clearance_from_mep_top_m": 1.3665
         },
         "beam": {
           "status": "OK",
@@ -2613,8 +2613,8 @@
         ],
         "length_m": 0.9193625,
         "cross_section_extents_m": [
-          0.16827063972374967,
-          0.16827063972375678
+          0.16683538404767875,
+          0.1668353840476785
         ],
         "provenance": "DERIVED"
       },
@@ -2640,7 +2640,7 @@
           "vertical_offset_m": 0.905,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 0.8209
+          "clearance_from_mep_top_m": 0.8216
         },
         "beam": {
           "status": "OK",
@@ -2712,128 +2712,128 @@
       "geometry_query_status": "OK"
     },
     {
-      "mep_guid": "3GX9DMXTz78vZi7bKjSm0T",
+      "mep_guid": "3GTqzGvDnB4AA78XSWTLBI",
       "model_id": "NBU_MedicalClinic_Eng-MEP",
       "mep_class": "IfcFlowSegment",
       "mep_type_domain": "DUCT",
       "systems": [],
       "storey": "Level 1",
       "dimensions": {
-        "diameter": 0.25,
+        "diameter": 0.35,
         "width": null,
         "height": null
       },
       "centreline": {
         "start": [
-          -44.905190596,
-          52.892209192,
-          3.3
+          -36.046658016,
+          12.283198016,
+          3.398333278
         ],
         "end": [
-          -44.905190596,
-          53.84,
-          3.3
+          -36.046658016,
+          13.767765976,
+          3.394908769
         ],
         "midpoint": [
-          -44.905190596,
-          53.366104596,
-          3.3
+          -36.046658016,
+          13.025481996,
+          3.3966210235
         ],
-        "length_m": 0.947790808,
+        "length_m": 1.48457191,
         "cross_section_extents_m": [
-          0.249094930301651,
-          0.24909493030165053
+          0.34700570148083826,
+          0.34700570148083426
         ],
         "provenance": "DERIVED"
       },
       "hosts": {
         "slab_above": {
           "status": "OK",
-          "host_guid": "2oJ$jhEMn3nhAqn0NbtYKu",
+          "host_guid": "3yX498NoH6cAogvPd4Mk$Y",
           "host_model": "NBU_MedicalClinic_Eng-CON",
           "host_class": "IfcSlab",
-          "host_name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:192254",
+          "host_name": "Floor:64mm Concrete With 38mm Metal Deck:164823",
           "host_storey": "Second Floor",
-          "distance_m": 1.168,
+          "distance_m": 1.0697,
           "closest_point": [
-            -44.9052,
-            52.8922,
+            -36.0467,
+            12.2832,
             4.468
           ],
           "station": [
-            -44.9052,
-            52.8922,
-            3.3
+            -36.0467,
+            12.2832,
+            3.3983
           ],
-          "vertical_offset_m": 1.168,
+          "vertical_offset_m": 1.0697,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 1.0435
+          "clearance_from_mep_top_m": 0.8962
         },
         "beam": {
           "status": "OK",
-          "host_guid": "0NwXg6Ayr9z88KpqSjw_BS",
+          "host_guid": "0NwXg6Ayr9z88KpqSjw_AS",
           "host_model": "NBU_MedicalClinic_Eng-CON",
           "host_class": "IfcBeam",
-          "host_name": "M_K-Series Bar Joist-Rod Web:14K1:14K1:185605",
+          "host_name": "M_K-Series Bar Joist-Rod Web:14K1:14K1:185669",
           "host_storey": "First Floor",
-          "distance_m": 0.8486,
+          "distance_m": 0.7259,
           "closest_point": [
-            -45.1518,
-            52.8922,
+            -36.1795,
+            12.2832,
             4.112
           ],
           "station": [
-            -44.9052,
-            52.8922,
-            3.3
+            -36.0467,
+            12.2832,
+            3.3983
           ],
-          "vertical_offset_m": 0.812,
-          "horizontal_offset_m": 0.2466,
+          "vertical_offset_m": 0.7137,
+          "horizontal_offset_m": 0.1328,
           "provenance": "DERIVED"
         },
         "wall": {
           "status": "OK",
-          "host_guid": "3LbNSBzHHBSuzhUUvuwALs",
+          "host_guid": "3Egy$LBd99weR14rW4bmWa",
           "host_model": "NBU_MedicalClinic_Arch",
           "host_class": "IfcWallStandardCase",
-          "host_name": "Basic Wall:Interior - Partition (92mm Stud):146380",
+          "host_name": "Basic Wall:Interior - Partition (92mm Stud):164694",
           "host_storey": "First Floor",
-          "distance_m": 0.0559,
+          "distance_m": 0.1792,
           "closest_point": [
-            -44.9052,
-            53.264,
-            3.3
+            -36.0467,
+            12.104,
+            3.3983
           ],
           "station": [
-            -44.9052,
-            53.2081,
-            3.3
+            -36.0467,
+            12.2832,
+            3.3983
           ],
           "vertical_offset_m": 0.0,
-          "horizontal_offset_m": 0.0559,
+          "horizontal_offset_m": 0.1792,
           "provenance": "DERIVED"
         },
         "column": {
           "status": "OK",
-          "host_guid": "3saVcraO9CJRqkF0xoeDEL",
+          "host_guid": "3saVcraO9CJRqkF0xoeCiw",
           "host_model": "NBU_MedicalClinic_Eng-CON",
           "host_class": "IfcColumn",
-          "host_name": "M_W-Wide Flange-Column:W250X67:W250X67:157415",
+          "host_name": "M_W-Wide Flange-Column:W250X67:W250X67:163400",
           "host_storey": "TOF Footing",
-          "distance_m": 2.9492,
+          "distance_m": 3.1926,
           "closest_point": [
-            -46.8715,
-            56.038,
-            3.3
+            -33.6785,
+            10.142,
+            3.3983
           ],
           "station": [
-            -44.9052,
-            53.84,
-            3.3
+            -36.0467,
+            12.2832,
+            3.3983
           ],
           "vertical_offset_m": 0.0,
-          "horizontal_offset_m": 2.9492,
+          "horizontal_offset_m": 3.1926,
           "provenance": "DERIVED"
         }
       },
@@ -2869,8 +2869,8 @@
         ],
         "length_m": 4.526492747,
         "cross_section_extents_m": [
-          0.050799999999831834,
-          0.050799999999815174
+          0.050365398957792434,
+          0.05036539895778949
         ],
         "provenance": "DERIVED"
       },
@@ -2896,7 +2896,7 @@
           "vertical_offset_m": 0.25,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 0.2246
+          "clearance_from_mep_top_m": 0.2248
         },
         "beam": {
           "status": "OK",
@@ -2997,8 +2997,8 @@
         ],
         "length_m": 1.185959291,
         "cross_section_extents_m": [
-          0.2500000000000091,
-          0.20000000000001983
+          0.2500000000000012,
+          0.2000000000000136
         ],
         "provenance": "DERIVED"
       },
@@ -3125,8 +3125,8 @@
         ],
         "length_m": 0.936989115,
         "cross_section_extents_m": [
-          0.012699999999999713,
-          0.01269999999999527
+          0.01259134973944709,
+          0.012591349739445687
         ],
         "provenance": "DERIVED"
       },
@@ -3253,8 +3253,8 @@
         ],
         "length_m": 2.813975484,
         "cross_section_extents_m": [
-          0.0889000000000017,
-          0.08889999999999887
+          0.08813944817613456,
+          0.08813944817612823
         ],
         "provenance": "DERIVED"
       },
@@ -3280,7 +3280,7 @@
           "vertical_offset_m": 0.444,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 0.3996
+          "clearance_from_mep_top_m": 0.3999
         },
         "beam": {
           "status": "OK",
@@ -3381,8 +3381,8 @@
         ],
         "length_m": 1.7,
         "cross_section_extents_m": [
-          0.2999999999999998,
-          0.30000000000000016
+          0.2974334584121435,
+          0.2974334584121431
         ],
         "provenance": "DERIVED"
       },
@@ -3408,7 +3408,7 @@
           "vertical_offset_m": 0.768,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 0.618
+          "clearance_from_mep_top_m": 0.6193
         },
         "beam": {
           "status": "OK",
@@ -3509,8 +3509,8 @@
         ],
         "length_m": 0.636795879,
         "cross_section_extents_m": [
-          0.012699369886609883,
-          0.012699369886613061
+          0.012591349739447723,
+          0.012591349739447436
         ],
         "provenance": "DERIVED"
       },
@@ -3637,8 +3637,8 @@
         ],
         "length_m": 0.708397169,
         "cross_section_extents_m": [
-          0.1993750413451955,
-          0.19937504134519313
+          0.1982889722747632,
+          0.19828897227476266
         ],
         "provenance": "DERIVED"
       },
@@ -3664,7 +3664,7 @@
           "vertical_offset_m": 1.18,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 1.0803
+          "clearance_from_mep_top_m": 1.0808
         },
         "beam": {
           "status": "OK",
@@ -3765,8 +3765,8 @@
         ],
         "length_m": 0.6517375,
         "cross_section_extents_m": [
-          0.03810000000000002,
-          0.03809999999999919
+          0.037774049218343334,
+          0.037774049218342154
         ],
         "provenance": "DERIVED"
       },
@@ -3792,7 +3792,7 @@
           "vertical_offset_m": 1.695,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 1.676
+          "clearance_from_mep_top_m": 1.6761
         },
         "beam": {
           "status": "OK",
@@ -3893,8 +3893,8 @@
         ],
         "length_m": 1.555032631,
         "cross_section_extents_m": [
-          0.11429999999999829,
-          0.11430000000000007
+          0.11332214765502643,
+          0.11332214765502155
         ],
         "provenance": "DERIVED"
       },
@@ -3920,7 +3920,7 @@
           "vertical_offset_m": 0.905,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 0.8479
+          "clearance_from_mep_top_m": 0.8483
         },
         "beam": {
           "status": "OK",
@@ -4021,8 +4021,8 @@
         ],
         "length_m": 1.358464069,
         "cross_section_extents_m": [
-          0.14980525689877103,
-          0.1498052568987697
+          0.14871672920607348,
+          0.14871672920607215
         ],
         "provenance": "DERIVED"
       },
@@ -4048,7 +4048,7 @@
           "vertical_offset_m": 1.149,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 1.0741
+          "clearance_from_mep_top_m": 1.0746
         },
         "beam": {
           "status": "OK",
@@ -4149,8 +4149,8 @@
         ],
         "length_m": 3.476234615,
         "cross_section_extents_m": [
-          0.012700000000011405,
-          0.0127000000000003
+          0.012591349739448686,
+          0.012591349739447692
         ],
         "provenance": "DERIVED"
       },
@@ -4176,7 +4176,7 @@
           "vertical_offset_m": 0.15,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 0.1436
+          "clearance_from_mep_top_m": 0.1437
         },
         "beam": {
           "status": "OK",
@@ -4277,8 +4277,8 @@
         ],
         "length_m": 0.9,
         "cross_section_extents_m": [
-          0.35000000000000336,
-          0.19999999999999965
+          0.35000000000000314,
+          0.1999999999999993
         ],
         "provenance": "DERIVED"
       },
@@ -4405,8 +4405,8 @@
         ],
         "length_m": 1.527611707,
         "cross_section_extents_m": [
-          0.07619999627226967,
-          0.07619999627225055
+          0.0755480984366877,
+          0.07554809843668547
         ],
         "provenance": "DERIVED"
       },
@@ -4432,7 +4432,7 @@
           "vertical_offset_m": 1.695,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 1.6569
+          "clearance_from_mep_top_m": 1.6572
         },
         "beam": {
           "status": "OK",
@@ -4533,8 +4533,8 @@
         ],
         "length_m": 1.054925992,
         "cross_section_extents_m": [
-          0.16827329439224165,
-          0.168273294392231
+          0.16683538404767867,
+          0.16683538404767764
         ],
         "provenance": "DERIVED"
       },
@@ -4560,7 +4560,7 @@
           "vertical_offset_m": 0.905,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 0.8209
+          "clearance_from_mep_top_m": 0.8216
         },
         "beam": {
           "status": "OK",
@@ -4661,7 +4661,7 @@
         ],
         "length_m": 1.999644661,
         "cross_section_extents_m": [
-          0.20000000000000043,
+          0.20000000000000015,
           0.10000000000000318
         ],
         "provenance": "DERIVED"
@@ -4789,8 +4789,8 @@
         ],
         "length_m": 11.086109727,
         "cross_section_extents_m": [
-          0.012699999999227803,
-          0.012699999999211231
+          0.012591349739455172,
+          0.01259134973944917
         ],
         "provenance": "DERIVED"
       },
@@ -4917,8 +4917,8 @@
         ],
         "length_m": 0.75,
         "cross_section_extents_m": [
-          0.4000000000000004,
-          0.18278902844860312
+          0.40000000000000036,
+          0.1827890284486031
         ],
         "provenance": "DERIVED"
       },
@@ -5045,8 +5045,8 @@
         ],
         "length_m": 1.204704298,
         "cross_section_extents_m": [
-          0.03809863389629824,
-          0.038098633896230555
+          0.03777404921834443,
+          0.03777404921834407
         ],
         "provenance": "DERIVED"
       },
@@ -5072,7 +5072,7 @@
           "vertical_offset_m": 0.3815,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 0.3625
+          "clearance_from_mep_top_m": 0.3626
         },
         "beam": {
           "status": "OK",
@@ -5173,8 +5173,8 @@
         ],
         "length_m": 2.202935815,
         "cross_section_extents_m": [
-          0.16827499999999176,
-          0.1682749999999995
+          0.1668353840476817,
+          0.1668353840476791
         ],
         "provenance": "DERIVED"
       },
@@ -5200,7 +5200,7 @@
           "vertical_offset_m": 0.444,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 0.3599
+          "clearance_from_mep_top_m": 0.3606
         },
         "beam": {
           "status": "OK",
@@ -5272,7 +5272,7 @@
       "geometry_query_status": "OK"
     },
     {
-      "mep_guid": "2j8kx0kPb2PhEHkhZH2JKH",
+      "mep_guid": "2ixZh$RYnA_PPgX5acyooS",
       "model_id": "NBU_MedicalClinic_Eng-MEP",
       "mep_class": "IfcFlowSegment",
       "mep_type_domain": "DUCT",
@@ -5280,29 +5280,29 @@
       "storey": "Level 1",
       "dimensions": {
         "diameter": null,
-        "width": 0.275,
-        "height": 0.25
+        "width": 0.30000000000000004,
+        "height": 0.15000000000000002
       },
       "centreline": {
         "start": [
-          -21.4586,
+          -19.472521948,
           11.224679277,
-          3.799525
+          3.3
         ],
         "end": [
-          -21.007689548,
+          -19.005,
           11.224679277,
-          3.799525
+          3.3
         ],
         "midpoint": [
-          -21.233144774,
+          -19.238760974,
           11.224679277,
-          3.799525
+          3.3
         ],
-        "length_m": 0.450910452,
+        "length_m": 0.467521948,
         "cross_section_extents_m": [
-          0.2750000000000048,
-          0.2500000000000034
+          0.3000000000000007,
+          0.15000000000000083
         ],
         "provenance": "DERIVED"
       },
@@ -5314,64 +5314,64 @@
           "host_class": "IfcSlab",
           "host_name": "Floor:64mm Concrete With 38mm Metal Deck:164823",
           "host_storey": "Second Floor",
-          "distance_m": 0.6685,
+          "distance_m": 1.168,
           "closest_point": [
-            -21.4586,
+            -19.4725,
             11.2247,
             4.468
           ],
           "station": [
-            -21.4586,
+            -19.4725,
             11.2247,
-            3.7995
+            3.3
           ],
-          "vertical_offset_m": 0.6685,
+          "vertical_offset_m": 1.168,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 0.531
+          "clearance_from_mep_top_m": 1.018
         },
         "beam": {
           "status": "OK",
-          "host_guid": "0NwXg6Ayr9z88KpqSjw_AD",
+          "host_guid": "0NwXg6Ayr9z88KpqSjwzQ1",
           "host_model": "NBU_MedicalClinic_Eng-CON",
           "host_class": "IfcBeam",
-          "host_name": "M_K-Series Bar Joist-Rod Web:14K1:14K1:185684",
+          "host_name": "M_K-Series Bar Joist-Rod Web:14K1:14K1:188760",
           "host_storey": "First Floor",
-          "distance_m": 0.3125,
+          "distance_m": 0.812,
           "closest_point": [
-            -21.0077,
+            -19.2388,
             11.2247,
             4.112
           ],
           "station": [
-            -21.0077,
+            -19.2388,
             11.2247,
-            3.7995
+            3.3
           ],
-          "vertical_offset_m": 0.3125,
+          "vertical_offset_m": 0.812,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED"
         },
         "wall": {
           "status": "OK",
-          "host_guid": "1byTDaqS91rBnWJlv$n$kI",
+          "host_guid": "3Egy$LBd99weR14rW4bmWa",
           "host_model": "NBU_MedicalClinic_Arch",
           "host_class": "IfcWallStandardCase",
-          "host_name": "Basic Wall:Interior - Partition (92mm Stud):231160",
+          "host_name": "Basic Wall:Interior - Partition (92mm Stud):164694",
           "host_storey": "First Floor",
-          "distance_m": 0.0537,
+          "distance_m": 0.8356,
           "closest_point": [
-            -20.954,
-            11.2247,
-            3.7995
+            -19.83,
+            11.98,
+            3.3
           ],
           "station": [
-            -21.0077,
+            -19.4725,
             11.2247,
-            3.7995
+            3.3
           ],
           "vertical_offset_m": 0.0,
-          "horizontal_offset_m": 0.0537,
+          "horizontal_offset_m": 0.8356,
           "provenance": "DERIVED"
         },
         "column": {
@@ -5381,19 +5381,19 @@
           "host_class": "IfcColumn",
           "host_name": "M_W-Wide Flange-Column:W250X67:W250X67:162343",
           "host_storey": "TOF Footing",
-          "distance_m": 1.3577,
+          "distance_m": 1.1759,
           "closest_point": [
-            -20.1885,
+            -19.9315,
             10.142,
-            3.7995
+            3.3
           ],
           "station": [
-            -21.0077,
+            -19.4725,
             11.2247,
-            3.7995
+            3.3
           ],
           "vertical_offset_m": 0.0,
-          "horizontal_offset_m": 1.3577,
+          "horizontal_offset_m": 1.1759,
           "provenance": "DERIVED"
         }
       },
@@ -5429,8 +5429,8 @@
         ],
         "length_m": 3.14032902,
         "cross_section_extents_m": [
-          0.06032500000000972,
-          0.06032499999999996
+          0.059808911262380346,
+          0.05980891126237811
         ],
         "provenance": "DERIVED"
       },
@@ -5456,7 +5456,7 @@
           "vertical_offset_m": 0.3512,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 0.321
+          "clearance_from_mep_top_m": 0.3213
         },
         "beam": {
           "status": "OK",
@@ -5557,8 +5557,8 @@
         ],
         "length_m": 1.656162356,
         "cross_section_extents_m": [
-          0.4000000000000134,
-          0.15000000000000166
+          0.4000000000000129,
+          0.15000000000000036
         ],
         "provenance": "DERIVED"
       },
@@ -5685,8 +5685,8 @@
         ],
         "length_m": 0.436644288,
         "cross_section_extents_m": [
-          0.16772440720981863,
-          0.16772440720981896
+          0.1668353840476789,
+          0.16683538404767817
         ],
         "provenance": "DERIVED"
       },
@@ -5712,7 +5712,7 @@
           "vertical_offset_m": 4.38,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 4.2961
+          "clearance_from_mep_top_m": 4.2966
         },
         "beam": {
           "status": "OK",
@@ -5813,8 +5813,8 @@
         ],
         "length_m": 0.675670131,
         "cross_section_extents_m": [
-          0.1142999984090087,
-          0.11429999840902792
+          0.11332214765502882,
+          0.11332214765502721
         ],
         "provenance": "DERIVED"
       },
@@ -5840,7 +5840,7 @@
           "vertical_offset_m": 0.905,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 0.8479
+          "clearance_from_mep_top_m": 0.8483
         },
         "beam": {
           "status": "OK",
@@ -5941,8 +5941,8 @@
         ],
         "length_m": 1.741244661,
         "cross_section_extents_m": [
-          0.3000000000000117,
-          0.25000000000000067
+          0.30000000000001137,
+          0.2500000000000003
         ],
         "provenance": "DERIVED"
       },
@@ -6069,8 +6069,8 @@
         ],
         "length_m": 1.983822915,
         "cross_section_extents_m": [
-          0.11429999275139621,
-          0.11429999275140604
+          0.11332214765502803,
+          0.11332214765502618
         ],
         "provenance": "DERIVED"
       },
@@ -6096,7 +6096,7 @@
           "vertical_offset_m": 0.35,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 0.2929
+          "clearance_from_mep_top_m": 0.2933
         },
         "beam": {
           "status": "OK",
@@ -6325,8 +6325,8 @@
         ],
         "length_m": 3.045881948,
         "cross_section_extents_m": [
-          0.012700000000009481,
-          0.012699999999999713
+          0.012591349739449084,
+          0.012591349739447665
         ],
         "provenance": "DERIVED"
       },
@@ -6453,8 +6453,8 @@
         ],
         "length_m": 2.66965903,
         "cross_section_extents_m": [
-          0.08889969905096246,
-          0.08889969905096601
+          0.08813944817613499,
+          0.08813944817613445
         ],
         "provenance": "DERIVED"
       },
@@ -6480,7 +6480,7 @@
           "vertical_offset_m": 0.905,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 0.8606
+          "clearance_from_mep_top_m": 0.8609
         },
         "beam": {
           "status": "OK",
@@ -6581,8 +6581,8 @@
         ],
         "length_m": 0.57995921,
         "cross_section_extents_m": [
-          0.14997323989321742,
-          0.14997323989317568
+          0.1487167292060791,
+          0.14871672920607237
         ],
         "provenance": "DERIVED"
       },
@@ -6608,7 +6608,7 @@
           "vertical_offset_m": 1.1775,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 1.1025
+          "clearance_from_mep_top_m": 1.1031
         },
         "beam": {
           "status": "OK",
@@ -6709,8 +6709,8 @@
         ],
         "length_m": 0.772259671,
         "cross_section_extents_m": [
-          0.01269999999580837,
-          0.01269999999580104
+          0.012591349739447817,
+          0.012591349739447586
         ],
         "provenance": "DERIVED"
       },
@@ -6837,8 +6837,8 @@
         ],
         "length_m": 2.280910765,
         "cross_section_extents_m": [
-          0.3500000000000107,
-          0.1500000000000013
+          0.3500000000000103,
+          0.15000000000000036
         ],
         "provenance": "DERIVED"
       },
@@ -6965,8 +6965,8 @@
         ],
         "length_m": 0.420625,
         "cross_section_extents_m": [
-          0.06349999999999767,
-          0.06349999999999906
+          0.06295674869723761,
+          0.062956748697235
         ],
         "provenance": "DERIVED"
       },
@@ -6992,7 +6992,7 @@
           "vertical_offset_m": 1.398,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 1.3663
+          "clearance_from_mep_top_m": 1.3665
         },
         "beam": {
           "status": "OK",
@@ -7064,7 +7064,7 @@
       "geometry_query_status": "OK"
     },
     {
-      "mep_guid": "2RGlHB64b7Tu5i4MNgPQrB",
+      "mep_guid": "2Qk5s5qbX3BuXUGrHg1xRl",
       "model_id": "NBU_MedicalClinic_Eng-MEP",
       "mep_class": "IfcFlowSegment",
       "mep_type_domain": "DUCT",
@@ -7072,29 +7072,29 @@
       "storey": "Level 1",
       "dimensions": {
         "diameter": null,
-        "width": 0.35,
-        "height": 0.25
+        "width": 0.15000000000000002,
+        "height": 0.2
       },
       "centreline": {
         "start": [
-          -8.595445055,
-          26.182434142,
-          3.69
+          -24.660460919,
+          25.542058621,
+          3.309525
         ],
         "end": [
-          -8.595445055,
-          26.728864816,
-          3.69
+          -24.660460919,
+          27.001347943,
+          3.309525
         ],
         "midpoint": [
-          -8.595445055,
-          26.455649479,
-          3.69
+          -24.660460919,
+          26.271703281999997,
+          3.309525
         ],
-        "length_m": 0.546430674,
+        "length_m": 1.459289322,
         "cross_section_extents_m": [
-          0.350000000000005,
-          0.25000000000000044
+          0.20000000000000073,
+          0.15000000000000213
         ],
         "provenance": "DERIVED"
       },
@@ -7106,86 +7106,86 @@
           "host_class": "IfcSlab",
           "host_name": "Floor:64mm Concrete With 38mm Metal Deck:164823",
           "host_storey": "Second Floor",
-          "distance_m": 0.778,
+          "distance_m": 1.1585,
           "closest_point": [
-            -8.5954,
-            26.7289,
+            -24.6605,
+            25.5421,
             4.468
           ],
           "station": [
-            -8.5954,
-            26.7289,
-            3.69
+            -24.6605,
+            25.5421,
+            3.3095
           ],
-          "vertical_offset_m": 0.778,
+          "vertical_offset_m": 1.1585,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 0.603
+          "clearance_from_mep_top_m": 1.0585
         },
         "beam": {
           "status": "OK",
-          "host_guid": "0NwXg6Ayr9z88KpqSjw_fg",
+          "host_guid": "0NwXg6Ayr9z88KpqSjw_6M",
           "host_model": "NBU_MedicalClinic_Eng-CON",
           "host_class": "IfcBeam",
-          "host_name": "M_W-Wide Flange:W460X60:W460X60:187827",
+          "host_name": "M_K-Series Bar Joist-Rod Web:14K1:14K1:185935",
           "host_storey": "First Floor",
-          "distance_m": 0.3642,
+          "distance_m": 0.8025,
           "closest_point": [
-            -8.7637,
-            26.1824,
-            4.013
+            -24.6539,
+            25.5421,
+            4.112
           ],
           "station": [
-            -8.5954,
-            26.1824,
-            3.69
+            -24.6605,
+            25.5421,
+            3.3095
           ],
-          "vertical_offset_m": 0.323,
-          "horizontal_offset_m": 0.1682,
+          "vertical_offset_m": 0.8025,
+          "horizontal_offset_m": 0.0066,
           "provenance": "DERIVED"
         },
         "wall": {
           "status": "OK",
-          "host_guid": "3Egy$LBd99weR14rW4bq30",
+          "host_guid": "3Egy$LBd99weR14rW4bmq4",
           "host_model": "NBU_MedicalClinic_Arch",
           "host_class": "IfcWallStandardCase",
-          "host_name": "Basic Wall:Interior - Partition (92mm Stud):183218",
+          "host_name": "Basic Wall:Interior - Partition (92mm Stud):165494",
           "host_storey": "First Floor",
-          "distance_m": 0.6945,
+          "distance_m": 0.2905,
           "closest_point": [
-            -9.29,
-            26.1824,
-            3.69
+            -24.37,
+            25.5421,
+            3.3095
           ],
           "station": [
-            -8.5954,
-            26.1824,
-            3.69
+            -24.6605,
+            25.5421,
+            3.3095
           ],
           "vertical_offset_m": 0.0,
-          "horizontal_offset_m": 0.6945,
+          "horizontal_offset_m": 0.2905,
           "provenance": "DERIVED"
         },
         "column": {
           "status": "OK",
-          "host_guid": "3CGq687PzBuuySFo1Q5mwz",
+          "host_guid": "3saVcraO9CJRqkF0xoeCRE",
           "host_model": "NBU_MedicalClinic_Eng-CON",
           "host_class": "IfcColumn",
-          "host_name": "M_W-Wide Flange-Column:W150X22.5:W150X22.5:241863",
-          "host_storey": "First Floor",
-          "distance_m": 1.7649,
+          "host_name": "M_W-Wide Flange-Column:W250X67:W250X67:160700",
+          "host_storey": "TOF Footing",
+          "distance_m": 2.0921,
           "closest_point": [
-            -8.7642,
-            28.304,
-            4.468
+            -26.338,
+            28.2515,
+            3.3095
           ],
           "station": [
-            -8.5954,
-            26.7289,
-            3.69
+            -24.6605,
+            27.0013,
+            3.3095
           ],
-          "vertical_offset_m": 0.778,
-          "horizontal_offset_m": 1.5841,
+          "vertical_offset_m": 0.0,
+          "horizontal_offset_m": 2.0921,
           "provenance": "DERIVED"
         }
       },
@@ -7221,8 +7221,8 @@
         ],
         "length_m": 0.582232831,
         "cross_section_extents_m": [
-          0.03809999989699746,
-          0.03809999989700666
+          0.03777404921834583,
+          0.03777404921834323
         ],
         "provenance": "DERIVED"
       },
@@ -7248,7 +7248,7 @@
           "vertical_offset_m": 0.25,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 0.231
+          "clearance_from_mep_top_m": 0.2311
         },
         "beam": {
           "status": "OK",
@@ -7349,8 +7349,8 @@
         ],
         "length_m": 0.415715708,
         "cross_section_extents_m": [
-          0.15000000000000038,
-          0.15000000000000036
+          0.14871672920607149,
+          0.1487167292060702
         ],
         "provenance": "DERIVED"
       },
@@ -7376,7 +7376,7 @@
           "vertical_offset_m": 1.33,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 1.255
+          "clearance_from_mep_top_m": 1.2556
         },
         "beam": {
           "status": "OK",
@@ -7477,8 +7477,8 @@
         ],
         "length_m": 1.482995137,
         "cross_section_extents_m": [
-          0.019049999999523587,
-          0.019049999999487616
+          0.018887024609177988,
+          0.018887024609173027
         ],
         "provenance": "DERIVED"
       },
@@ -7504,7 +7504,7 @@
           "vertical_offset_m": 1.398,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 1.3885
+          "clearance_from_mep_top_m": 1.3886
         },
         "beam": {
           "status": "OK",
@@ -7605,7 +7605,7 @@
         ],
         "length_m": 1.915581861,
         "cross_section_extents_m": [
-          0.3000000000000161,
+          0.30000000000001575,
           0.25000000000000044
         ],
         "provenance": "DERIVED"
@@ -7733,8 +7733,8 @@
         ],
         "length_m": 0.555627977,
         "cross_section_extents_m": [
-          0.08856877517341574,
-          0.0885687751734133
+          0.08813944817613176,
+          0.08813944817613138
         ],
         "provenance": "DERIVED"
       },
@@ -7760,7 +7760,7 @@
           "vertical_offset_m": 0.35,
           "horizontal_offset_m": 0.0,
           "provenance": "DERIVED",
-          "clearance_from_mep_top_m": 0.3057
+          "clearance_from_mep_top_m": 0.3059
         },
         "beam": {
           "status": "OK",

@@ -1,6 +1,9 @@
-# Manufacturer layer - design for Sprint 3 (NOT implemented)
+# Manufacturer layer - design and Sprint 3 implementation notes
 
-Status: design only. Nothing in this document exists in code. It records what Sprint 3 needs, based on the current
+Status: **implemented in Sprint 3 in `src/mep_support/catalog/`** for one manufacturer (Walraven) and one narrow family; see
+"Implementation status and changes from this design" at the end. Sections 1-6 are the original Sprint 2.5 design text.
+
+Original status line: design only. It records what Sprint 3 needs, based on the current
 domain model (`src/mep_support/domain.py`) and on what the Medical Clinic validation actually found
 (`outputs/medical_clinic/validated/findings.md`).
 
@@ -145,3 +148,28 @@ class Validator(Protocol):
 
 Manufacturer selection, ingesting any catalogue, any spacing numbers, product capacity checks, placement, and any
 generated geometry. This document must be reviewed (and the manufacturer chosen) before implementation.
+
+
+## 7. Implementation status and changes from this design (Sprint 3)
+
+Implemented: `catalog/models.py` (Manufacturer, ManufacturerDocument, ManufacturerRule, ManufacturerProduct, ProductComponent,
+ProductAssembly, ProductGeometry, ProductApplicability, EngineeringSource, GeometrySource), `repository.py` (+ provenance
+integrity check), `ingest_walraven.py`, `applicability.py`, `geometry.py` (resolver, CadQuery generator, proxy), `tools.py`
+(agent-ready typed functions), `demo.py`, `outputs.py`, `export/product_view.py`. Data: `data/manufacturers/walraven/`.
+
+Changes and the reason for each:
+
+| Design (sections 2-4) | Implementation | Why |
+|---|---|---|
+| `Cited[T]` always has a `SourceRef` | `Cited.source` is an `EngineeringSource` that also carries `extraction_method` and `verification_status` | provenance needs how the value was obtained and whether anyone checked it, not only where it is |
+| `EngineeringSource = MANUFACTURER_DOCUMENT / STANDARD / ASSUMPTION` | same three types; `ASSUMPTION` is used only to tag caller design choices (e.g. rod cut length) and never drives an engineering result | lets the geometry generator accept a length without pretending it is manufacturer data |
+| `UnresolvedItem` returned by calculators | not built as a separate type. Gaps are explicit in results: `ManufacturerRule(status=NOT_DOCUMENTED)`, `ApplicabilityResult.missing_*`, `ProductAssembly.undocumented`, `MassLookup.status` | simpler, and a documented gap is a first-class, queryable record |
+| `GeometryAsset` with `fidelity` | `GeometrySource.non_manufacturing` + `ProductGeometry.label` | one explicit flag is clearer than a three-level fidelity enum for the cases that occur |
+| Importers per format | none implemented; the resolver reports a present file and states that no importer exists | no real manufacturer IFC/STEP could be obtained; importers are built only for formats with real material |
+| Parametric generator in "geometry" | CadQuery, guarded import (`cadquery-ocp<8` works here; 8.x binary was blocked by Windows application control) | follows the brief; falls back cleanly when CadQuery is unavailable |
+| `ProductSelector`, `SupportPlacer`, `Validator` | not implemented | Sprint 4 |
+| Verified status | `VerificationStatus` = MANUAL_VERIFIED, MACHINE_EXTRACTED, MACHINE_EXTRACTED_VERIFIED, UNKNOWN; nothing promotes automatically and a test asserts none is set | required by the brief |
+
+New design learning: a rule can legitimately be *known to be missing*. `MAX_SUPPORT_SPACING` for the bracket is stored as a
+`NOT_DOCUMENTED` rule that records which documents were searched, so downstream code cannot confuse "no rule found" with
+"no limit".

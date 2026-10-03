@@ -1,0 +1,102 @@
+{
+ "document_id": "walraven-bis-ventilation-brochure-int",
+ "threaded_rods": [
+  {
+   "part_no": "6303008",
+   "printed": "630 3 008",
+   "thread": "M8",
+   "length_m": 1,
+   "pack": 50,
+   "page": 17
+  },
+  {
+   "part_no": "6303208",
+   "printed": "630 3 208",
+   "thread": "M8",
+   "length_m": 2,
+   "pack": 25,
+   "page": 17
+  },
+  {
+   "part_no": "6303010",
+   "printed": "630 3 010",
+   "thread": "M10",
+   "length_m": 1,
+   "pack": 25,
+   "page": 17
+  },
+  {
+   "part_no": "6303210",
+   "printed": "630 3 210",
+   "thread": "M10",
+   "length_m": 2,
+   "pack": 20,
+   "page": 17
+  }
+ ],
+ "aero_rails": [
+  {
+   "part_no": "6502210",
+   "printed": "650 2 210",
+   "name": "BIS Aero Rail 10",
+   "section_as_printed": "25 x 20 x 1,0",
+   "numbers": [
+    25.0,
+    20.0,
+    1.0
+   ],
+   "pack": 20,
+   "page": 3
+  },
+  {
+   "part_no": "6502220",
+   "printed": "650 2 220",
+   "name": "BIS Aero Rail 20",
+   "section_as_printed": "25 x 40 x 1,2",
+   "numbers": [
+    25.0,
+    40.0,
+    1.2
+   ],
+   "pack": 20,
+   "page": 3
+  },
+  {
+   "part_no": "6502310",
+   "printed": "650 2 310",
+   "name": "BIS Aero Rail 10",
+   "section_as_printed": "25 x 20 x 1,0",
+   "numbers": [
+    25.0,
+    20.0,
+    1.0
+   ],
+   "pack": 30,
+   "page": 3
+  },
+  {
+   "part_no": "6502320",
+   "printed": "650 2 320",
+   "name": "BIS Aero Rail 20",
+   "section_as_printed": "25 x 40 x 1,2",
+   "numbers": [
+    25.0,
+    40.0,
+    1.2
+   ],
+   "pack": 30,
+   "page": 3
+  }
+ ],
+ "aero_rail_material_statement": {
+  "aero_rail": "steel S250GD+Z275 (EN10346), minimal yield strength 250 N/mm2, pre-galvanized",
+  "page": 3
+ },
+ "threaded_rod_statement": "according to DIN 976-1; material steel, zinc plated",
+ "gaps": [
+  "no maximum support spacing for rectangular ducts",
+  "no load capacity for threaded rods",
+  "no loading table for BIS Aero Rail",
+  "rectangular-duct bracket article numbers are images on page 4"
+ ]
+}

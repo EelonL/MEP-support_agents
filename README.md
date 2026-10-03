@@ -98,3 +98,17 @@ src/mep_support/
 data/{ifc,catalog,rules}/   inputs (IFC models are git-ignored)
 tests/  docs/  experiments/
 ```
+
+
+### Manufacturer knowledge layer (Sprint 3)
+
+Walraven only, one narrow family (rectangular-duct bracket + M10 rod). Documents are referenced by URL and SHA-256 in
+`data/manufacturers/walraven/manifest.json` and are **not** committed; fetch them from the manifest URLs into
+`data/manufacturers/walraven/documents/` to rerun `python -m mep_support catalog-build`.
+
+```bash
+python -m mep_support catalog-demo data/ifc/medical_clinic/NBU_MedicalClinic_Eng-HVAC.ifc   # writes outputs/manufacturer_sprint3/
+```
+
+Results and the research log: `outputs/manufacturer_sprint3/` (start with `findings.md`). Design: `docs/MANUFACTURER_LAYER_DESIGN.md`.
+CadQuery (optional extra `cad`: `pip install cadquery "cadquery-ocp<8"`) is used for parametric geometry.

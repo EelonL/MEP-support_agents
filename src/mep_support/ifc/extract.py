@@ -38,7 +38,7 @@ from .classes import (
     safe_by_type,
     schema_has_class,
 )
-from .dimensions import resolve_untyped_dimensions
+from .dimensions import reconcile_profile_dimensions, resolve_untyped_dimensions
 from .properties import read_dimensions
 from .units import project_length_unit
 
@@ -147,6 +147,7 @@ def _extract_element(ifc, entity, model_id, scale, settings, meshes) -> MepEleme
     else:
         derived = _derive_geometry(entity, category, settings, meshes, scale)
         if category == ElementCategory.SEGMENT:
+            reconcile_profile_dimensions(source.dimensions, derived)
             resolve_untyped_dimensions(source.dimensions, derived, scale)
 
     return MepElement(

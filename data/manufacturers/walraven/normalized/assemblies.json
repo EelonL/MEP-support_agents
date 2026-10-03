@@ -1,0 +1,564 @@
+[
+ {
+  "assembly_id": "walraven.bracket_rectangular_duct.threaded_rod_hanger",
+  "manufacturer_id": "walraven",
+  "product_family": "BIS Support Bracket Rectangular Ductwork",
+  "description": "Candidate threaded-rod hanger built from documented articles: rectangular-duct support bracket(s) (M10 thread) on M10 threaded rod(s). The combination is inferred from matching thread designations; no Walraven document in the acquired set describes it as a system.",
+  "components": [
+   {
+    "component_id": "4125001",
+    "manufacturer_id": "walraven",
+    "product_family": "BIS Support Bracket Rectangular Ductwork",
+    "name": "BIS Support Bracket Rectangular Ductwork Type L",
+    "kind": "BRACKET",
+    "properties": {
+     "type": {
+      "value": "L",
+      "unit": null,
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+       "page": 1,
+       "table": "Part No. / Type / R / Fa,z (N) / Pack",
+       "locator": "row Part No. 4125001, Type L",
+       "quote": null,
+       "extraction_method": "PDF_TEXT_PARSE",
+       "verification_status": "MACHINE_EXTRACTED"
+      }
+     },
+     "thread": {
+      "value": "M10",
+      "unit": null,
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+       "page": 1,
+       "table": "Part No. / Type / R / Fa,z (N) / Pack",
+       "locator": "row Part No. 4125001, Type L",
+       "quote": null,
+       "extraction_method": "PDF_TEXT_PARSE",
+       "verification_status": "MACHINE_EXTRACTED"
+      }
+     },
+     "max_allowed_load_fa_z": {
+      "value": 490.0,
+      "unit": "N",
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+       "page": 1,
+       "table": "Part No. / Type / R / Fa,z (N) / Pack",
+       "locator": "row Part No. 4125001, Type L",
+       "quote": null,
+       "extraction_method": "PDF_TEXT_PARSE",
+       "verification_status": "MACHINE_EXTRACTED"
+      }
+     },
+     "pack_quantity": {
+      "value": 50.0,
+      "unit": "pieces",
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+       "page": 1,
+       "table": "Part No. / Type / R / Fa,z (N) / Pack",
+       "locator": "row Part No. 4125001, Type L",
+       "quote": null,
+       "extraction_method": "PDF_TEXT_PARSE",
+       "verification_status": "MACHINE_EXTRACTED"
+      }
+     },
+     "pop_rivet_hole_diameter": {
+      "value": 4.5,
+      "unit": "mm",
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+       "page": 1,
+       "table": "Features and benefits",
+       "locator": null,
+       "quote": "with hole Ø 4.5 mm for pop-rivet connection",
+       "extraction_method": "PDF_TEXT_PARSE",
+       "verification_status": "MACHINE_EXTRACTED"
+      }
+     },
+     "material": {
+      "value": "steel metal parts; TPE rubber silent block (black); zinc plated",
+      "unit": null,
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+       "page": 1,
+       "table": "Features and benefits",
+       "locator": null,
+       "quote": null,
+       "extraction_method": "PDF_TEXT_PARSE",
+       "verification_status": "MACHINE_EXTRACTED"
+      }
+     }
+    },
+    "geometry_dimensions": {
+     "height": {
+      "name": "envelope_height",
+      "value": 100.0,
+      "unit": "mm",
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-web-bracket-rect-ductwork-page",
+       "page": null,
+       "table": null,
+       "locator": "height of article 4125001 as quoted in a web-search summary",
+       "quote": null,
+       "extraction_method": "SECONDARY_WEB_SUMMARY",
+       "verification_status": "UNKNOWN"
+      }
+     },
+     "width": {
+      "name": "envelope_width",
+      "value": 30.0,
+      "unit": "mm",
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-web-bracket-rect-ductwork-page",
+       "page": null,
+       "table": null,
+       "locator": "width of article 4125001 as quoted in a web-search summary",
+       "quote": null,
+       "extraction_method": "SECONDARY_WEB_SUMMARY",
+       "verification_status": "UNKNOWN"
+      }
+     },
+     "depth": {
+      "name": "envelope_depth",
+      "value": 40.0,
+      "unit": "mm",
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-web-bracket-rect-ductwork-page",
+       "page": null,
+       "table": null,
+       "locator": "depth of article 4125001 as quoted in a web-search summary",
+       "quote": null,
+       "extraction_method": "SECONDARY_WEB_SUMMARY",
+       "verification_status": "UNKNOWN"
+      }
+     }
+    }
+   },
+   {
+    "component_id": "4125003",
+    "manufacturer_id": "walraven",
+    "product_family": "BIS Support Bracket Rectangular Ductwork",
+    "name": "BIS Support Bracket Rectangular Ductwork Type Z",
+    "kind": "BRACKET",
+    "properties": {
+     "type": {
+      "value": "Z",
+      "unit": null,
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+       "page": 1,
+       "table": "Part No. / Type / R / Fa,z (N) / Pack",
+       "locator": "row Part No. 4125003, Type Z",
+       "quote": null,
+       "extraction_method": "PDF_TEXT_PARSE",
+       "verification_status": "MACHINE_EXTRACTED"
+      }
+     },
+     "thread": {
+      "value": "M10",
+      "unit": null,
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+       "page": 1,
+       "table": "Part No. / Type / R / Fa,z (N) / Pack",
+       "locator": "row Part No. 4125003, Type Z",
+       "quote": null,
+       "extraction_method": "PDF_TEXT_PARSE",
+       "verification_status": "MACHINE_EXTRACTED"
+      }
+     },
+     "max_allowed_load_fa_z": {
+      "value": 230.0,
+      "unit": "N",
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+       "page": 1,
+       "table": "Part No. / Type / R / Fa,z (N) / Pack",
+       "locator": "row Part No. 4125003, Type Z",
+       "quote": null,
+       "extraction_method": "PDF_TEXT_PARSE",
+       "verification_status": "MACHINE_EXTRACTED"
+      }
+     },
+     "pack_quantity": {
+      "value": 50.0,
+      "unit": "pieces",
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+       "page": 1,
+       "table": "Part No. / Type / R / Fa,z (N) / Pack",
+       "locator": "row Part No. 4125003, Type Z",
+       "quote": null,
+       "extraction_method": "PDF_TEXT_PARSE",
+       "verification_status": "MACHINE_EXTRACTED"
+      }
+     },
+     "pop_rivet_hole_diameter": {
+      "value": 4.5,
+      "unit": "mm",
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+       "page": 1,
+       "table": "Features and benefits",
+       "locator": null,
+       "quote": "with hole Ø 4.5 mm for pop-rivet connection",
+       "extraction_method": "PDF_TEXT_PARSE",
+       "verification_status": "MACHINE_EXTRACTED"
+      }
+     },
+     "material": {
+      "value": "steel metal parts; TPE rubber silent block (black); zinc plated",
+      "unit": null,
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+       "page": 1,
+       "table": "Features and benefits",
+       "locator": null,
+       "quote": null,
+       "extraction_method": "PDF_TEXT_PARSE",
+       "verification_status": "MACHINE_EXTRACTED"
+      }
+     }
+    },
+    "geometry_dimensions": {
+     "height": {
+      "name": "envelope_height",
+      "value": 63.0,
+      "unit": "mm",
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-web-bracket-rect-ductwork-page",
+       "page": null,
+       "table": null,
+       "locator": "height of article 4125003 as quoted in a web-search summary",
+       "quote": null,
+       "extraction_method": "SECONDARY_WEB_SUMMARY",
+       "verification_status": "UNKNOWN"
+      }
+     },
+     "width": {
+      "name": "envelope_width",
+      "value": 30.0,
+      "unit": "mm",
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-web-bracket-rect-ductwork-page",
+       "page": null,
+       "table": null,
+       "locator": "width of article 4125003 as quoted in a web-search summary",
+       "quote": null,
+       "extraction_method": "SECONDARY_WEB_SUMMARY",
+       "verification_status": "UNKNOWN"
+      }
+     },
+     "depth": {
+      "name": "envelope_depth",
+      "value": 76.0,
+      "unit": "mm",
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-web-bracket-rect-ductwork-page",
+       "page": null,
+       "table": null,
+       "locator": "depth of article 4125003 as quoted in a web-search summary",
+       "quote": null,
+       "extraction_method": "SECONDARY_WEB_SUMMARY",
+       "verification_status": "UNKNOWN"
+      }
+     }
+    }
+   },
+   {
+    "component_id": "6303010",
+    "manufacturer_id": "walraven",
+    "product_family": "BIS Threaded Rods",
+    "name": "BIS Threaded Rod M10 1 m",
+    "kind": "THREADED_ROD",
+    "properties": {
+     "thread": {
+      "value": "M10",
+      "unit": null,
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-bis-ventilation-brochure-int",
+       "page": 17,
+       "table": "BIS Threaded Rods",
+       "locator": "row 630 3 010",
+       "quote": null,
+       "extraction_method": "PDF_TEXT_PARSE",
+       "verification_status": "MACHINE_EXTRACTED"
+      }
+     },
+     "standard": {
+      "value": "DIN 976-1",
+      "unit": null,
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-bis-ventilation-brochure-int",
+       "page": 17,
+       "table": "BIS Threaded Rods",
+       "locator": null,
+       "quote": null,
+       "extraction_method": "PDF_TEXT_PARSE",
+       "verification_status": "MACHINE_EXTRACTED"
+      }
+     },
+     "material": {
+      "value": "steel, zinc plated",
+      "unit": null,
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-bis-ventilation-brochure-int",
+       "page": 17,
+       "table": "BIS Threaded Rods",
+       "locator": null,
+       "quote": null,
+       "extraction_method": "PDF_TEXT_PARSE",
+       "verification_status": "MACHINE_EXTRACTED"
+      }
+     }
+    },
+    "geometry_dimensions": {
+     "rod_diameter": {
+      "name": "rod_diameter",
+      "value": 10.0,
+      "unit": "mm",
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-bis-ventilation-brochure-int",
+       "page": 17,
+       "table": "BIS Threaded Rods",
+       "locator": "designation 'M10' of 630 3 010",
+       "quote": null,
+       "extraction_method": "DESIGNATION",
+       "verification_status": "MACHINE_EXTRACTED"
+      }
+     },
+     "stock_length": {
+      "name": "stock_length",
+      "value": 1000.0,
+      "unit": "mm",
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-bis-ventilation-brochure-int",
+       "page": 17,
+       "table": "BIS Threaded Rods",
+       "locator": "row 630 3 010",
+       "quote": null,
+       "extraction_method": "PDF_TEXT_PARSE",
+       "verification_status": "MACHINE_EXTRACTED"
+      }
+     }
+    }
+   },
+   {
+    "component_id": "6303210",
+    "manufacturer_id": "walraven",
+    "product_family": "BIS Threaded Rods",
+    "name": "BIS Threaded Rod M10 2 m",
+    "kind": "THREADED_ROD",
+    "properties": {
+     "thread": {
+      "value": "M10",
+      "unit": null,
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-bis-ventilation-brochure-int",
+       "page": 17,
+       "table": "BIS Threaded Rods",
+       "locator": "row 630 3 210",
+       "quote": null,
+       "extraction_method": "PDF_TEXT_PARSE",
+       "verification_status": "MACHINE_EXTRACTED"
+      }
+     },
+     "standard": {
+      "value": "DIN 976-1",
+      "unit": null,
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-bis-ventilation-brochure-int",
+       "page": 17,
+       "table": "BIS Threaded Rods",
+       "locator": null,
+       "quote": null,
+       "extraction_method": "PDF_TEXT_PARSE",
+       "verification_status": "MACHINE_EXTRACTED"
+      }
+     },
+     "material": {
+      "value": "steel, zinc plated",
+      "unit": null,
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-bis-ventilation-brochure-int",
+       "page": 17,
+       "table": "BIS Threaded Rods",
+       "locator": null,
+       "quote": null,
+       "extraction_method": "PDF_TEXT_PARSE",
+       "verification_status": "MACHINE_EXTRACTED"
+      }
+     }
+    },
+    "geometry_dimensions": {
+     "rod_diameter": {
+      "name": "rod_diameter",
+      "value": 10.0,
+      "unit": "mm",
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-bis-ventilation-brochure-int",
+       "page": 17,
+       "table": "BIS Threaded Rods",
+       "locator": "designation 'M10' of 630 3 210",
+       "quote": null,
+       "extraction_method": "DESIGNATION",
+       "verification_status": "MACHINE_EXTRACTED"
+      }
+     },
+     "stock_length": {
+      "name": "stock_length",
+      "value": 2000.0,
+      "unit": "mm",
+      "source": {
+       "type": "MANUFACTURER_DOCUMENT",
+       "manufacturer_id": "walraven",
+       "document_id": "walraven-bis-ventilation-brochure-int",
+       "page": 17,
+       "table": "BIS Threaded Rods",
+       "locator": "row 630 3 210",
+       "quote": null,
+       "extraction_method": "PDF_TEXT_PARSE",
+       "verification_status": "MACHINE_EXTRACTED"
+      }
+     }
+    }
+   }
+  ],
+  "relations": [
+   {
+    "parent_id": "4125001",
+    "child_id": "6303010",
+    "quantity": null,
+    "role": "M10 suspension rod for bracket",
+    "relation_source": {
+     "type": "MANUFACTURER_DOCUMENT",
+     "manufacturer_id": "walraven",
+     "document_id": "walraven-bis-ventilation-brochure-int",
+     "page": 17,
+     "table": "BIS Threaded Rods",
+     "locator": "thread designation M10 on bracket (datasheet) and rod (brochure)",
+     "quote": null,
+     "extraction_method": "DESIGNATION",
+     "verification_status": "MACHINE_EXTRACTED"
+    }
+   },
+   {
+    "parent_id": "4125001",
+    "child_id": "6303210",
+    "quantity": null,
+    "role": "M10 suspension rod for bracket",
+    "relation_source": {
+     "type": "MANUFACTURER_DOCUMENT",
+     "manufacturer_id": "walraven",
+     "document_id": "walraven-bis-ventilation-brochure-int",
+     "page": 17,
+     "table": "BIS Threaded Rods",
+     "locator": "thread designation M10 on bracket (datasheet) and rod (brochure)",
+     "quote": null,
+     "extraction_method": "DESIGNATION",
+     "verification_status": "MACHINE_EXTRACTED"
+    }
+   },
+   {
+    "parent_id": "4125003",
+    "child_id": "6303010",
+    "quantity": null,
+    "role": "M10 suspension rod for bracket",
+    "relation_source": {
+     "type": "MANUFACTURER_DOCUMENT",
+     "manufacturer_id": "walraven",
+     "document_id": "walraven-bis-ventilation-brochure-int",
+     "page": 17,
+     "table": "BIS Threaded Rods",
+     "locator": "thread designation M10 on bracket (datasheet) and rod (brochure)",
+     "quote": null,
+     "extraction_method": "DESIGNATION",
+     "verification_status": "MACHINE_EXTRACTED"
+    }
+   },
+   {
+    "parent_id": "4125003",
+    "child_id": "6303210",
+    "quantity": null,
+    "role": "M10 suspension rod for bracket",
+    "relation_source": {
+     "type": "MANUFACTURER_DOCUMENT",
+     "manufacturer_id": "walraven",
+     "document_id": "walraven-bis-ventilation-brochure-int",
+     "page": 17,
+     "table": "BIS Threaded Rods",
+     "locator": "thread designation M10 on bracket (datasheet) and rod (brochure)",
+     "quote": null,
+     "extraction_method": "DESIGNATION",
+     "verification_status": "MACHINE_EXTRACTED"
+    }
+   }
+  ],
+  "undocumented": [
+   "number of brackets per duct / per support",
+   "rivet article and rivet count",
+   "rod load capacity",
+   "structural anchor / beam clamp choice and its capacity",
+   "maximum support spacing",
+   "size range of ducts the brackets may carry",
+   "installation orientation limits",
+   "rail (BIS Aero Rail) loading table for trapeze use"
+  ]
+ }
+]

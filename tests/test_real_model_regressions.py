@@ -139,3 +139,29 @@ def test_extraction_result_survives_json_roundtrip_for_caching(make_model, extra
     m.real_pset(el, "Dimensions", {"Outer Diameter": 0.0603 / 0.3048})
     r = extract(m)
     assert ExtractionResult.model_validate_json(r.model_dump_json()) == r
+
+
+# --- found while preparing Sprint 3: plan-profile ducts reported the run length as their width ---------------
+def test_plan_profile_width_is_rejected_and_cross_section_measured(make_model, extract):
+    m = make_model()
+    m.host_box("IfcFlowSegment", "PlanDuct", (0, 0, 3.0), (3.0, 0.3, 3.3))  # profile 3.0 x 0.3, extruded 0.3
+    e = extract(m).elements[0]
+    dims = e.source.dimensions
+    assert dims.width is None and dims.height is None  # NOT 3.0 m
+    assert set(dims.rejected_candidates) == {"profile_width", "profile_height"}
+    assert "REJECTED" in dims.rejected_candidates["profile_width"].origin
+    assert e.derived.cross_section.value == pytest.approx((0.3, 0.3), abs=1e-6)
+
+
+def test_square_section_is_not_measured_along_its_diagonal(make_model, extract):
+    m = make_model()
+    m.duct("D", (0, 0, 0), (3, 0, 0), width=0.3, height=0.3)
+    ext = extract(m).elements[0].derived.cross_section.value
+    assert ext == pytest.approx((0.3, 0.3), abs=1e-6)  # principal axes would give 0.424
+
+
+def test_matching_rectangle_profile_is_kept(make_model, extract):
+    m = make_model()
+    m.duct("D", (0, 0, 0), (3, 0, 0), width=0.4, height=0.25)
+    dims = extract(m).elements[0].source.dimensions
+    assert dims.width.value == pytest.approx(0.4) and not dims.rejected_candidates

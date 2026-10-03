@@ -160,7 +160,7 @@
         "predefined_type": 1548,
         "system": 1548,
         "ifc_length_quantity": 1548,
-        "cross_section_dimensions": 209,
+        "cross_section_dimensions": 284,
         "ports": 1
       }
     },
@@ -177,7 +177,7 @@
   "geometry_status_counts": {
     "OK": 3704
   },
-  "low_axis_quality_count": 170,
+  "low_axis_quality_count": 167,
   "geometry_failures": [],
   "unsupported_classes": [
     "IfcPipeSegment",
@@ -210,8 +210,8 @@
   "findings": [
     "No IfcSlab/IfcBeam/IfcWall/IfcColumn in this file: supports cannot be anchored to structure without an additional architecture/structure IFC.",
     "3700/3704 elements have ports; 3700 have at least one IfcRelConnectsPorts link.",
-    "170 linear elements have an uncertain axis (short vs. cross-section).",
-    "209/1548 segments have no IFC cross-section dimension; sizes would be unknown for load/catalogue steps.",
+    "167 linear elements have an uncertain axis (short vs. cross-section).",
+    "284/1548 segments have no IFC cross-section dimension; sizes would be unknown for load/catalogue steps.",
     "1548/1548 segments are not assigned to any system.",
     "Schema IFC2X3 lacks classes: IfcPipeSegment, IfcPipeFitting, IfcDuctSegment, IfcDuctFitting, IfcCableCarrierSegment, IfcDistributionSystem."
   ]

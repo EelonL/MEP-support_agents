@@ -1,0 +1,338 @@
+[
+ {
+  "component_id": "6303010",
+  "manufacturer_id": "walraven",
+  "product_family": "BIS Threaded Rods",
+  "name": "BIS Threaded Rod M10 1 m",
+  "kind": "THREADED_ROD",
+  "properties": {
+   "thread": {
+    "value": "M10",
+    "unit": null,
+    "source": {
+     "type": "MANUFACTURER_DOCUMENT",
+     "manufacturer_id": "walraven",
+     "document_id": "walraven-bis-ventilation-brochure-int",
+     "page": 17,
+     "table": "BIS Threaded Rods",
+     "locator": "row 630 3 010",
+     "quote": null,
+     "extraction_method": "PDF_TEXT_PARSE",
+     "verification_status": "MACHINE_EXTRACTED"
+    }
+   },
+   "standard": {
+    "value": "DIN 976-1",
+    "unit": null,
+    "source": {
+     "type": "MANUFACTURER_DOCUMENT",
+     "manufacturer_id": "walraven",
+     "document_id": "walraven-bis-ventilation-brochure-int",
+     "page": 17,
+     "table": "BIS Threaded Rods",
+     "locator": null,
+     "quote": null,
+     "extraction_method": "PDF_TEXT_PARSE",
+     "verification_status": "MACHINE_EXTRACTED"
+    }
+   },
+   "material": {
+    "value": "steel, zinc plated",
+    "unit": null,
+    "source": {
+     "type": "MANUFACTURER_DOCUMENT",
+     "manufacturer_id": "walraven",
+     "document_id": "walraven-bis-ventilation-brochure-int",
+     "page": 17,
+     "table": "BIS Threaded Rods",
+     "locator": null,
+     "quote": null,
+     "extraction_method": "PDF_TEXT_PARSE",
+     "verification_status": "MACHINE_EXTRACTED"
+    }
+   }
+  },
+  "geometry_dimensions": {
+   "rod_diameter": {
+    "name": "rod_diameter",
+    "value": 10.0,
+    "unit": "mm",
+    "source": {
+     "type": "MANUFACTURER_DOCUMENT",
+     "manufacturer_id": "walraven",
+     "document_id": "walraven-bis-ventilation-brochure-int",
+     "page": 17,
+     "table": "BIS Threaded Rods",
+     "locator": "designation 'M10' of 630 3 010",
+     "quote": null,
+     "extraction_method": "DESIGNATION",
+     "verification_status": "MACHINE_EXTRACTED"
+    }
+   },
+   "stock_length": {
+    "name": "stock_length",
+    "value": 1000.0,
+    "unit": "mm",
+    "source": {
+     "type": "MANUFACTURER_DOCUMENT",
+     "manufacturer_id": "walraven",
+     "document_id": "walraven-bis-ventilation-brochure-int",
+     "page": 17,
+     "table": "BIS Threaded Rods",
+     "locator": "row 630 3 010",
+     "quote": null,
+     "extraction_method": "PDF_TEXT_PARSE",
+     "verification_status": "MACHINE_EXTRACTED"
+    }
+   }
+  }
+ },
+ {
+  "component_id": "6303210",
+  "manufacturer_id": "walraven",
+  "product_family": "BIS Threaded Rods",
+  "name": "BIS Threaded Rod M10 2 m",
+  "kind": "THREADED_ROD",
+  "properties": {
+   "thread": {
+    "value": "M10",
+    "unit": null,
+    "source": {
+     "type": "MANUFACTURER_DOCUMENT",
+     "manufacturer_id": "walraven",
+     "document_id": "walraven-bis-ventilation-brochure-int",
+     "page": 17,
+     "table": "BIS Threaded Rods",
+     "locator": "row 630 3 210",
+     "quote": null,
+     "extraction_method": "PDF_TEXT_PARSE",
+     "verification_status": "MACHINE_EXTRACTED"
+    }
+   },
+   "standard": {
+    "value": "DIN 976-1",
+    "unit": null,
+    "source": {
+     "type": "MANUFACTURER_DOCUMENT",
+     "manufacturer_id": "walraven",
+     "document_id": "walraven-bis-ventilation-brochure-int",
+     "page": 17,
+     "table": "BIS Threaded Rods",
+     "locator": null,
+     "quote": null,
+     "extraction_method": "PDF_TEXT_PARSE",
+     "verification_status": "MACHINE_EXTRACTED"
+    }
+   },
+   "material": {
+    "value": "steel, zinc plated",
+    "unit": null,
+    "source": {
+     "type": "MANUFACTURER_DOCUMENT",
+     "manufacturer_id": "walraven",
+     "document_id": "walraven-bis-ventilation-brochure-int",
+     "page": 17,
+     "table": "BIS Threaded Rods",
+     "locator": null,
+     "quote": null,
+     "extraction_method": "PDF_TEXT_PARSE",
+     "verification_status": "MACHINE_EXTRACTED"
+    }
+   }
+  },
+  "geometry_dimensions": {
+   "rod_diameter": {
+    "name": "rod_diameter",
+    "value": 10.0,
+    "unit": "mm",
+    "source": {
+     "type": "MANUFACTURER_DOCUMENT",
+     "manufacturer_id": "walraven",
+     "document_id": "walraven-bis-ventilation-brochure-int",
+     "page": 17,
+     "table": "BIS Threaded Rods",
+     "locator": "designation 'M10' of 630 3 210",
+     "quote": null,
+     "extraction_method": "DESIGNATION",
+     "verification_status": "MACHINE_EXTRACTED"
+    }
+   },
+   "stock_length": {
+    "name": "stock_length",
+    "value": 2000.0,
+    "unit": "mm",
+    "source": {
+     "type": "MANUFACTURER_DOCUMENT",
+     "manufacturer_id": "walraven",
+     "document_id": "walraven-bis-ventilation-brochure-int",
+     "page": 17,
+     "table": "BIS Threaded Rods",
+     "locator": "row 630 3 210",
+     "quote": null,
+     "extraction_method": "PDF_TEXT_PARSE",
+     "verification_status": "MACHINE_EXTRACTED"
+    }
+   }
+  }
+ },
+ {
+  "component_id": "6502210",
+  "manufacturer_id": "walraven",
+  "product_family": "BIS Aero Rail",
+  "name": "BIS Aero Rail 10",
+  "kind": "RAIL",
+  "properties": {
+   "section_as_printed_mm": {
+    "value": "25 x 20 x 1,0",
+    "unit": "mm",
+    "source": {
+     "type": "MANUFACTURER_DOCUMENT",
+     "manufacturer_id": "walraven",
+     "document_id": "walraven-bis-ventilation-brochure-int",
+     "page": 3,
+     "table": "BIS Aero Rail",
+     "locator": "row 650 2 210",
+     "quote": "25 x 20 x 1,0",
+     "extraction_method": "PDF_TEXT_PARSE",
+     "verification_status": "MACHINE_EXTRACTED"
+    }
+   },
+   "material": {
+    "value": "steel S250GD+Z275 (EN10346), minimal yield strength 250 N/mm2, pre-galvanized",
+    "unit": null,
+    "source": {
+     "type": "MANUFACTURER_DOCUMENT",
+     "manufacturer_id": "walraven",
+     "document_id": "walraven-bis-ventilation-brochure-int",
+     "page": 3,
+     "table": "BIS Aero Rail",
+     "locator": null,
+     "quote": null,
+     "extraction_method": "PDF_TEXT_PARSE",
+     "verification_status": "MACHINE_EXTRACTED"
+    }
+   }
+  },
+  "geometry_dimensions": {}
+ },
+ {
+  "component_id": "6502220",
+  "manufacturer_id": "walraven",
+  "product_family": "BIS Aero Rail",
+  "name": "BIS Aero Rail 20",
+  "kind": "RAIL",
+  "properties": {
+   "section_as_printed_mm": {
+    "value": "25 x 40 x 1,2",
+    "unit": "mm",
+    "source": {
+     "type": "MANUFACTURER_DOCUMENT",
+     "manufacturer_id": "walraven",
+     "document_id": "walraven-bis-ventilation-brochure-int",
+     "page": 3,
+     "table": "BIS Aero Rail",
+     "locator": "row 650 2 220",
+     "quote": "25 x 40 x 1,2",
+     "extraction_method": "PDF_TEXT_PARSE",
+     "verification_status": "MACHINE_EXTRACTED"
+    }
+   },
+   "material": {
+    "value": "steel S250GD+Z275 (EN10346), minimal yield strength 250 N/mm2, pre-galvanized",
+    "unit": null,
+    "source": {
+     "type": "MANUFACTURER_DOCUMENT",
+     "manufacturer_id": "walraven",
+     "document_id": "walraven-bis-ventilation-brochure-int",
+     "page": 3,
+     "table": "BIS Aero Rail",
+     "locator": null,
+     "quote": null,
+     "extraction_method": "PDF_TEXT_PARSE",
+     "verification_status": "MACHINE_EXTRACTED"
+    }
+   }
+  },
+  "geometry_dimensions": {}
+ },
+ {
+  "component_id": "6502310",
+  "manufacturer_id": "walraven",
+  "product_family": "BIS Aero Rail",
+  "name": "BIS Aero Rail 10",
+  "kind": "RAIL",
+  "properties": {
+   "section_as_printed_mm": {
+    "value": "25 x 20 x 1,0",
+    "unit": "mm",
+    "source": {
+     "type": "MANUFACTURER_DOCUMENT",
+     "manufacturer_id": "walraven",
+     "document_id": "walraven-bis-ventilation-brochure-int",
+     "page": 3,
+     "table": "BIS Aero Rail",
+     "locator": "row 650 2 310",
+     "quote": "25 x 20 x 1,0",
+     "extraction_method": "PDF_TEXT_PARSE",
+     "verification_status": "MACHINE_EXTRACTED"
+    }
+   },
+   "material": {
+    "value": "steel S250GD+Z275 (EN10346), minimal yield strength 250 N/mm2, pre-galvanized",
+    "unit": null,
+    "source": {
+     "type": "MANUFACTURER_DOCUMENT",
+     "manufacturer_id": "walraven",
+     "document_id": "walraven-bis-ventilation-brochure-int",
+     "page": 3,
+     "table": "BIS Aero Rail",
+     "locator": null,
+     "quote": null,
+     "extraction_method": "PDF_TEXT_PARSE",
+     "verification_status": "MACHINE_EXTRACTED"
+    }
+   }
+  },
+  "geometry_dimensions": {}
+ },
+ {
+  "component_id": "6502320",
+  "manufacturer_id": "walraven",
+  "product_family": "BIS Aero Rail",
+  "name": "BIS Aero Rail 20",
+  "kind": "RAIL",
+  "properties": {
+   "section_as_printed_mm": {
+    "value": "25 x 40 x 1,2",
+    "unit": "mm",
+    "source": {
+     "type": "MANUFACTURER_DOCUMENT",
+     "manufacturer_id": "walraven",
+     "document_id": "walraven-bis-ventilation-brochure-int",
+     "page": 3,
+     "table": "BIS Aero Rail",
+     "locator": "row 650 2 320",
+     "quote": "25 x 40 x 1,2",
+     "extraction_method": "PDF_TEXT_PARSE",
+     "verification_status": "MACHINE_EXTRACTED"
+    }
+   },
+   "material": {
+    "value": "steel S250GD+Z275 (EN10346), minimal yield strength 250 N/mm2, pre-galvanized",
+    "unit": null,
+    "source": {
+     "type": "MANUFACTURER_DOCUMENT",
+     "manufacturer_id": "walraven",
+     "document_id": "walraven-bis-ventilation-brochure-int",
+     "page": 3,
+     "table": "BIS Aero Rail",
+     "locator": null,
+     "quote": null,
+     "extraction_method": "PDF_TEXT_PARSE",
+     "verification_status": "MACHINE_EXTRACTED"
+    }
+   }
+  },
+  "geometry_dimensions": {}
+ }
+]

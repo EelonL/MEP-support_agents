@@ -1,0 +1,448 @@
+[
+ {
+  "product_id": "4125001",
+  "manufacturer_id": "walraven",
+  "product_family": "BIS Support Bracket Rectangular Ductwork",
+  "name": "BIS Support Bracket Rectangular Ductwork Type L",
+  "component": {
+   "component_id": "4125001",
+   "manufacturer_id": "walraven",
+   "product_family": "BIS Support Bracket Rectangular Ductwork",
+   "name": "BIS Support Bracket Rectangular Ductwork Type L",
+   "kind": "BRACKET",
+   "properties": {
+    "type": {
+     "value": "L",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "page": 1,
+      "table": "Part No. / Type / R / Fa,z (N) / Pack",
+      "locator": "row Part No. 4125001, Type L",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     }
+    },
+    "thread": {
+     "value": "M10",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "page": 1,
+      "table": "Part No. / Type / R / Fa,z (N) / Pack",
+      "locator": "row Part No. 4125001, Type L",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     }
+    },
+    "max_allowed_load_fa_z": {
+     "value": 490.0,
+     "unit": "N",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "page": 1,
+      "table": "Part No. / Type / R / Fa,z (N) / Pack",
+      "locator": "row Part No. 4125001, Type L",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     }
+    },
+    "pack_quantity": {
+     "value": 50.0,
+     "unit": "pieces",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "page": 1,
+      "table": "Part No. / Type / R / Fa,z (N) / Pack",
+      "locator": "row Part No. 4125001, Type L",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     }
+    },
+    "pop_rivet_hole_diameter": {
+     "value": 4.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "page": 1,
+      "table": "Features and benefits",
+      "locator": null,
+      "quote": "with hole Ø 4.5 mm for pop-rivet connection",
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     }
+    },
+    "material": {
+     "value": "steel metal parts; TPE rubber silent block (black); zinc plated",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "page": 1,
+      "table": "Features and benefits",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     }
+    }
+   },
+   "geometry_dimensions": {
+    "height": {
+     "name": "envelope_height",
+     "value": 100.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-web-bracket-rect-ductwork-page",
+      "page": null,
+      "table": null,
+      "locator": "height of article 4125001 as quoted in a web-search summary",
+      "quote": null,
+      "extraction_method": "SECONDARY_WEB_SUMMARY",
+      "verification_status": "UNKNOWN"
+     }
+    },
+    "width": {
+     "name": "envelope_width",
+     "value": 30.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-web-bracket-rect-ductwork-page",
+      "page": null,
+      "table": null,
+      "locator": "width of article 4125001 as quoted in a web-search summary",
+      "quote": null,
+      "extraction_method": "SECONDARY_WEB_SUMMARY",
+      "verification_status": "UNKNOWN"
+     }
+    },
+    "depth": {
+     "name": "envelope_depth",
+     "value": 40.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-web-bracket-rect-ductwork-page",
+      "page": null,
+      "table": null,
+      "locator": "depth of article 4125001 as quoted in a web-search summary",
+      "quote": null,
+      "extraction_method": "SECONDARY_WEB_SUMMARY",
+      "verification_status": "UNKNOWN"
+     }
+    }
+   }
+  },
+  "applicability": {
+   "mep_domain": {
+    "value": "DUCT",
+    "unit": null,
+    "source": {
+     "type": "MANUFACTURER_DOCUMENT",
+     "manufacturer_id": "walraven",
+     "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+     "page": 1,
+     "table": "Part No. / Type / R / Fa,z (N) / Pack",
+     "locator": null,
+     "quote": "for fixing of rectangular air ducts",
+     "extraction_method": "PDF_TEXT_PARSE",
+     "verification_status": "MACHINE_EXTRACTED"
+    }
+   },
+   "duct_shape": {
+    "value": "RECTANGULAR",
+    "unit": null,
+    "source": {
+     "type": "MANUFACTURER_DOCUMENT",
+     "manufacturer_id": "walraven",
+     "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+     "page": 1,
+     "table": "Features and benefits",
+     "locator": null,
+     "quote": "for fixing of rectangular air ducts",
+     "extraction_method": "PDF_TEXT_PARSE",
+     "verification_status": "MACHINE_EXTRACTED"
+    }
+   },
+   "width_range_mm": null,
+   "height_range_mm": null,
+   "diameter_range_mm": null,
+   "orientation": null,
+   "documented_statements": [
+    {
+     "value": "for fixing of rectangular air ducts",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "page": 1,
+      "table": "Features and benefits",
+      "locator": null,
+      "quote": "for fixing of rectangular air ducts",
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     }
+    }
+   ]
+  },
+  "max_allowed_load_n": {
+   "value": 490.0,
+   "unit": "N",
+   "source": {
+    "type": "MANUFACTURER_DOCUMENT",
+    "manufacturer_id": "walraven",
+    "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+    "page": 1,
+    "table": "Part No. / Type / R / Fa,z (N) / Pack",
+    "locator": "row Part No. 4125001, Type L",
+    "quote": null,
+    "extraction_method": "PDF_TEXT_PARSE",
+    "verification_status": "MACHINE_EXTRACTED"
+   }
+  }
+ },
+ {
+  "product_id": "4125003",
+  "manufacturer_id": "walraven",
+  "product_family": "BIS Support Bracket Rectangular Ductwork",
+  "name": "BIS Support Bracket Rectangular Ductwork Type Z",
+  "component": {
+   "component_id": "4125003",
+   "manufacturer_id": "walraven",
+   "product_family": "BIS Support Bracket Rectangular Ductwork",
+   "name": "BIS Support Bracket Rectangular Ductwork Type Z",
+   "kind": "BRACKET",
+   "properties": {
+    "type": {
+     "value": "Z",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "page": 1,
+      "table": "Part No. / Type / R / Fa,z (N) / Pack",
+      "locator": "row Part No. 4125003, Type Z",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     }
+    },
+    "thread": {
+     "value": "M10",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "page": 1,
+      "table": "Part No. / Type / R / Fa,z (N) / Pack",
+      "locator": "row Part No. 4125003, Type Z",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     }
+    },
+    "max_allowed_load_fa_z": {
+     "value": 230.0,
+     "unit": "N",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "page": 1,
+      "table": "Part No. / Type / R / Fa,z (N) / Pack",
+      "locator": "row Part No. 4125003, Type Z",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     }
+    },
+    "pack_quantity": {
+     "value": 50.0,
+     "unit": "pieces",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "page": 1,
+      "table": "Part No. / Type / R / Fa,z (N) / Pack",
+      "locator": "row Part No. 4125003, Type Z",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     }
+    },
+    "pop_rivet_hole_diameter": {
+     "value": 4.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "page": 1,
+      "table": "Features and benefits",
+      "locator": null,
+      "quote": "with hole Ø 4.5 mm for pop-rivet connection",
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     }
+    },
+    "material": {
+     "value": "steel metal parts; TPE rubber silent block (black); zinc plated",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "page": 1,
+      "table": "Features and benefits",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     }
+    }
+   },
+   "geometry_dimensions": {
+    "height": {
+     "name": "envelope_height",
+     "value": 63.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-web-bracket-rect-ductwork-page",
+      "page": null,
+      "table": null,
+      "locator": "height of article 4125003 as quoted in a web-search summary",
+      "quote": null,
+      "extraction_method": "SECONDARY_WEB_SUMMARY",
+      "verification_status": "UNKNOWN"
+     }
+    },
+    "width": {
+     "name": "envelope_width",
+     "value": 30.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-web-bracket-rect-ductwork-page",
+      "page": null,
+      "table": null,
+      "locator": "width of article 4125003 as quoted in a web-search summary",
+      "quote": null,
+      "extraction_method": "SECONDARY_WEB_SUMMARY",
+      "verification_status": "UNKNOWN"
+     }
+    },
+    "depth": {
+     "name": "envelope_depth",
+     "value": 76.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-web-bracket-rect-ductwork-page",
+      "page": null,
+      "table": null,
+      "locator": "depth of article 4125003 as quoted in a web-search summary",
+      "quote": null,
+      "extraction_method": "SECONDARY_WEB_SUMMARY",
+      "verification_status": "UNKNOWN"
+     }
+    }
+   }
+  },
+  "applicability": {
+   "mep_domain": {
+    "value": "DUCT",
+    "unit": null,
+    "source": {
+     "type": "MANUFACTURER_DOCUMENT",
+     "manufacturer_id": "walraven",
+     "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+     "page": 1,
+     "table": "Part No. / Type / R / Fa,z (N) / Pack",
+     "locator": null,
+     "quote": "for fixing of rectangular air ducts",
+     "extraction_method": "PDF_TEXT_PARSE",
+     "verification_status": "MACHINE_EXTRACTED"
+    }
+   },
+   "duct_shape": {
+    "value": "RECTANGULAR",
+    "unit": null,
+    "source": {
+     "type": "MANUFACTURER_DOCUMENT",
+     "manufacturer_id": "walraven",
+     "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+     "page": 1,
+     "table": "Features and benefits",
+     "locator": null,
+     "quote": "for fixing of rectangular air ducts",
+     "extraction_method": "PDF_TEXT_PARSE",
+     "verification_status": "MACHINE_EXTRACTED"
+    }
+   },
+   "width_range_mm": null,
+   "height_range_mm": null,
+   "diameter_range_mm": null,
+   "orientation": null,
+   "documented_statements": [
+    {
+     "value": "for fixing of rectangular air ducts",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "page": 1,
+      "table": "Features and benefits",
+      "locator": null,
+      "quote": "for fixing of rectangular air ducts",
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED"
+     }
+    }
+   ]
+  },
+  "max_allowed_load_n": {
+   "value": 230.0,
+   "unit": "N",
+   "source": {
+    "type": "MANUFACTURER_DOCUMENT",
+    "manufacturer_id": "walraven",
+    "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+    "page": 1,
+    "table": "Part No. / Type / R / Fa,z (N) / Pack",
+    "locator": "row Part No. 4125003, Type Z",
+    "quote": null,
+    "extraction_method": "PDF_TEXT_PARSE",
+    "verification_status": "MACHINE_EXTRACTED"
+   }
+  }
+ }
+]

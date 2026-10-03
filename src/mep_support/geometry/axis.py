@@ -62,7 +62,7 @@ def fit_linear_axis(verts: np.ndarray, min_elongation: float = 1.5, min_length: 
         u = np.zeros(len(v))
         w = np.zeros(len(v))
     u_mid, w_mid = (u.max() + u.min()) / 2, (w.max() + w.min()) / 2
-    u_ext, w_ext = float(u.max() - u.min()), float(w.max() - w.min())
+    u_ext, w_ext = min_area_rect_extents(np.column_stack([u, w]))
     base = centroid + e1 * u_mid + e2 * w_mid
     start = base + axis * t.min()
     end = base + axis * t.max()
@@ -78,6 +78,38 @@ def fit_linear_axis(verts: np.ndarray, min_elongation: float = 1.5, min_length: 
         quality=quality,
         centroid=centroid,
     )
+
+
+def min_area_rect_extents(points_2d: np.ndarray) -> tuple[float, float]:
+    """Side lengths (long, short) of the minimum-area bounding rectangle of 2D points.
+
+    Extents along *principal* axes are not stable for near-square or round sections (a square measured along its
+    diagonals gives sqrt(2) x its side). The minimum-area rectangle is invariant to the arbitrary in-plane rotation.
+    """
+    from scipy.spatial import ConvexHull
+
+    pts = np.asarray(points_2d, float)
+    if len(pts) == 0:
+        return 0.0, 0.0
+    if len(pts) < 3:
+        ext = sorted([float(np.ptp(pts[:, 0])), float(np.ptp(pts[:, 1]))], reverse=True)
+        return ext[0], ext[1]
+    try:
+        hull = pts[ConvexHull(pts).vertices]
+    except Exception:  # collinear / degenerate
+        ext = sorted([float(np.ptp(pts[:, 0])), float(np.ptp(pts[:, 1]))], reverse=True)
+        return ext[0], ext[1]
+    edges = np.roll(hull, -1, axis=0) - hull
+    ang = np.arctan2(edges[:, 1], edges[:, 0])
+    best = None
+    for a in ang:
+        c, s = np.cos(a), np.sin(a)
+        r = hull @ np.array([[c, -s], [s, c]])
+        w, h = float(np.ptp(r[:, 0])), float(np.ptp(r[:, 1]))
+        if best is None or w * h < best[0]:
+            best = (w * h, w, h)
+    _, w, h = best
+    return (max(w, h), min(w, h))
 
 
 def _canonical_sign(axis: np.ndarray) -> np.ndarray:
@@ -113,7 +145,7 @@ def fit_from_known_axis(
     perp = v - np.outer(v @ d_c, d_c)
     perp = perp - perp.mean(axis=0)
     _, _, vt = np.linalg.svd(perp, full_matrices=False)
-    ext = tuple(float(np.ptp(perp @ vt[i])) for i in range(2))
+    ext = min_area_rect_extents(np.column_stack([perp @ vt[0], perp @ vt[1]]))
     return AxisFit(
         start=start, end=end, direction=d_c, length=length, cross_section=ext, quality="HIGH",
         centroid=v.mean(axis=0), method=method,

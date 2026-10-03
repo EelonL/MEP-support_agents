@@ -2,21 +2,31 @@ Pipeline: Sprint 2.5 code (see git log), same input files as `../baseline/`. Rep
 `python experiments/medical_clinic/run_stage.py validated`. Side results: `../coordinate_alignment.json`,
 `../host_feasibility.json` / `.html`, `hvac/ifc_edge_consistency.json`, `hvac/inference_vs_ifc.json`.
 
+## Erratum (found in Sprint 3, fixed, stage re-run)
+
+The first version of this stage had two measurement errors that the Sprint 2.5 checks did not catch: (1) rectangular duct
+`width` was taken from the swept profile's X side, which for Revit "plan profile" ducts is the run length (14.4 m);
+(2) cross-section extents were measured along principal axes, so a 300 mm square duct came out as 424 mm, which also
+prevented the unit inference from succeeding for some ducts. Both are fixed (`reconcile_profile_dimensions`,
+`min_area_rect_extents`; regression tests in `tests/test_real_model_regressions.py`), and the numbers below come from the
+re-run. HVAC LOW-quality axes are now 167 (were 170) and HVAC segments without a usable size 284 (a plan-profile width of 14.4 m
+used to count as a size; it no longer does). MEP: 634 LOW axes (were 640), 421 segments without size (were 464). The frozen `baseline/` is unchanged.
+
 ## Fixes made (each has a regression test in `tests/test_real_model_regressions.py`)
 
 | Problem demonstrated on the real model | Fix | Effect (MEP / HVAC) |
 |---|---|---|
 | Pipe vs duct only on the type entity; domain unknown for all elements | domain falls back to the type-entity class | unknown -> 0 for segments/fittings (MEP: 4249 pipe + 1703 duct segments) |
-| Round duct taps shorter than their diameter got a wrong mesh axis | axis taken from a circular `IfcExtrudedAreaSolid` (also through `IfcMappedItem`), accepted only if it agrees with the mesh | HVAC LOW axis 332 -> 170 |
-| Sizes are unit-less `IfcReal` (feet) | unit established per element only if exactly one unit reproduces the measured cross-section within 3 %; otherwise left unconverted | MEP segments without size 5952 -> 464 (flex ducts 240, mitered/odd duct pieces 224) |
+| Round duct taps shorter than their diameter got a wrong mesh axis | axis taken from a circular `IfcExtrudedAreaSolid` (also through `IfcMappedItem`), accepted only if it agrees with the mesh | HVAC LOW axis 332 -> 167 (after the erratum fix below) |
+| Sizes are unit-less `IfcReal` (feet) | unit established per element only if exactly one unit reproduces the measured cross-section within 3 %; otherwise left unconverted | MEP segments without size 5952 -> 421 (mostly flex ducts and bent duct pieces) |
 | 11 min extraction | multi-threaded geometry iterator, failed elements retried singly | MEP inspect 653 s -> ~320 s (HVAC 62 s -> 36 s) |
 
 A fix I made and then **reverted** because validation exposed it: using rectangular extrusions for the axis. Revit models
 a horizontal rectangular duct as a *plan* rectangle (14425 x 300 mm) extruded 300 mm upward, so the extrusion axis gave
 a 0.3 m "duct" for a 14.4 m duct. This only showed up when IFC connectivity (HVAC) was checked against geometry
 (`ifc_edge_consistency.json`: segments beyond 0.5 m from their IFC neighbour fell from 789 to 15). Rectangular ducts
-now use the mesh fit; the 170 remaining LOW HVAC segments are rectangular pieces that are too short/bent for a
-trustworthy axis, and the 640 LOW MEP segments are mostly ~1 cm pipe couplings and short duct pieces. They stay
+now use the mesh fit; the 167 remaining LOW HVAC segments are rectangular pieces that are too short/bent for a
+trustworthy axis, and the 634 LOW MEP segments are mostly ~1 cm pipe couplings and short duct pieces. They stay
 LOW - explicit uncertainty rather than a guess.
 
 Not fixed on purpose: port positions (none exist in the file), system assignment (only vendor strings),
@@ -49,7 +59,7 @@ are converted. No model was transformed.
 ## Host feasibility (`host_feasibility.json`, `host_feasibility.html`)
 
 Geometry engine works: 972 + 1083 host elements loaded with zero failures; 60 horizontal MEP segments sampled
-(2922 eligible, seeded stratified by storey x domain). Every sample got a slab above (median 0.87 m from the
+(2922 eligible, seeded stratified by storey x domain). Every sample got a slab above (median 0.91 m from the
 centre-line, max 4.4 m), a nearest beam (median 0.74 m), wall (median 0.13 m) and column (median 2.0 m). These are
 **geometric candidates only**. Things that limit meaning: only 16 `IfcSlab` exist in total (floor build-ups may be
 modelled as `IfcCovering`/`IfcRoof`, not queried), the architecture model has 0 `IfcBeam` but 534 `IfcMember`

@@ -278,3 +278,48 @@ def edge_consistency(
     json_out.parent.mkdir(parents=True, exist_ok=True)
     json_out.write_text(json.dumps(res, indent=2), encoding="utf-8")
     console.print(json.dumps(res, indent=1))
+
+
+# ---------------------------------------------------------------------------
+# Sprint 3: manufacturer knowledge layer
+# ---------------------------------------------------------------------------
+@app.command("catalog-build")
+def catalog_build(
+    manufacturer: Annotated[str, typer.Option()] = "walraven",
+) -> None:
+    """Re-run extraction and normalization from the documents listed in the manufacturer manifest."""
+    if manufacturer != "walraven":
+        raise typer.BadParameter("only the walraven ingestion exists in Sprint 3")
+    from .catalog.ingest_walraven import run_all
+
+    root = Path(__file__).resolve().parents[2]
+    docs = root / "data" / "manufacturers" / manufacturer / "documents"
+    if not docs.exists() or not any(docs.iterdir()):
+        console.print(f"[red]No documents in {docs}.[/red] Download them from the URLs in manifest.json (not redistributed).")
+        raise typer.Exit(2)
+    run_all(root)
+    console.print("extracted/ and normalized/ rewritten")
+
+
+@app.command("catalog-demo")
+def catalog_demo(
+    ifc: Annotated[Path, typer.Argument(help="MEP IFC (Sprint 3 uses Eng-HVAC).")],
+    out: Annotated[Path, typer.Option(help="Output directory.")] = Path("outputs/manufacturer_sprint3"),
+    manufacturer: Annotated[str, typer.Option()] = "walraven",
+    per_case: Annotated[int, typer.Option(help="Ducts per demo case.")] = 2,
+    cache: Annotated[Path | None, typer.Option(help="Directory for cached extractions.")] = None,
+) -> None:
+    """Ask the manufacturer layer about representative horizontal ducts; write the Sprint 3 log files."""
+    _check_files([ifc])
+    from .catalog.outputs import write_outputs
+    from .catalog.repository import CatalogRepository
+    from .research.cache import cached_extraction
+
+    repo = CatalogRepository(Path(__file__).resolve().parents[2], manufacturer)
+    problems = repo.check_integrity()
+    if problems:
+        for p in problems:
+            console.print(f"[red]{p.where}: {p.problem}[/red]")
+        raise typer.Exit(1)
+    ex = cached_extraction(ifc, cache, ifc.stem)
+    console.print(write_outputs(repo, ex.elements, out, per_case))

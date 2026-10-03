@@ -1,1 +1,1 @@
-"""Product catalogue loading and capacity lookup (provenance CATALOG). Planned; intentionally empty."""
+"""Manufacturer knowledge layer (Sprint 3): models, ingestion, applicability, geometry resolver, agent-ready tools."""

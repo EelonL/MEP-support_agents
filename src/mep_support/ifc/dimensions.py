@@ -20,6 +20,33 @@ _ROUND_ROLES = ("outer_diameter", "diameter")
 _BOX_ROLES = ("width", "height")
 
 
+def reconcile_profile_dimensions(dims: Dimensions, derived: DerivedGeometry, rtol: float = 0.05) -> None:
+    """Drop swept-profile sizes that the measured cross-section contradicts, then reselect the headline values.
+
+    A rectangle profile is only a cross-section if the element is extruded along its run. Revit-style exports model a
+    horizontal rectangular duct as a *plan* rectangle (length x width) extruded by its height; taking XDim as the duct
+    "width" then gives the run length (14.4 m). Circle profiles are checked the same way.
+    """
+    if derived.cross_section is None:
+        return
+    long_, short = derived.cross_section.value
+    p = dims.candidates
+    bad: list[str] = []
+    if "profile_width" in p and "profile_height" in p:
+        a, b = sorted((p["profile_width"].value, p["profile_height"].value), reverse=True)
+        if abs(a - long_) > rtol * long_ or abs(b - short) > rtol * max(short, 1e-9):
+            bad += ["profile_width", "profile_height"]
+    if "profile_diameter" in p and abs(p["profile_diameter"].value - long_) > rtol * long_:
+        bad.append("profile_diameter")
+    for k in bad:
+        v = p.pop(k)
+        dims.rejected_candidates[k] = v.model_copy(
+            update={"origin": v.origin + f"; REJECTED: measured cross-section is {long_:.4f} x {short:.4f} m"}
+        )
+    if bad:
+        select_headline(dims)
+
+
 def resolve_untyped_dimensions(dims: Dimensions, derived: DerivedGeometry, project_scale_to_metre: float) -> None:
     if not dims.untyped_candidates or derived.cross_section is None:
         return

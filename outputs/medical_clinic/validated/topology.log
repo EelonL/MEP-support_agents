@@ -11,7 +11,7 @@ ambiguous=6055
 edges IFC=0 inferred=326 ambiguous=160
   #2: 90 elements [45 IfcFlowSegment, 44 IfcFlowFitting, 1 IfcFlowController] 
 edges IFC=0 inferred=91 ambiguous=4
-  #3: 84 elements [36 IfcFlowFitting, 36 IfcFlowSegment, 12 IfcFlowTerminal] 
+  #3: 84 elements [36 IfcFlowSegment, 36 IfcFlowFitting, 12 IfcFlowTerminal] 
 edges IFC=0 inferred=88 ambiguous=34
   #4: 77 elements [33 IfcFlowFitting, 32 IfcFlowSegment, 12 IfcFlowTerminal] 
 edges IFC=0 inferred=84 ambiguous=40

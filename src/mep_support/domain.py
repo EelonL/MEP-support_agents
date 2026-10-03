@@ -83,6 +83,9 @@ class Dimensions(BaseModel):
     # Length-like properties typed as plain IfcReal: the IFC declares no unit, so they are NOT converted unless
     # the unit is later established from the geometry (see ifc/dimensions.py). Raw value, unit=None.
     untyped_candidates: dict[str, Sourced[float]] = Field(default_factory=dict)
+    # Values read from the IFC but contradicted by the measured geometry (e.g. a plan-view profile whose X side is
+    # the duct length). Kept for audit; never selected as diameter/width/height.
+    rejected_candidates: dict[str, Sourced[float]] = Field(default_factory=dict)
 
 
 class ElementSource(BaseModel):

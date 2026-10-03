@@ -5,6 +5,7 @@ __pycache__/
 outputs/*
 !outputs/.gitkeep
 !outputs/medical_clinic/
+!outputs/manufacturer_sprint3/
 # keep small, reviewable Sprint 2.5 results; bulky graph/HTML/cache outputs stay ignored
 outputs/medical_clinic/**
 !outputs/medical_clinic/**/
@@ -21,3 +22,8 @@ data/ifc/*
 !data/ifc/medical_clinic/
 data/ifc/medical_clinic/*
 !data/ifc/medical_clinic/SOURCES.md
+
+# Manufacturer documents are copyrighted: reference them via manifest.json (URL + sha256), never commit them
+data/manufacturers/*/documents/
+data/manufacturers/*/geometry/*
+!data/manufacturers/*/geometry/.gitkeep
