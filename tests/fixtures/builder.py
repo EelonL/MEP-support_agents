@@ -174,6 +174,65 @@ class SyntheticModel:
             run("spatial.assign_container", self.f, products=[el], relating_structure=self.storey)
         return el
 
+    def real_pset(self, el, name: str, raw_values: dict[str, float]) -> None:
+        """Property set whose values are plain IfcReal (no unit), as written by Revit-style exporters."""
+        props = [
+            self.f.create_entity(
+                "IfcPropertySingleValue", Name=k, NominalValue=self.f.create_entity("IfcReal", float(v))
+            )
+            for k, v in raw_values.items()
+        ]
+        pset = self.f.create_entity("IfcPropertySet", GlobalId=ifcopenshell.guid.new(), Name=name, HasProperties=props)
+        self.f.create_entity(
+            "IfcRelDefinesByProperties", GlobalId=ifcopenshell.guid.new(), RelatedObjects=[el],
+            RelatingPropertyDefinition=pset,
+        )
+
+    def assign_type(self, el, type_class: str, name: str = "T"):
+        t = run("root.create_entity", self.f, ifc_class=type_class, name=name)
+        run("type.assign_type", self.f, related_objects=[el], relating_type=t)
+        return t
+
+    def mapped_pipe(self, name, start, end, diameter=0.1, map_offset_along_axis=0.0, cls="IfcPipeSegment"):
+        """Pipe whose Body is an IfcMappedItem; the mapping target shifts the geometry along the axis."""
+        start, end = np.asarray(start, float), np.asarray(end, float)
+        d = end - start
+        length = float(np.linalg.norm(d))
+        el = run("root.create_entity", self.f, ifc_class=cls, name=name)
+        profile = self.f.create_entity("IfcCircleProfileDef", ProfileType="AREA", Radius=self._u(diameter / 2))
+        src_rep = run("geometry.add_profile_representation", self.f, context=self.body, profile=profile, depth=length)
+        origin = self.f.create_entity(
+            "IfcAxis2Placement3D", Location=self.f.create_entity("IfcCartesianPoint", (0.0, 0.0, 0.0))
+        )
+        rmap = self.f.create_entity("IfcRepresentationMap", MappingOrigin=origin, MappedRepresentation=src_rep)
+        target = self.f.create_entity(
+            "IfcCartesianTransformationOperator3D",
+            LocalOrigin=self.f.create_entity("IfcCartesianPoint", (0.0, 0.0, self._u(map_offset_along_axis))),
+        )
+        item = self.f.create_entity("IfcMappedItem", MappingSource=rmap, MappingTarget=target)
+        shape = self.f.create_entity(
+            "IfcShapeRepresentation", ContextOfItems=self.body, RepresentationIdentifier="Body",
+            RepresentationType="MappedRepresentation", Items=[item],
+        )
+        el.Representation = self.f.create_entity("IfcProductDefinitionShape", Representations=[shape])
+        self._place(el, start, d)
+        self._finish(el, None)
+        return el
+
     def save(self, path) -> str:
         self.f.write(str(path))
         return str(path)
+
+    def host_box(self, cls, name, lo, hi):
+        """Axis-aligned box element (slab/beam/wall/column) spanning lo..hi (metres)."""
+        lo, hi = np.asarray(lo, float), np.asarray(hi, float)
+        size = hi - lo
+        el = run("root.create_entity", self.f, ifc_class=cls, name=name)
+        profile = self.f.create_entity(
+            "IfcRectangleProfileDef", ProfileType="AREA", XDim=self._u(size[1]), YDim=self._u(size[0])
+        )  # with a +Z extrusion axis the profile X axis maps to world -Y and profile Y to world +X
+        self._place(el, [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]], (0, 0, 1))
+        self._extrude(el, profile, float(size[2]))
+        if self.storey is not None:
+            run("spatial.assign_container", self.f, products=[el], relating_structure=self.storey)
+        return el

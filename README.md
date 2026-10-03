@@ -62,7 +62,19 @@ summary (components, isolated segments, branch points, terminals, ambiguous conn
 discontinuities) and exports JSON / GraphML / a Plotly 3D debug view. Useful options: `--tolerance` (metres,
 default 0.025), `--gap-radius`, `--no-t-branches`, `--no-aabb`.
 
-Outputs go wherever you point them; `outputs/` is git-ignored.
+Outputs go wherever you point them; `outputs/` is git-ignored except small Sprint 2.5 results.
+
+### Validation against the Medical Clinic dataset (Sprint 2.5)
+
+Sources and licence notes: [data/ifc/medical_clinic/SOURCES.md](data/ifc/medical_clinic/SOURCES.md). Results:
+`outputs/medical_clinic/` (`baseline/` is the frozen pre-fix run, `validated/` the rerun after fixes).
+
+```bash
+python -m mep_support probe  model.ifc --json probe.json            # raw IFC data-quality probes
+python -m mep_support align  mep.ifc arch.ifc str.ifc --json coordinate_alignment.json
+python -m mep_support hosts  --mep mep.ifc --host arch.ifc --host str.ifc --json host_feasibility.json --html hosts.html
+python experiments/medical_clinic/run_stage.py validated             # everything, reproducibly
+```
 
 ## Tests
 

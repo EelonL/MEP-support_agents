@@ -26,7 +26,8 @@ from ..domain import (
     SystemInfo,
 )
 from ..geometry import shapes
-from ..geometry.axis import DegenerateGeometry, fit_linear_axis
+from ..geometry.axis import DegenerateGeometry, fit_from_known_axis, fit_linear_axis
+from ..geometry.extrusion import extrusion_axis
 from ..provenance import Provenance, Sourced
 from . import spatial
 from .classes import (
@@ -37,6 +38,7 @@ from .classes import (
     safe_by_type,
     schema_has_class,
 )
+from .dimensions import resolve_untyped_dimensions
 from .properties import read_dimensions
 from .units import project_length_unit
 
@@ -84,8 +86,9 @@ def extract_from_file(
 
     settings = shapes.make_settings() if compute_geometry else None
     entities = safe_by_type(ifc, FLOW_ELEMENT_ROOT)
+    meshes = shapes.bulk_vertices(ifc, settings, entities) if compute_geometry else {}
     for i, entity in enumerate(entities):
-        element = _extract_element(ifc, entity, model_id, scale, settings)
+        element = _extract_element(ifc, entity, model_id, scale, settings, meshes)
         result.elements.append(element)
         if element.derived.status not in (GeometryStatus.OK,) and compute_geometry:
             result.geometry_failures.append(
@@ -111,7 +114,7 @@ def extract_from_file(
 
 
 # ---------------------------------------------------------------------------
-def _extract_element(ifc, entity, model_id, scale, settings) -> MepElement:
+def _extract_element(ifc, entity, model_id, scale, settings, meshes) -> MepElement:
     category = categorise(entity)
     ifc_class = entity.is_a()
 
@@ -134,34 +137,32 @@ def _extract_element(ifc, entity, model_id, scale, settings) -> MepElement:
         connected_element_guids=_related_element_guids(entity),
     )
 
-    domain_enum = domain_from_class(ifc_class)
+    found = domain_from_class(ifc_class, el_type.is_a() if el_type is not None else None)
     domain = (
-        Sourced(
-            value=domain_enum,
-            provenance=Provenance.DERIVED,
-            origin=f"IFC class name {ifc_class}",
-        )
-        if domain_enum is not None
-        else None
+        Sourced(value=found[0], provenance=Provenance.DERIVED, origin=found[1]) if found is not None else None
     )
 
     if settings is None:
         derived = DerivedGeometry(status=GeometryStatus.NO_REPRESENTATION, message="geometry not computed")
     else:
-        derived = _derive_geometry(entity, category, settings)
+        derived = _derive_geometry(entity, category, settings, meshes, scale)
+        if category == ElementCategory.SEGMENT:
+            resolve_untyped_dimensions(source.dimensions, derived, scale)
 
     return MepElement(
         model_id=model_id, source=source, category=category, domain=domain, derived=derived
     )
 
 
-def _derive_geometry(entity, category, settings) -> DerivedGeometry:
+def _derive_geometry(entity, category, settings, meshes, scale) -> DerivedGeometry:
     if entity.Representation is None:
         return DerivedGeometry(status=GeometryStatus.NO_REPRESENTATION, message="no IfcProductDefinitionShape")
-    try:
-        verts = shapes.element_vertices(settings, entity)
-    except Exception as exc:  # IfcOpenShell raises RuntimeError and others
-        return DerivedGeometry(status=GeometryStatus.FAILED, message=f"{type(exc).__name__}: {exc}")
+    verts = meshes.get(entity.id())
+    if verts is None:  # not produced by the bulk iterator: retry singly to capture the real error message
+        try:
+            verts = shapes.element_vertices(settings, entity)
+        except Exception as exc:  # IfcOpenShell raises RuntimeError and others
+            return DerivedGeometry(status=GeometryStatus.FAILED, message=f"{type(exc).__name__}: {exc}")
 
     def d(value, origin, unit="m"):
         return Sourced(value=value, provenance=Provenance.DERIVED, origin=origin, unit=unit)
@@ -177,19 +178,30 @@ def _derive_geometry(entity, category, settings) -> DerivedGeometry:
     )
     if category != ElementCategory.SEGMENT:
         return out
-    try:
-        fit = fit_linear_axis(verts)
-    except DegenerateGeometry as exc:
-        out.status = GeometryStatus.DEGENERATE
-        out.message = str(exc)
-        return out
-    method = "mesh principal-axis fit (see geometry/axis.py)"
+
+    fit = None
+    ext = extrusion_axis(entity, scale)
+    if ext is not None:  # axis stated by the IFC; accepted only if it agrees with the mesh
+        fit = fit_from_known_axis(verts, ext.start, ext.end, "IFC_EXTRUSION")
+    if fit is None:
+        try:
+            fit = fit_linear_axis(verts)
+        except DegenerateGeometry as exc:
+            out.status = GeometryStatus.DEGENERATE
+            out.message = str(exc)
+            return out
+    method = (
+        "IfcExtrudedAreaSolid Depth/ExtrudedDirection through the placement chain (checked against the mesh)"
+        if fit.method == "IFC_EXTRUSION"
+        else "mesh principal-axis fit (see geometry/axis.py)"
+    )
     out.start = d(_t3(fit.start), method)
     out.end = d(_t3(fit.end), method)
     out.length = d(round(fit.length, 9), method)
     out.orientation = d(_t3(fit.direction), method + "; sign canonical, not flow direction", unit=None)
     out.cross_section = d((fit.cross_section[0], fit.cross_section[1]), "mesh extents perpendicular to axis")
     out.axis_quality = fit.quality
+    out.axis_method = fit.method
     if fit.quality == "LOW":
         out.message = "element is short relative to its cross-section; axis direction is uncertain"
     return out
@@ -266,11 +278,12 @@ def _global_assumptions(units) -> list[Assumption]:
             affects="all coordinates",
         ),
         Assumption(
-            key="linear_axis_from_mesh",
+            key="linear_axis_source",
             statement=(
-                "Centre-lines of linear elements are fitted to the tessellated body (principal axis); the IFC "
-                "'Axis' representation is not used. Symmetric cross-sections are assumed so that the centre of "
-                "the perpendicular bounding extents lies on the centre-line."
+                "Centre-lines of linear elements come from the IfcExtrudedAreaSolid definition when the body is a "
+                "single circle/rectangle extrusion that agrees with the mesh; otherwise they are fitted to the "
+                "tessellated body (principal axis, assumes symmetric cross-sections). The IFC 'Axis' "
+                "representation is not used."
             ),
             affects="start, end, length, orientation of segments",
         ),

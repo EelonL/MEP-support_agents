@@ -9,6 +9,8 @@ scaled here explicitly. No georeferencing (``IfcMapConversion``) is applied.
 
 from __future__ import annotations
 
+import multiprocessing
+
 import ifcopenshell
 import ifcopenshell.geom
 import ifcopenshell.util.placement
@@ -45,3 +47,27 @@ def placement_origin_m(placement, scale_to_metre: float) -> Vec3 | None:
     matrix = ifcopenshell.util.placement.get_local_placement(placement)
     xyz = np.asarray(matrix)[:3, 3] * scale_to_metre
     return (float(xyz[0]), float(xyz[1]), float(xyz[2]))
+
+
+def bulk_vertices(ifc: ifcopenshell.file, settings, entities) -> dict[int, np.ndarray]:
+    """World-space vertices (metres) for many entities at once, keyed by STEP id.
+
+    Uses the multi-threaded IfcOpenShell iterator (measured on the Medical Clinic models: 16x faster than per-element
+    ``create_shape`` for the HVAC segments, about 2x for the whole 16 000-element MEP extraction where other costs
+    dominate). Entities missing from the result are NOT errors here; the caller
+    retries them singly to obtain a precise error message.
+    """
+    todo = [e for e in entities if e.Representation is not None]
+    out: dict[int, np.ndarray] = {}
+    if not todo:
+        return out
+    it = ifcopenshell.geom.iterator(settings, ifc, multiprocessing.cpu_count(), include=todo)
+    if it.initialize():
+        while True:
+            shape = it.get()
+            verts = np.asarray(shape.geometry.verts, dtype=float).reshape(-1, 3)
+            if verts.size:
+                out[shape.id] = verts
+            if not it.next():
+                break
+    return out

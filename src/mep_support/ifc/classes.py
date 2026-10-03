@@ -62,13 +62,28 @@ def categorise(entity) -> ElementCategory:
     return ElementCategory.EQUIPMENT
 
 
-def domain_from_class(ifc_class: str) -> Domain | None:
-    """Domain is taken from the exact IFC class name only; otherwise unknown."""
-    name = ifc_class.lower()
+def _domain_from_name(name: str) -> Domain | None:
+    name = name.lower()
     if "cablecarrier" in name or "cable" in name or "conduit" in name:
         return Domain.CABLE
     if "pipe" in name:
         return Domain.PIPE
     if "duct" in name:
         return Domain.DUCT
+    return None
+
+
+def domain_from_class(ifc_class: str, type_class: str | None = None) -> tuple[Domain, str] | None:
+    """(domain, origin) from the element's class name, else from its type entity's class; None if unknown.
+
+    IFC2X3 exports (and some later ones) use the generic IfcFlowSegment / IfcFlowFitting for everything and
+    state pipe vs duct only through the type entity (IfcPipeSegmentType, IfcDuctFittingType, ...).
+    """
+    d = _domain_from_name(ifc_class)
+    if d is not None:
+        return d, f"IFC class name {ifc_class}"
+    if type_class:
+        d = _domain_from_name(type_class)
+        if d is not None:
+            return d, f"IFC type entity class {type_class}"
     return None

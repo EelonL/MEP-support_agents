@@ -32,6 +32,7 @@ class AxisFit:
     cross_section: tuple[float, float]  # extents along the two perpendicular principal axes
     quality: str  # "HIGH" | "LOW"
     centroid: np.ndarray
+    method: str = "MESH_PCA"  # "MESH_PCA" | "IFC_EXTRUSION"
 
 
 class DegenerateGeometry(ValueError):
@@ -83,3 +84,37 @@ def _canonical_sign(axis: np.ndarray) -> np.ndarray:
     axis = axis / np.linalg.norm(axis)
     i = int(np.argmax(np.abs(axis)))
     return axis if axis[i] >= 0 else -axis
+
+
+def fit_from_known_axis(
+    verts: np.ndarray, start: np.ndarray, end: np.ndarray, method: str, length_rtol: float = 0.01, bbox_tol: float = 2e-3
+) -> AxisFit | None:
+    """Accept an axis stated by the IFC (start/end) only if it agrees with the tessellated body.
+
+    Checks: both ends lie inside the mesh bounding box (+-2 mm) and the mesh extent along the axis equals the
+    axis length within 1 %. Cross-section extents are measured from the mesh. Returns None on disagreement so the
+    caller can fall back to the mesh fit instead of trusting a wrong axis.
+    """
+    v = np.asarray(verts, float).reshape(-1, 3)
+    start, end = np.asarray(start, float), np.asarray(end, float)
+    length = float(np.linalg.norm(end - start))
+    if len(v) < 3 or length < 1e-6:
+        return None
+    lo, hi = v.min(axis=0) - bbox_tol, v.max(axis=0) + bbox_tol
+    if not all((lo <= p).all() and (p <= hi).all() for p in (start, end)):
+        return None
+    d = (end - start) / length
+    t = v @ d
+    if abs(float(t.max() - t.min()) - length) > length_rtol * length + bbox_tol:
+        return None
+    d_c = _canonical_sign(d)
+    if d_c @ d < 0:
+        start, end = end, start
+    perp = v - np.outer(v @ d_c, d_c)
+    perp = perp - perp.mean(axis=0)
+    _, _, vt = np.linalg.svd(perp, full_matrices=False)
+    ext = tuple(float(np.ptp(perp @ vt[i])) for i in range(2))
+    return AxisFit(
+        start=start, end=end, direction=d_c, length=length, cross_section=ext, quality="HIGH",
+        centroid=v.mean(axis=0), method=method,
+    )

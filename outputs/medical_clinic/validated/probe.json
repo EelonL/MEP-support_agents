@@ -1,0 +1,105 @@
+{
+  "flow_elements": 16012,
+  "exact_classes": {
+    "IfcFlowFitting": 6693,
+    "IfcFlowSegment": 5952,
+    "IfcFlowTerminal": 3053,
+    "IfcFlowController": 173,
+    "IfcFlowMovingDevice": 137,
+    "IfcEnergyConversionDevice": 3,
+    "IfcFlowStorageDevice": 1
+  },
+  "class_and_type_class": {
+    "IfcFlowFitting -> IfcPipeFittingType": 4601,
+    "IfcFlowSegment -> IfcPipeSegmentType": 4249,
+    "IfcFlowFitting -> IfcDuctFittingType": 2092,
+    "IfcFlowSegment -> IfcDuctSegmentType": 1703,
+    "IfcFlowTerminal -> IfcLightFixtureType": 1073,
+    "IfcFlowTerminal -> IfcOutletType": 961,
+    "IfcFlowTerminal -> IfcAirTerminalType": 454,
+    "IfcFlowTerminal -> IfcFireSuppressionTerminalType": 418,
+    "IfcFlowController -> IfcValveType": 173,
+    "IfcFlowMovingDevice -> IfcFanType": 136,
+    "IfcFlowTerminal -> IfcSanitaryTerminalType": 119,
+    "IfcFlowTerminal -> IfcElectricApplianceType": 28,
+    "IfcEnergyConversionDevice -> IfcTransformerType": 2,
+    "IfcEnergyConversionDevice -> IfcChillerType": 1,
+    "IfcFlowMovingDevice -> IfcPumpType": 1,
+    "IfcFlowStorageDevice -> IfcTankType": 1
+  },
+  "no_representation": 0,
+  "representation_identifiers": {
+    "Body": 16012,
+    "Plan": 1633
+  },
+  "axis_representations": 0,
+  "representation_item_types": {
+    "IfcMappedItem": 17645
+  },
+  "mapped_item_inner_types": {
+    "IfcFaceBasedSurfaceModel": 13389,
+    "IfcExtrudedAreaSolid": 5264,
+    "IfcFacetedBrep": 1108,
+    "IfcGeometricSet": 1633
+  },
+  "mapped_items_with_non_unit_scale": 0,
+  "ports": {
+    "ports": 0,
+    "with_object_placement": 0,
+    "with_representation": 0,
+    "IfcRelConnectsPorts": 0,
+    "IfcRelConnectsElements": 0,
+    "elements_with_at_least_one_connected_port": 0,
+    "flow_directions": {}
+  },
+  "systems": {
+    "IfcSystem": 0,
+    "IfcDistributionSystem": 0,
+    "IfcGroup": 0,
+    "elements_assigned_to_IfcSystem": 0,
+    "elements_with_system_named_property": 13978,
+    "system_property_keys": {
+      "PSet_Revit_Mechanical.System Type": 13948,
+      "PSet_Revit_Mechanical.System Name": 13911,
+      "PSet_Revit_Electrical - Circuiting.Distribution System": 30
+    },
+    "system_property_distinct_values": {
+      "PSet_Revit_Electrical - Circuiting.Distribution System": 2,
+      "PSet_Revit_Mechanical.System Type": 20,
+      "PSet_Revit_Mechanical.System Name": 28
+    },
+    "system_property_top_values": {
+      "PSet_Revit_Electrical - Circuiting.Distribution System": {
+        "120/208 Wye": 29,
+        "480/277 Wye": 1
+      },
+      "PSet_Revit_Mechanical.System Type": {
+        "Supply Air": 3011,
+        "Sanitary": 2752,
+        "Fire Protection Wet": 2555,
+        "Domestic Cold Water": 1996,
+        "Domestic Hot Water": 1978,
+        "Return Air": 1368
+      },
+      "PSet_Revit_Mechanical.System Name": {
+        "Fire Protection": 2555,
+        "Sanitary 1": 2091,
+        "Domestic Cold Water 1": 1996,
+        "Domestic Hot Water 1": 1979,
+        "Mechanical Supply Air 1": 1631,
+        "Mechanical Supply Air 2": 1040
+      }
+    }
+  },
+  "segment_diameter_like_properties_length_typed": {},
+  "segment_diameter_like_properties_untyped_real": {
+    "PSet_Revit_Dimensions.Diameter [IfcReal]": 5054,
+    "PSet_Revit_Dimensions.Outer Diameter [IfcReal]": 4249,
+    "PSet_Revit_Dimensions.Inner Diameter [IfcReal]": 4249
+  },
+  "diameter_semantics": {
+    "segments_with_profile_diameter_compared": 0,
+    "best_matches": {},
+    "interpretation": "median_rel_error ~ 0 means that property (in that unit) equals the swept-profile diameter."
+  }
+}

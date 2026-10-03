@@ -4,6 +4,20 @@ __pycache__/
 .pytest_cache/
 outputs/*
 !outputs/.gitkeep
+!outputs/medical_clinic/
+# keep small, reviewable Sprint 2.5 results; bulky graph/HTML/cache outputs stay ignored
+outputs/medical_clinic/**
+!outputs/medical_clinic/**/
+!outputs/medical_clinic/**/*.md
+!outputs/medical_clinic/**/inspect.json
+!outputs/medical_clinic/**/probe*.json
+!outputs/medical_clinic/**/timing.txt
+!outputs/medical_clinic/**/*.log
+!outputs/medical_clinic/coordinate_alignment.json
+!outputs/medical_clinic/host_feasibility.json
 # Large / third-party IFC models are never committed; place them in data/ifc/
 data/ifc/*
 !data/ifc/README.md
+!data/ifc/medical_clinic/
+data/ifc/medical_clinic/*
+!data/ifc/medical_clinic/SOURCES.md

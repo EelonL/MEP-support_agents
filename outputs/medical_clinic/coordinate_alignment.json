@@ -1,0 +1,550 @@
+{
+  "models": [
+    {
+      "model_id": "NBU_MedicalClinic_Eng-MEP",
+      "path": "C:\\Users\\eelon\\Python_codes\\mep-support-agent\\data\\ifc\\medical_clinic\\NBU_MedicalClinic_Eng-MEP.ifc",
+      "schema": "IFC2X3",
+      "length_unit": "METRE",
+      "scale_to_metre": 1.0,
+      "placements": [
+        {
+          "class": "IfcSite",
+          "name": "Default",
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_z_deg": 0.0
+        },
+        {
+          "class": "IfcBuilding",
+          "name": null,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_z_deg": 0.0
+        }
+      ],
+      "map_conversions": [],
+      "site_georef": [
+        {
+          "ref_latitude": [
+            42,
+            21,
+            30,
+            344238
+          ],
+          "ref_longitude": [
+            -71,
+            -3,
+            -35,
+            -194702
+          ],
+          "ref_elevation_m": -0.0
+        }
+      ],
+      "storeys": [
+        {
+          "name": "TOF Footing",
+          "elevation_m": -1.000000000000282
+        },
+        {
+          "name": "Level 1",
+          "elevation_m": -2.820868871822313e-13
+        },
+        {
+          "name": "Level 2",
+          "elevation_m": 4.570000000004495
+        },
+        {
+          "name": "Roof - Main",
+          "elevation_m": 9.250000000004482
+        }
+      ],
+      "bbox_min": [
+        -54.842066221,
+        -8.627855914,
+        -0.6841375
+      ],
+      "bbox_max": [
+        0.326025,
+        56.466025,
+        9.25
+      ],
+      "bbox_source": "16012 MEP elements"
+    },
+    {
+      "model_id": "NBU_MedicalClinic_Eng-HVAC",
+      "path": "C:\\Users\\eelon\\Python_codes\\mep-support-agent\\data\\ifc\\medical_clinic\\NBU_MedicalClinic_Eng-HVAC.ifc",
+      "schema": "IFC2X3",
+      "length_unit": "MILLIMETRE",
+      "scale_to_metre": 0.001,
+      "placements": [
+        {
+          "class": "IfcSite",
+          "name": "Default",
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_z_deg": 0.0
+        },
+        {
+          "class": "IfcBuilding",
+          "name": "",
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_z_deg": 0.0
+        }
+      ],
+      "map_conversions": [],
+      "site_georef": [
+        {
+          "ref_latitude": [
+            42,
+            12,
+            46,
+            799999
+          ],
+          "ref_longitude": [
+            -71,
+            -1,
+            -58,
+            -799999
+          ],
+          "ref_elevation_m": -0.0
+        }
+      ],
+      "storeys": [
+        {
+          "name": "TOF Footing",
+          "elevation_m": -1.0
+        },
+        {
+          "name": "First Floor",
+          "elevation_m": 0.0
+        },
+        {
+          "name": "Second Floor",
+          "elevation_m": 4.57
+        },
+        {
+          "name": "Roof - Mech",
+          "elevation_m": 9.25
+        }
+      ],
+      "bbox_min": [
+        -51.605886952,
+        -8.501663769,
+        -1.0
+      ],
+      "bbox_max": [
+        0.48641235,
+        56.596945581,
+        9.490411761
+      ],
+      "bbox_source": "3704 MEP elements"
+    },
+    {
+      "model_id": "NBU_MedicalClinic_Arch",
+      "path": "C:\\Users\\eelon\\Python_codes\\mep-support-agent\\data\\ifc\\medical_clinic\\NBU_MedicalClinic_Arch.ifc",
+      "schema": "IFC2X3",
+      "length_unit": "METRE",
+      "scale_to_metre": 1.0,
+      "placements": [
+        {
+          "class": "IfcSite",
+          "name": "Default",
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_z_deg": 0.0
+        },
+        {
+          "class": "IfcBuilding",
+          "name": null,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_z_deg": 0.0
+        }
+      ],
+      "map_conversions": [],
+      "site_georef": [
+        {
+          "ref_latitude": [
+            42,
+            21,
+            30,
+            344238
+          ],
+          "ref_longitude": [
+            -71,
+            -3,
+            -35,
+            -194702
+          ],
+          "ref_elevation_m": -0.0
+        }
+      ],
+      "storeys": [
+        {
+          "name": "TOF Footing",
+          "elevation_m": -1.000000000000353
+        },
+        {
+          "name": "First Floor",
+          "elevation_m": -3.531500425424383e-13
+        },
+        {
+          "name": "Second Floor",
+          "elevation_m": 4.570000000004098
+        },
+        {
+          "name": "Roof - Main",
+          "elevation_m": 9.25000000000408
+        }
+      ],
+      "bbox_min": [
+        -52.280000000000705,
+        -0.3800000000007877,
+        -1.2192
+      ],
+      "bbox_max": [
+        0.11299999999941579,
+        56.252999999999254,
+        10.928139044401183
+      ],
+      "bbox_source": "102 MEP elements + 1083 host elements (slab/beam/wall/column)"
+    },
+    {
+      "model_id": "NBU_MedicalClinic_Eng-CON",
+      "path": "C:\\Users\\eelon\\Python_codes\\mep-support-agent\\data\\ifc\\medical_clinic\\NBU_MedicalClinic_Eng-CON.ifc",
+      "schema": "IFC2X3",
+      "length_unit": "METRE",
+      "scale_to_metre": 1.0,
+      "placements": [
+        {
+          "class": "IfcSite",
+          "name": "Default",
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_z_deg": 0.0
+        },
+        {
+          "class": "IfcBuilding",
+          "name": null,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_z_deg": 0.0
+        }
+      ],
+      "map_conversions": [],
+      "site_georef": [
+        {
+          "ref_latitude": [
+            42,
+            21,
+            30,
+            344238
+          ],
+          "ref_longitude": [
+            -71,
+            -3,
+            -35,
+            -194702
+          ],
+          "ref_elevation_m": -0.0
+        }
+      ],
+      "storeys": [
+        {
+          "name": "TOF Footing",
+          "elevation_m": -1.000000000000353
+        },
+        {
+          "name": "First Floor",
+          "elevation_m": -3.531500425424383e-13
+        },
+        {
+          "name": "Second Floor",
+          "elevation_m": 4.570000000004098
+        },
+        {
+          "name": "Roof - Main",
+          "elevation_m": 9.25000000000408
+        }
+      ],
+      "bbox_min": [
+        -52.280000000000705,
+        -19.359503024258707,
+        -1.915
+      ],
+      "bbox_max": [
+        2.208999999999981,
+        56.255999999999354,
+        12.151065095952656
+      ],
+      "bbox_source": "972 host elements (slab/beam/wall/column)"
+    }
+  ],
+  "pairs": [
+    {
+      "models": [
+        "NBU_MedicalClinic_Eng-MEP",
+        "NBU_MedicalClinic_Eng-HVAC"
+      ],
+      "verdict": "LIKELY_ALIGNED",
+      "checks": [
+        {
+          "check": "length_units",
+          "result": "INFO",
+          "detail": "NBU_MedicalClinic_Eng-MEP: METRE (x1 m); NBU_MedicalClinic_Eng-HVAC: MILLIMETRE (x0.001 m). Both are converted to metres before comparison."
+        },
+        {
+          "check": "map_conversion",
+          "result": "ABSENT",
+          "detail": "no IfcMapConversion in either model; no explicit shared georeference"
+        },
+        {
+          "check": "site_geographic_reference",
+          "result": "MISMATCH",
+          "detail": "{'ref_latitude': [42, 21, 30, 344238], 'ref_longitude': [-71, -3, -35, -194702], 'ref_elevation_m': -0.0} vs {'ref_latitude': [42, 12, 46, 799999], 'ref_longitude': [-71, -1, -58, -799999], 'ref_elevation_m': -0.0} - metadata disagree although local geometry may still coincide; local coordinates are what matter here"
+        },
+        {
+          "check": "site_building_placement",
+          "result": "IDENTICAL",
+          "detail": "[('IfcSite', [0.0, 0.0, 0.0], 0.0), ('IfcBuilding', [0.0, 0.0, 0.0], 0.0)] vs [('IfcSite', [0.0, 0.0, 0.0], 0.0), ('IfcBuilding', [0.0, 0.0, 0.0], 0.0)]"
+        },
+        {
+          "check": "storey_elevations",
+          "result": "MATCH",
+          "detail": "4/4 storey elevations match within 50 mm; NBU_MedicalClinic_Eng-MEP=[-1.0, -0.0, 4.57, 9.25] NBU_MedicalClinic_Eng-HVAC=[-1.0, 0.0, 4.57, 9.25]"
+        },
+        {
+          "check": "bounding_boxes",
+          "result": "CONSISTENT",
+          "detail": "XY overlap 0.99 of the smaller box; horizontal centre offset 0.02 of the larger diagonal (-1.70, -0.13, 0.04) m; Z overlap 9.93 m. NBU_MedicalClinic_Eng-MEP [16012 MEP elements] min=[-54.84, -8.63, -0.68] max=[0.33, 56.47, 9.25]; NBU_MedicalClinic_Eng-HVAC [3704 MEP elements] min=[-51.61, -8.5, -1.0] max=[0.49, 56.6, 9.49]"
+        }
+      ],
+      "note": "No transformation was applied or is implied; LIKELY_ALIGNED means a shared project origin is inferred from consistent geometry, not stated by the IFC."
+    },
+    {
+      "models": [
+        "NBU_MedicalClinic_Eng-MEP",
+        "NBU_MedicalClinic_Arch"
+      ],
+      "verdict": "LIKELY_ALIGNED",
+      "checks": [
+        {
+          "check": "length_units",
+          "result": "INFO",
+          "detail": "NBU_MedicalClinic_Eng-MEP: METRE (x1 m); NBU_MedicalClinic_Arch: METRE (x1 m). Both are converted to metres before comparison."
+        },
+        {
+          "check": "map_conversion",
+          "result": "ABSENT",
+          "detail": "no IfcMapConversion in either model; no explicit shared georeference"
+        },
+        {
+          "check": "site_geographic_reference",
+          "result": "MATCH",
+          "detail": "{'ref_latitude': [42, 21, 30, 344238], 'ref_longitude': [-71, -3, -35, -194702], 'ref_elevation_m': -0.0} vs {'ref_latitude': [42, 21, 30, 344238], 'ref_longitude': [-71, -3, -35, -194702], 'ref_elevation_m': -0.0}"
+        },
+        {
+          "check": "site_building_placement",
+          "result": "IDENTICAL",
+          "detail": "[('IfcSite', [0.0, 0.0, 0.0], 0.0), ('IfcBuilding', [0.0, 0.0, 0.0], 0.0)] vs [('IfcSite', [0.0, 0.0, 0.0], 0.0), ('IfcBuilding', [0.0, 0.0, 0.0], 0.0)]"
+        },
+        {
+          "check": "storey_elevations",
+          "result": "MATCH",
+          "detail": "4/4 storey elevations match within 50 mm; NBU_MedicalClinic_Eng-MEP=[-1.0, -0.0, 4.57, 9.25] NBU_MedicalClinic_Arch=[-1.0, -0.0, 4.57, 9.25]"
+        },
+        {
+          "check": "bounding_boxes",
+          "result": "CONSISTENT",
+          "detail": "XY overlap 1.00 of the smaller box; horizontal centre offset 0.05 of the larger diagonal (-1.17, -4.02, -0.57) m; Z overlap 9.93 m. NBU_MedicalClinic_Eng-MEP [16012 MEP elements] min=[-54.84, -8.63, -0.68] max=[0.33, 56.47, 9.25]; NBU_MedicalClinic_Arch [102 MEP elements + 1083 host elements (slab/beam/wall/column)] min=[-52.28, -0.38, -1.22] max=[0.11, 56.25, 10.93]"
+        }
+      ],
+      "note": "No transformation was applied or is implied; LIKELY_ALIGNED means a shared project origin is inferred from consistent geometry, not stated by the IFC."
+    },
+    {
+      "models": [
+        "NBU_MedicalClinic_Eng-MEP",
+        "NBU_MedicalClinic_Eng-CON"
+      ],
+      "verdict": "LIKELY_ALIGNED",
+      "checks": [
+        {
+          "check": "length_units",
+          "result": "INFO",
+          "detail": "NBU_MedicalClinic_Eng-MEP: METRE (x1 m); NBU_MedicalClinic_Eng-CON: METRE (x1 m). Both are converted to metres before comparison."
+        },
+        {
+          "check": "map_conversion",
+          "result": "ABSENT",
+          "detail": "no IfcMapConversion in either model; no explicit shared georeference"
+        },
+        {
+          "check": "site_geographic_reference",
+          "result": "MATCH",
+          "detail": "{'ref_latitude': [42, 21, 30, 344238], 'ref_longitude': [-71, -3, -35, -194702], 'ref_elevation_m': -0.0} vs {'ref_latitude': [42, 21, 30, 344238], 'ref_longitude': [-71, -3, -35, -194702], 'ref_elevation_m': -0.0}"
+        },
+        {
+          "check": "site_building_placement",
+          "result": "IDENTICAL",
+          "detail": "[('IfcSite', [0.0, 0.0, 0.0], 0.0), ('IfcBuilding', [0.0, 0.0, 0.0], 0.0)] vs [('IfcSite', [0.0, 0.0, 0.0], 0.0), ('IfcBuilding', [0.0, 0.0, 0.0], 0.0)]"
+        },
+        {
+          "check": "storey_elevations",
+          "result": "MATCH",
+          "detail": "4/4 storey elevations match within 50 mm; NBU_MedicalClinic_Eng-MEP=[-1.0, -0.0, 4.57, 9.25] NBU_MedicalClinic_Eng-CON=[-1.0, -0.0, 4.57, 9.25]"
+        },
+        {
+          "check": "bounding_boxes",
+          "result": "CONSISTENT",
+          "detail": "XY overlap 0.95 of the smaller box; horizontal centre offset 0.06 of the larger diagonal (-2.22, 5.47, -0.84) m; Z overlap 9.93 m. NBU_MedicalClinic_Eng-MEP [16012 MEP elements] min=[-54.84, -8.63, -0.68] max=[0.33, 56.47, 9.25]; NBU_MedicalClinic_Eng-CON [972 host elements (slab/beam/wall/column)] min=[-52.28, -19.36, -1.92] max=[2.21, 56.26, 12.15]"
+        }
+      ],
+      "note": "No transformation was applied or is implied; LIKELY_ALIGNED means a shared project origin is inferred from consistent geometry, not stated by the IFC."
+    },
+    {
+      "models": [
+        "NBU_MedicalClinic_Eng-HVAC",
+        "NBU_MedicalClinic_Arch"
+      ],
+      "verdict": "LIKELY_ALIGNED",
+      "checks": [
+        {
+          "check": "length_units",
+          "result": "INFO",
+          "detail": "NBU_MedicalClinic_Eng-HVAC: MILLIMETRE (x0.001 m); NBU_MedicalClinic_Arch: METRE (x1 m). Both are converted to metres before comparison."
+        },
+        {
+          "check": "map_conversion",
+          "result": "ABSENT",
+          "detail": "no IfcMapConversion in either model; no explicit shared georeference"
+        },
+        {
+          "check": "site_geographic_reference",
+          "result": "MISMATCH",
+          "detail": "{'ref_latitude': [42, 12, 46, 799999], 'ref_longitude': [-71, -1, -58, -799999], 'ref_elevation_m': -0.0} vs {'ref_latitude': [42, 21, 30, 344238], 'ref_longitude': [-71, -3, -35, -194702], 'ref_elevation_m': -0.0} - metadata disagree although local geometry may still coincide; local coordinates are what matter here"
+        },
+        {
+          "check": "site_building_placement",
+          "result": "IDENTICAL",
+          "detail": "[('IfcSite', [0.0, 0.0, 0.0], 0.0), ('IfcBuilding', [0.0, 0.0, 0.0], 0.0)] vs [('IfcSite', [0.0, 0.0, 0.0], 0.0), ('IfcBuilding', [0.0, 0.0, 0.0], 0.0)]"
+        },
+        {
+          "check": "storey_elevations",
+          "result": "MATCH",
+          "detail": "4/4 storey elevations match within 50 mm; NBU_MedicalClinic_Eng-HVAC=[-1.0, 0.0, 4.57, 9.25] NBU_MedicalClinic_Arch=[-1.0, -0.0, 4.57, 9.25]"
+        },
+        {
+          "check": "bounding_boxes",
+          "result": "CONSISTENT",
+          "detail": "XY overlap 0.99 of the smaller box; horizontal centre offset 0.05 of the larger diagonal (0.52, -3.89, -0.61) m; Z overlap 10.49 m. NBU_MedicalClinic_Eng-HVAC [3704 MEP elements] min=[-51.61, -8.5, -1.0] max=[0.49, 56.6, 9.49]; NBU_MedicalClinic_Arch [102 MEP elements + 1083 host elements (slab/beam/wall/column)] min=[-52.28, -0.38, -1.22] max=[0.11, 56.25, 10.93]"
+        }
+      ],
+      "note": "No transformation was applied or is implied; LIKELY_ALIGNED means a shared project origin is inferred from consistent geometry, not stated by the IFC."
+    },
+    {
+      "models": [
+        "NBU_MedicalClinic_Eng-HVAC",
+        "NBU_MedicalClinic_Eng-CON"
+      ],
+      "verdict": "LIKELY_ALIGNED",
+      "checks": [
+        {
+          "check": "length_units",
+          "result": "INFO",
+          "detail": "NBU_MedicalClinic_Eng-HVAC: MILLIMETRE (x0.001 m); NBU_MedicalClinic_Eng-CON: METRE (x1 m). Both are converted to metres before comparison."
+        },
+        {
+          "check": "map_conversion",
+          "result": "ABSENT",
+          "detail": "no IfcMapConversion in either model; no explicit shared georeference"
+        },
+        {
+          "check": "site_geographic_reference",
+          "result": "MISMATCH",
+          "detail": "{'ref_latitude': [42, 12, 46, 799999], 'ref_longitude': [-71, -1, -58, -799999], 'ref_elevation_m': -0.0} vs {'ref_latitude': [42, 21, 30, 344238], 'ref_longitude': [-71, -3, -35, -194702], 'ref_elevation_m': -0.0} - metadata disagree although local geometry may still coincide; local coordinates are what matter here"
+        },
+        {
+          "check": "site_building_placement",
+          "result": "IDENTICAL",
+          "detail": "[('IfcSite', [0.0, 0.0, 0.0], 0.0), ('IfcBuilding', [0.0, 0.0, 0.0], 0.0)] vs [('IfcSite', [0.0, 0.0, 0.0], 0.0), ('IfcBuilding', [0.0, 0.0, 0.0], 0.0)]"
+        },
+        {
+          "check": "storey_elevations",
+          "result": "MATCH",
+          "detail": "4/4 storey elevations match within 50 mm; NBU_MedicalClinic_Eng-HVAC=[-1.0, 0.0, 4.57, 9.25] NBU_MedicalClinic_Eng-CON=[-1.0, -0.0, 4.57, 9.25]"
+        },
+        {
+          "check": "bounding_boxes",
+          "result": "CONSISTENT",
+          "detail": "XY overlap 0.99 of the smaller box; horizontal centre offset 0.06 of the larger diagonal (-0.52, 5.60, -0.87) m; Z overlap 10.49 m. NBU_MedicalClinic_Eng-HVAC [3704 MEP elements] min=[-51.61, -8.5, -1.0] max=[0.49, 56.6, 9.49]; NBU_MedicalClinic_Eng-CON [972 host elements (slab/beam/wall/column)] min=[-52.28, -19.36, -1.92] max=[2.21, 56.26, 12.15]"
+        }
+      ],
+      "note": "No transformation was applied or is implied; LIKELY_ALIGNED means a shared project origin is inferred from consistent geometry, not stated by the IFC."
+    },
+    {
+      "models": [
+        "NBU_MedicalClinic_Arch",
+        "NBU_MedicalClinic_Eng-CON"
+      ],
+      "verdict": "LIKELY_ALIGNED",
+      "checks": [
+        {
+          "check": "length_units",
+          "result": "INFO",
+          "detail": "NBU_MedicalClinic_Arch: METRE (x1 m); NBU_MedicalClinic_Eng-CON: METRE (x1 m). Both are converted to metres before comparison."
+        },
+        {
+          "check": "map_conversion",
+          "result": "ABSENT",
+          "detail": "no IfcMapConversion in either model; no explicit shared georeference"
+        },
+        {
+          "check": "site_geographic_reference",
+          "result": "MATCH",
+          "detail": "{'ref_latitude': [42, 21, 30, 344238], 'ref_longitude': [-71, -3, -35, -194702], 'ref_elevation_m': -0.0} vs {'ref_latitude': [42, 21, 30, 344238], 'ref_longitude': [-71, -3, -35, -194702], 'ref_elevation_m': -0.0}"
+        },
+        {
+          "check": "site_building_placement",
+          "result": "IDENTICAL",
+          "detail": "[('IfcSite', [0.0, 0.0, 0.0], 0.0), ('IfcBuilding', [0.0, 0.0, 0.0], 0.0)] vs [('IfcSite', [0.0, 0.0, 0.0], 0.0), ('IfcBuilding', [0.0, 0.0, 0.0], 0.0)]"
+        },
+        {
+          "check": "storey_elevations",
+          "result": "MATCH",
+          "detail": "4/4 storey elevations match within 50 mm; NBU_MedicalClinic_Arch=[-1.0, -0.0, 4.57, 9.25] NBU_MedicalClinic_Eng-CON=[-1.0, -0.0, 4.57, 9.25]"
+        },
+        {
+          "check": "bounding_boxes",
+          "result": "CONSISTENT",
+          "detail": "XY overlap 1.00 of the smaller box; horizontal centre offset 0.10 of the larger diagonal (-1.05, 9.49, -0.26) m; Z overlap 12.15 m. NBU_MedicalClinic_Arch [102 MEP elements + 1083 host elements (slab/beam/wall/column)] min=[-52.28, -0.38, -1.22] max=[0.11, 56.25, 10.93]; NBU_MedicalClinic_Eng-CON [972 host elements (slab/beam/wall/column)] min=[-52.28, -19.36, -1.92] max=[2.21, 56.26, 12.15]"
+        }
+      ],
+      "note": "No transformation was applied or is implied; LIKELY_ALIGNED means a shared project origin is inferred from consistent geometry, not stated by the IFC."
+    }
+  ]
+}

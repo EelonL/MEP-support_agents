@@ -15,10 +15,15 @@
 
 ## Linear element centre-lines
 
-- Derived from the tessellated body by principal-axis fit; provenance `DERIVED`.
-- Assumes (nearly) symmetric cross-sections. Not valid for L/C-shaped trays or profiles whose bounding box centre
-  is not the centre line.
-- `axis_quality = LOW` when length < 1.5 x widest cross-section extent: direction may be wrong.
+- Two methods, both provenance `DERIVED`, recorded per element in `DerivedGeometry.axis_method`:
+  - `IFC_EXTRUSION`: body is a single *circular* `IfcExtrudedAreaSolid` (directly or via one `IfcMappedItem`); the
+    axis is the extrusion axis composed through the placement chain, accepted only if it agrees with the mesh
+    (ends inside the mesh box, mesh extent along the axis within 1 % of the depth).
+  - `MESH_PCA`: principal-axis fit of the tessellated body. Assumes (nearly) symmetric cross-sections; not valid for
+    L/C-shaped trays or profiles whose bounding-box centre is not the centre line.
+- Rectangular extrusions are *not* trusted for the axis: Revit-style exports model horizontal rectangular ducts as a
+  plan rectangle (e.g. 14425 x 300 mm) extruded 300 mm vertically, so the run is the profile's long side.
+- `axis_quality = LOW` when length < 1.5 x widest cross-section extent (mesh fit only): direction may be wrong.
 - `start`/`end` and the sign of `orientation` are canonical (largest-magnitude component positive). They are **not**
   flow direction; flow direction, if needed, must come from port `FlowDirection` (stored as source data).
 - Port positions come from `IfcDistributionPort.ObjectPlacement` composed to world (`DERIVED` from IFC placement).
@@ -31,6 +36,15 @@
 - `width`/`height`: swept rectangle profile `XDim`/`YDim` > `NominalWidth`/`NominalHeight` > `Width`/`Height`.
   Profile-axis order is not mapped to the world; "width" is the profile's local X.
 - Profile dimensions ignore scale operators on mapped items.
+- Length-like properties typed as plain `IfcReal` carry **no unit**. They are kept raw in
+  `Dimensions.untyped_candidates` (`unit=None`). Only if exactly one of {foot, inch, millimetre, metre, project unit}
+  makes the value reproduce the *measured* cross-section within 3 % is it converted (provenance `DERIVED`, origin
+  states the unit and the evidence); otherwise it stays unconverted. Revit writes feet.
+- `diameter` may therefore be an outer diameter (profile / `Outer Diameter`) or, failing those, a nominal or
+  plain `Diameter`; the origin string says which. Do not treat it as nominal size without checking the origin.
+- Domain (pipe/duct/cable) comes from the element class name, else from its type entity class
+  (`IfcPipeSegmentType`, `IfcDuctFittingType`, ...); otherwise unknown. System membership is only taken from
+  `IfcSystem` assignments; vendor property strings such as `System Name` are not interpreted.
 
 ## Topology
 

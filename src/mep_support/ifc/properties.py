@@ -55,6 +55,7 @@ def _definitions(element):
 
 def read_dimensions(ifc: ifcopenshell.file, element, scale_to_metre: float, want_profile: bool) -> Dimensions:
     cands: dict[str, Sourced[float]] = {}
+    untyped: dict[str, Sourced[float]] = {}
     qto_lengths: dict[str, Sourced[float]] = {}
 
     for definition, from_type in _definitions(element):
@@ -66,7 +67,19 @@ def read_dimensions(ifc: ifcopenshell.file, element, scale_to_metre: float, want
                 if not prop.is_a("IfcPropertySingleValue") or prop.NominalValue is None:
                     continue
                 role = _PROP_ROLES.get(_norm(prop.Name))
-                if role is None or prop.NominalValue.is_a() not in _LENGTH_MEASURES:
+                if role is None:
+                    continue
+                if prop.NominalValue.is_a() == "IfcReal":
+                    # Plain IfcReal carries no unit (exporters such as Revit write feet here). Keep the raw value
+                    # separately; never convert it by assumption.
+                    untyped[role] = Sourced(
+                        value=float(prop.NominalValue.wrappedValue),
+                        provenance=Provenance.IFC,
+                        origin=f"{definition.Name}.{prop.Name}{tag} [IfcReal, unit not declared]",
+                        unit=None,
+                    )
+                    continue
+                if prop.NominalValue.is_a() not in _LENGTH_MEASURES:
                     continue
                 metres = _to_metres(ifc, prop, float(prop.NominalValue.wrappedValue))
                 if metres is not None:
@@ -91,12 +104,17 @@ def read_dimensions(ifc: ifcopenshell.file, element, scale_to_metre: float, want
     if want_profile:
         cands.update(_profile_dimensions(element, scale_to_metre))
 
-    dims = Dimensions(candidates=cands)
-    dims.diameter = _first(cands, _DIAMETER_ORDER)
-    dims.width = _first(cands, _WIDTH_ORDER)
-    dims.height = _first(cands, _HEIGHT_ORDER)
+    dims = Dimensions(candidates=cands, untyped_candidates=untyped)
+    select_headline(dims)
     dims.ifc_length = _first(qto_lengths, _QTO_LENGTH_NAMES)
     return dims
+
+
+def select_headline(dims: Dimensions) -> None:
+    """(Re)select diameter / width / height from ``dims.candidates`` using the documented precedence."""
+    dims.diameter = _first(dims.candidates, _DIAMETER_ORDER)
+    dims.width = _first(dims.candidates, _WIDTH_ORDER)
+    dims.height = _first(dims.candidates, _HEIGHT_ORDER)
 
 
 def _first(source: dict[str, Sourced[float]], order) -> Sourced[float] | None:

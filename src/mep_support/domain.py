@@ -80,6 +80,9 @@ class Dimensions(BaseModel):
     height: Sourced[float] | None = None
     ifc_length: Sourced[float] | None = None  # length stated in IFC (Qto), not measured
     candidates: dict[str, Sourced[float]] = Field(default_factory=dict)
+    # Length-like properties typed as plain IfcReal: the IFC declares no unit, so they are NOT converted unless
+    # the unit is later established from the geometry (see ifc/dimensions.py). Raw value, unit=None.
+    untyped_candidates: dict[str, Sourced[float]] = Field(default_factory=dict)
 
 
 class ElementSource(BaseModel):
@@ -116,6 +119,7 @@ class DerivedGeometry(BaseModel):
     orientation: Sourced[Vec3] | None = None  # unit vector start->end (sign canonical, NOT flow direction)
     cross_section: Sourced[tuple[float, float]] | None = None  # measured extents perpendicular to axis
     axis_quality: str | None = None  # "HIGH" | "LOW" (LOW = elongation too small to trust the axis)
+    axis_method: str | None = None  # "IFC_EXTRUSION" (axis stated by the IFC extrusion) | "MESH_PCA"
 
 
 class MepElement(BaseModel):

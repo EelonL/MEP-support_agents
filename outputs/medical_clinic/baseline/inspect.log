@@ -1,0 +1,98 @@
+- NBU_MedicalClinic_Eng-MEP  (..\..\..\data\ifc\medical_clinic\NBU_MedicalCl… -
+IFC schema: IFC2X3
+Length unit: METRE (x1 -> m) [IFC: IfcProject.UnitsInContext LENGTHUNIT]
+Coordinates: IFC project global Cartesian system (IfcLocalPlacement chain 
+composed to world), metres, axes as authored (normally X east / Y north / Z 
+up). IfcMapConversion / true-north are NOT applied.
+Georeference: No IfcMapConversion; coordinates are in the project local system.
+MEP classes (exact IFC class of      
+extracted flow elements)             
++-----------------------------------+
+| Class                     | Count |
+|---------------------------+-------|
+| IfcFlowFitting            |  6693 |
+| IfcFlowSegment            |  5952 |
+| IfcFlowTerminal           |  3053 |
+| IfcFlowController         |   173 |
+| IfcFlowMovingDevice       |   137 |
+| IfcEnergyConversionDevice |     3 |
+| IfcFlowStorageDevice      |     1 |
+| IfcCableCarrierSegment    |     0 |
+| IfcDistributionSystem     |     0 |
+| IfcDuctFitting            |     0 |
+| IfcDuctSegment            |     0 |
+| IfcPipeFitting            |     0 |
+| IfcPipeSegment            |     0 |
++-----------------------------------+
+MEP categories        
++--------------------+
+| Category   | Count |
+|------------+-------|
+| EQUIPMENT  |   141 |
+| CONTROLLER |   173 |
+| FITTING    |  6693 |
+| SEGMENT    |  5952 |
+| TERMINAL   |  3053 |
++--------------------+
+Structural classes   
++-------------------+
+| Class     | Count |
+|-----------+-------|
+| IfcSlab   |     0 |
+| IfcBeam   |     0 |
+| IfcWall   |     0 |
+| IfcColumn |     0 |
++-------------------+
+Spatial classes              
++---------------------------+
+| Class             | Count |
+|-------------------+-------|
+| IfcBuildingStorey |     4 |
+| IfcSpace          |   526 |
++---------------------------+
+Storeys                                    
++-----------------------------------------+
+| Name        | Elevation  | MEP elements |
+|-------------+------------+--------------|
+| TOF Footing | -1.000     | 1475         |
+| Level 1     | -0.000     | 8735         |
+| Level 2     | 4.570      | 5768         |
+| Roof - Main | 9.250      | 34           |
++-----------------------------------------+
+Systems                                    
++-----------------------------------------+
+| Name | Class | PredefinedType | Members |
+|------+-------+----------------+---------|
++-----------------------------------------+
+Missing data (count of elements lacking the field)                             
++-----------------------------------------------------------------------------+
+| Class                     | Elements | Missing                              |
+|---------------------------+----------+--------------------------------------|
+| IfcEnergyConversionDevice |        3 | predefined_type=3, system=3, ports=3 |
+| IfcFlowController         |      173 | predefined_type=173, system=173,     |
+|                           |          | ports=173                            |
+| IfcFlowFitting            |     6693 | predefined_type=6693, system=6693,   |
+|                           |          | ports=6693                           |
+| IfcFlowMovingDevice       |      137 | predefined_type=137, system=137,     |
+|                           |          | ports=137                            |
+| IfcFlowSegment            |     5952 | predefined_type=5952, system=5952,   |
+|                           |          | ports=5952,                          |
+|                           |          | cross_section_dimensions=5952,       |
+|                           |          | ifc_length_quantity=5952             |
+| IfcFlowStorageDevice      |        1 | predefined_type=1, system=1, ports=1 |
+| IfcFlowTerminal           |     3053 | predefined_type=3053, system=3053,   |
+|                           |          | ports=3053                           |
++-----------------------------------------------------------------------------+
+Geometry status: {'OK': 16012}
+Findings relevant to support design
+  - No IfcSlab/IfcBeam/IfcWall/IfcColumn in this file: supports cannot be 
+anchored to structure without an additional architecture/structure IFC.
+  - No IfcDistributionPort on any element: IFC connectivity is unavailable, 
+topology will be geometric only.
+  - 640 linear elements have an uncertain axis (short vs. cross-section).
+  - 5952/5952 segments have no IFC cross-section dimension; sizes would be 
+unknown for load/catalogue steps.
+  - 5952/5952 segments are not assigned to any system.
+  - Schema IFC2X3 lacks classes: IfcPipeSegment, IfcPipeFitting, 
+IfcDuctSegment, IfcDuctFitting, IfcCableCarrierSegment, IfcDistributionSystem.
+JSON report written to inspect.json

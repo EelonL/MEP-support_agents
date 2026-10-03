@@ -177,3 +177,104 @@ def _print_report(r: InspectionReport) -> None:
         console.print("[bold]Findings relevant to support design[/bold]")
         for f in r.findings:
             console.print(f"  - {f}")
+
+
+# ---------------------------------------------------------------------------
+# Sprint 2.5: validation against real datasets
+# ---------------------------------------------------------------------------
+@app.command()
+def probe(
+    path: Path,
+    json_out: Annotated[Path, typer.Option("--json", help="Write raw IFC probe results as JSON.")],
+) -> None:
+    """Raw IFC data-quality probes (representations, ports, systems, diameter semantics)."""
+    _check_files([path])
+    import ifcopenshell
+
+    from .research.probes import probe_mep
+
+    data = probe_mep(ifcopenshell.open(str(path)))
+    json_out.parent.mkdir(parents=True, exist_ok=True)
+    json_out.write_text(json.dumps(data, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+    console.print(f"Probe results written to {json_out}")
+
+
+@app.command()
+def align(
+    paths: PathsArg,
+    json_out: Annotated[Path, typer.Option("--json", help="Write the coordinate-alignment report.")],
+    cache: Annotated[Path | None, typer.Option(help="Directory for cached extractions.")] = None,
+) -> None:
+    """Compare units, placements, georeference, storeys and bounding boxes of several IFC models (no transform applied)."""
+    _check_files(paths)
+    from .research.validate import align_models
+
+    report, _ = align_models(paths, cache)
+    json_out.parent.mkdir(parents=True, exist_ok=True)
+    json_out.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    for pair in report["pairs"]:
+        console.print(f"{pair['models'][0]} vs {pair['models'][1]}: [bold]{pair['verdict']}[/bold]")
+    console.print(f"Report written to {json_out}")
+
+
+@app.command()
+def hosts(
+    mep: Annotated[Path, typer.Option(help="MEP IFC model.")],
+    host: Annotated[list[Path], typer.Option(help="Host IFC model(s) (architecture / structure); repeatable.")],
+    json_out: Annotated[Path, typer.Option("--json")],
+    html: Annotated[Path | None, typer.Option("--html")] = None,
+    alignment: Annotated[Path | None, typer.Option(help="coordinate_alignment.json to reference in the report.")] = None,
+    samples: Annotated[int, typer.Option(help="Number of horizontal MEP segments to sample.")] = 60,
+    seed: Annotated[int, typer.Option()] = 0,
+    cache: Annotated[Path | None, typer.Option(help="Directory for cached extractions.")] = None,
+) -> None:
+    """Geometric host-candidate feasibility for a sample of MEP segments (NOT support design)."""
+    _check_files([mep, *host])
+    from .research.host_feasibility import FeasibilityConfig
+    from .research.validate import host_feasibility
+
+    align_data = json.loads(alignment.read_text(encoding="utf-8")) if alignment else None
+    report, meshes = host_feasibility(mep, host, cache, FeasibilityConfig(n_samples=samples, seed=seed), align_data)
+    json_out.parent.mkdir(parents=True, exist_ok=True)
+    json_out.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    console.print(json.dumps(report["summary"], indent=1))
+    if html:
+        from .export.host_view import write_host_html
+
+        write_host_html(report, meshes, html)
+        console.print(f"HTML written to {html}")
+
+
+@app.command("evaluate-inference")
+def evaluate_inference(
+    path: Path,
+    json_out: Annotated[Path, typer.Option("--json")],
+    cache: Annotated[Path | None, typer.Option(help="Directory for cached extractions.")] = None,
+) -> None:
+    """Score geometric inference against the IFC's own connectivity (strip ports, infer, compare)."""
+    _check_files([path])
+    from .research.cache import cached_extraction
+    from .research.validate import evaluate_inference_against_ifc
+
+    res = evaluate_inference_against_ifc(cached_extraction(path, cache, path.stem))
+    json_out.parent.mkdir(parents=True, exist_ok=True)
+    json_out.write_text(json.dumps(res, indent=2), encoding="utf-8")
+    console.print(json.dumps(res, indent=1))
+
+
+@app.command("edge-consistency")
+def edge_consistency(
+    path: Path,
+    json_out: Annotated[Path, typer.Option("--json")],
+    cache: Annotated[Path | None, typer.Option(help="Directory for cached extractions.")] = None,
+) -> None:
+    """Check IFC-stated connections against geometry (distance from segment ends / centre-line to the neighbour)."""
+    _check_files([path])
+    from .research.cache import cached_extraction
+    from .research.validate import ifc_edge_consistency
+
+    ex = cached_extraction(path, cache, path.stem)
+    res = ifc_edge_consistency(ex, build_topology(ex))
+    json_out.parent.mkdir(parents=True, exist_ok=True)
+    json_out.write_text(json.dumps(res, indent=2), encoding="utf-8")
+    console.print(json.dumps(res, indent=1))

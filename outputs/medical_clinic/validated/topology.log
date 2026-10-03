@@ -1,0 +1,37 @@
+Models: NBU_MedicalClinic_Eng-MEP
+Elements (nodes): 16012
+Connections: 13930 GEOMETRIC_INFERENCE
+Inference tolerance: 25.0 mm (port match 50 mm)
+
+Connected components: 4183 (would be 16012 using IFC connectivity only)
+  #0: 7488 elements [3662 IfcFlowFitting, 3378 IfcFlowSegment, 276 
+IfcFlowTerminal, 170 IfcFlowController] edges IFC=0 inferred=9371 
+ambiguous=6055
+  #1: 315 elements [134 IfcFlowFitting, 123 IfcFlowSegment, 58 IfcFlowTerminal]
+edges IFC=0 inferred=326 ambiguous=160
+  #2: 90 elements [45 IfcFlowSegment, 44 IfcFlowFitting, 1 IfcFlowController] 
+edges IFC=0 inferred=91 ambiguous=4
+  #3: 84 elements [36 IfcFlowFitting, 36 IfcFlowSegment, 12 IfcFlowTerminal] 
+edges IFC=0 inferred=88 ambiguous=34
+  #4: 77 elements [33 IfcFlowFitting, 32 IfcFlowSegment, 12 IfcFlowTerminal] 
+edges IFC=0 inferred=84 ambiguous=40
+  ... 4178 more (see --json)
+
+Isolated elements: 3283 (segments: 371)
+Branch points (>=3 neighbours): 3542
+Flow terminals (IFC): 3053
+Leaf elements (degree 1, non-terminal): 2815
+Ambiguous open points: 3833
+Potential discontinuities (gap > tolerance, <= 300 mm): 135
+Dead ends (segment ends with no partner): 941
+Rejected candidates (domain/system mismatch): 3
+Elements without geometry (cannot be located): 0
+JSON written to 
+C:\Users\eelon\Python_codes\mep-support-agent\outputs\medical_clinic\validated\
+topology.json
+GraphML written to 
+C:\Users\eelon\Python_codes\mep-support-agent\outputs\medical_clinic\validated\
+topology.graphml
+HTML view written to 
+C:\Users\eelon\Python_codes\mep-support-agent\outputs\medical_clinic\validated\
+topology.html
