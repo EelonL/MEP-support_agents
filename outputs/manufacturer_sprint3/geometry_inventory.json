@@ -22,7 +22,10 @@
       "locator": "height of article 4125001 as quoted in a web-search summary",
       "quote": null,
       "extraction_method": "SECONDARY_WEB_SUMMARY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      },
      "envelope_width": {
       "type": "MANUFACTURER_DOCUMENT",
@@ -33,7 +36,10 @@
       "locator": "width of article 4125001 as quoted in a web-search summary",
       "quote": null,
       "extraction_method": "SECONDARY_WEB_SUMMARY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      },
      "envelope_depth": {
       "type": "MANUFACTURER_DOCUMENT",
@@ -44,7 +50,10 @@
       "locator": "depth of article 4125001 as quoted in a web-search summary",
       "quote": null,
       "extraction_method": "SECONDARY_WEB_SUMMARY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "non_manufacturing": true,
@@ -64,7 +73,10 @@
       "locator": "height of article 4125001 as quoted in a web-search summary",
       "quote": null,
       "extraction_method": "SECONDARY_WEB_SUMMARY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "envelope_width": {
@@ -80,7 +92,10 @@
       "locator": "width of article 4125001 as quoted in a web-search summary",
       "quote": null,
       "extraction_method": "SECONDARY_WEB_SUMMARY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "envelope_depth": {
@@ -96,7 +111,10 @@
       "locator": "depth of article 4125001 as quoted in a web-search summary",
       "quote": null,
       "extraction_method": "SECONDARY_WEB_SUMMARY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     }
    },
@@ -178,7 +196,10 @@
       "locator": "height of article 4125003 as quoted in a web-search summary",
       "quote": null,
       "extraction_method": "SECONDARY_WEB_SUMMARY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      },
      "envelope_width": {
       "type": "MANUFACTURER_DOCUMENT",
@@ -189,7 +210,10 @@
       "locator": "width of article 4125003 as quoted in a web-search summary",
       "quote": null,
       "extraction_method": "SECONDARY_WEB_SUMMARY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      },
      "envelope_depth": {
       "type": "MANUFACTURER_DOCUMENT",
@@ -200,7 +224,10 @@
       "locator": "depth of article 4125003 as quoted in a web-search summary",
       "quote": null,
       "extraction_method": "SECONDARY_WEB_SUMMARY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "non_manufacturing": true,
@@ -220,7 +247,10 @@
       "locator": "height of article 4125003 as quoted in a web-search summary",
       "quote": null,
       "extraction_method": "SECONDARY_WEB_SUMMARY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "envelope_width": {
@@ -236,7 +266,10 @@
       "locator": "width of article 4125003 as quoted in a web-search summary",
       "quote": null,
       "extraction_method": "SECONDARY_WEB_SUMMARY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "envelope_depth": {
@@ -252,7 +285,10 @@
       "locator": "depth of article 4125003 as quoted in a web-search summary",
       "quote": null,
       "extraction_method": "SECONDARY_WEB_SUMMARY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     }
    },
@@ -312,6 +348,54 @@
   "name": "BIS Support Bracket Rectangular Ductwork Type Z"
  },
  {
+  "component_id": "4125006",
+  "chosen": null,
+  "chosen_source": null,
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 4125006 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 4125006 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for ABSORPTION_PIECE: the documented dimensions (none) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": false,
+    "reason": "no proxy rule for ABSORPTION_PIECE",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 4125006 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 4125006 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for ABSORPTION_PIECE: the documented dimensions (none) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY not used: no proxy rule for ABSORPTION_PIECE"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS Rubber Absorption Piece M + F"
+ },
+ {
   "component_id": "6303010",
   "chosen": {
    "product_id": "6303010",
@@ -334,7 +418,10 @@
       "locator": "designation 'M10' of 630 3 010",
       "quote": null,
       "extraction_method": "DESIGNATION",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      },
      "length": {
       "type": "ASSUMPTION",
@@ -345,7 +432,10 @@
       "locator": "DEMONSTRATION ONLY: the documented 1 m stock length of article 630 3 010; not a design result",
       "quote": null,
       "extraction_method": "MANUAL_ENTRY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "non_manufacturing": false,
@@ -365,7 +455,10 @@
       "locator": "designation 'M10' of 630 3 010",
       "quote": null,
       "extraction_method": "DESIGNATION",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "length": {
@@ -381,7 +474,10 @@
       "locator": "DEMONSTRATION ONLY: the documented 1 m stock length of article 630 3 010; not a design result",
       "quote": null,
       "extraction_method": "MANUAL_ENTRY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     }
    },
@@ -459,7 +555,10 @@
       "locator": "designation 'M10' of 630 3 210",
       "quote": null,
       "extraction_method": "DESIGNATION",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      },
      "length": {
       "type": "ASSUMPTION",
@@ -470,7 +569,10 @@
       "locator": "DEMONSTRATION ONLY: the documented 1 m stock length of article 630 3 010; not a design result",
       "quote": null,
       "extraction_method": "MANUAL_ENTRY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "non_manufacturing": false,
@@ -490,7 +592,10 @@
       "locator": "designation 'M10' of 630 3 210",
       "quote": null,
       "extraction_method": "DESIGNATION",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "length": {
@@ -506,7 +611,10 @@
       "locator": "DEMONSTRATION ONLY: the documented 1 m stock length of article 630 3 010; not a design result",
       "quote": null,
       "extraction_method": "MANUAL_ENTRY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     }
    },
@@ -562,6 +670,280 @@
   "name": "BIS Threaded Rod M10 2 m"
  },
  {
+  "component_id": "63081010",
+  "chosen": {
+   "product_id": "63081010",
+   "component_id": "63081010",
+   "geometry_source": {
+    "type": "PARAMETRIC_GENERATED",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 cadquery cylinder",
+    "parameter_sources": {
+     "rod_diameter": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 97,
+      "table": "BIS Threaded Rod (BUP1000)",
+      "locator": "designation M10",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "length": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: the documented 1 m stock length of article 630 3 010; not a design result",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "non_manufacturing": false,
+    "notes": "Plain cylinder at the nominal thread diameter; the thread form is not modelled. Length is a design choice."
+   },
+   "parameters": {
+    "rod_diameter": {
+     "name": "rod_diameter",
+     "value": 10.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 97,
+      "table": "BIS Threaded Rod (BUP1000)",
+      "locator": "designation M10",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: the documented 1 m stock length of article 630 3 010; not a design result",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "diameter": 10.0,
+    "length": 1000.0
+   },
+   "label": "PARAMETRIC (cylinder at nominal diameter, thread not modelled)",
+   "n_vertices": 506,
+   "n_faces": 500
+  },
+  "chosen_source": "PARAMETRIC_GENERATED",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 63081010 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 63081010 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": true,
+    "reason": "all recipe parameters documented (rod diameter from the M10 designation) + caller length",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "cylinder envelope",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 63081010 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 63081010 in the geometry directory",
+   "PARAMETRIC_GENERATED used: all recipe parameters documented (rod diameter from the M10 designation) + caller length",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: the documented 1 m stock length of article 630 3 010; not a design result"
+   }
+  ],
+  "name": "BIS Threaded Rod M10 1 m (BUP1000)"
+ },
+ {
+  "component_id": "63082010",
+  "chosen": {
+   "product_id": "63082010",
+   "component_id": "63082010",
+   "geometry_source": {
+    "type": "PARAMETRIC_GENERATED",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 cadquery cylinder",
+    "parameter_sources": {
+     "rod_diameter": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 97,
+      "table": "BIS Threaded Rod (BUP1000)",
+      "locator": "designation M10",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "length": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: the documented 1 m stock length of article 630 3 010; not a design result",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "non_manufacturing": false,
+    "notes": "Plain cylinder at the nominal thread diameter; the thread form is not modelled. Length is a design choice."
+   },
+   "parameters": {
+    "rod_diameter": {
+     "name": "rod_diameter",
+     "value": 10.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 97,
+      "table": "BIS Threaded Rod (BUP1000)",
+      "locator": "designation M10",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: the documented 1 m stock length of article 630 3 010; not a design result",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "diameter": 10.0,
+    "length": 1000.0
+   },
+   "label": "PARAMETRIC (cylinder at nominal diameter, thread not modelled)",
+   "n_vertices": 506,
+   "n_faces": 500
+  },
+  "chosen_source": "PARAMETRIC_GENERATED",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 63082010 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 63082010 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": true,
+    "reason": "all recipe parameters documented (rod diameter from the M10 designation) + caller length",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "cylinder envelope",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 63082010 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 63082010 in the geometry directory",
+   "PARAMETRIC_GENERATED used: all recipe parameters documented (rod diameter from the M10 designation) + caller length",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: the documented 1 m stock length of article 630 3 010; not a design result"
+   }
+  ],
+  "name": "BIS Threaded Rod M10 2 m (BUP1000)"
+ },
+ {
   "component_id": "6502210",
   "chosen": {
    "product_id": "6502210",
@@ -584,7 +966,10 @@
       "locator": "row 650 2 210",
       "quote": "25 x 20 x 1,0",
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      },
      "section_b": {
       "type": "MANUFACTURER_DOCUMENT",
@@ -595,7 +980,10 @@
       "locator": "row 650 2 210",
       "quote": "25 x 20 x 1,0",
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      },
      "length": {
       "type": "ASSUMPTION",
@@ -606,7 +994,10 @@
       "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
       "quote": null,
       "extraction_method": "MANUAL_ENTRY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "non_manufacturing": true,
@@ -626,7 +1017,10 @@
       "locator": "row 650 2 210",
       "quote": "25 x 20 x 1,0",
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "section_b": {
@@ -642,7 +1036,10 @@
       "locator": "row 650 2 210",
       "quote": "25 x 20 x 1,0",
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "length": {
@@ -658,7 +1055,10 @@
       "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
       "quote": null,
       "extraction_method": "MANUAL_ENTRY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     }
    },
@@ -740,7 +1140,10 @@
       "locator": "row 650 2 220",
       "quote": "25 x 40 x 1,2",
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      },
      "section_b": {
       "type": "MANUFACTURER_DOCUMENT",
@@ -751,7 +1154,10 @@
       "locator": "row 650 2 220",
       "quote": "25 x 40 x 1,2",
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      },
      "length": {
       "type": "ASSUMPTION",
@@ -762,7 +1168,10 @@
       "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
       "quote": null,
       "extraction_method": "MANUAL_ENTRY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "non_manufacturing": true,
@@ -782,7 +1191,10 @@
       "locator": "row 650 2 220",
       "quote": "25 x 40 x 1,2",
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "section_b": {
@@ -798,7 +1210,10 @@
       "locator": "row 650 2 220",
       "quote": "25 x 40 x 1,2",
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "length": {
@@ -814,7 +1229,10 @@
       "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
       "quote": null,
       "extraction_method": "MANUAL_ENTRY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     }
    },
@@ -896,7 +1314,10 @@
       "locator": "row 650 2 310",
       "quote": "25 x 20 x 1,0",
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      },
      "section_b": {
       "type": "MANUFACTURER_DOCUMENT",
@@ -907,7 +1328,10 @@
       "locator": "row 650 2 310",
       "quote": "25 x 20 x 1,0",
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      },
      "length": {
       "type": "ASSUMPTION",
@@ -918,7 +1342,10 @@
       "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
       "quote": null,
       "extraction_method": "MANUAL_ENTRY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "non_manufacturing": true,
@@ -938,7 +1365,10 @@
       "locator": "row 650 2 310",
       "quote": "25 x 20 x 1,0",
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "section_b": {
@@ -954,7 +1384,10 @@
       "locator": "row 650 2 310",
       "quote": "25 x 20 x 1,0",
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "length": {
@@ -970,7 +1403,10 @@
       "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
       "quote": null,
       "extraction_method": "MANUAL_ENTRY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     }
    },
@@ -1052,7 +1488,10 @@
       "locator": "row 650 2 320",
       "quote": "25 x 40 x 1,2",
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      },
      "section_b": {
       "type": "MANUFACTURER_DOCUMENT",
@@ -1063,7 +1502,10 @@
       "locator": "row 650 2 320",
       "quote": "25 x 40 x 1,2",
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      },
      "length": {
       "type": "ASSUMPTION",
@@ -1074,7 +1516,10 @@
       "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
       "quote": null,
       "extraction_method": "MANUAL_ENTRY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "non_manufacturing": true,
@@ -1094,7 +1539,10 @@
       "locator": "row 650 2 320",
       "quote": "25 x 40 x 1,2",
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "section_b": {
@@ -1110,7 +1558,10 @@
       "locator": "row 650 2 320",
       "quote": "25 x 40 x 1,2",
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "length": {
@@ -1126,7 +1577,10 @@
       "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
       "quote": null,
       "extraction_method": "MANUAL_ENTRY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     }
    },
@@ -1184,5 +1638,3875 @@
    }
   ],
   "name": "BIS Aero Rail 20"
+ },
+ {
+  "component_id": "6505224",
+  "chosen": {
+   "product_id": "6505224",
+   "component_id": "6505224",
+   "geometry_source": {
+    "type": "SIMPLIFIED_PROXY",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 box",
+    "parameter_sources": {
+     "section_width": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 224",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "section_height": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 224",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "wall_thickness": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 224",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "length": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "non_manufacturing": true,
+    "notes": "Bounding envelope for spatial analysis only. Solid box of the overall section; the C-profile lip/flange geometry and perforation are not documented."
+   },
+   "parameters": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 224",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 21.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 224",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 1.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 224",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "section_width": 41.0,
+    "section_height": 21.0,
+    "length": 1000.0
+   },
+   "label": "SIMPLIFIED PROXY - NOT MANUFACTURING GEOMETRY",
+   "n_vertices": 8,
+   "n_faces": 12
+  },
+  "chosen_source": "SIMPLIFIED_PROXY",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 6505224 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 6505224 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "overall section B x H documented; lip/flange geometry is not -> bounding box only",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 6505224 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 6505224 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY used: overall section B x H documented; lip/flange geometry is not -> bounding box only",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS RapidStrut Fixing Rail 41x21x1.5 2 m"
+ },
+ {
+  "component_id": "6505225",
+  "chosen": {
+   "product_id": "6505225",
+   "component_id": "6505225",
+   "geometry_source": {
+    "type": "SIMPLIFIED_PROXY",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 box",
+    "parameter_sources": {
+     "section_width": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 225",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "section_height": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 225",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "wall_thickness": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 225",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "length": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "non_manufacturing": true,
+    "notes": "Bounding envelope for spatial analysis only. Solid box of the overall section; the C-profile lip/flange geometry and perforation are not documented."
+   },
+   "parameters": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 225",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 21.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 225",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 225",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "section_width": 41.0,
+    "section_height": 21.0,
+    "length": 1000.0
+   },
+   "label": "SIMPLIFIED PROXY - NOT MANUFACTURING GEOMETRY",
+   "n_vertices": 8,
+   "n_faces": 12
+  },
+  "chosen_source": "SIMPLIFIED_PROXY",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 6505225 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 6505225 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "overall section B x H documented; lip/flange geometry is not -> bounding box only",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 6505225 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 6505225 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY used: overall section B x H documented; lip/flange geometry is not -> bounding box only",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS RapidStrut Fixing Rail 41x21x2.5 2 m"
+ },
+ {
+  "component_id": "6505242",
+  "chosen": {
+   "product_id": "6505242",
+   "component_id": "6505242",
+   "geometry_source": {
+    "type": "SIMPLIFIED_PROXY",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 box",
+    "parameter_sources": {
+     "section_width": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 242",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "section_height": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 242",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "wall_thickness": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 242",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "length": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "non_manufacturing": true,
+    "notes": "Bounding envelope for spatial analysis only. Solid box of the overall section; the C-profile lip/flange geometry and perforation are not documented."
+   },
+   "parameters": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 242",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 242",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 242",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "section_width": 41.0,
+    "section_height": 41.0,
+    "length": 1000.0
+   },
+   "label": "SIMPLIFIED PROXY - NOT MANUFACTURING GEOMETRY",
+   "n_vertices": 8,
+   "n_faces": 12
+  },
+  "chosen_source": "SIMPLIFIED_PROXY",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 6505242 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 6505242 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "overall section B x H documented; lip/flange geometry is not -> bounding box only",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 6505242 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 6505242 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY used: overall section B x H documented; lip/flange geometry is not -> bounding box only",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS RapidStrut Fixing Rail 41x41x2 2 m"
+ },
+ {
+  "component_id": "6505244",
+  "chosen": {
+   "product_id": "6505244",
+   "component_id": "6505244",
+   "geometry_source": {
+    "type": "SIMPLIFIED_PROXY",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 box",
+    "parameter_sources": {
+     "section_width": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 244",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "section_height": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 244",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "wall_thickness": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 244",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "length": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "non_manufacturing": true,
+    "notes": "Bounding envelope for spatial analysis only. Solid box of the overall section; the C-profile lip/flange geometry and perforation are not documented."
+   },
+   "parameters": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 244",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 244",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 1.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 244",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "section_width": 41.0,
+    "section_height": 41.0,
+    "length": 1000.0
+   },
+   "label": "SIMPLIFIED PROXY - NOT MANUFACTURING GEOMETRY",
+   "n_vertices": 8,
+   "n_faces": 12
+  },
+  "chosen_source": "SIMPLIFIED_PROXY",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 6505244 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 6505244 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "overall section B x H documented; lip/flange geometry is not -> bounding box only",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 6505244 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 6505244 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY used: overall section B x H documented; lip/flange geometry is not -> bounding box only",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS RapidStrut Fixing Rail 41x41x1.5 2 m"
+ },
+ {
+  "component_id": "6505245",
+  "chosen": {
+   "product_id": "6505245",
+   "component_id": "6505245",
+   "geometry_source": {
+    "type": "SIMPLIFIED_PROXY",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 box",
+    "parameter_sources": {
+     "section_width": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 245",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "section_height": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 245",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "wall_thickness": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 245",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "length": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "non_manufacturing": true,
+    "notes": "Bounding envelope for spatial analysis only. Solid box of the overall section; the C-profile lip/flange geometry and perforation are not documented."
+   },
+   "parameters": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 245",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 245",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 245",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "section_width": 41.0,
+    "section_height": 41.0,
+    "length": 1000.0
+   },
+   "label": "SIMPLIFIED PROXY - NOT MANUFACTURING GEOMETRY",
+   "n_vertices": 8,
+   "n_faces": 12
+  },
+  "chosen_source": "SIMPLIFIED_PROXY",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 6505245 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 6505245 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "overall section B x H documented; lip/flange geometry is not -> bounding box only",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 6505245 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 6505245 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY used: overall section B x H documented; lip/flange geometry is not -> bounding box only",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS RapidStrut Fixing Rail 41x41x2.5 2 m"
+ },
+ {
+  "component_id": "6505324",
+  "chosen": {
+   "product_id": "6505324",
+   "component_id": "6505324",
+   "geometry_source": {
+    "type": "SIMPLIFIED_PROXY",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 box",
+    "parameter_sources": {
+     "section_width": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 324",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "section_height": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 324",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "wall_thickness": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 324",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "length": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "non_manufacturing": true,
+    "notes": "Bounding envelope for spatial analysis only. Solid box of the overall section; the C-profile lip/flange geometry and perforation are not documented."
+   },
+   "parameters": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 324",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 21.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 324",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 1.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 324",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "section_width": 41.0,
+    "section_height": 21.0,
+    "length": 1000.0
+   },
+   "label": "SIMPLIFIED PROXY - NOT MANUFACTURING GEOMETRY",
+   "n_vertices": 8,
+   "n_faces": 12
+  },
+  "chosen_source": "SIMPLIFIED_PROXY",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 6505324 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 6505324 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "overall section B x H documented; lip/flange geometry is not -> bounding box only",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 6505324 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 6505324 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY used: overall section B x H documented; lip/flange geometry is not -> bounding box only",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS RapidStrut Fixing Rail 41x21x1.5 3 m"
+ },
+ {
+  "component_id": "6505325",
+  "chosen": {
+   "product_id": "6505325",
+   "component_id": "6505325",
+   "geometry_source": {
+    "type": "SIMPLIFIED_PROXY",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 box",
+    "parameter_sources": {
+     "section_width": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 325",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "section_height": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 325",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "wall_thickness": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 325",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "length": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "non_manufacturing": true,
+    "notes": "Bounding envelope for spatial analysis only. Solid box of the overall section; the C-profile lip/flange geometry and perforation are not documented."
+   },
+   "parameters": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 325",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 21.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 325",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 325",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "section_width": 41.0,
+    "section_height": 21.0,
+    "length": 1000.0
+   },
+   "label": "SIMPLIFIED PROXY - NOT MANUFACTURING GEOMETRY",
+   "n_vertices": 8,
+   "n_faces": 12
+  },
+  "chosen_source": "SIMPLIFIED_PROXY",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 6505325 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 6505325 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "overall section B x H documented; lip/flange geometry is not -> bounding box only",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 6505325 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 6505325 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY used: overall section B x H documented; lip/flange geometry is not -> bounding box only",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS RapidStrut Fixing Rail 41x21x2.5 3 m"
+ },
+ {
+  "component_id": "6505342",
+  "chosen": {
+   "product_id": "6505342",
+   "component_id": "6505342",
+   "geometry_source": {
+    "type": "SIMPLIFIED_PROXY",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 box",
+    "parameter_sources": {
+     "section_width": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 342",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "section_height": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 342",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "wall_thickness": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 342",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "length": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "non_manufacturing": true,
+    "notes": "Bounding envelope for spatial analysis only. Solid box of the overall section; the C-profile lip/flange geometry and perforation are not documented."
+   },
+   "parameters": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 342",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 342",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 342",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "section_width": 41.0,
+    "section_height": 41.0,
+    "length": 1000.0
+   },
+   "label": "SIMPLIFIED PROXY - NOT MANUFACTURING GEOMETRY",
+   "n_vertices": 8,
+   "n_faces": 12
+  },
+  "chosen_source": "SIMPLIFIED_PROXY",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 6505342 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 6505342 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "overall section B x H documented; lip/flange geometry is not -> bounding box only",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 6505342 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 6505342 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY used: overall section B x H documented; lip/flange geometry is not -> bounding box only",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS RapidStrut Fixing Rail 41x41x2 3 m"
+ },
+ {
+  "component_id": "6505344",
+  "chosen": {
+   "product_id": "6505344",
+   "component_id": "6505344",
+   "geometry_source": {
+    "type": "SIMPLIFIED_PROXY",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 box",
+    "parameter_sources": {
+     "section_width": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 344",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "section_height": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 344",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "wall_thickness": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 344",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "length": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "non_manufacturing": true,
+    "notes": "Bounding envelope for spatial analysis only. Solid box of the overall section; the C-profile lip/flange geometry and perforation are not documented."
+   },
+   "parameters": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 344",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 344",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 1.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 344",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "section_width": 41.0,
+    "section_height": 41.0,
+    "length": 1000.0
+   },
+   "label": "SIMPLIFIED PROXY - NOT MANUFACTURING GEOMETRY",
+   "n_vertices": 8,
+   "n_faces": 12
+  },
+  "chosen_source": "SIMPLIFIED_PROXY",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 6505344 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 6505344 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "overall section B x H documented; lip/flange geometry is not -> bounding box only",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 6505344 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 6505344 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY used: overall section B x H documented; lip/flange geometry is not -> bounding box only",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS RapidStrut Fixing Rail 41x41x1.5 3 m"
+ },
+ {
+  "component_id": "6505345",
+  "chosen": {
+   "product_id": "6505345",
+   "component_id": "6505345",
+   "geometry_source": {
+    "type": "SIMPLIFIED_PROXY",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 box",
+    "parameter_sources": {
+     "section_width": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 345",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "section_height": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 345",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "wall_thickness": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 345",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "length": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "non_manufacturing": true,
+    "notes": "Bounding envelope for spatial analysis only. Solid box of the overall section; the C-profile lip/flange geometry and perforation are not documented."
+   },
+   "parameters": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 345",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 345",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 345",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "section_width": 41.0,
+    "section_height": 41.0,
+    "length": 1000.0
+   },
+   "label": "SIMPLIFIED PROXY - NOT MANUFACTURING GEOMETRY",
+   "n_vertices": 8,
+   "n_faces": 12
+  },
+  "chosen_source": "SIMPLIFIED_PROXY",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 6505345 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 6505345 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "overall section B x H documented; lip/flange geometry is not -> bounding box only",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 6505345 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 6505345 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY used: overall section B x H documented; lip/flange geometry is not -> bounding box only",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS RapidStrut Fixing Rail 41x41x2.5 3 m"
+ },
+ {
+  "component_id": "6505365",
+  "chosen": {
+   "product_id": "6505365",
+   "component_id": "6505365",
+   "geometry_source": {
+    "type": "SIMPLIFIED_PROXY",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 box",
+    "parameter_sources": {
+     "section_width": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 365",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "section_height": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 365",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "wall_thickness": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 365",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "length": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "non_manufacturing": true,
+    "notes": "Bounding envelope for spatial analysis only. Solid box of the overall section; the C-profile lip/flange geometry and perforation are not documented."
+   },
+   "parameters": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 365",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 62.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 365",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 365",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "section_width": 41.0,
+    "section_height": 62.0,
+    "length": 1000.0
+   },
+   "label": "SIMPLIFIED PROXY - NOT MANUFACTURING GEOMETRY",
+   "n_vertices": 8,
+   "n_faces": 12
+  },
+  "chosen_source": "SIMPLIFIED_PROXY",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 6505365 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 6505365 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "overall section B x H documented; lip/flange geometry is not -> bounding box only",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 6505365 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 6505365 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY used: overall section B x H documented; lip/flange geometry is not -> bounding box only",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS RapidStrut Fixing Rail 41x62x2.5 3 m"
+ },
+ {
+  "component_id": "6505385",
+  "chosen": {
+   "product_id": "6505385",
+   "component_id": "6505385",
+   "geometry_source": {
+    "type": "SIMPLIFIED_PROXY",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 box",
+    "parameter_sources": {
+     "section_width": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 385",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "section_height": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 385",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "wall_thickness": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 385",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "length": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "non_manufacturing": true,
+    "notes": "Bounding envelope for spatial analysis only. Solid box of the overall section; the C-profile lip/flange geometry and perforation are not documented."
+   },
+   "parameters": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 385",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 82.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 385",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 385",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "section_width": 41.0,
+    "section_height": 82.0,
+    "length": 1000.0
+   },
+   "label": "SIMPLIFIED PROXY - NOT MANUFACTURING GEOMETRY",
+   "n_vertices": 8,
+   "n_faces": 12
+  },
+  "chosen_source": "SIMPLIFIED_PROXY",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 6505385 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 6505385 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "overall section B x H documented; lip/flange geometry is not -> bounding box only",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 6505385 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 6505385 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY used: overall section B x H documented; lip/flange geometry is not -> bounding box only",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS RapidStrut Fixing Rail 41x82x2.5 3 m"
+ },
+ {
+  "component_id": "6505624",
+  "chosen": {
+   "product_id": "6505624",
+   "component_id": "6505624",
+   "geometry_source": {
+    "type": "SIMPLIFIED_PROXY",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 box",
+    "parameter_sources": {
+     "section_width": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 624",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "section_height": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 624",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "wall_thickness": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 624",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "length": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "non_manufacturing": true,
+    "notes": "Bounding envelope for spatial analysis only. Solid box of the overall section; the C-profile lip/flange geometry and perforation are not documented."
+   },
+   "parameters": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 624",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 21.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 624",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 1.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 624",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "section_width": 41.0,
+    "section_height": 21.0,
+    "length": 1000.0
+   },
+   "label": "SIMPLIFIED PROXY - NOT MANUFACTURING GEOMETRY",
+   "n_vertices": 8,
+   "n_faces": 12
+  },
+  "chosen_source": "SIMPLIFIED_PROXY",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 6505624 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 6505624 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "overall section B x H documented; lip/flange geometry is not -> bounding box only",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 6505624 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 6505624 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY used: overall section B x H documented; lip/flange geometry is not -> bounding box only",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS RapidStrut Fixing Rail 41x21x1.5 6 m"
+ },
+ {
+  "component_id": "6505625",
+  "chosen": {
+   "product_id": "6505625",
+   "component_id": "6505625",
+   "geometry_source": {
+    "type": "SIMPLIFIED_PROXY",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 box",
+    "parameter_sources": {
+     "section_width": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 625",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "section_height": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 625",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "wall_thickness": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 625",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "length": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "non_manufacturing": true,
+    "notes": "Bounding envelope for spatial analysis only. Solid box of the overall section; the C-profile lip/flange geometry and perforation are not documented."
+   },
+   "parameters": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 625",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 21.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 625",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 625",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "section_width": 41.0,
+    "section_height": 21.0,
+    "length": 1000.0
+   },
+   "label": "SIMPLIFIED PROXY - NOT MANUFACTURING GEOMETRY",
+   "n_vertices": 8,
+   "n_faces": 12
+  },
+  "chosen_source": "SIMPLIFIED_PROXY",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 6505625 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 6505625 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "overall section B x H documented; lip/flange geometry is not -> bounding box only",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 6505625 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 6505625 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY used: overall section B x H documented; lip/flange geometry is not -> bounding box only",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS RapidStrut Fixing Rail 41x21x2.5 6 m"
+ },
+ {
+  "component_id": "6505644",
+  "chosen": {
+   "product_id": "6505644",
+   "component_id": "6505644",
+   "geometry_source": {
+    "type": "SIMPLIFIED_PROXY",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 box",
+    "parameter_sources": {
+     "section_width": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 644",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "section_height": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 644",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "wall_thickness": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 644",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "length": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "non_manufacturing": true,
+    "notes": "Bounding envelope for spatial analysis only. Solid box of the overall section; the C-profile lip/flange geometry and perforation are not documented."
+   },
+   "parameters": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 644",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 644",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 1.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 644",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "section_width": 41.0,
+    "section_height": 41.0,
+    "length": 1000.0
+   },
+   "label": "SIMPLIFIED PROXY - NOT MANUFACTURING GEOMETRY",
+   "n_vertices": 8,
+   "n_faces": 12
+  },
+  "chosen_source": "SIMPLIFIED_PROXY",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 6505644 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 6505644 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "overall section B x H documented; lip/flange geometry is not -> bounding box only",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 6505644 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 6505644 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY used: overall section B x H documented; lip/flange geometry is not -> bounding box only",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS RapidStrut Fixing Rail 41x41x1.5 6 m"
+ },
+ {
+  "component_id": "6505645",
+  "chosen": {
+   "product_id": "6505645",
+   "component_id": "6505645",
+   "geometry_source": {
+    "type": "SIMPLIFIED_PROXY",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 box",
+    "parameter_sources": {
+     "section_width": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 645",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "section_height": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 645",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "wall_thickness": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 645",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "length": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "non_manufacturing": true,
+    "notes": "Bounding envelope for spatial analysis only. Solid box of the overall section; the C-profile lip/flange geometry and perforation are not documented."
+   },
+   "parameters": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 645",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 645",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 645",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "section_width": 41.0,
+    "section_height": 41.0,
+    "length": 1000.0
+   },
+   "label": "SIMPLIFIED PROXY - NOT MANUFACTURING GEOMETRY",
+   "n_vertices": 8,
+   "n_faces": 12
+  },
+  "chosen_source": "SIMPLIFIED_PROXY",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 6505645 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 6505645 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "overall section B x H documented; lip/flange geometry is not -> bounding box only",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 6505645 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 6505645 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY used: overall section B x H documented; lip/flange geometry is not -> bounding box only",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS RapidStrut Fixing Rail 41x41x2.5 6 m"
+ },
+ {
+  "component_id": "6505665",
+  "chosen": {
+   "product_id": "6505665",
+   "component_id": "6505665",
+   "geometry_source": {
+    "type": "SIMPLIFIED_PROXY",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 box",
+    "parameter_sources": {
+     "section_width": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 665",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "section_height": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 665",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "wall_thickness": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 665",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "length": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "non_manufacturing": true,
+    "notes": "Bounding envelope for spatial analysis only. Solid box of the overall section; the C-profile lip/flange geometry and perforation are not documented."
+   },
+   "parameters": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 665",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 62.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 665",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 665",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "section_width": 41.0,
+    "section_height": 62.0,
+    "length": 1000.0
+   },
+   "label": "SIMPLIFIED PROXY - NOT MANUFACTURING GEOMETRY",
+   "n_vertices": 8,
+   "n_faces": 12
+  },
+  "chosen_source": "SIMPLIFIED_PROXY",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 6505665 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 6505665 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "overall section B x H documented; lip/flange geometry is not -> bounding box only",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 6505665 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 6505665 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY used: overall section B x H documented; lip/flange geometry is not -> bounding box only",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS RapidStrut Fixing Rail 41x62x2.5 6 m"
+ },
+ {
+  "component_id": "6505685",
+  "chosen": {
+   "product_id": "6505685",
+   "component_id": "6505685",
+   "geometry_source": {
+    "type": "SIMPLIFIED_PROXY",
+    "source_file": null,
+    "file_format": null,
+    "source_units": null,
+    "transformation": null,
+    "product_id": null,
+    "generator": "mep_support.catalog.geometry/1 box",
+    "parameter_sources": {
+     "section_width": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 685",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "section_height": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 685",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "wall_thickness": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 685",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "length": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "non_manufacturing": true,
+    "notes": "Bounding envelope for spatial analysis only. Solid box of the overall section; the C-profile lip/flange geometry and perforation are not documented."
+   },
+   "parameters": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 685",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 82.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 685",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 685",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "ASSUMPTION",
+      "manufacturer_id": "caller",
+      "document_id": "caller",
+      "page": null,
+      "table": null,
+      "locator": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view",
+      "quote": null,
+      "extraction_method": "MANUAL_ENTRY",
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "key_dimensions_mm": {
+    "section_width": 41.0,
+    "section_height": 82.0,
+    "length": 1000.0
+   },
+   "label": "SIMPLIFIED PROXY - NOT MANUFACTURING GEOMETRY",
+   "n_vertices": 8,
+   "n_faces": 12
+  },
+  "chosen_source": "SIMPLIFIED_PROXY",
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 6505685 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 6505685 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": true,
+    "reason": "overall section B x H documented; lip/flange geometry is not -> bounding box only",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 6505685 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 6505685 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for RAIL: the documented dimensions (['section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY used: overall section B x H documented; lip/flange geometry is not -> bounding box only",
+   "higher-priority sources were unavailable (see assessments)"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS RapidStrut Fixing Rail 41x82x2.5 6 m"
+ },
+ {
+  "component_id": "6517010",
+  "chosen": null,
+  "chosen_source": null,
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 6517010 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 6517010 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for SLIDE_NUT: the documented dimensions (none) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": false,
+    "reason": "no proxy rule for SLIDE_NUT",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 6517010 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 6517010 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for SLIDE_NUT: the documented dimensions (none) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY not used: no proxy rule for SLIDE_NUT"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS Strut Slide Nut (zp) M10"
+ },
+ {
+  "component_id": "665185110",
+  "chosen": null,
+  "chosen_source": null,
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 665185110 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 665185110 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for SLIDE_NUT: the documented dimensions (none) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": false,
+    "reason": "no proxy rule for SLIDE_NUT",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 665185110 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 665185110 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for SLIDE_NUT: the documented dimensions (none) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY not used: no proxy rule for SLIDE_NUT"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS RapidStrut Slide Nut G2 M10"
+ },
+ {
+  "component_id": "66588010",
+  "chosen": null,
+  "chosen_source": null,
+  "assessments": [
+   {
+    "source_type": "MANUFACTURER_IFC",
+    "available": false,
+    "reason": "no .ifc file for article 66588010 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "MANUFACTURER_BIM_CAD",
+    "available": false,
+    "reason": "no .stp/.step/.dxf/.dwg/.rfa file for article 66588010 in the geometry directory",
+    "missing_parameters": []
+   },
+   {
+    "source_type": "PARAMETRIC_GENERATED",
+    "available": false,
+    "reason": "no parametric recipe for WASHER: the documented dimensions (none) do not define the shape, and nothing is guessed",
+    "missing_parameters": [
+     "profile / body dimensions"
+    ]
+   },
+   {
+    "source_type": "SIMPLIFIED_PROXY",
+    "available": false,
+    "reason": "no proxy rule for WASHER",
+    "missing_parameters": []
+   }
+  ],
+  "decision_log": [
+   "MANUFACTURER_IFC not used: no .ifc file for article 66588010 in the geometry directory",
+   "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 66588010 in the geometry directory",
+   "PARAMETRIC_GENERATED not used: no parametric recipe for WASHER: the documented dimensions (none) do not define the shape, and nothing is guessed",
+   "SIMPLIFIED_PROXY not used: no proxy rule for WASHER"
+  ],
+  "caller_parameters_used": [
+   {
+    "name": "length",
+    "value": 1000.0,
+    "unit": "mm",
+    "reason": "DEMONSTRATION ONLY: arbitrary 1 m cut length for the QA view"
+   }
+  ],
+  "name": "BIS Strut Washer - U-shaped (BUP1000) d1 11.0 mm"
  }
 ]

@@ -323,3 +323,32 @@ def catalog_demo(
         raise typer.Exit(1)
     ex = cached_extraction(ifc, cache, ifc.stem)
     console.print(write_outputs(repo, ex.elements, out, per_case))
+
+
+@app.command("catalog-evidence")
+def catalog_evidence(
+    ifc: Annotated[Path, typer.Argument(help="MEP IFC (Eng-HVAC).")],
+    out: Annotated[Path, typer.Option(help="Output directory.")] = Path("outputs/manufacturer_sprint35"),
+    manufacturer: Annotated[str, typer.Option()] = "walraven",
+    cache: Annotated[Path | None, typer.Option(help="Directory for cached extractions.")] = None,
+    rebuild: Annotated[bool, typer.Option(help="Re-run extraction/normalization from the local PDFs first.")] = False,
+) -> None:
+    """Sprint 3.5: evidence matrix, family comparison, calculations, BOM, verification queue, spacing evidence, test cases."""
+    _check_files([ifc])
+    root = Path(__file__).resolve().parents[2]
+    if rebuild:
+        from .catalog.ingest_walraven_s35 import run_all35
+
+        run_all35(root)
+    from .catalog.outputs35 import run_outputs35
+    from .catalog.repository import CatalogRepository
+    from .research.cache import cached_extraction
+
+    repo = CatalogRepository(root, manufacturer)
+    problems = repo.check_integrity()
+    if problems:
+        for p in problems:
+            console.print(f"[red]{p.where}: {p.problem}[/red]")
+        raise typer.Exit(1)
+    ex = cached_extraction(ifc, cache, ifc.stem)
+    console.print(run_outputs35(repo, ex.elements, out, root))

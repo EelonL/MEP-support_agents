@@ -173,3 +173,26 @@ Changes and the reason for each:
 New design learning: a rule can legitimately be *known to be missing*. `MAX_SUPPORT_SPACING` for the bracket is stored as a
 `NOT_DOCUMENTED` rule that records which documents were searched, so downstream code cannot confuse "no rule found" with
 "no limit".
+
+
+## 8. Sprint 3.5 additions (evidence completion)
+
+New modules in `src/mep_support/catalog/`: `ingest_walraven_s35.py` (RapidStrut channel tables, rails, hardware, edition conflict, text scan),
+`evidence.py` (evidence matrix), `calculation.py` (traced, unit-safe calculations), `bom.py`, `verification.py`, `standards.py`, `hosts.py`, `readiness.py`,
+`outputs35.py`.
+
+Architectural changes and why:
+
+| Change | Why |
+|---|---|
+| `QuantityKind` = `MEP_SUPPORT_SPACING` vs `SUPPORT_MEMBER_SPAN`; `RuleType.SUPPORT_MEMBER_CAPACITY` for rail load-vs-span tables; rule validation forbids mixing them | the two quantities are both called "spacing" in practice; a rail span table must never be read as duct support spacing. Separate Python types (`TributaryLength`, `SupportMemberSpan`, `MepSupportSpacing`) make the mix-up a `TypeError` in calculations |
+| `RuleType.MAX_SUPPORT_SPACING` renamed `MEP_SUPPORT_SPACING` | name the quantity precisely |
+| `EngineeringSourceType.STANDARD` renamed `ENGINEERING_STANDARD`; designed in `standards.py`, inactive; `ManufacturerRule` rejects it | keeps "manufacturer-only" and "manufacturer product + standard rules" comparable later without any chance of a standard value posing as a manufacturer value |
+| Evidence matrix computed from catalogue citations (worst required part wins) | no hand-typed status; verifying a value changes the matrix |
+| Verification as an append-only hash-chained JSON log applied as an in-memory overlay (`VerificationStatus.REJECTED` added; `EngineeringSource.original_value/verification_note/verification_ref`) | provenance history can never be overwritten; normalized files stay as extracted |
+| Calculation trace models (`CalculationInput/Step/Result`, `EngineeringCalculation`); manufacturer's own "1 kg = 9.8 N" used as the gravity conversion | traceability; consistency with the manufacturer's tables |
+| `hosts.py`: `GeometricHostCandidate` vs `EngineeredFixingHost`, promotion needs verified manufacturer-cited evidence | geometry is not engineering |
+| `readiness.py`: deterministic gate over the evidence matrix | explicit Sprint 4 go/no-go |
+
+Scope boundary: the research scope ends at the top of the threaded rod. Anchors / building fixings are `NOT_REQUIRED_FOR_CURRENT_SCOPE` in the matrix and
+`OUT_OF_SCOPE` in the BOM.

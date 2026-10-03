@@ -1,0 +1,1592 @@
+{
+ "scope": "CAPABILITY TEST ONLY. Tributary length (1000 mm) and channel span (600 mm) are arbitrary explicit experimental inputs, not support design; no spacing is documented. Results show that the arithmetic is traceable and where evidence is missing.",
+ "experimental_inputs": {
+  "tributary": {
+   "value_mm": 1000.0,
+   "basis": "EXPERIMENTAL_INPUT",
+   "reason": "arbitrary 1 m used only to exercise the arithmetic; NOT a support spacing (none is documented)"
+  },
+  "channel_span": {
+   "value_mm": 600.0,
+   "reason": "arbitrary tabulated channel span used only to exercise the lookup"
+  }
+ },
+ "cases": [
+  {
+   "duct_uid": "NBU_MedicalClinic_Eng-HVAC:02ZvvFgBb91RfsfDGW4q5m",
+   "case": "rect_tabulated_size",
+   "calculations": [
+    {
+     "calc_id": "duct_dead_load:NBU_MedicalClinic_Eng-HVAC:02ZvvFgBb91RfsfDGW4q5m:non-insulated",
+     "purpose": "Dead load of a duct length from the manufacturer's tabulated mass per metre",
+     "scope_label": "EXPERIMENTAL - capability test; not a support design",
+     "inputs": [
+      {
+       "name": "duct_width",
+       "value": 250.0,
+       "unit": "mm",
+       "source_kind": "MEP_MODEL",
+       "source": null,
+       "source_text": "DERIVED: Dimensions.Width [IfcReal, unit not declared]; unit set to foot (x0.3048 m) because it reproduces the measured cross-section 0.2500 x 0.2500 m within 3%",
+       "verification": null
+      },
+      {
+       "name": "duct_height",
+       "value": 250.0,
+       "unit": "mm",
+       "source_kind": "MEP_MODEL",
+       "source": null,
+       "source_text": "DERIVED: Dimensions.Height [IfcReal, unit not declared]; unit set to foot (x0.3048 m) because it reproduces the measured cross-section 0.2500 x 0.2500 m within 3%",
+       "verification": null
+      },
+      {
+       "name": "mass_per_length",
+       "value": 7.7,
+       "unit": "kg/m",
+       "source_kind": "MANUFACTURER",
+       "source": {
+        "type": "MANUFACTURER_DOCUMENT",
+        "manufacturer_id": "walraven",
+        "document_id": "walraven-duct-dimensions-weights-en-2019",
+        "page": 2,
+        "table": "Air Duct: non-insulated - Declaration of weight in kg/m",
+        "locator": null,
+        "quote": null,
+        "extraction_method": "PDF_TEXT_PARSE",
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
+       },
+       "source_text": "non-insulated, table cell B=250 H=250",
+       "verification": "MACHINE_EXTRACTED"
+      },
+      {
+       "name": "tributary_length",
+       "value": 1000.0,
+       "unit": "mm",
+       "source_kind": "EXPERIMENTAL_INPUT",
+       "source": null,
+       "source_text": "EXPERIMENTAL_INPUT: arbitrary 1 m used only to exercise the arithmetic; NOT a support spacing (none is documented)",
+       "verification": null
+      },
+      {
+       "name": "force_per_mass",
+       "value": 9.8,
+       "unit": "N/kg",
+       "source_kind": "MANUFACTURER",
+       "source": {
+        "type": "MANUFACTURER_DOCUMENT",
+        "manufacturer_id": "walraven",
+        "document_id": "walraven-rapidstrut-datasheet-int-2025",
+        "page": 3,
+        "table": "Calculation method",
+        "locator": "table of allowed loads by span and profile",
+        "quote": "1 kg = 9.8 N (Newton)",
+        "extraction_method": "PDF_TEXT_PARSE",
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
+       },
+       "source_text": null,
+       "verification": "MACHINE_EXTRACTED"
+      }
+     ],
+     "steps": [
+      {
+       "step_id": "1",
+       "description": "mass of the tributary duct length",
+       "formula": "m = mass_per_length x tributary_length",
+       "operands": {
+        "mass_per_length": {
+         "value": 7.7,
+         "unit": "kg/m"
+        },
+        "tributary_length": {
+         "value": 1000.0,
+         "unit": "mm"
+        }
+       },
+       "output_name": "duct_mass",
+       "output": {
+        "value": 7.7,
+        "unit": "kg"
+       }
+      },
+      {
+       "step_id": "2",
+       "description": "weight with the manufacturer's kg-to-N conversion",
+       "formula": "F = m x force_per_mass",
+       "operands": {
+        "duct_mass": {
+         "value": 7.7,
+         "unit": "kg"
+        },
+        "force_per_mass": {
+         "value": 9.8,
+         "unit": "N/kg"
+        }
+       },
+       "output_name": "duct_dead_load",
+       "output": {
+        "value": 75.46000000000001,
+        "unit": "N"
+       }
+      }
+     ],
+     "result": {
+      "status": "COMPUTED",
+      "value": 75.46000000000001,
+      "unit": "N",
+      "utilisation": null,
+      "passes": null,
+      "unresolved_reasons": []
+     },
+     "warnings": [
+      "tributary_length is an experimental input, not a support spacing",
+      "mass table includes the manufacturer's estimate for flanges and bracing; accessories and contents excluded",
+      "values are MACHINE_EXTRACTED and not human-verified"
+     ]
+    },
+    {
+     "calc_id": "duct_dead_load:NBU_MedicalClinic_Eng-HVAC:02ZvvFgBb91RfsfDGW4q5m:insulated",
+     "purpose": "Dead load of a duct length from the manufacturer's tabulated mass per metre",
+     "scope_label": "EXPERIMENTAL - capability test; not a support design",
+     "inputs": [
+      {
+       "name": "duct_width",
+       "value": 250.0,
+       "unit": "mm",
+       "source_kind": "MEP_MODEL",
+       "source": null,
+       "source_text": "DERIVED: Dimensions.Width [IfcReal, unit not declared]; unit set to foot (x0.3048 m) because it reproduces the measured cross-section 0.2500 x 0.2500 m within 3%",
+       "verification": null
+      },
+      {
+       "name": "duct_height",
+       "value": 250.0,
+       "unit": "mm",
+       "source_kind": "MEP_MODEL",
+       "source": null,
+       "source_text": "DERIVED: Dimensions.Height [IfcReal, unit not declared]; unit set to foot (x0.3048 m) because it reproduces the measured cross-section 0.2500 x 0.2500 m within 3%",
+       "verification": null
+      },
+      {
+       "name": "mass_per_length",
+       "value": 11.4,
+       "unit": "kg/m",
+       "source_kind": "MANUFACTURER",
+       "source": {
+        "type": "MANUFACTURER_DOCUMENT",
+        "manufacturer_id": "walraven",
+        "document_id": "walraven-duct-dimensions-weights-en-2019",
+        "page": 3,
+        "table": "Air Duct: insulated - Declaration of weight in kg/m",
+        "locator": null,
+        "quote": null,
+        "extraction_method": "PDF_TEXT_PARSE",
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
+       },
+       "source_text": "insulated, table cell B=250 H=250",
+       "verification": "MACHINE_EXTRACTED"
+      },
+      {
+       "name": "tributary_length",
+       "value": 1000.0,
+       "unit": "mm",
+       "source_kind": "EXPERIMENTAL_INPUT",
+       "source": null,
+       "source_text": "EXPERIMENTAL_INPUT: arbitrary 1 m used only to exercise the arithmetic; NOT a support spacing (none is documented)",
+       "verification": null
+      },
+      {
+       "name": "force_per_mass",
+       "value": 9.8,
+       "unit": "N/kg",
+       "source_kind": "MANUFACTURER",
+       "source": {
+        "type": "MANUFACTURER_DOCUMENT",
+        "manufacturer_id": "walraven",
+        "document_id": "walraven-rapidstrut-datasheet-int-2025",
+        "page": 3,
+        "table": "Calculation method",
+        "locator": "table of allowed loads by span and profile",
+        "quote": "1 kg = 9.8 N (Newton)",
+        "extraction_method": "PDF_TEXT_PARSE",
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
+       },
+       "source_text": null,
+       "verification": "MACHINE_EXTRACTED"
+      }
+     ],
+     "steps": [
+      {
+       "step_id": "1",
+       "description": "mass of the tributary duct length",
+       "formula": "m = mass_per_length x tributary_length",
+       "operands": {
+        "mass_per_length": {
+         "value": 11.4,
+         "unit": "kg/m"
+        },
+        "tributary_length": {
+         "value": 1000.0,
+         "unit": "mm"
+        }
+       },
+       "output_name": "duct_mass",
+       "output": {
+        "value": 11.4,
+        "unit": "kg"
+       }
+      },
+      {
+       "step_id": "2",
+       "description": "weight with the manufacturer's kg-to-N conversion",
+       "formula": "F = m x force_per_mass",
+       "operands": {
+        "duct_mass": {
+         "value": 11.4,
+         "unit": "kg"
+        },
+        "force_per_mass": {
+         "value": 9.8,
+         "unit": "N/kg"
+        }
+       },
+       "output_name": "duct_dead_load",
+       "output": {
+        "value": 111.72000000000001,
+        "unit": "N"
+       }
+      }
+     ],
+     "result": {
+      "status": "COMPUTED",
+      "value": 111.72000000000001,
+      "unit": "N",
+      "utilisation": null,
+      "passes": null,
+      "unresolved_reasons": []
+     },
+     "warnings": [
+      "tributary_length is an experimental input, not a support spacing",
+      "mass table includes the manufacturer's estimate for flanges and bracing; accessories and contents excluded",
+      "values are MACHINE_EXTRACTED and not human-verified"
+     ]
+    },
+    {
+     "calc_id": "duct_dead_load:NBU_MedicalClinic_Eng-HVAC:02ZvvFgBb91RfsfDGW4q5m",
+     "purpose": "Dead load of a duct length from the manufacturer's tabulated mass per metre",
+     "scope_label": "EXPERIMENTAL - capability test; not a support design",
+     "inputs": [],
+     "steps": [],
+     "result": {
+      "status": "UNRESOLVED",
+      "value": null,
+      "unit": null,
+      "utilisation": null,
+      "passes": null,
+      "unresolved_reasons": [
+       "tributary_length missing: there is no documented MEP_SUPPORT_SPACING and none was supplied as an explicit experimental input"
+      ]
+     },
+     "warnings": []
+    },
+    {
+     "calc_id": "bracket_check:4125001",
+     "purpose": "Compare the load per bracket with the documented maximum allowed load Fa,z",
+     "scope_label": "EXPERIMENTAL - capability test; not a support design",
+     "inputs": [
+      {
+       "name": "applied_load",
+       "value": 75.46000000000001,
+       "unit": "N",
+       "source_kind": "DERIVED",
+       "source": null,
+       "source_text": "from a preceding calculation",
+       "verification": null
+      },
+      {
+       "name": "brackets_sharing_load",
+       "value": 2.0,
+       "unit": "1",
+       "source_kind": "EXPERIMENTAL_INPUT",
+       "source": null,
+       "source_text": "explicit experimental input; not documented",
+       "verification": null
+      },
+      {
+       "name": "max_allowed_load_fa_z",
+       "value": 490.0,
+       "unit": "N",
+       "source_kind": "MANUFACTURER",
+       "source": {
+        "type": "MANUFACTURER_DOCUMENT",
+        "manufacturer_id": "walraven",
+        "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+        "page": 1,
+        "table": "Part No. / Type / R / Fa,z (N) / Pack",
+        "locator": "row Part No. 4125001, Type L",
+        "quote": null,
+        "extraction_method": "PDF_TEXT_PARSE",
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
+       },
+       "source_text": null,
+       "verification": "MACHINE_EXTRACTED"
+      }
+     ],
+     "steps": [
+      {
+       "step_id": "1",
+       "description": "load per bracket",
+       "formula": "F_b = F / n",
+       "operands": {
+        "F": {
+         "value": 75.46000000000001,
+         "unit": "N"
+        },
+        "n": {
+         "value": 2.0,
+         "unit": "1"
+        }
+       },
+       "output_name": "load_per_bracket",
+       "output": {
+        "value": 37.730000000000004,
+        "unit": "N"
+       }
+      },
+      {
+       "step_id": "2",
+       "description": "utilisation",
+       "formula": "u = F_b / Fa,z",
+       "operands": {
+        "F_b": {
+         "value": 37.730000000000004,
+         "unit": "N"
+        },
+        "Fa,z": {
+         "value": 490.0,
+         "unit": "N"
+        }
+       },
+       "output_name": "utilisation",
+       "output": {
+        "value": 0.07700000000000001,
+        "unit": "1"
+       }
+      }
+     ],
+     "result": {
+      "status": "COMPUTED",
+      "value": 37.730000000000004,
+      "unit": "N",
+      "utilisation": 0.07700000000000001,
+      "passes": true,
+      "unresolved_reasons": []
+     },
+     "warnings": [
+      "Fa,z load case, safety factor and test basis are not defined in the datasheet",
+      "bracket mass is not documented and is not included"
+     ]
+    },
+    {
+     "calc_id": "bracket_check:4125001",
+     "purpose": "Compare the load per bracket with the documented maximum allowed load Fa,z",
+     "scope_label": "EXPERIMENTAL - capability test; not a support design",
+     "inputs": [],
+     "steps": [],
+     "result": {
+      "status": "UNRESOLVED",
+      "value": null,
+      "unit": null,
+      "utilisation": null,
+      "passes": null,
+      "unresolved_reasons": [
+       "number of brackets sharing the load is not documented for this family and was not supplied as an explicit experimental input"
+      ]
+     },
+     "warnings": []
+    },
+    {
+     "calc_id": "channel_check:41|H:UNIFORMLY_DISTRIBUTED_LOAD:600",
+     "purpose": "Compare the load on a RapidStrut channel with its documented allowed load at the given channel span",
+     "scope_label": "EXPERIMENTAL - capability test; not a support design",
+     "inputs": [
+      {
+       "name": "channel_span",
+       "value": 600.0,
+       "unit": "mm",
+       "source_kind": "EXPERIMENTAL_INPUT",
+       "source": null,
+       "source_text": "arbitrary tabulated channel span used only to exercise the lookup",
+       "verification": null
+      },
+      {
+       "name": "applied_load",
+       "value": 75.46000000000001,
+       "unit": "N",
+       "source_kind": "DERIVED",
+       "source": null,
+       "source_text": "from a preceding calculation",
+       "verification": null
+      },
+      {
+       "name": "allowed_load",
+       "value": 7818.0,
+       "unit": "N",
+       "source_kind": "MANUFACTURER",
+       "source": {
+        "type": "MANUFACTURER_DOCUMENT",
+        "manufacturer_id": "walraven",
+        "document_id": "walraven-rapidstrut-datasheet-int-2025",
+        "page": 7,
+        "table": "Fixing channel: uniformly distributed load",
+        "locator": "table of allowed loads by span and profile",
+        "quote": null,
+        "extraction_method": "PDF_TEXT_PARSE",
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
+       },
+       "source_text": "UNIFORMLY_DISTRIBUTED_LOAD, profile 41|H, span 600.0 mm",
+       "verification": "MACHINE_EXTRACTED"
+      },
+      {
+       "name": "channel_mass_per_length",
+       "value": 2.526,
+       "unit": "kg/m",
+       "source_kind": "MANUFACTURER",
+       "source": {
+        "type": "MANUFACTURER_DOCUMENT",
+        "manufacturer_id": "walraven",
+        "document_id": "walraven-rapidstrut-datasheet-int-2025",
+        "page": 2,
+        "table": "Table of channel section properties",
+        "locator": null,
+        "quote": null,
+        "extraction_method": "PDF_TEXT_PARSE",
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
+       },
+       "source_text": "article 6505245",
+       "verification": "MACHINE_EXTRACTED"
+      },
+      {
+       "name": "force_per_mass",
+       "value": 9.8,
+       "unit": "N/kg",
+       "source_kind": "MANUFACTURER",
+       "source": {
+        "type": "MANUFACTURER_DOCUMENT",
+        "manufacturer_id": "walraven",
+        "document_id": "walraven-rapidstrut-datasheet-int-2025",
+        "page": 3,
+        "table": "Calculation method",
+        "locator": "table of allowed loads by span and profile",
+        "quote": "1 kg = 9.8 N (Newton)",
+        "extraction_method": "PDF_TEXT_PARSE",
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
+       },
+       "source_text": null,
+       "verification": "MACHINE_EXTRACTED"
+      }
+     ],
+     "steps": [
+      {
+       "step_id": "1",
+       "description": "channel self-weight over its span",
+       "formula": "F_sw = mass_per_length x span x force_per_mass",
+       "operands": {
+        "mass_per_length": {
+         "value": 2.526,
+         "unit": "kg/m"
+        },
+        "span": {
+         "value": 600.0,
+         "unit": "mm"
+        },
+        "force_per_mass": {
+         "value": 9.8,
+         "unit": "N/kg"
+        }
+       },
+       "output_name": "self_weight",
+       "output": {
+        "value": 14.852879999999999,
+        "unit": "N"
+       }
+      },
+      {
+       "step_id": "2",
+       "description": "utilisation against the documented allowed load",
+       "formula": "u = (F + F_sw) / allowed_load",
+       "operands": {
+        "demand": {
+         "value": 90.31288,
+         "unit": "N"
+        },
+        "allowed_load": {
+         "value": 7818.0,
+         "unit": "N"
+        }
+       },
+       "output_name": "utilisation",
+       "output": {
+        "value": 0.011551916091071887,
+        "unit": "1"
+       }
+      }
+     ],
+     "result": {
+      "status": "COMPUTED",
+      "value": 90.31288,
+      "unit": "N",
+      "utilisation": 0.011551916091071887,
+      "passes": true,
+      "unresolved_reasons": []
+     },
+     "warnings": [
+      "capacity is for the channel only: rod, slide nut/connection and anchor capacity are separate and not covered",
+      "the manufacturer does not say which load idealisation represents a duct on a trapeze; the caller chose UNIFORMLY_DISTRIBUTED_LOAD",
+      "values are MACHINE_EXTRACTED and not human-verified; older 12/2018 edition gives ~23% lower values (see edition conflict)"
+     ]
+    },
+    {
+     "calc_id": "channel_check:41|H:CENTRAL_POINT_LOAD:600",
+     "purpose": "Compare the load on a RapidStrut channel with its documented allowed load at the given channel span",
+     "scope_label": "EXPERIMENTAL - capability test; not a support design",
+     "inputs": [
+      {
+       "name": "channel_span",
+       "value": 600.0,
+       "unit": "mm",
+       "source_kind": "EXPERIMENTAL_INPUT",
+       "source": null,
+       "source_text": "arbitrary tabulated channel span used only to exercise the lookup",
+       "verification": null
+      },
+      {
+       "name": "applied_load",
+       "value": 75.46000000000001,
+       "unit": "N",
+       "source_kind": "DERIVED",
+       "source": null,
+       "source_text": "from a preceding calculation",
+       "verification": null
+      },
+      {
+       "name": "allowed_load",
+       "value": 3909.0,
+       "unit": "N",
+       "source_kind": "MANUFACTURER",
+       "source": {
+        "type": "MANUFACTURER_DOCUMENT",
+        "manufacturer_id": "walraven",
+        "document_id": "walraven-rapidstrut-datasheet-int-2025",
+        "page": 4,
+        "table": "Fixing channel: suspension on 1 point",
+        "locator": "table of allowed loads by span and profile",
+        "quote": null,
+        "extraction_method": "PDF_TEXT_PARSE",
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
+       },
+       "source_text": "CENTRAL_POINT_LOAD, profile 41|H, span 600.0 mm",
+       "verification": "MACHINE_EXTRACTED"
+      },
+      {
+       "name": "channel_mass_per_length",
+       "value": 2.526,
+       "unit": "kg/m",
+       "source_kind": "MANUFACTURER",
+       "source": {
+        "type": "MANUFACTURER_DOCUMENT",
+        "manufacturer_id": "walraven",
+        "document_id": "walraven-rapidstrut-datasheet-int-2025",
+        "page": 2,
+        "table": "Table of channel section properties",
+        "locator": null,
+        "quote": null,
+        "extraction_method": "PDF_TEXT_PARSE",
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
+       },
+       "source_text": "article 6505245",
+       "verification": "MACHINE_EXTRACTED"
+      },
+      {
+       "name": "force_per_mass",
+       "value": 9.8,
+       "unit": "N/kg",
+       "source_kind": "MANUFACTURER",
+       "source": {
+        "type": "MANUFACTURER_DOCUMENT",
+        "manufacturer_id": "walraven",
+        "document_id": "walraven-rapidstrut-datasheet-int-2025",
+        "page": 3,
+        "table": "Calculation method",
+        "locator": "table of allowed loads by span and profile",
+        "quote": "1 kg = 9.8 N (Newton)",
+        "extraction_method": "PDF_TEXT_PARSE",
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
+       },
+       "source_text": null,
+       "verification": "MACHINE_EXTRACTED"
+      }
+     ],
+     "steps": [
+      {
+       "step_id": "1",
+       "description": "channel self-weight over its span",
+       "formula": "F_sw = mass_per_length x span x force_per_mass",
+       "operands": {
+        "mass_per_length": {
+         "value": 2.526,
+         "unit": "kg/m"
+        },
+        "span": {
+         "value": 600.0,
+         "unit": "mm"
+        },
+        "force_per_mass": {
+         "value": 9.8,
+         "unit": "N/kg"
+        }
+       },
+       "output_name": "self_weight",
+       "output": {
+        "value": 14.852879999999999,
+        "unit": "N"
+       }
+      },
+      {
+       "step_id": "2",
+       "description": "utilisation against the documented allowed load",
+       "formula": "u = (F + F_sw) / allowed_load",
+       "operands": {
+        "demand": {
+         "value": 90.31288,
+         "unit": "N"
+        },
+        "allowed_load": {
+         "value": 3909.0,
+         "unit": "N"
+        }
+       },
+       "output_name": "utilisation",
+       "output": {
+        "value": 0.023103832182143774,
+        "unit": "1"
+       }
+      }
+     ],
+     "result": {
+      "status": "COMPUTED",
+      "value": 90.31288,
+      "unit": "N",
+      "utilisation": 0.023103832182143774,
+      "passes": true,
+      "unresolved_reasons": []
+     },
+     "warnings": [
+      "capacity is for the channel only: rod, slide nut/connection and anchor capacity are separate and not covered",
+      "the manufacturer does not say which load idealisation represents a duct on a trapeze; the caller chose CENTRAL_POINT_LOAD",
+      "values are MACHINE_EXTRACTED and not human-verified; older 12/2018 edition gives ~23% lower values (see edition conflict)"
+     ]
+    },
+    {
+     "calc_id": "rod_check:6303010",
+     "purpose": "Check the threaded rod against a documented capacity",
+     "scope_label": "EXPERIMENTAL - capability test; not a support design",
+     "inputs": [],
+     "steps": [],
+     "result": {
+      "status": "UNRESOLVED",
+      "value": null,
+      "unit": null,
+      "utilisation": null,
+      "passes": null,
+      "unresolved_reasons": [
+       "no documented load capacity for the threaded rod (only thread size and strength class 4.8 are stated); a capacity derived from DIN 976-1/strength class would be an external-standard value and is not used"
+      ]
+     },
+     "warnings": []
+    },
+    {
+     "calc_id": "connection_check:665185110",
+     "purpose": "Check the rod-to-channel connection (slide nut / hanger) against its safe load",
+     "scope_label": "EXPERIMENTAL - capability test; not a support design",
+     "inputs": [],
+     "steps": [],
+     "result": {
+      "status": "UNRESOLVED",
+      "value": null,
+      "unit": null,
+      "utilisation": null,
+      "passes": null,
+      "unresolved_reasons": [
+       "the RapidStrut data sheet requires the slide nut safe load to be respected but the acquired documents do not print a value for it"
+      ]
+     },
+     "warnings": []
+    }
+   ]
+  },
+  {
+   "duct_uid": "NBU_MedicalClinic_Eng-HVAC:1nnMo_AKzCgPoNKZdxVLz_",
+   "case": "rect_tabulated_size",
+   "calculations": [
+    {
+     "calc_id": "duct_dead_load:NBU_MedicalClinic_Eng-HVAC:1nnMo_AKzCgPoNKZdxVLz_:non-insulated",
+     "purpose": "Dead load of a duct length from the manufacturer's tabulated mass per metre",
+     "scope_label": "EXPERIMENTAL - capability test; not a support design",
+     "inputs": [
+      {
+       "name": "duct_width",
+       "value": 500.0,
+       "unit": "mm",
+       "source_kind": "MEP_MODEL",
+       "source": null,
+       "source_text": "DERIVED: Dimensions.Width [IfcReal, unit not declared]; unit set to foot (x0.3048 m) because it reproduces the measured cross-section 0.4000 x 0.5000 m within 3%",
+       "verification": null
+      },
+      {
+       "name": "duct_height",
+       "value": 400.0,
+       "unit": "mm",
+       "source_kind": "MEP_MODEL",
+       "source": null,
+       "source_text": "DERIVED: Dimensions.Height [IfcReal, unit not declared]; unit set to foot (x0.3048 m) because it reproduces the measured cross-section 0.4000 x 0.5000 m within 3%",
+       "verification": null
+      },
+      {
+       "name": "mass_per_length",
+       "value": 16.2,
+       "unit": "kg/m",
+       "source_kind": "MANUFACTURER",
+       "source": {
+        "type": "MANUFACTURER_DOCUMENT",
+        "manufacturer_id": "walraven",
+        "document_id": "walraven-duct-dimensions-weights-en-2019",
+        "page": 2,
+        "table": "Air Duct: non-insulated - Declaration of weight in kg/m",
+        "locator": null,
+        "quote": null,
+        "extraction_method": "PDF_TEXT_PARSE",
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
+       },
+       "source_text": "non-insulated, table cell B=400 H=500",
+       "verification": "MACHINE_EXTRACTED"
+      },
+      {
+       "name": "tributary_length",
+       "value": 1000.0,
+       "unit": "mm",
+       "source_kind": "EXPERIMENTAL_INPUT",
+       "source": null,
+       "source_text": "EXPERIMENTAL_INPUT: arbitrary 1 m used only to exercise the arithmetic; NOT a support spacing (none is documented)",
+       "verification": null
+      },
+      {
+       "name": "force_per_mass",
+       "value": 9.8,
+       "unit": "N/kg",
+       "source_kind": "MANUFACTURER",
+       "source": {
+        "type": "MANUFACTURER_DOCUMENT",
+        "manufacturer_id": "walraven",
+        "document_id": "walraven-rapidstrut-datasheet-int-2025",
+        "page": 3,
+        "table": "Calculation method",
+        "locator": "table of allowed loads by span and profile",
+        "quote": "1 kg = 9.8 N (Newton)",
+        "extraction_method": "PDF_TEXT_PARSE",
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
+       },
+       "source_text": null,
+       "verification": "MACHINE_EXTRACTED"
+      }
+     ],
+     "steps": [
+      {
+       "step_id": "1",
+       "description": "mass of the tributary duct length",
+       "formula": "m = mass_per_length x tributary_length",
+       "operands": {
+        "mass_per_length": {
+         "value": 16.2,
+         "unit": "kg/m"
+        },
+        "tributary_length": {
+         "value": 1000.0,
+         "unit": "mm"
+        }
+       },
+       "output_name": "duct_mass",
+       "output": {
+        "value": 16.2,
+        "unit": "kg"
+       }
+      },
+      {
+       "step_id": "2",
+       "description": "weight with the manufacturer's kg-to-N conversion",
+       "formula": "F = m x force_per_mass",
+       "operands": {
+        "duct_mass": {
+         "value": 16.2,
+         "unit": "kg"
+        },
+        "force_per_mass": {
+         "value": 9.8,
+         "unit": "N/kg"
+        }
+       },
+       "output_name": "duct_dead_load",
+       "output": {
+        "value": 158.76,
+        "unit": "N"
+       }
+      }
+     ],
+     "result": {
+      "status": "COMPUTED",
+      "value": 158.76,
+      "unit": "N",
+      "utilisation": null,
+      "passes": null,
+      "unresolved_reasons": []
+     },
+     "warnings": [
+      "tributary_length is an experimental input, not a support spacing",
+      "mass table includes the manufacturer's estimate for flanges and bracing; accessories and contents excluded",
+      "values are MACHINE_EXTRACTED and not human-verified"
+     ]
+    },
+    {
+     "calc_id": "duct_dead_load:NBU_MedicalClinic_Eng-HVAC:1nnMo_AKzCgPoNKZdxVLz_:insulated",
+     "purpose": "Dead load of a duct length from the manufacturer's tabulated mass per metre",
+     "scope_label": "EXPERIMENTAL - capability test; not a support design",
+     "inputs": [
+      {
+       "name": "duct_width",
+       "value": 500.0,
+       "unit": "mm",
+       "source_kind": "MEP_MODEL",
+       "source": null,
+       "source_text": "DERIVED: Dimensions.Width [IfcReal, unit not declared]; unit set to foot (x0.3048 m) because it reproduces the measured cross-section 0.4000 x 0.5000 m within 3%",
+       "verification": null
+      },
+      {
+       "name": "duct_height",
+       "value": 400.0,
+       "unit": "mm",
+       "source_kind": "MEP_MODEL",
+       "source": null,
+       "source_text": "DERIVED: Dimensions.Height [IfcReal, unit not declared]; unit set to foot (x0.3048 m) because it reproduces the measured cross-section 0.4000 x 0.5000 m within 3%",
+       "verification": null
+      },
+      {
+       "name": "mass_per_length",
+       "value": 22.4,
+       "unit": "kg/m",
+       "source_kind": "MANUFACTURER",
+       "source": {
+        "type": "MANUFACTURER_DOCUMENT",
+        "manufacturer_id": "walraven",
+        "document_id": "walraven-duct-dimensions-weights-en-2019",
+        "page": 3,
+        "table": "Air Duct: insulated - Declaration of weight in kg/m",
+        "locator": null,
+        "quote": null,
+        "extraction_method": "PDF_TEXT_PARSE",
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
+       },
+       "source_text": "insulated, table cell B=400 H=500",
+       "verification": "MACHINE_EXTRACTED"
+      },
+      {
+       "name": "tributary_length",
+       "value": 1000.0,
+       "unit": "mm",
+       "source_kind": "EXPERIMENTAL_INPUT",
+       "source": null,
+       "source_text": "EXPERIMENTAL_INPUT: arbitrary 1 m used only to exercise the arithmetic; NOT a support spacing (none is documented)",
+       "verification": null
+      },
+      {
+       "name": "force_per_mass",
+       "value": 9.8,
+       "unit": "N/kg",
+       "source_kind": "MANUFACTURER",
+       "source": {
+        "type": "MANUFACTURER_DOCUMENT",
+        "manufacturer_id": "walraven",
+        "document_id": "walraven-rapidstrut-datasheet-int-2025",
+        "page": 3,
+        "table": "Calculation method",
+        "locator": "table of allowed loads by span and profile",
+        "quote": "1 kg = 9.8 N (Newton)",
+        "extraction_method": "PDF_TEXT_PARSE",
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
+       },
+       "source_text": null,
+       "verification": "MACHINE_EXTRACTED"
+      }
+     ],
+     "steps": [
+      {
+       "step_id": "1",
+       "description": "mass of the tributary duct length",
+       "formula": "m = mass_per_length x tributary_length",
+       "operands": {
+        "mass_per_length": {
+         "value": 22.4,
+         "unit": "kg/m"
+        },
+        "tributary_length": {
+         "value": 1000.0,
+         "unit": "mm"
+        }
+       },
+       "output_name": "duct_mass",
+       "output": {
+        "value": 22.4,
+        "unit": "kg"
+       }
+      },
+      {
+       "step_id": "2",
+       "description": "weight with the manufacturer's kg-to-N conversion",
+       "formula": "F = m x force_per_mass",
+       "operands": {
+        "duct_mass": {
+         "value": 22.4,
+         "unit": "kg"
+        },
+        "force_per_mass": {
+         "value": 9.8,
+         "unit": "N/kg"
+        }
+       },
+       "output_name": "duct_dead_load",
+       "output": {
+        "value": 219.52,
+        "unit": "N"
+       }
+      }
+     ],
+     "result": {
+      "status": "COMPUTED",
+      "value": 219.52,
+      "unit": "N",
+      "utilisation": null,
+      "passes": null,
+      "unresolved_reasons": []
+     },
+     "warnings": [
+      "tributary_length is an experimental input, not a support spacing",
+      "mass table includes the manufacturer's estimate for flanges and bracing; accessories and contents excluded",
+      "values are MACHINE_EXTRACTED and not human-verified"
+     ]
+    },
+    {
+     "calc_id": "duct_dead_load:NBU_MedicalClinic_Eng-HVAC:1nnMo_AKzCgPoNKZdxVLz_",
+     "purpose": "Dead load of a duct length from the manufacturer's tabulated mass per metre",
+     "scope_label": "EXPERIMENTAL - capability test; not a support design",
+     "inputs": [],
+     "steps": [],
+     "result": {
+      "status": "UNRESOLVED",
+      "value": null,
+      "unit": null,
+      "utilisation": null,
+      "passes": null,
+      "unresolved_reasons": [
+       "tributary_length missing: there is no documented MEP_SUPPORT_SPACING and none was supplied as an explicit experimental input"
+      ]
+     },
+     "warnings": []
+    },
+    {
+     "calc_id": "bracket_check:4125001",
+     "purpose": "Compare the load per bracket with the documented maximum allowed load Fa,z",
+     "scope_label": "EXPERIMENTAL - capability test; not a support design",
+     "inputs": [
+      {
+       "name": "applied_load",
+       "value": 158.76,
+       "unit": "N",
+       "source_kind": "DERIVED",
+       "source": null,
+       "source_text": "from a preceding calculation",
+       "verification": null
+      },
+      {
+       "name": "brackets_sharing_load",
+       "value": 2.0,
+       "unit": "1",
+       "source_kind": "EXPERIMENTAL_INPUT",
+       "source": null,
+       "source_text": "explicit experimental input; not documented",
+       "verification": null
+      },
+      {
+       "name": "max_allowed_load_fa_z",
+       "value": 490.0,
+       "unit": "N",
+       "source_kind": "MANUFACTURER",
+       "source": {
+        "type": "MANUFACTURER_DOCUMENT",
+        "manufacturer_id": "walraven",
+        "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+        "page": 1,
+        "table": "Part No. / Type / R / Fa,z (N) / Pack",
+        "locator": "row Part No. 4125001, Type L",
+        "quote": null,
+        "extraction_method": "PDF_TEXT_PARSE",
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
+       },
+       "source_text": null,
+       "verification": "MACHINE_EXTRACTED"
+      }
+     ],
+     "steps": [
+      {
+       "step_id": "1",
+       "description": "load per bracket",
+       "formula": "F_b = F / n",
+       "operands": {
+        "F": {
+         "value": 158.76,
+         "unit": "N"
+        },
+        "n": {
+         "value": 2.0,
+         "unit": "1"
+        }
+       },
+       "output_name": "load_per_bracket",
+       "output": {
+        "value": 79.38,
+        "unit": "N"
+       }
+      },
+      {
+       "step_id": "2",
+       "description": "utilisation",
+       "formula": "u = F_b / Fa,z",
+       "operands": {
+        "F_b": {
+         "value": 79.38,
+         "unit": "N"
+        },
+        "Fa,z": {
+         "value": 490.0,
+         "unit": "N"
+        }
+       },
+       "output_name": "utilisation",
+       "output": {
+        "value": 0.16199999999999998,
+        "unit": "1"
+       }
+      }
+     ],
+     "result": {
+      "status": "COMPUTED",
+      "value": 79.38,
+      "unit": "N",
+      "utilisation": 0.16199999999999998,
+      "passes": true,
+      "unresolved_reasons": []
+     },
+     "warnings": [
+      "Fa,z load case, safety factor and test basis are not defined in the datasheet",
+      "bracket mass is not documented and is not included"
+     ]
+    },
+    {
+     "calc_id": "bracket_check:4125001",
+     "purpose": "Compare the load per bracket with the documented maximum allowed load Fa,z",
+     "scope_label": "EXPERIMENTAL - capability test; not a support design",
+     "inputs": [],
+     "steps": [],
+     "result": {
+      "status": "UNRESOLVED",
+      "value": null,
+      "unit": null,
+      "utilisation": null,
+      "passes": null,
+      "unresolved_reasons": [
+       "number of brackets sharing the load is not documented for this family and was not supplied as an explicit experimental input"
+      ]
+     },
+     "warnings": []
+    },
+    {
+     "calc_id": "channel_check:41|H:UNIFORMLY_DISTRIBUTED_LOAD:600",
+     "purpose": "Compare the load on a RapidStrut channel with its documented allowed load at the given channel span",
+     "scope_label": "EXPERIMENTAL - capability test; not a support design",
+     "inputs": [
+      {
+       "name": "channel_span",
+       "value": 600.0,
+       "unit": "mm",
+       "source_kind": "EXPERIMENTAL_INPUT",
+       "source": null,
+       "source_text": "arbitrary tabulated channel span used only to exercise the lookup",
+       "verification": null
+      },
+      {
+       "name": "applied_load",
+       "value": 158.76,
+       "unit": "N",
+       "source_kind": "DERIVED",
+       "source": null,
+       "source_text": "from a preceding calculation",
+       "verification": null
+      },
+      {
+       "name": "allowed_load",
+       "value": 7818.0,
+       "unit": "N",
+       "source_kind": "MANUFACTURER",
+       "source": {
+        "type": "MANUFACTURER_DOCUMENT",
+        "manufacturer_id": "walraven",
+        "document_id": "walraven-rapidstrut-datasheet-int-2025",
+        "page": 7,
+        "table": "Fixing channel: uniformly distributed load",
+        "locator": "table of allowed loads by span and profile",
+        "quote": null,
+        "extraction_method": "PDF_TEXT_PARSE",
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
+       },
+       "source_text": "UNIFORMLY_DISTRIBUTED_LOAD, profile 41|H, span 600.0 mm",
+       "verification": "MACHINE_EXTRACTED"
+      },
+      {
+       "name": "channel_mass_per_length",
+       "value": 2.526,
+       "unit": "kg/m",
+       "source_kind": "MANUFACTURER",
+       "source": {
+        "type": "MANUFACTURER_DOCUMENT",
+        "manufacturer_id": "walraven",
+        "document_id": "walraven-rapidstrut-datasheet-int-2025",
+        "page": 2,
+        "table": "Table of channel section properties",
+        "locator": null,
+        "quote": null,
+        "extraction_method": "PDF_TEXT_PARSE",
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
+       },
+       "source_text": "article 6505245",
+       "verification": "MACHINE_EXTRACTED"
+      },
+      {
+       "name": "force_per_mass",
+       "value": 9.8,
+       "unit": "N/kg",
+       "source_kind": "MANUFACTURER",
+       "source": {
+        "type": "MANUFACTURER_DOCUMENT",
+        "manufacturer_id": "walraven",
+        "document_id": "walraven-rapidstrut-datasheet-int-2025",
+        "page": 3,
+        "table": "Calculation method",
+        "locator": "table of allowed loads by span and profile",
+        "quote": "1 kg = 9.8 N (Newton)",
+        "extraction_method": "PDF_TEXT_PARSE",
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
+       },
+       "source_text": null,
+       "verification": "MACHINE_EXTRACTED"
+      }
+     ],
+     "steps": [
+      {
+       "step_id": "1",
+       "description": "channel self-weight over its span",
+       "formula": "F_sw = mass_per_length x span x force_per_mass",
+       "operands": {
+        "mass_per_length": {
+         "value": 2.526,
+         "unit": "kg/m"
+        },
+        "span": {
+         "value": 600.0,
+         "unit": "mm"
+        },
+        "force_per_mass": {
+         "value": 9.8,
+         "unit": "N/kg"
+        }
+       },
+       "output_name": "self_weight",
+       "output": {
+        "value": 14.852879999999999,
+        "unit": "N"
+       }
+      },
+      {
+       "step_id": "2",
+       "description": "utilisation against the documented allowed load",
+       "formula": "u = (F + F_sw) / allowed_load",
+       "operands": {
+        "demand": {
+         "value": 173.61288,
+         "unit": "N"
+        },
+        "allowed_load": {
+         "value": 7818.0,
+         "unit": "N"
+        }
+       },
+       "output_name": "utilisation",
+       "output": {
+        "value": 0.02220681504221028,
+        "unit": "1"
+       }
+      }
+     ],
+     "result": {
+      "status": "COMPUTED",
+      "value": 173.61288,
+      "unit": "N",
+      "utilisation": 0.02220681504221028,
+      "passes": true,
+      "unresolved_reasons": []
+     },
+     "warnings": [
+      "capacity is for the channel only: rod, slide nut/connection and anchor capacity are separate and not covered",
+      "the manufacturer does not say which load idealisation represents a duct on a trapeze; the caller chose UNIFORMLY_DISTRIBUTED_LOAD",
+      "values are MACHINE_EXTRACTED and not human-verified; older 12/2018 edition gives ~23% lower values (see edition conflict)"
+     ]
+    },
+    {
+     "calc_id": "channel_check:41|H:CENTRAL_POINT_LOAD:600",
+     "purpose": "Compare the load on a RapidStrut channel with its documented allowed load at the given channel span",
+     "scope_label": "EXPERIMENTAL - capability test; not a support design",
+     "inputs": [
+      {
+       "name": "channel_span",
+       "value": 600.0,
+       "unit": "mm",
+       "source_kind": "EXPERIMENTAL_INPUT",
+       "source": null,
+       "source_text": "arbitrary tabulated channel span used only to exercise the lookup",
+       "verification": null
+      },
+      {
+       "name": "applied_load",
+       "value": 158.76,
+       "unit": "N",
+       "source_kind": "DERIVED",
+       "source": null,
+       "source_text": "from a preceding calculation",
+       "verification": null
+      },
+      {
+       "name": "allowed_load",
+       "value": 3909.0,
+       "unit": "N",
+       "source_kind": "MANUFACTURER",
+       "source": {
+        "type": "MANUFACTURER_DOCUMENT",
+        "manufacturer_id": "walraven",
+        "document_id": "walraven-rapidstrut-datasheet-int-2025",
+        "page": 4,
+        "table": "Fixing channel: suspension on 1 point",
+        "locator": "table of allowed loads by span and profile",
+        "quote": null,
+        "extraction_method": "PDF_TEXT_PARSE",
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
+       },
+       "source_text": "CENTRAL_POINT_LOAD, profile 41|H, span 600.0 mm",
+       "verification": "MACHINE_EXTRACTED"
+      },
+      {
+       "name": "channel_mass_per_length",
+       "value": 2.526,
+       "unit": "kg/m",
+       "source_kind": "MANUFACTURER",
+       "source": {
+        "type": "MANUFACTURER_DOCUMENT",
+        "manufacturer_id": "walraven",
+        "document_id": "walraven-rapidstrut-datasheet-int-2025",
+        "page": 2,
+        "table": "Table of channel section properties",
+        "locator": null,
+        "quote": null,
+        "extraction_method": "PDF_TEXT_PARSE",
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
+       },
+       "source_text": "article 6505245",
+       "verification": "MACHINE_EXTRACTED"
+      },
+      {
+       "name": "force_per_mass",
+       "value": 9.8,
+       "unit": "N/kg",
+       "source_kind": "MANUFACTURER",
+       "source": {
+        "type": "MANUFACTURER_DOCUMENT",
+        "manufacturer_id": "walraven",
+        "document_id": "walraven-rapidstrut-datasheet-int-2025",
+        "page": 3,
+        "table": "Calculation method",
+        "locator": "table of allowed loads by span and profile",
+        "quote": "1 kg = 9.8 N (Newton)",
+        "extraction_method": "PDF_TEXT_PARSE",
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
+       },
+       "source_text": null,
+       "verification": "MACHINE_EXTRACTED"
+      }
+     ],
+     "steps": [
+      {
+       "step_id": "1",
+       "description": "channel self-weight over its span",
+       "formula": "F_sw = mass_per_length x span x force_per_mass",
+       "operands": {
+        "mass_per_length": {
+         "value": 2.526,
+         "unit": "kg/m"
+        },
+        "span": {
+         "value": 600.0,
+         "unit": "mm"
+        },
+        "force_per_mass": {
+         "value": 9.8,
+         "unit": "N/kg"
+        }
+       },
+       "output_name": "self_weight",
+       "output": {
+        "value": 14.852879999999999,
+        "unit": "N"
+       }
+      },
+      {
+       "step_id": "2",
+       "description": "utilisation against the documented allowed load",
+       "formula": "u = (F + F_sw) / allowed_load",
+       "operands": {
+        "demand": {
+         "value": 173.61288,
+         "unit": "N"
+        },
+        "allowed_load": {
+         "value": 3909.0,
+         "unit": "N"
+        }
+       },
+       "output_name": "utilisation",
+       "output": {
+        "value": 0.04441363008442056,
+        "unit": "1"
+       }
+      }
+     ],
+     "result": {
+      "status": "COMPUTED",
+      "value": 173.61288,
+      "unit": "N",
+      "utilisation": 0.04441363008442056,
+      "passes": true,
+      "unresolved_reasons": []
+     },
+     "warnings": [
+      "capacity is for the channel only: rod, slide nut/connection and anchor capacity are separate and not covered",
+      "the manufacturer does not say which load idealisation represents a duct on a trapeze; the caller chose CENTRAL_POINT_LOAD",
+      "values are MACHINE_EXTRACTED and not human-verified; older 12/2018 edition gives ~23% lower values (see edition conflict)"
+     ]
+    },
+    {
+     "calc_id": "rod_check:6303010",
+     "purpose": "Check the threaded rod against a documented capacity",
+     "scope_label": "EXPERIMENTAL - capability test; not a support design",
+     "inputs": [],
+     "steps": [],
+     "result": {
+      "status": "UNRESOLVED",
+      "value": null,
+      "unit": null,
+      "utilisation": null,
+      "passes": null,
+      "unresolved_reasons": [
+       "no documented load capacity for the threaded rod (only thread size and strength class 4.8 are stated); a capacity derived from DIN 976-1/strength class would be an external-standard value and is not used"
+      ]
+     },
+     "warnings": []
+    },
+    {
+     "calc_id": "connection_check:665185110",
+     "purpose": "Check the rod-to-channel connection (slide nut / hanger) against its safe load",
+     "scope_label": "EXPERIMENTAL - capability test; not a support design",
+     "inputs": [],
+     "steps": [],
+     "result": {
+      "status": "UNRESOLVED",
+      "value": null,
+      "unit": null,
+      "utilisation": null,
+      "passes": null,
+      "unresolved_reasons": [
+       "the RapidStrut data sheet requires the slide nut safe load to be respected but the acquired documents do not print a value for it"
+      ]
+     },
+     "warnings": []
+    }
+   ]
+  },
+  {
+   "duct_uid": "NBU_MedicalClinic_Eng-HVAC:055y9VW_9CCQ1HSDb$ztw4",
+   "case": "rect_size_not_in_manufacturer_table",
+   "calculations": [
+    {
+     "calc_id": "duct_dead_load:NBU_MedicalClinic_Eng-HVAC:055y9VW_9CCQ1HSDb$ztw4",
+     "purpose": "Dead load of a duct length from the manufacturer's tabulated mass per metre",
+     "scope_label": "EXPERIMENTAL - capability test; not a support design",
+     "inputs": [],
+     "steps": [],
+     "result": {
+      "status": "UNRESOLVED",
+      "value": null,
+      "unit": null,
+      "utilisation": null,
+      "passes": null,
+      "unresolved_reasons": [
+       "duct mass: SIZE_NOT_TABULATED (requested size is not a tabulated size; the manufacturer table is not interpolated); the table is not interpolated"
+      ]
+     },
+     "warnings": [
+      "nearest tabulated sizes (mm): [(280, 280), (315, 315)]"
+     ]
+    },
+    {
+     "calc_id": "duct_dead_load:NBU_MedicalClinic_Eng-HVAC:055y9VW_9CCQ1HSDb$ztw4",
+     "purpose": "Dead load of a duct length from the manufacturer's tabulated mass per metre",
+     "scope_label": "EXPERIMENTAL - capability test; not a support design",
+     "inputs": [],
+     "steps": [],
+     "result": {
+      "status": "UNRESOLVED",
+      "value": null,
+      "unit": null,
+      "utilisation": null,
+      "passes": null,
+      "unresolved_reasons": [
+       "tributary_length missing: there is no documented MEP_SUPPORT_SPACING and none was supplied as an explicit experimental input"
+      ]
+     },
+     "warnings": []
+    }
+   ]
+  },
+  {
+   "duct_uid": "NBU_MedicalClinic_Eng-HVAC:0rcx3NRlHCjxDJbhLB_y8d",
+   "case": "size_missing_in_ifc",
+   "calculations": [
+    {
+     "calc_id": "duct_dead_load:NBU_MedicalClinic_Eng-HVAC:0rcx3NRlHCjxDJbhLB_y8d",
+     "purpose": "Dead load of a duct length from the manufacturer's tabulated mass per metre",
+     "scope_label": "EXPERIMENTAL - capability test; not a support design",
+     "inputs": [],
+     "steps": [],
+     "result": {
+      "status": "UNRESOLVED",
+      "value": null,
+      "unit": null,
+      "utilisation": null,
+      "passes": null,
+      "unresolved_reasons": [
+       "a rectangular duct size from the IFC is required for the mass table"
+      ]
+     },
+     "warnings": []
+    },
+    {
+     "calc_id": "duct_dead_load:NBU_MedicalClinic_Eng-HVAC:0rcx3NRlHCjxDJbhLB_y8d",
+     "purpose": "Dead load of a duct length from the manufacturer's tabulated mass per metre",
+     "scope_label": "EXPERIMENTAL - capability test; not a support design",
+     "inputs": [],
+     "steps": [],
+     "result": {
+      "status": "UNRESOLVED",
+      "value": null,
+      "unit": null,
+      "utilisation": null,
+      "passes": null,
+      "unresolved_reasons": [
+       "tributary_length missing: there is no documented MEP_SUPPORT_SPACING and none was supplied as an explicit experimental input"
+      ]
+     },
+     "warnings": []
+    }
+   ]
+  }
+ ]
+}

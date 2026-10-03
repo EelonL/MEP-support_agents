@@ -6,6 +6,7 @@ outputs/*
 !outputs/.gitkeep
 !outputs/medical_clinic/
 !outputs/manufacturer_sprint3/
+!outputs/manufacturer_sprint35/
 # keep small, reviewable Sprint 2.5 results; bulky graph/HTML/cache outputs stay ignored
 outputs/medical_clinic/**
 !outputs/medical_clinic/**/

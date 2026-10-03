@@ -1,0 +1,627 @@
+[
+ {
+  "family_id": "A",
+  "family": "A: BIS Support Bracket Rectangular Ductwork on M10 threaded rod",
+  "duct_element_uid": "NBU_MedicalClinic_Eng-HVAC:02ZvvFgBb91RfsfDGW4q5m",
+  "lines": [
+   {
+    "role": "duct attachment: support bracket",
+    "status": "ARTICLE_CANDIDATES",
+    "article_candidates": [
+     "4125001",
+     "4125003"
+    ],
+    "engineering_sources": {
+     "4125001": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "page": 1,
+      "table": "Part No. / Type / R / Fa,z (N) / Pack",
+      "locator": "row Part No. 4125001, Type L",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "4125003": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "page": 1,
+      "table": "Part No. / Type / R / Fa,z (N) / Pack",
+      "locator": "row Part No. 4125003, Type Z",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "quantity": null,
+    "quantity_reason": "quantity not documented by the manufacturer; not defaulted",
+    "geometry_source": {
+     "4125001": "SIMPLIFIED_PROXY",
+     "4125003": "SIMPLIFIED_PROXY"
+    },
+    "geometry_note": "geometry source is what the resolver can provide with a probe length for linear parts",
+    "why_unresolved": "",
+    "why_included": "documented 'for fixing of rectangular air ducts'"
+   },
+   {
+    "role": "suspension: M10 threaded rod",
+    "status": "ARTICLE_CANDIDATES",
+    "article_candidates": [
+     "6303010",
+     "6303210"
+    ],
+    "engineering_sources": {
+     "6303010": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 17,
+      "table": "BIS Threaded Rods",
+      "locator": "row 630 3 010",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "6303210": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 17,
+      "table": "BIS Threaded Rods",
+      "locator": "row 630 3 210",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "quantity": null,
+    "quantity_reason": "quantity not documented by the manufacturer; not defaulted",
+    "geometry_source": {
+     "6303010": "PARAMETRIC_GENERATED",
+     "6303210": "PARAMETRIC_GENERATED"
+    },
+    "geometry_note": "geometry source is what the resolver can provide with a probe length for linear parts",
+    "why_unresolved": "",
+    "why_included": "bracket thread M10 (designation match)"
+   },
+   {
+    "role": "duct attachment: pop rivets",
+    "status": "UNRESOLVED_PLACEHOLDER",
+    "article_candidates": [],
+    "engineering_sources": {},
+    "quantity": null,
+    "quantity_reason": "quantity not documented by the manufacturer; not defaulted",
+    "geometry_source": {},
+    "geometry_note": "",
+    "why_unresolved": "the datasheet documents a 4.5 mm hole for a pop-rivet connection but no rivet article, material or count",
+    "why_included": "needed to attach the bracket to the duct (hole documented)"
+   },
+   {
+    "role": "structural anchor / building fixing",
+    "status": "OUT_OF_SCOPE",
+    "article_candidates": [],
+    "engineering_sources": {},
+    "quantity": null,
+    "quantity_reason": "outside the current research scope",
+    "geometry_source": {},
+    "geometry_note": "",
+    "why_unresolved": "",
+    "why_included": "scope ends at the top of the rod; no anchor is selected or asserted (see ENGINEERED_FIXING_HOST)"
+   }
+  ],
+  "complete": false,
+  "unresolved_roles": [
+   "duct attachment: pop rivets"
+  ],
+  "evidence_note": "No quantity is documented for any line; quantities are None by design. Article candidates are not a selection."
+ },
+ {
+  "family_id": "B",
+  "family": "B: BIS RapidStrut channel trapeze on M10 threaded rods",
+  "duct_element_uid": "NBU_MedicalClinic_Eng-HVAC:02ZvvFgBb91RfsfDGW4q5m",
+  "lines": [
+   {
+    "role": "carrying member: RapidStrut channel",
+    "status": "ARTICLE_CANDIDATES",
+    "article_candidates": [
+     "6505224",
+     "6505225",
+     "6505242",
+     "6505244",
+     "6505245",
+     "6505324",
+     "6505325",
+     "6505342",
+     "6505344",
+     "6505345",
+     "6505365",
+     "6505385",
+     "6505624",
+     "6505625",
+     "6505644",
+     "6505645",
+     "6505665",
+     "6505685"
+    ],
+    "engineering_sources": {
+     "6505224": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 224",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "6505225": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 225",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "6505242": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 242",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "6505244": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 244",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "6505245": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 245",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "6505324": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 324",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "6505325": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 325",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "6505342": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 342",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "6505344": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 344",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "6505345": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 345",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "6505365": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 365",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "6505385": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 385",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "6505624": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 624",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "6505625": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 625",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "6505644": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 644",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "6505645": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 645",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "6505665": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 665",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "6505685": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 685",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "quantity": null,
+    "quantity_reason": "quantity not documented by the manufacturer; not defaulted",
+    "geometry_source": {
+     "6505224": "SIMPLIFIED_PROXY",
+     "6505225": "SIMPLIFIED_PROXY",
+     "6505242": "SIMPLIFIED_PROXY",
+     "6505244": "SIMPLIFIED_PROXY",
+     "6505245": "SIMPLIFIED_PROXY",
+     "6505324": "SIMPLIFIED_PROXY",
+     "6505325": "SIMPLIFIED_PROXY",
+     "6505342": "SIMPLIFIED_PROXY",
+     "6505344": "SIMPLIFIED_PROXY",
+     "6505345": "SIMPLIFIED_PROXY",
+     "6505365": "SIMPLIFIED_PROXY",
+     "6505385": "SIMPLIFIED_PROXY",
+     "6505624": "SIMPLIFIED_PROXY",
+     "6505625": "SIMPLIFIED_PROXY",
+     "6505644": "SIMPLIFIED_PROXY",
+     "6505645": "SIMPLIFIED_PROXY",
+     "6505665": "SIMPLIFIED_PROXY",
+     "6505685": "SIMPLIFIED_PROXY"
+    },
+    "geometry_note": "geometry source is what the resolver can provide with a probe length for linear parts",
+    "why_unresolved": "",
+    "why_included": "channel load tables document its capacity"
+   },
+   {
+    "role": "suspension: M10 threaded rod",
+    "status": "ARTICLE_CANDIDATES",
+    "article_candidates": [
+     "6303010",
+     "6303210"
+    ],
+    "engineering_sources": {
+     "6303010": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 17,
+      "table": "BIS Threaded Rods",
+      "locator": "row 630 3 010",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "6303210": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 17,
+      "table": "BIS Threaded Rods",
+      "locator": "row 630 3 210",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "quantity": null,
+    "quantity_reason": "quantity not documented by the manufacturer; not defaulted",
+    "geometry_source": {
+     "6303010": "PARAMETRIC_GENERATED",
+     "6303210": "PARAMETRIC_GENERATED"
+    },
+    "geometry_note": "geometry source is what the resolver can provide with a probe length for linear parts",
+    "why_unresolved": "",
+    "why_included": "M10 rod with the documented rubber absorption piece / M10 slide nut"
+   },
+   {
+    "role": "connection: M10 slide nut",
+    "status": "ARTICLE_CANDIDATES",
+    "article_candidates": [
+     "6517010",
+     "665185110"
+    ],
+    "engineering_sources": {
+     "6517010": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 55,
+      "table": "BIS Strut Slide Nut (zp)",
+      "locator": "row 651 7 010",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     },
+     "665185110": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 55,
+      "table": "BIS RapidStrut Slide Nut G2 (BUP1000)",
+      "locator": "row 6651 8 5110",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "quantity": null,
+    "quantity_reason": "quantity not documented by the manufacturer; not defaulted",
+    "geometry_source": {
+     "6517010": null,
+     "665185110": null
+    },
+    "geometry_note": "geometry source is what the resolver can provide with a probe length for linear parts",
+    "why_unresolved": "",
+    "why_included": "documented M10 slide nut; its safe load is NOT printed"
+   },
+   {
+    "role": "connection: U-shaped washer",
+    "status": "ARTICLE_CANDIDATES",
+    "article_candidates": [
+     "66588010"
+    ],
+    "engineering_sources": {
+     "66588010": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 58,
+      "table": "BIS Strut Washer - U-shaped",
+      "locator": "row 6658 8 010",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "quantity": null,
+    "quantity_reason": "quantity not documented by the manufacturer; not defaulted",
+    "geometry_source": {
+     "66588010": null
+    },
+    "geometry_note": "geometry source is what the resolver can provide with a probe length for linear parts",
+    "why_unresolved": "",
+    "why_included": "data sheet recommends U-formed washers on the open side when hanging from the ceiling"
+   },
+   {
+    "role": "noise insulation: rubber absorption piece (optional)",
+    "status": "ARTICLE_CANDIDATES",
+    "article_candidates": [
+     "4125006"
+    ],
+    "engineering_sources": {
+     "4125006": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 40,
+      "table": "BIS Rubber Absorption Piece",
+      "locator": "row 412 5 006",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "quantity": null,
+    "quantity_reason": "quantity not documented by the manufacturer; not defaulted",
+    "geometry_source": {
+     "4125006": null
+    },
+    "geometry_note": "geometry source is what the resolver can provide with a probe length for linear parts",
+    "why_unresolved": "",
+    "why_included": "documented for rails in combination with M10 threaded rod; whether it is wanted is a design choice"
+   },
+   {
+    "role": "duct attachment to the channel",
+    "status": "UNRESOLVED_PLACEHOLDER",
+    "article_candidates": [],
+    "engineering_sources": {},
+    "quantity": null,
+    "quantity_reason": "quantity not documented by the manufacturer; not defaulted",
+    "geometry_source": {},
+    "geometry_note": "",
+    "why_unresolved": "no acquired document describes how a rectangular duct is attached to or rests on a RapidStrut channel",
+    "why_included": "a duct must be carried by the channel"
+   },
+   {
+    "role": "structural anchor / building fixing",
+    "status": "OUT_OF_SCOPE",
+    "article_candidates": [],
+    "engineering_sources": {},
+    "quantity": null,
+    "quantity_reason": "outside the current research scope",
+    "geometry_source": {},
+    "geometry_note": "",
+    "why_unresolved": "",
+    "why_included": "scope ends at the top of the rod; no anchor is selected or asserted (see ENGINEERED_FIXING_HOST)"
+   }
+  ],
+  "complete": false,
+  "unresolved_roles": [
+   "duct attachment to the channel"
+  ],
+  "evidence_note": "No quantity is documented for any line; quantities are None by design. Article candidates are not a selection."
+ }
+]

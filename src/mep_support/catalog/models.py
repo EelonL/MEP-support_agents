@@ -23,6 +23,7 @@ T = TypeVar("T")
 
 # ---------------------------------------------------------------------------------------------- provenance
 class VerificationStatus(StrEnum):
+    REJECTED = "REJECTED"  # a person found the extracted value wrong and supplied no correction: treated as not documented
     MANUAL_VERIFIED = "MANUAL_VERIFIED"  # a person compared the value with the source document
     MACHINE_EXTRACTED = "MACHINE_EXTRACTED"  # parsed from the document by code; not checked by a person
     MACHINE_EXTRACTED_VERIFIED = "MACHINE_EXTRACTED_VERIFIED"  # machine extraction later confirmed by a person
@@ -39,8 +40,11 @@ class ExtractionMethod(StrEnum):
 
 class EngineeringSourceType(StrEnum):
     MANUFACTURER_DOCUMENT = "MANUFACTURER_DOCUMENT"
-    STANDARD = "STANDARD"  # reserved: a cited standard clause (none used in Sprint 3)
-    ASSUMPTION = "ASSUMPTION"  # reserved: explicit assumption (none allowed to drive a result in Sprint 3)
+    # DESIGNED BUT NOT ACTIVE (Sprint 3.5): a recognised engineering standard, e.g. for MEP support spacing while product
+    # capacity stays manufacturer-driven. Kept apart from MANUFACTURER_DOCUMENT; see catalog/standards.py. No rule or
+    # calculation in the current research scope may carry this type (enforced by ManufacturerRule validation).
+    ENGINEERING_STANDARD = "ENGINEERING_STANDARD"
+    ASSUMPTION = "ASSUMPTION"  # explicit assumption / experimental input; never silently drives a manufacturer result
 
 
 class EngineeringSource(BaseModel):
@@ -53,6 +57,10 @@ class EngineeringSource(BaseModel):
     quote: str | None = None  # verbatim excerpt, kept short
     extraction_method: ExtractionMethod
     verification_status: VerificationStatus = VerificationStatus.MACHINE_EXTRACTED
+    # Filled only by the verification overlay (catalog/verification.py); the normalized data files never contain them.
+    original_value: str | None = None  # what the machine extracted, kept when a person CORRECTS it
+    verification_note: str | None = None
+    verification_ref: str | None = None  # id of the decision entry in the append-only verification log
 
 
 class Cited(BaseModel, Generic[T]):
@@ -144,8 +152,16 @@ class ProductApplicability(BaseModel):
     documented_statements: list[Cited[str]] = Field(default_factory=list)  # verbatim claims, e.g. "for fixing of rectangular air ducts"
 
 
+class QuantityKind(StrEnum):
+    """Two different engineering quantities that are both called "spacing" or "span" in practice. Never interchangeable."""
+
+    MEP_SUPPORT_SPACING = "MEP_SUPPORT_SPACING"  # distance between consecutive supports ALONG the duct/pipe run
+    SUPPORT_MEMBER_SPAN = "SUPPORT_MEMBER_SPAN"  # span of a rail/trapeze between its own supports (rods, brackets)
+
+
 class RuleType(StrEnum):
-    MAX_SUPPORT_SPACING = "MAX_SUPPORT_SPACING"
+    MEP_SUPPORT_SPACING = "MEP_SUPPORT_SPACING"  # was MAX_SUPPORT_SPACING in Sprint 3
+    SUPPORT_MEMBER_CAPACITY = "SUPPORT_MEMBER_CAPACITY"  # allowed load of a rail as a function of SUPPORT_MEMBER_SPAN
     MAX_ALLOWED_LOAD = "MAX_ALLOWED_LOAD"  # Fa,z of a product
     DUCT_MASS_PER_LENGTH = "DUCT_MASS_PER_LENGTH"  # tabulated duct weight, kg/m
     FIXING_REQUIREMENT = "FIXING_REQUIREMENT"
@@ -167,8 +183,19 @@ class ManufacturerRule(BaseModel):
     value: float | None = None
     unit: str | None = None
     table: dict[str, object] | None = None  # structured table values (e.g. duct mass by B x H)
+    quantity: QuantityKind | None = None  # which spacing/span concept the rule is about, when it is one
     engineering_source: EngineeringSource
     description: str = ""
+
+    @model_validator(mode="after")
+    def _quantity_and_source_discipline(self):
+        if self.rule_type == RuleType.MEP_SUPPORT_SPACING and self.quantity != QuantityKind.MEP_SUPPORT_SPACING:
+            raise ValueError("MEP_SUPPORT_SPACING rules must declare quantity MEP_SUPPORT_SPACING")
+        if self.rule_type == RuleType.SUPPORT_MEMBER_CAPACITY and self.quantity != QuantityKind.SUPPORT_MEMBER_SPAN:
+            raise ValueError("a rail capacity table is about SUPPORT_MEMBER_SPAN and can never be an MEP_SUPPORT_SPACING rule")
+        if self.engineering_source.type == EngineeringSourceType.ENGINEERING_STANDARD:
+            raise ValueError("ENGINEERING_STANDARD sources are designed but not active; they cannot be ManufacturerRule sources")
+        return self
 
     @model_validator(mode="after")
     def _undocumented_rules_carry_no_value(self):

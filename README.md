@@ -112,3 +112,8 @@ python -m mep_support catalog-demo data/ifc/medical_clinic/NBU_MedicalClinic_Eng
 
 Results and the research log: `outputs/manufacturer_sprint3/` (start with `findings.md`). Design: `docs/MANUFACTURER_LAYER_DESIGN.md`.
 CadQuery (optional extra `cad`: `pip install cadquery "cadquery-ocp<8"`) is used for parametric geometry.
+
+**Sprint 3.5 (evidence completion).** `python -m mep_support catalog-evidence data/ifc/medical_clinic/NBU_MedicalClinic_Eng-HVAC.ifc` writes
+`outputs/manufacturer_sprint35/` (evidence matrix, family comparison, traced calculations, BOM, verification queue, spacing evidence, test cases, readiness).
+Result: Sprint 4 readiness **NOT_READY** - read `outputs/manufacturer_sprint35/findings.md`. Human verification of extracted values goes through
+`catalog/verification.py` (append-only log in `data/manufacturers/walraven/verification/`). The extra optional dependency group `catalog` / `cad` is listed in `pyproject.toml`.

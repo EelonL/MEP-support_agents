@@ -159,6 +159,12 @@ class GeometryResolver:
                     reason="overall envelope dimensions documented (secondary, unverified source)"), have
             return SourceAssessment(source_type=t, available=False, missing_parameters=need,
                                     reason="envelope dimensions not documented"), {}
+        if comp.kind == "RAIL" and "section_width" in d:  # RapidStrut channel: B x H x s documented as separate numbers
+            if caller.get("length") is None:
+                return SourceAssessment(source_type=t, available=False, missing_parameters=["length"],
+                                        reason="channel length is a design choice and was not supplied"), {}
+            return SourceAssessment(source_type=t, available=True,
+                                    reason="overall section B x H documented; lip/flange geometry is not -> bounding box only"), {}
         if comp.kind == "RAIL":
             nums = comp.properties.get("section_as_printed_mm")
             length = caller.get("length")
@@ -245,6 +251,14 @@ class GeometryResolver:
             status = {p.source.verification_status for p in params.values()}
             notes += (" Envelope dimensions come only from a web-search summary of a manufacturer page that could not be "
                       "fetched; unverified." if VerificationStatus.UNKNOWN in status else "")
+        elif comp.kind == "RAIL" and "section_width" in comp.geometry_dimensions:
+            L = caller["length"]
+            sw, sh = comp.geometry_dimensions["section_width"], comp.geometry_dimensions["section_height"]
+            gp = {"section_width": sw, "section_height": sh, "wall_thickness": comp.geometry_dimensions["wall_thickness"],
+                  "length": GeometryParameter(name="length", value=L.value, source=self._caller_src(L))}
+            sx, sy, sz = sw.value, sh.value, L.value
+            dims = {"section_width": sw.value, "section_height": sh.value, "length": L.value}
+            notes += " Solid box of the overall section; the C-profile lip/flange geometry and perforation are not documented."
         elif comp.kind == "RAIL":
             a, b, t = [float(x.replace(",", ".")) for x in str(comp.properties["section_as_printed_mm"].value).split(" x ")]
             L = caller["length"]

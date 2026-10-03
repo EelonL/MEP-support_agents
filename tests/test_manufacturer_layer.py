@@ -125,7 +125,7 @@ def test_provenance_report_keeps_the_two_axes_apart(repo):
 
 # ----------------------------------------------------------------------------------- missing values
 def test_max_support_spacing_is_a_recorded_gap_without_a_value(repo):
-    r = get_manufacturer_rules(repo, RuleType.MAX_SUPPORT_SPACING)
+    r = get_manufacturer_rules(repo, RuleType.MEP_SUPPORT_SPACING)
     assert r.documented == [] and len(r.gaps) == 1
     rule = r.rules[0]
     assert rule.status == RuleStatus.NOT_DOCUMENTED and rule.value is None and rule.table is None
@@ -135,10 +135,10 @@ def test_max_support_spacing_is_a_recorded_gap_without_a_value(repo):
 def test_rule_validation_refuses_invented_values():
     src = EngineeringSource(manufacturer_id="m", document_id="d", extraction_method=ExtractionMethod.NOT_DOCUMENTED)
     with pytest.raises(ValidationError):
-        ManufacturerRule(rule_id="x", manufacturer_id="m", rule_type=RuleType.MAX_SUPPORT_SPACING,
+        ManufacturerRule(rule_id="x", manufacturer_id="m", rule_type=RuleType.MEP_SUPPORT_SPACING,
                          status=RuleStatus.NOT_DOCUMENTED, value=1.5, unit="m", engineering_source=src)
     with pytest.raises(ValidationError):
-        ManufacturerRule(rule_id="x", manufacturer_id="m", rule_type=RuleType.MAX_SUPPORT_SPACING,
+        ManufacturerRule(rule_id="x", manufacturer_id="m", rule_type=RuleType.MEP_SUPPORT_SPACING,
                          status=RuleStatus.DOCUMENTED, engineering_source=src)
 
 
@@ -312,7 +312,7 @@ def test_all_tool_results_are_typed_and_serialisable(repo):
 def test_duct_report_answers_the_acceptance_question(repo):
     rep = build_duct_report(repo, duct())
     assert rep.search.candidate_families == ["BIS Support Bracket Rectangular Ductwork"]
-    assert rep.rules.gaps == ["walraven.max_support_spacing.bracket_rectangular"]
+    assert rep.rules.gaps == ["walraven.mep_support_spacing.rectangular_duct"]
     assert rep.components and rep.components[0].undocumented
 
 

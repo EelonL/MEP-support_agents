@@ -32,6 +32,7 @@ from .models import (
     ProductApplicability,
     ProductAssembly,
     ProductComponent,
+    QuantityKind,
     Range,
     RuleStatus,
     RuleType,
@@ -337,7 +338,8 @@ def run_normalize(root: Path) -> dict:
                         "materials only; flange and bracing weights were estimated by the manufacturer."))
     searched = f"{DOC_BRACKET}, {DOC_BROCHURE}, {DOC_WEIGHTS}"
     rules.append(ManufacturerRule(
-        rule_id="walraven.max_support_spacing.bracket_rectangular", manufacturer_id=MID, rule_type=RuleType.MAX_SUPPORT_SPACING,
+        rule_id="walraven.mep_support_spacing.rectangular_duct", manufacturer_id=MID, rule_type=RuleType.MEP_SUPPORT_SPACING,
+        quantity=QuantityKind.MEP_SUPPORT_SPACING,
         status=RuleStatus.NOT_DOCUMENTED, applicability=rect_app, product_ids=[p.product_id for p in products],
         engineering_source=_src(DOC_BRACKET, method=ExtractionMethod.NOT_DOCUMENTED,
                                 locator=f"searched: {searched}", status=VerificationStatus.UNKNOWN),

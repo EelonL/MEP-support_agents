@@ -63,6 +63,7 @@
   "value": 490.0,
   "unit": "N",
   "table": null,
+  "quantity": null,
   "engineering_source": {
    "type": "MANUFACTURER_DOCUMENT",
    "manufacturer_id": "walraven",
@@ -140,6 +141,7 @@
   "value": 230.0,
   "unit": "N",
   "table": null,
+  "quantity": null,
   "engineering_source": {
    "type": "MANUFACTURER_DOCUMENT",
    "manufacturer_id": "walraven",
@@ -218,6 +220,7 @@
   "value": 4.5,
   "unit": "mm",
   "table": null,
+  "quantity": null,
   "engineering_source": {
    "type": "MANUFACTURER_DOCUMENT",
    "manufacturer_id": "walraven",
@@ -1947,6 +1950,7 @@
    "variant": "non-insulated",
    "interpretation": "H>=B triangle in the document; symmetric lookup by sorted (B,H) is an interpretation"
   },
+  "quantity": null,
   "engineering_source": {
    "type": "MANUFACTURER_DOCUMENT",
    "manufacturer_id": "walraven",
@@ -3677,6 +3681,7 @@
    "variant": "insulated",
    "interpretation": "H>=B triangle in the document; symmetric lookup by sorted (B,H) is an interpretation"
   },
+  "quantity": null,
   "engineering_source": {
    "type": "MANUFACTURER_DOCUMENT",
    "manufacturer_id": "walraven",
@@ -3691,9 +3696,9 @@
   "description": "Documented duct mass per metre (insulated). Datasheet states it is a tool for selecting fixing materials only; flange and bracing weights were estimated by the manufacturer."
  },
  {
-  "rule_id": "walraven.max_support_spacing.bracket_rectangular",
+  "rule_id": "walraven.mep_support_spacing.rectangular_duct",
   "manufacturer_id": "walraven",
-  "rule_type": "MAX_SUPPORT_SPACING",
+  "rule_type": "MEP_SUPPORT_SPACING",
   "status": "NOT_DOCUMENTED",
   "applicability": {
    "mep_domain": {
@@ -3750,22 +3755,7642 @@
   },
   "product_ids": [
    "4125001",
-   "4125003"
+   "4125003",
+   "6505224",
+   "6505225",
+   "6505242",
+   "6505244",
+   "6505245",
+   "6505324",
+   "6505325",
+   "6505342",
+   "6505344",
+   "6505345",
+   "6505365",
+   "6505385",
+   "6505624",
+   "6505625",
+   "6505644",
+   "6505645",
+   "6505665",
+   "6505685"
   ],
   "value": null,
   "unit": null,
   "table": null,
+  "quantity": "MEP_SUPPORT_SPACING",
   "engineering_source": {
    "type": "MANUFACTURER_DOCUMENT",
    "manufacturer_id": "walraven",
    "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
    "page": null,
    "table": null,
-   "locator": "searched: walraven-f0515-bracket-rect-ductwork-en-uk, walraven-bis-ventilation-brochure-int, walraven-duct-dimensions-weights-en-2019",
+   "locator": "searched (full text): BIS-Support-Bracket-Rectangular-Ductwork-F-05-15-EN-UK.pdf, Air-Duct-Dimensions-and-Weights-data-sheet-EN.pdf, BIS-Ventilation-Brochure-INT.pdf, Walraven-RapidStrut-Data-Sheet-INT.pdf, BIS-RapidStrut-data-sheet-EN.pdf, Walraven-Mechanical-and-Electrical-catalogue.pdf",
    "quote": null,
    "extraction_method": "NOT_DOCUMENTED",
    "verification_status": "UNKNOWN"
   },
-  "description": "No maximum support spacing for rectangular ducts appears in the acquired documents. Sprint 4 must not place supports on a spacing until a documented value is added (or the manufacturer is asked)."
+  "description": "No manufacturer rule for the distance between consecutive supports along a rectangular HVAC duct appears in any acquired Walraven document (6 PDFs scanned, see spacing_scan.json). Channel span tables (SUPPORT_MEMBER_SPAN) are NOT such a rule. Sprint 4 cannot place supports on a manufacturer spacing."
+ },
+ {
+  "rule_id": "walraven.support_member_capacity.rapidstrut.central_point_load",
+  "manufacturer_id": "walraven",
+  "rule_type": "SUPPORT_MEMBER_CAPACITY",
+  "status": "DOCUMENTED",
+  "applicability": {
+   "mep_domain": null,
+   "duct_shape": null,
+   "width_range_mm": null,
+   "height_range_mm": null,
+   "diameter_range_mm": null,
+   "orientation": null,
+   "documented_statements": []
+  },
+  "product_ids": [
+   "6505224",
+   "6505225",
+   "6505242",
+   "6505244",
+   "6505245",
+   "6505324",
+   "6505325",
+   "6505342",
+   "6505344",
+   "6505345",
+   "6505365",
+   "6505385",
+   "6505624",
+   "6505625",
+   "6505644",
+   "6505645",
+   "6505665",
+   "6505685"
+  ],
+  "value": null,
+  "unit": "N",
+  "table": {
+   "load_case": "CENTRAL_POINT_LOAD",
+   "heading": "Fixing channel: suspension on 1 point",
+   "span_unit": "mm",
+   "load_unit": "N",
+   "columns": [
+    "21|L",
+    "21|M",
+    "21|H",
+    "41|L",
+    "41|M",
+    "41|H",
+    "51|M",
+    "62|H",
+    "82|H",
+    "21|M-D",
+    "41|M-D",
+    "62|H-D"
+   ],
+   "cells": [
+    {
+     "profile": "21|L",
+     "span_mm": 200,
+     "allowed_load_n": 2981.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 200,
+     "allowed_load_n": 3576.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 200,
+     "allowed_load_n": 4009.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 200,
+     "allowed_load_n": 8032.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 200,
+     "allowed_load_n": 10170.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 200,
+     "allowed_load_n": 11748.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 200,
+     "allowed_load_n": 13706.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 200,
+     "allowed_load_n": 22533.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 200,
+     "allowed_load_n": 35292.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 200,
+     "allowed_load_n": 3820.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 200,
+     "allowed_load_n": 7000.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 200,
+     "allowed_load_n": 11515.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 400,
+     "allowed_load_n": 1489.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 400,
+     "allowed_load_n": 1786.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 400,
+     "allowed_load_n": 2002.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 400,
+     "allowed_load_n": 4013.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 400,
+     "allowed_load_n": 5082.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 400,
+     "allowed_load_n": 5870.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 400,
+     "allowed_load_n": 6849.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 400,
+     "allowed_load_n": 11262.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 400,
+     "allowed_load_n": 17640.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 400,
+     "allowed_load_n": 3815.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 400,
+     "allowed_load_n": 6992.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 400,
+     "allowed_load_n": 11502.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 600,
+     "allowed_load_n": 990.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 600,
+     "allowed_load_n": 1188.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 600,
+     "allowed_load_n": 1331.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 600,
+     "allowed_load_n": 2673.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 600,
+     "allowed_load_n": 3384.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 600,
+     "allowed_load_n": 3909.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 600,
+     "allowed_load_n": 4562.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 600,
+     "allowed_load_n": 7502.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 600,
+     "allowed_load_n": 11753.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 600,
+     "allowed_load_n": 3313.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 600,
+     "allowed_load_n": 6983.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 600,
+     "allowed_load_n": 11489.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 800,
+     "allowed_load_n": 721.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 800,
+     "allowed_load_n": 871.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 800,
+     "allowed_load_n": 984.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 800,
+     "allowed_load_n": 2002.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 800,
+     "allowed_load_n": 2535.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 800,
+     "allowed_load_n": 2927.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 800,
+     "allowed_load_n": 3417.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 800,
+     "allowed_load_n": 5621.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 800,
+     "allowed_load_n": 8808.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 800,
+     "allowed_load_n": 2479.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 800,
+     "allowed_load_n": 6975.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 800,
+     "allowed_load_n": 11476.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 1000,
+     "allowed_load_n": 458.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 1000,
+     "allowed_load_n": 553.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 1000,
+     "allowed_load_n": 624.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 1000,
+     "allowed_load_n": 1598.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 1000,
+     "allowed_load_n": 2024.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 1000,
+     "allowed_load_n": 2337.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 1000,
+     "allowed_load_n": 2730.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 1000,
+     "allowed_load_n": 4491.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 1000,
+     "allowed_load_n": 7039.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 1000,
+     "allowed_load_n": 1978.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 1000,
+     "allowed_load_n": 5811.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 1000,
+     "allowed_load_n": 11462.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 1200,
+     "allowed_load_n": 315.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 1200,
+     "allowed_load_n": 379.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 1200,
+     "allowed_load_n": 428.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 1200,
+     "allowed_load_n": 1329.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 1200,
+     "allowed_load_n": 1683.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 1200,
+     "allowed_load_n": 1943.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 1200,
+     "allowed_load_n": 2270.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 1200,
+     "allowed_load_n": 3736.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 1200,
+     "allowed_load_n": 5858.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 1200,
+     "allowed_load_n": 1643.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 1200,
+     "allowed_load_n": 4835.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 1200,
+     "allowed_load_n": 11325.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 1400,
+     "allowed_load_n": 227.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 1400,
+     "allowed_load_n": 274.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 1400,
+     "allowed_load_n": 309.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 1400,
+     "allowed_load_n": 1136.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 1400,
+     "allowed_load_n": 1438.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 1400,
+     "allowed_load_n": 1661.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 1400,
+     "allowed_load_n": 1942.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 1400,
+     "allowed_load_n": 3196.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 1400,
+     "allowed_load_n": 5014.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 1400,
+     "allowed_load_n": 1403.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 1400,
+     "allowed_load_n": 4137.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 1400,
+     "allowed_load_n": 9695.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 1600,
+     "allowed_load_n": 170.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 1600,
+     "allowed_load_n": 205.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 1600,
+     "allowed_load_n": 231.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 1600,
+     "allowed_load_n": 920.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 1600,
+     "allowed_load_n": 1145.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 1600,
+     "allowed_load_n": 1332.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 1600,
+     "allowed_load_n": 1694.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 1600,
+     "allowed_load_n": 2790.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 1600,
+     "allowed_load_n": 4379.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 1600,
+     "allowed_load_n": 1081.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 1600,
+     "allowed_load_n": 3612.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 1600,
+     "allowed_load_n": 8471.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 1800,
+     "allowed_load_n": 131.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 1800,
+     "allowed_load_n": 157.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 1800,
+     "allowed_load_n": 176.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 1800,
+     "allowed_load_n": 722.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 1800,
+     "allowed_load_n": 898.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 1800,
+     "allowed_load_n": 1044.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 1800,
+     "allowed_load_n": 1502.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 1800,
+     "allowed_load_n": 2474.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 1800,
+     "allowed_load_n": 3885.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 1800,
+     "allowed_load_n": 844.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 1800,
+     "allowed_load_n": 3203.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 1800,
+     "allowed_load_n": 7517.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 2000,
+     "allowed_load_n": 102.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 2000,
+     "allowed_load_n": 122.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 2000,
+     "allowed_load_n": 137.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 2000,
+     "allowed_load_n": 579.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 2000,
+     "allowed_load_n": 720.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 2000,
+     "allowed_load_n": 837.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 2000,
+     "allowed_load_n": 1214.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 2000,
+     "allowed_load_n": 2220.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 2000,
+     "allowed_load_n": 3489.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 2000,
+     "allowed_load_n": 674.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 2000,
+     "allowed_load_n": 2875.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 2000,
+     "allowed_load_n": 6753.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 2200,
+     "allowed_load_n": 80.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 2200,
+     "allowed_load_n": 96.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 2200,
+     "allowed_load_n": 107.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 2200,
+     "allowed_load_n": 473.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 2200,
+     "allowed_load_n": 588.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 2200,
+     "allowed_load_n": 683.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 2200,
+     "allowed_load_n": 995.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 2200,
+     "allowed_load_n": 1984.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 2200,
+     "allowed_load_n": 3164.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 2200,
+     "allowed_load_n": 547.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 2200,
+     "allowed_load_n": 2605.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 2200,
+     "allowed_load_n": 6126.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 2400,
+     "allowed_load_n": 64.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 2400,
+     "allowed_load_n": 76.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 2400,
+     "allowed_load_n": 84.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 2400,
+     "allowed_load_n": 392.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 2400,
+     "allowed_load_n": 487.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 2400,
+     "allowed_load_n": 565.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 2400,
+     "allowed_load_n": 828.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 2400,
+     "allowed_load_n": 1656.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 2400,
+     "allowed_load_n": 2892.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 2400,
+     "allowed_load_n": 450.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 2400,
+     "allowed_load_n": 2380.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 2400,
+     "allowed_load_n": 5603.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 2600,
+     "allowed_load_n": 50.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 2600,
+     "allowed_load_n": 60.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 2600,
+     "allowed_load_n": 66.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 2600,
+     "allowed_load_n": 329.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 2600,
+     "allowed_load_n": 408.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 2600,
+     "allowed_load_n": 473.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 2600,
+     "allowed_load_n": 698.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 2600,
+     "allowed_load_n": 1400.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 2600,
+     "allowed_load_n": 2662.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 2600,
+     "allowed_load_n": 374.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 2600,
+     "allowed_load_n": 2189.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 2600,
+     "allowed_load_n": 5159.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 2800,
+     "allowed_load_n": 40.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 2800,
+     "allowed_load_n": 46.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 2800,
+     "allowed_load_n": 51.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 2800,
+     "allowed_load_n": 278.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 2800,
+     "allowed_load_n": 344.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 2800,
+     "allowed_load_n": 399.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 2800,
+     "allowed_load_n": 593.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 2800,
+     "allowed_load_n": 1195.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 2800,
+     "allowed_load_n": 2464.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 2800,
+     "allowed_load_n": 312.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 2800,
+     "allowed_load_n": 1983.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 2800,
+     "allowed_load_n": 4778.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 3000,
+     "allowed_load_n": 30.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 3000,
+     "allowed_load_n": 35.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 3000,
+     "allowed_load_n": 38.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 3000,
+     "allowed_load_n": 236.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 3000,
+     "allowed_load_n": 293.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 3000,
+     "allowed_load_n": 339.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 3000,
+     "allowed_load_n": 509.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 3000,
+     "allowed_load_n": 1030.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 3000,
+     "allowed_load_n": 2178.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 3000,
+     "allowed_load_n": 262.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 3000,
+     "allowed_load_n": 1713.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 3000,
+     "allowed_load_n": 4447.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 3200,
+     "allowed_load_n": 23.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 3200,
+     "allowed_load_n": 26.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 3200,
+     "allowed_load_n": 27.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 3200,
+     "allowed_load_n": 202.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 3200,
+     "allowed_load_n": 250.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 3200,
+     "allowed_load_n": 289.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 3200,
+     "allowed_load_n": 439.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 3200,
+     "allowed_load_n": 893.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 3200,
+     "allowed_load_n": 1900.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 3200,
+     "allowed_load_n": 220.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 3200,
+     "allowed_load_n": 1491.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 3200,
+     "allowed_load_n": 4156.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 3400,
+     "allowed_load_n": 16.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 3400,
+     "allowed_load_n": 18.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 3400,
+     "allowed_load_n": 18.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 3400,
+     "allowed_load_n": 173.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 3400,
+     "allowed_load_n": 214.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 3400,
+     "allowed_load_n": 247.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 3400,
+     "allowed_load_n": 380.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 3400,
+     "allowed_load_n": 780.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 3400,
+     "allowed_load_n": 1668.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 3400,
+     "allowed_load_n": 185.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 3400,
+     "allowed_load_n": 1306.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 3400,
+     "allowed_load_n": 3899.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 3600,
+     "allowed_load_n": 11.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 3600,
+     "allowed_load_n": 11.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 3600,
+     "allowed_load_n": 10.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 3600,
+     "allowed_load_n": 149.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 3600,
+     "allowed_load_n": 184.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 3600,
+     "allowed_load_n": 212.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 3600,
+     "allowed_load_n": 331.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 3600,
+     "allowed_load_n": 684.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 3600,
+     "allowed_load_n": 1474.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 3600,
+     "allowed_load_n": 155.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 3600,
+     "allowed_load_n": 1150.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 3600,
+     "allowed_load_n": 3670.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 3800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 3800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 3800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 3800,
+     "allowed_load_n": 128.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 3800,
+     "allowed_load_n": 158.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 3800,
+     "allowed_load_n": 181.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 3800,
+     "allowed_load_n": 289.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 3800,
+     "allowed_load_n": 602.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 3800,
+     "allowed_load_n": 1308.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 3800,
+     "allowed_load_n": 129.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 3800,
+     "allowed_load_n": 1018.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 3800,
+     "allowed_load_n": 3464.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 4000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 4000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 4000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 4000,
+     "allowed_load_n": 110.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 4000,
+     "allowed_load_n": 135.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 4000,
+     "allowed_load_n": 155.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 4000,
+     "allowed_load_n": 252.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 4000,
+     "allowed_load_n": 532.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 4000,
+     "allowed_load_n": 1166.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 4000,
+     "allowed_load_n": 106.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 4000,
+     "allowed_load_n": 904.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 4000,
+     "allowed_load_n": 3278.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 4200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 4200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 4200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 4200,
+     "allowed_load_n": 94.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 4200,
+     "allowed_load_n": 115.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 4200,
+     "allowed_load_n": 131.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 4200,
+     "allowed_load_n": 220.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 4200,
+     "allowed_load_n": 470.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 4200,
+     "allowed_load_n": 1043.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 4200,
+     "allowed_load_n": 86.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 4200,
+     "allowed_load_n": 805.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 4200,
+     "allowed_load_n": 3035.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 4400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 4400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 4400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 4400,
+     "allowed_load_n": 80.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 4400,
+     "allowed_load_n": 98.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 4400,
+     "allowed_load_n": 111.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 4400,
+     "allowed_load_n": 192.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 4400,
+     "allowed_load_n": 417.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 4400,
+     "allowed_load_n": 936.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 4400,
+     "allowed_load_n": 68.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 4400,
+     "allowed_load_n": 719.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 4400,
+     "allowed_load_n": 2741.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 4600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 4600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 4600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 4600,
+     "allowed_load_n": 68.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 4600,
+     "allowed_load_n": 82.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 4600,
+     "allowed_load_n": 92.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 4600,
+     "allowed_load_n": 168.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 4600,
+     "allowed_load_n": 370.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 4600,
+     "allowed_load_n": 842.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 4600,
+     "allowed_load_n": 52.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 4600,
+     "allowed_load_n": 643.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 4600,
+     "allowed_load_n": 2485.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 4800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 4800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 4800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 4800,
+     "allowed_load_n": 56.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 4800,
+     "allowed_load_n": 68.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 4800,
+     "allowed_load_n": 76.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 4800,
+     "allowed_load_n": 145.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 4800,
+     "allowed_load_n": 328.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 4800,
+     "allowed_load_n": 759.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 4800,
+     "allowed_load_n": 38.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 4800,
+     "allowed_load_n": 576.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 4800,
+     "allowed_load_n": 2258.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 5000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 5000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 5000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 5000,
+     "allowed_load_n": 46.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 5000,
+     "allowed_load_n": 55.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 5000,
+     "allowed_load_n": 61.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 5000,
+     "allowed_load_n": 126.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 5000,
+     "allowed_load_n": 290.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 5000,
+     "allowed_load_n": 684.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 5000,
+     "allowed_load_n": 24.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 5000,
+     "allowed_load_n": 516.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 5000,
+     "allowed_load_n": 2058.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 5200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 5200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 5200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 5200,
+     "allowed_load_n": 37.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 5200,
+     "allowed_load_n": 44.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 5200,
+     "allowed_load_n": 47.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 5200,
+     "allowed_load_n": 108.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 5200,
+     "allowed_load_n": 256.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 5200,
+     "allowed_load_n": 618.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 5200,
+     "allowed_load_n": 12.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 5200,
+     "allowed_load_n": 462.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 5200,
+     "allowed_load_n": 1879.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 5400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 5400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 5400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 5400,
+     "allowed_load_n": 29.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 5400,
+     "allowed_load_n": 33.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 5400,
+     "allowed_load_n": 35.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 5400,
+     "allowed_load_n": 91.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 5400,
+     "allowed_load_n": 226.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 5400,
+     "allowed_load_n": 559.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 5400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 5400,
+     "allowed_load_n": 413.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 5400,
+     "allowed_load_n": 1718.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 5600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 5600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 5600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 5600,
+     "allowed_load_n": 21.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 5600,
+     "allowed_load_n": 23.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 5600,
+     "allowed_load_n": 24.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 5600,
+     "allowed_load_n": 76.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 5600,
+     "allowed_load_n": 198.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 5600,
+     "allowed_load_n": 505.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 5600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 5600,
+     "allowed_load_n": 369.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 5600,
+     "allowed_load_n": 1574.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 5800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 5800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 5800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 5800,
+     "allowed_load_n": 14.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 5800,
+     "allowed_load_n": 14.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 5800,
+     "allowed_load_n": 13.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 5800,
+     "allowed_load_n": 63.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 5800,
+     "allowed_load_n": 173.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 5800,
+     "allowed_load_n": 456.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 5800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 5800,
+     "allowed_load_n": 329.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 5800,
+     "allowed_load_n": 1444.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 6000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 6000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 6000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 6000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 6000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 6000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 6000,
+     "allowed_load_n": 50.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 6000,
+     "allowed_load_n": 150.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 6000,
+     "allowed_load_n": 411.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 6000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 6000,
+     "allowed_load_n": 293.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 6000,
+     "allowed_load_n": 1325.0
+    }
+   ],
+   "calculation_basis": {
+    "deflection_limit": "L/200 (RAL-GZ 655/B)",
+    "overall_safety_factor": 1.54,
+    "kg_to_n": 9.8,
+    "load_basis": "static load at free bending support; values valid for the channel only",
+    "anchoring_excluded": "strength of anchoring not taken into account",
+    "slide_nut_statement": "load suspended beneath channels must not exceed the relevant safe load of the Walraven slide nut"
+   },
+   "meaning": "Maximum allowed load on the CHANNEL as a function of its own span between supports (SUPPORT_MEMBER_SPAN). Not a distance between duct supports. Hyphen = the span cannot be safely loaded (allowed_load_n null). Valid for the channel only; rods, slide nuts and anchors must be verified separately."
+  },
+  "quantity": "SUPPORT_MEMBER_SPAN",
+  "engineering_source": {
+   "type": "MANUFACTURER_DOCUMENT",
+   "manufacturer_id": "walraven",
+   "document_id": "walraven-rapidstrut-datasheet-int-2025",
+   "page": 4,
+   "table": "Fixing channel: suspension on 1 point",
+   "locator": "table of allowed loads by span and profile",
+   "quote": null,
+   "extraction_method": "PDF_TEXT_PARSE",
+   "verification_status": "MACHINE_EXTRACTED"
+  },
+  "description": "Walraven RapidStrut channel allowed load vs channel span for one load idealisation."
+ },
+ {
+  "rule_id": "walraven.support_member_capacity.rapidstrut.two_equal_loads",
+  "manufacturer_id": "walraven",
+  "rule_type": "SUPPORT_MEMBER_CAPACITY",
+  "status": "DOCUMENTED",
+  "applicability": {
+   "mep_domain": null,
+   "duct_shape": null,
+   "width_range_mm": null,
+   "height_range_mm": null,
+   "diameter_range_mm": null,
+   "orientation": null,
+   "documented_statements": []
+  },
+  "product_ids": [
+   "6505224",
+   "6505225",
+   "6505242",
+   "6505244",
+   "6505245",
+   "6505324",
+   "6505325",
+   "6505342",
+   "6505344",
+   "6505345",
+   "6505365",
+   "6505385",
+   "6505624",
+   "6505625",
+   "6505644",
+   "6505645",
+   "6505665",
+   "6505685"
+  ],
+  "value": null,
+  "unit": "N",
+  "table": {
+   "load_case": "TWO_EQUAL_LOADS",
+   "heading": "Fixing channel: 2 equal loads",
+   "span_unit": "mm",
+   "load_unit": "N",
+   "columns": [
+    "21|L",
+    "21|M",
+    "21|H",
+    "41|L",
+    "41|M",
+    "41|H",
+    "51|M",
+    "62|H",
+    "82|H",
+    "21|M-D",
+    "41|M-D",
+    "62|H-D"
+   ],
+   "cells": [
+    {
+     "profile": "21|L",
+     "span_mm": 200,
+     "allowed_load_n": 2236.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 200,
+     "allowed_load_n": 2682.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 200,
+     "allowed_load_n": 3007.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 200,
+     "allowed_load_n": 6024.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 200,
+     "allowed_load_n": 7628.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 200,
+     "allowed_load_n": 8811.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 200,
+     "allowed_load_n": 10280.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 200,
+     "allowed_load_n": 16900.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 200,
+     "allowed_load_n": 26469.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 200,
+     "allowed_load_n": 1907.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 200,
+     "allowed_load_n": 3496.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 200,
+     "allowed_load_n": 5751.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 400,
+     "allowed_load_n": 1117.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 400,
+     "allowed_load_n": 1339.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 400,
+     "allowed_load_n": 1501.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 400,
+     "allowed_load_n": 3010.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 400,
+     "allowed_load_n": 3812.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 400,
+     "allowed_load_n": 4403.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 400,
+     "allowed_load_n": 5137.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 400,
+     "allowed_load_n": 8447.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 400,
+     "allowed_load_n": 13230.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 400,
+     "allowed_load_n": 1902.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 400,
+     "allowed_load_n": 3488.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 400,
+     "allowed_load_n": 5738.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 600,
+     "allowed_load_n": 743.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 600,
+     "allowed_load_n": 891.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 600,
+     "allowed_load_n": 999.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 600,
+     "allowed_load_n": 2005.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 600,
+     "allowed_load_n": 2539.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 600,
+     "allowed_load_n": 2932.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 600,
+     "allowed_load_n": 3422.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 600,
+     "allowed_load_n": 5627.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 600,
+     "allowed_load_n": 8816.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 600,
+     "allowed_load_n": 1896.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 600,
+     "allowed_load_n": 3479.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 600,
+     "allowed_load_n": 5725.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 800,
+     "allowed_load_n": 423.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 800,
+     "allowed_load_n": 511.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 800,
+     "allowed_load_n": 577.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 800,
+     "allowed_load_n": 1502.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 800,
+     "allowed_load_n": 1901.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 800,
+     "allowed_load_n": 2196.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 800,
+     "allowed_load_n": 2564.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 800,
+     "allowed_load_n": 4216.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 800,
+     "allowed_load_n": 6607.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 800,
+     "allowed_load_n": 1860.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 800,
+     "allowed_load_n": 3471.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 800,
+     "allowed_load_n": 5712.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 1000,
+     "allowed_load_n": 269.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 1000,
+     "allowed_load_n": 324.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 1000,
+     "allowed_load_n": 366.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 1000,
+     "allowed_load_n": 1199.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 1000,
+     "allowed_load_n": 1519.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 1000,
+     "allowed_load_n": 1754.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 1000,
+     "allowed_load_n": 2048.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 1000,
+     "allowed_load_n": 3369.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 1000,
+     "allowed_load_n": 5281.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 1000,
+     "allowed_load_n": 1485.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 1000,
+     "allowed_load_n": 3463.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 1000,
+     "allowed_load_n": 5698.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 1200,
+     "allowed_load_n": 184.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 1200,
+     "allowed_load_n": 223.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 1200,
+     "allowed_load_n": 251.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 1200,
+     "allowed_load_n": 970.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 1200,
+     "allowed_load_n": 1207.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 1200,
+     "allowed_load_n": 1405.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 1200,
+     "allowed_load_n": 1704.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 1200,
+     "allowed_load_n": 2804.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 1200,
+     "allowed_load_n": 4395.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 1200,
+     "allowed_load_n": 1145.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 1200,
+     "allowed_load_n": 3455.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 1200,
+     "allowed_load_n": 5685.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 1400,
+     "allowed_load_n": 133.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 1400,
+     "allowed_load_n": 161.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 1400,
+     "allowed_load_n": 181.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 1400,
+     "allowed_load_n": 709.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 1400,
+     "allowed_load_n": 883.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 1400,
+     "allowed_load_n": 1027.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 1400,
+     "allowed_load_n": 1457.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 1400,
+     "allowed_load_n": 2399.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 1400,
+     "allowed_load_n": 3762.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 1400,
+     "allowed_load_n": 836.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 1400,
+     "allowed_load_n": 3105.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 1400,
+     "allowed_load_n": 5672.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 1600,
+     "allowed_load_n": 100.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 1600,
+     "allowed_load_n": 120.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 1600,
+     "allowed_load_n": 135.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 1600,
+     "allowed_load_n": 540.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 1600,
+     "allowed_load_n": 672.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 1600,
+     "allowed_load_n": 781.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 1600,
+     "allowed_load_n": 1127.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 1600,
+     "allowed_load_n": 2095.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 1600,
+     "allowed_load_n": 3287.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 1600,
+     "allowed_load_n": 634.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 1600,
+     "allowed_load_n": 2711.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 1600,
+     "allowed_load_n": 5659.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 1800,
+     "allowed_load_n": 77.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 1800,
+     "allowed_load_n": 92.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 1800,
+     "allowed_load_n": 103.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 1800,
+     "allowed_load_n": 423.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 1800,
+     "allowed_load_n": 527.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 1800,
+     "allowed_load_n": 612.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 1800,
+     "allowed_load_n": 886.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 1800,
+     "allowed_load_n": 1758.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 1800,
+     "allowed_load_n": 2917.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 1800,
+     "allowed_load_n": 495.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 1800,
+     "allowed_load_n": 2405.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 1800,
+     "allowed_load_n": 5642.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 2000,
+     "allowed_load_n": 60.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 2000,
+     "allowed_load_n": 72.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 2000,
+     "allowed_load_n": 80.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 2000,
+     "allowed_load_n": 340.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 2000,
+     "allowed_load_n": 422.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 2000,
+     "allowed_load_n": 491.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 2000,
+     "allowed_load_n": 713.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 2000,
+     "allowed_load_n": 1417.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 2000,
+     "allowed_load_n": 2620.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 2000,
+     "allowed_load_n": 395.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 2000,
+     "allowed_load_n": 2159.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 2000,
+     "allowed_load_n": 5070.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 2200,
+     "allowed_load_n": 47.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 2200,
+     "allowed_load_n": 56.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 2200,
+     "allowed_load_n": 63.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 2200,
+     "allowed_load_n": 277.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 2200,
+     "allowed_load_n": 345.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 2200,
+     "allowed_load_n": 401.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 2200,
+     "allowed_load_n": 584.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 2200,
+     "allowed_load_n": 1165.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 2200,
+     "allowed_load_n": 2376.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 2200,
+     "allowed_load_n": 321.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 2200,
+     "allowed_load_n": 1921.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 2200,
+     "allowed_load_n": 4601.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 2400,
+     "allowed_load_n": 37.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 2400,
+     "allowed_load_n": 44.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 2400,
+     "allowed_load_n": 49.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 2400,
+     "allowed_load_n": 230.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 2400,
+     "allowed_load_n": 286.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 2400,
+     "allowed_load_n": 332.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 2400,
+     "allowed_load_n": 486.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 2400,
+     "allowed_load_n": 972.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 2400,
+     "allowed_load_n": 2031.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 2400,
+     "allowed_load_n": 264.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 2400,
+     "allowed_load_n": 1606.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 2400,
+     "allowed_load_n": 4209.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 2600,
+     "allowed_load_n": 29.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 2600,
+     "allowed_load_n": 35.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 2600,
+     "allowed_load_n": 38.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 2600,
+     "allowed_load_n": 193.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 2600,
+     "allowed_load_n": 239.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 2600,
+     "allowed_load_n": 278.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 2600,
+     "allowed_load_n": 409.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 2600,
+     "allowed_load_n": 821.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 2600,
+     "allowed_load_n": 1722.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 2600,
+     "allowed_load_n": 219.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 2600,
+     "allowed_load_n": 1360.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 2600,
+     "allowed_load_n": 3877.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 2800,
+     "allowed_load_n": 23.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 2800,
+     "allowed_load_n": 27.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 2800,
+     "allowed_load_n": 30.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 2800,
+     "allowed_load_n": 163.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 2800,
+     "allowed_load_n": 202.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 2800,
+     "allowed_load_n": 234.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 2800,
+     "allowed_load_n": 348.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 2800,
+     "allowed_load_n": 701.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 2800,
+     "allowed_load_n": 1477.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 2800,
+     "allowed_load_n": 183.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 2800,
+     "allowed_load_n": 1164.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 2800,
+     "allowed_load_n": 3591.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 3000,
+     "allowed_load_n": 18.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 3000,
+     "allowed_load_n": 21.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 3000,
+     "allowed_load_n": 22.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 3000,
+     "allowed_load_n": 139.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 3000,
+     "allowed_load_n": 172.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 3000,
+     "allowed_load_n": 199.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 3000,
+     "allowed_load_n": 298.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 3000,
+     "allowed_load_n": 604.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 3000,
+     "allowed_load_n": 1278.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 3000,
+     "allowed_load_n": 153.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 3000,
+     "allowed_load_n": 1005.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 3000,
+     "allowed_load_n": 3343.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 3200,
+     "allowed_load_n": 13.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 3200,
+     "allowed_load_n": 15.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 3200,
+     "allowed_load_n": 16.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 3200,
+     "allowed_load_n": 118.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 3200,
+     "allowed_load_n": 147.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 3200,
+     "allowed_load_n": 170.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 3200,
+     "allowed_load_n": 257.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 3200,
+     "allowed_load_n": 524.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 3200,
+     "allowed_load_n": 1115.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 3200,
+     "allowed_load_n": 129.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 3200,
+     "allowed_load_n": 875.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 3200,
+     "allowed_load_n": 3126.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 3400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 3400,
+     "allowed_load_n": 10.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 3400,
+     "allowed_load_n": 10.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 3400,
+     "allowed_load_n": 102.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 3400,
+     "allowed_load_n": 126.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 3400,
+     "allowed_load_n": 145.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 3400,
+     "allowed_load_n": 223.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 3400,
+     "allowed_load_n": 457.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 3400,
+     "allowed_load_n": 979.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 3400,
+     "allowed_load_n": 108.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 3400,
+     "allowed_load_n": 767.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 3400,
+     "allowed_load_n": 2790.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 3600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 3600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 3600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 3600,
+     "allowed_load_n": 87.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 3600,
+     "allowed_load_n": 108.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 3600,
+     "allowed_load_n": 124.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 3600,
+     "allowed_load_n": 194.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 3600,
+     "allowed_load_n": 401.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 3600,
+     "allowed_load_n": 865.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 3600,
+     "allowed_load_n": 91.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 3600,
+     "allowed_load_n": 675.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 3600,
+     "allowed_load_n": 2475.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 3800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 3800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 3800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 3800,
+     "allowed_load_n": 75.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 3800,
+     "allowed_load_n": 92.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 3800,
+     "allowed_load_n": 106.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 3800,
+     "allowed_load_n": 169.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 3800,
+     "allowed_load_n": 353.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 3800,
+     "allowed_load_n": 768.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 3800,
+     "allowed_load_n": 75.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 3800,
+     "allowed_load_n": 597.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 3800,
+     "allowed_load_n": 2208.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 4000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 4000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 4000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 4000,
+     "allowed_load_n": 64.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 4000,
+     "allowed_load_n": 79.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 4000,
+     "allowed_load_n": 91.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 4000,
+     "allowed_load_n": 148.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 4000,
+     "allowed_load_n": 312.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 4000,
+     "allowed_load_n": 684.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 4000,
+     "allowed_load_n": 62.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 4000,
+     "allowed_load_n": 530.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 4000,
+     "allowed_load_n": 1979.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 4200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 4200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 4200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 4200,
+     "allowed_load_n": 55.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 4200,
+     "allowed_load_n": 67.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 4200,
+     "allowed_load_n": 77.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 4200,
+     "allowed_load_n": 129.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 4200,
+     "allowed_load_n": 276.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 4200,
+     "allowed_load_n": 612.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 4200,
+     "allowed_load_n": 50.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 4200,
+     "allowed_load_n": 472.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 4200,
+     "allowed_load_n": 1781.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 4400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 4400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 4400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 4400,
+     "allowed_load_n": 47.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 4400,
+     "allowed_load_n": 57.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 4400,
+     "allowed_load_n": 65.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 4400,
+     "allowed_load_n": 113.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 4400,
+     "allowed_load_n": 244.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 4400,
+     "allowed_load_n": 549.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 4400,
+     "allowed_load_n": 40.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 4400,
+     "allowed_load_n": 422.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 4400,
+     "allowed_load_n": 1609.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 4600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 4600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 4600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 4600,
+     "allowed_load_n": 39.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 4600,
+     "allowed_load_n": 48.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 4600,
+     "allowed_load_n": 54.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 4600,
+     "allowed_load_n": 98.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 4600,
+     "allowed_load_n": 217.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 4600,
+     "allowed_load_n": 494.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 4600,
+     "allowed_load_n": 30.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 4600,
+     "allowed_load_n": 377.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 4600,
+     "allowed_load_n": 1458.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 4800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 4800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 4800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 4800,
+     "allowed_load_n": 33.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 4800,
+     "allowed_load_n": 40.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 4800,
+     "allowed_load_n": 44.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 4800,
+     "allowed_load_n": 85.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 4800,
+     "allowed_load_n": 192.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 4800,
+     "allowed_load_n": 445.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 4800,
+     "allowed_load_n": 22.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 4800,
+     "allowed_load_n": 338.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 4800,
+     "allowed_load_n": 1325.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 5000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 5000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 5000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 5000,
+     "allowed_load_n": 27.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 5000,
+     "allowed_load_n": 32.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 5000,
+     "allowed_load_n": 36.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 5000,
+     "allowed_load_n": 73.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 5000,
+     "allowed_load_n": 170.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 5000,
+     "allowed_load_n": 402.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 5000,
+     "allowed_load_n": 14.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 5000,
+     "allowed_load_n": 302.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 5000,
+     "allowed_load_n": 1208.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 5200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 5200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 5200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 5200,
+     "allowed_load_n": 22.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 5200,
+     "allowed_load_n": 25.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 5200,
+     "allowed_load_n": 28.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 5200,
+     "allowed_load_n": 63.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 5200,
+     "allowed_load_n": 150.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 5200,
+     "allowed_load_n": 363.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 5200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 5200,
+     "allowed_load_n": 271.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 5200,
+     "allowed_load_n": 1103.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 5400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 5400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 5400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 5400,
+     "allowed_load_n": 17.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 5400,
+     "allowed_load_n": 19.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 5400,
+     "allowed_load_n": 20.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 5400,
+     "allowed_load_n": 53.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 5400,
+     "allowed_load_n": 132.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 5400,
+     "allowed_load_n": 328.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 5400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 5400,
+     "allowed_load_n": 242.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 5400,
+     "allowed_load_n": 1008.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 5600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 5600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 5600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 5600,
+     "allowed_load_n": 12.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 5600,
+     "allowed_load_n": 14.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 5600,
+     "allowed_load_n": 14.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 5600,
+     "allowed_load_n": 45.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 5600,
+     "allowed_load_n": 116.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 5600,
+     "allowed_load_n": 296.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 5600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 5600,
+     "allowed_load_n": 217.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 5600,
+     "allowed_load_n": 924.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 5800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 5800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 5800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 5800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 5800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 5800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 5800,
+     "allowed_load_n": 37.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 5800,
+     "allowed_load_n": 101.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 5800,
+     "allowed_load_n": 267.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 5800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 5800,
+     "allowed_load_n": 193.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 5800,
+     "allowed_load_n": 847.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 6000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 6000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 6000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 6000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 6000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 6000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 6000,
+     "allowed_load_n": 29.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 6000,
+     "allowed_load_n": 88.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 6000,
+     "allowed_load_n": 241.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 6000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 6000,
+     "allowed_load_n": 172.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 6000,
+     "allowed_load_n": 778.0
+    }
+   ],
+   "calculation_basis": {
+    "deflection_limit": "L/200 (RAL-GZ 655/B)",
+    "overall_safety_factor": 1.54,
+    "kg_to_n": 9.8,
+    "load_basis": "static load at free bending support; values valid for the channel only",
+    "anchoring_excluded": "strength of anchoring not taken into account",
+    "slide_nut_statement": "load suspended beneath channels must not exceed the relevant safe load of the Walraven slide nut"
+   },
+   "meaning": "Maximum allowed load on the CHANNEL as a function of its own span between supports (SUPPORT_MEMBER_SPAN). Not a distance between duct supports. Hyphen = the span cannot be safely loaded (allowed_load_n null). Valid for the channel only; rods, slide nuts and anchors must be verified separately."
+  },
+  "quantity": "SUPPORT_MEMBER_SPAN",
+  "engineering_source": {
+   "type": "MANUFACTURER_DOCUMENT",
+   "manufacturer_id": "walraven",
+   "document_id": "walraven-rapidstrut-datasheet-int-2025",
+   "page": 5,
+   "table": "Fixing channel: 2 equal loads",
+   "locator": "table of allowed loads by span and profile",
+   "quote": null,
+   "extraction_method": "PDF_TEXT_PARSE",
+   "verification_status": "MACHINE_EXTRACTED"
+  },
+  "description": "Walraven RapidStrut channel allowed load vs channel span for one load idealisation."
+ },
+ {
+  "rule_id": "walraven.support_member_capacity.rapidstrut.three_equal_loads",
+  "manufacturer_id": "walraven",
+  "rule_type": "SUPPORT_MEMBER_CAPACITY",
+  "status": "DOCUMENTED",
+  "applicability": {
+   "mep_domain": null,
+   "duct_shape": null,
+   "width_range_mm": null,
+   "height_range_mm": null,
+   "diameter_range_mm": null,
+   "orientation": null,
+   "documented_statements": []
+  },
+  "product_ids": [
+   "6505224",
+   "6505225",
+   "6505242",
+   "6505244",
+   "6505245",
+   "6505324",
+   "6505325",
+   "6505342",
+   "6505344",
+   "6505345",
+   "6505365",
+   "6505385",
+   "6505624",
+   "6505625",
+   "6505644",
+   "6505645",
+   "6505665",
+   "6505685"
+  ],
+  "value": null,
+  "unit": "N",
+  "table": {
+   "load_case": "THREE_EQUAL_LOADS",
+   "heading": "Fixing channel: 3 equal loads",
+   "span_unit": "mm",
+   "load_unit": "N",
+   "columns": [
+    "21|L",
+    "21|M",
+    "21|H",
+    "41|L",
+    "41|M",
+    "41|H",
+    "51|M",
+    "62|H",
+    "82|H",
+    "21|M-D",
+    "41|M-D",
+    "62|H-D"
+   ],
+   "cells": [
+    {
+     "profile": "21|L",
+     "span_mm": 200,
+     "allowed_load_n": 1490.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 200,
+     "allowed_load_n": 1788.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 200,
+     "allowed_load_n": 2004.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 200,
+     "allowed_load_n": 4016.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 200,
+     "allowed_load_n": 5085.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 200,
+     "allowed_load_n": 5874.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 200,
+     "allowed_load_n": 6853.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 200,
+     "allowed_load_n": 11266.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 200,
+     "allowed_load_n": 17646.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 200,
+     "allowed_load_n": 1270.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 200,
+     "allowed_load_n": 2328.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 200,
+     "allowed_load_n": 3830.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 400,
+     "allowed_load_n": 744.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 400,
+     "allowed_load_n": 893.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 400,
+     "allowed_load_n": 1001.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 400,
+     "allowed_load_n": 2006.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 400,
+     "allowed_load_n": 2541.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 400,
+     "allowed_load_n": 2935.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 400,
+     "allowed_load_n": 3424.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 400,
+     "allowed_load_n": 5631.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 400,
+     "allowed_load_n": 8820.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 400,
+     "allowed_load_n": 1264.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 400,
+     "allowed_load_n": 2320.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 400,
+     "allowed_load_n": 3816.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 600,
+     "allowed_load_n": 495.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 600,
+     "allowed_load_n": 594.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 600,
+     "allowed_load_n": 665.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 600,
+     "allowed_load_n": 1336.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 600,
+     "allowed_load_n": 1692.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 600,
+     "allowed_load_n": 1954.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 600,
+     "allowed_load_n": 2281.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 600,
+     "allowed_load_n": 3751.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 600,
+     "allowed_load_n": 5876.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 600,
+     "allowed_load_n": 1258.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 600,
+     "allowed_load_n": 2311.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 600,
+     "allowed_load_n": 3803.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 800,
+     "allowed_load_n": 303.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 800,
+     "allowed_load_n": 367.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 800,
+     "allowed_load_n": 414.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 800,
+     "allowed_load_n": 1001.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 800,
+     "allowed_load_n": 1267.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 800,
+     "allowed_load_n": 1463.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 800,
+     "allowed_load_n": 1708.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 800,
+     "allowed_load_n": 2810.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 800,
+     "allowed_load_n": 4404.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 800,
+     "allowed_load_n": 1239.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 800,
+     "allowed_load_n": 2303.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 800,
+     "allowed_load_n": 3790.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 1000,
+     "allowed_load_n": 193.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 1000,
+     "allowed_load_n": 233.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 1000,
+     "allowed_load_n": 263.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 1000,
+     "allowed_load_n": 799.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 1000,
+     "allowed_load_n": 1012.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 1000,
+     "allowed_load_n": 1168.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 1000,
+     "allowed_load_n": 1365.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 1000,
+     "allowed_load_n": 2245.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 1000,
+     "allowed_load_n": 3519.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 1000,
+     "allowed_load_n": 989.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 1000,
+     "allowed_load_n": 2295.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 1000,
+     "allowed_load_n": 3777.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 1200,
+     "allowed_load_n": 132.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 1200,
+     "allowed_load_n": 159.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 1200,
+     "allowed_load_n": 180.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 1200,
+     "allowed_load_n": 664.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 1200,
+     "allowed_load_n": 841.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 1200,
+     "allowed_load_n": 971.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 1200,
+     "allowed_load_n": 1135.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 1200,
+     "allowed_load_n": 1868.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 1200,
+     "allowed_load_n": 2929.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 1200,
+     "allowed_load_n": 821.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 1200,
+     "allowed_load_n": 2287.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 1200,
+     "allowed_load_n": 3764.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 1400,
+     "allowed_load_n": 95.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 1400,
+     "allowed_load_n": 115.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 1400,
+     "allowed_load_n": 130.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 1400,
+     "allowed_load_n": 509.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 1400,
+     "allowed_load_n": 633.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 1400,
+     "allowed_load_n": 737.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 1400,
+     "allowed_load_n": 971.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 1400,
+     "allowed_load_n": 1598.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 1400,
+     "allowed_load_n": 2507.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 1400,
+     "allowed_load_n": 599.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 1400,
+     "allowed_load_n": 2068.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 1400,
+     "allowed_load_n": 3751.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 1600,
+     "allowed_load_n": 71.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 1600,
+     "allowed_load_n": 86.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 1600,
+     "allowed_load_n": 97.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 1600,
+     "allowed_load_n": 387.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 1600,
+     "allowed_load_n": 482.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 1600,
+     "allowed_load_n": 560.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 1600,
+     "allowed_load_n": 808.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 1600,
+     "allowed_load_n": 1395.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 1600,
+     "allowed_load_n": 2189.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 1600,
+     "allowed_load_n": 455.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 1600,
+     "allowed_load_n": 1806.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 1600,
+     "allowed_load_n": 3738.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 1800,
+     "allowed_load_n": 55.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 1800,
+     "allowed_load_n": 66.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 1800,
+     "allowed_load_n": 74.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 1800,
+     "allowed_load_n": 304.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 1800,
+     "allowed_load_n": 378.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 1800,
+     "allowed_load_n": 439.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 1800,
+     "allowed_load_n": 635.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 1800,
+     "allowed_load_n": 1237.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 1800,
+     "allowed_load_n": 1942.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 1800,
+     "allowed_load_n": 355.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 1800,
+     "allowed_load_n": 1601.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 1800,
+     "allowed_load_n": 3725.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 2000,
+     "allowed_load_n": 43.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 2000,
+     "allowed_load_n": 51.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 2000,
+     "allowed_load_n": 57.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 2000,
+     "allowed_load_n": 244.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 2000,
+     "allowed_load_n": 303.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 2000,
+     "allowed_load_n": 352.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 2000,
+     "allowed_load_n": 511.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 2000,
+     "allowed_load_n": 1016.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 2000,
+     "allowed_load_n": 1744.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 2000,
+     "allowed_load_n": 284.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 2000,
+     "allowed_load_n": 1437.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 2000,
+     "allowed_load_n": 3376.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 2200,
+     "allowed_load_n": 34.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 2200,
+     "allowed_load_n": 40.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 2200,
+     "allowed_load_n": 45.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 2200,
+     "allowed_load_n": 199.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 2200,
+     "allowed_load_n": 247.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 2200,
+     "allowed_load_n": 287.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 2200,
+     "allowed_load_n": 419.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 2200,
+     "allowed_load_n": 835.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 2200,
+     "allowed_load_n": 1582.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 2200,
+     "allowed_load_n": 230.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 2200,
+     "allowed_load_n": 1302.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 2200,
+     "allowed_load_n": 3063.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 2400,
+     "allowed_load_n": 27.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 2400,
+     "allowed_load_n": 32.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 2400,
+     "allowed_load_n": 35.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 2400,
+     "allowed_load_n": 165.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 2400,
+     "allowed_load_n": 205.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 2400,
+     "allowed_load_n": 238.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 2400,
+     "allowed_load_n": 348.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 2400,
+     "allowed_load_n": 697.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 2400,
+     "allowed_load_n": 1446.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 2400,
+     "allowed_load_n": 189.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 2400,
+     "allowed_load_n": 1152.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 2400,
+     "allowed_load_n": 2801.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 2600,
+     "allowed_load_n": 21.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 2600,
+     "allowed_load_n": 25.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 2600,
+     "allowed_load_n": 27.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 2600,
+     "allowed_load_n": 138.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 2600,
+     "allowed_load_n": 171.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 2600,
+     "allowed_load_n": 199.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 2600,
+     "allowed_load_n": 293.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 2600,
+     "allowed_load_n": 589.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 2600,
+     "allowed_load_n": 1235.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 2600,
+     "allowed_load_n": 157.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 2600,
+     "allowed_load_n": 975.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 2600,
+     "allowed_load_n": 2579.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 2800,
+     "allowed_load_n": 16.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 2800,
+     "allowed_load_n": 19.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 2800,
+     "allowed_load_n": 21.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 2800,
+     "allowed_load_n": 117.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 2800,
+     "allowed_load_n": 145.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 2800,
+     "allowed_load_n": 168.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 2800,
+     "allowed_load_n": 250.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 2800,
+     "allowed_load_n": 503.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 2800,
+     "allowed_load_n": 1059.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 2800,
+     "allowed_load_n": 131.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 2800,
+     "allowed_load_n": 835.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 2800,
+     "allowed_load_n": 2389.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 3000,
+     "allowed_load_n": 13.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 3000,
+     "allowed_load_n": 15.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 3000,
+     "allowed_load_n": 16.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 3000,
+     "allowed_load_n": 99.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 3000,
+     "allowed_load_n": 123.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 3000,
+     "allowed_load_n": 142.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 3000,
+     "allowed_load_n": 214.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 3000,
+     "allowed_load_n": 433.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 3000,
+     "allowed_load_n": 917.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 3000,
+     "allowed_load_n": 110.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 3000,
+     "allowed_load_n": 721.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 3000,
+     "allowed_load_n": 2223.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 3200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 3200,
+     "allowed_load_n": 11.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 3200,
+     "allowed_load_n": 11.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 3200,
+     "allowed_load_n": 85.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 3200,
+     "allowed_load_n": 105.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 3200,
+     "allowed_load_n": 121.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 3200,
+     "allowed_load_n": 184.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 3200,
+     "allowed_load_n": 376.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 3200,
+     "allowed_load_n": 800.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 3200,
+     "allowed_load_n": 92.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 3200,
+     "allowed_load_n": 628.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 3200,
+     "allowed_load_n": 2078.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 3400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 3400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 3400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 3400,
+     "allowed_load_n": 73.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 3400,
+     "allowed_load_n": 90.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 3400,
+     "allowed_load_n": 104.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 3400,
+     "allowed_load_n": 160.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 3400,
+     "allowed_load_n": 328.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 3400,
+     "allowed_load_n": 702.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 3400,
+     "allowed_load_n": 78.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 3400,
+     "allowed_load_n": 550.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 3400,
+     "allowed_load_n": 1949.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 3600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 3600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 3600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 3600,
+     "allowed_load_n": 62.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 3600,
+     "allowed_load_n": 77.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 3600,
+     "allowed_load_n": 89.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 3600,
+     "allowed_load_n": 139.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 3600,
+     "allowed_load_n": 288.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 3600,
+     "allowed_load_n": 620.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 3600,
+     "allowed_load_n": 65.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 3600,
+     "allowed_load_n": 484.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 3600,
+     "allowed_load_n": 1775.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 3800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 3800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 3800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 3800,
+     "allowed_load_n": 54.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 3800,
+     "allowed_load_n": 66.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 3800,
+     "allowed_load_n": 76.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 3800,
+     "allowed_load_n": 121.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 3800,
+     "allowed_load_n": 253.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 3800,
+     "allowed_load_n": 551.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 3800,
+     "allowed_load_n": 54.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 3800,
+     "allowed_load_n": 428.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 3800,
+     "allowed_load_n": 1584.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 4000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 4000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 4000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 4000,
+     "allowed_load_n": 46.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 4000,
+     "allowed_load_n": 57.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 4000,
+     "allowed_load_n": 65.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 4000,
+     "allowed_load_n": 106.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 4000,
+     "allowed_load_n": 224.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 4000,
+     "allowed_load_n": 491.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 4000,
+     "allowed_load_n": 44.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 4000,
+     "allowed_load_n": 380.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 4000,
+     "allowed_load_n": 1419.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 4200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 4200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 4200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 4200,
+     "allowed_load_n": 39.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 4200,
+     "allowed_load_n": 48.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 4200,
+     "allowed_load_n": 55.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 4200,
+     "allowed_load_n": 92.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 4200,
+     "allowed_load_n": 198.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 4200,
+     "allowed_load_n": 439.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 4200,
+     "allowed_load_n": 36.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 4200,
+     "allowed_load_n": 339.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 4200,
+     "allowed_load_n": 1277.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 4400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 4400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 4400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 4400,
+     "allowed_load_n": 33.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 4400,
+     "allowed_load_n": 41.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 4400,
+     "allowed_load_n": 46.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 4400,
+     "allowed_load_n": 81.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 4400,
+     "allowed_load_n": 175.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 4400,
+     "allowed_load_n": 394.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 4400,
+     "allowed_load_n": 28.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 4400,
+     "allowed_load_n": 302.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 4400,
+     "allowed_load_n": 1154.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 4600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 4600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 4600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 4600,
+     "allowed_load_n": 28.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 4600,
+     "allowed_load_n": 34.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 4600,
+     "allowed_load_n": 39.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 4600,
+     "allowed_load_n": 70.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 4600,
+     "allowed_load_n": 155.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 4600,
+     "allowed_load_n": 354.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 4600,
+     "allowed_load_n": 22.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 4600,
+     "allowed_load_n": 270.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 4600,
+     "allowed_load_n": 1046.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 4800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 4800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 4800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 4800,
+     "allowed_load_n": 23.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 4800,
+     "allowed_load_n": 28.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 4800,
+     "allowed_load_n": 32.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 4800,
+     "allowed_load_n": 61.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 4800,
+     "allowed_load_n": 138.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 4800,
+     "allowed_load_n": 319.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 4800,
+     "allowed_load_n": 16.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 4800,
+     "allowed_load_n": 242.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 4800,
+     "allowed_load_n": 951.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 5000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 5000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 5000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 5000,
+     "allowed_load_n": 19.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 5000,
+     "allowed_load_n": 23.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 5000,
+     "allowed_load_n": 25.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 5000,
+     "allowed_load_n": 53.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 5000,
+     "allowed_load_n": 122.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 5000,
+     "allowed_load_n": 288.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 5000,
+     "allowed_load_n": 10.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 5000,
+     "allowed_load_n": 217.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 5000,
+     "allowed_load_n": 866.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 5200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 5200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 5200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 5200,
+     "allowed_load_n": 15.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 5200,
+     "allowed_load_n": 18.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 5200,
+     "allowed_load_n": 20.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 5200,
+     "allowed_load_n": 45.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 5200,
+     "allowed_load_n": 108.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 5200,
+     "allowed_load_n": 260.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 5200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 5200,
+     "allowed_load_n": 194.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 5200,
+     "allowed_load_n": 791.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 5400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 5400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 5400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 5400,
+     "allowed_load_n": 12.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 5400,
+     "allowed_load_n": 14.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 5400,
+     "allowed_load_n": 14.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 5400,
+     "allowed_load_n": 38.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 5400,
+     "allowed_load_n": 95.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 5400,
+     "allowed_load_n": 235.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 5400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 5400,
+     "allowed_load_n": 174.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 5400,
+     "allowed_load_n": 723.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 5600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 5600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 5600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 5600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 5600,
+     "allowed_load_n": 10.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 5600,
+     "allowed_load_n": 10.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 5600,
+     "allowed_load_n": 32.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 5600,
+     "allowed_load_n": 83.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 5600,
+     "allowed_load_n": 212.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 5600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 5600,
+     "allowed_load_n": 155.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 5600,
+     "allowed_load_n": 662.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 5800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 5800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 5800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 5800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 5800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 5800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 5800,
+     "allowed_load_n": 26.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 5800,
+     "allowed_load_n": 72.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 5800,
+     "allowed_load_n": 192.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 5800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 5800,
+     "allowed_load_n": 138.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 5800,
+     "allowed_load_n": 608.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 6000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 6000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 6000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 6000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 6000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 6000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 6000,
+     "allowed_load_n": 21.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 6000,
+     "allowed_load_n": 63.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 6000,
+     "allowed_load_n": 173.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 6000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 6000,
+     "allowed_load_n": 123.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 6000,
+     "allowed_load_n": 558.0
+    }
+   ],
+   "calculation_basis": {
+    "deflection_limit": "L/200 (RAL-GZ 655/B)",
+    "overall_safety_factor": 1.54,
+    "kg_to_n": 9.8,
+    "load_basis": "static load at free bending support; values valid for the channel only",
+    "anchoring_excluded": "strength of anchoring not taken into account",
+    "slide_nut_statement": "load suspended beneath channels must not exceed the relevant safe load of the Walraven slide nut"
+   },
+   "meaning": "Maximum allowed load on the CHANNEL as a function of its own span between supports (SUPPORT_MEMBER_SPAN). Not a distance between duct supports. Hyphen = the span cannot be safely loaded (allowed_load_n null). Valid for the channel only; rods, slide nuts and anchors must be verified separately."
+  },
+  "quantity": "SUPPORT_MEMBER_SPAN",
+  "engineering_source": {
+   "type": "MANUFACTURER_DOCUMENT",
+   "manufacturer_id": "walraven",
+   "document_id": "walraven-rapidstrut-datasheet-int-2025",
+   "page": 6,
+   "table": "Fixing channel: 3 equal loads",
+   "locator": "table of allowed loads by span and profile",
+   "quote": null,
+   "extraction_method": "PDF_TEXT_PARSE",
+   "verification_status": "MACHINE_EXTRACTED"
+  },
+  "description": "Walraven RapidStrut channel allowed load vs channel span for one load idealisation."
+ },
+ {
+  "rule_id": "walraven.support_member_capacity.rapidstrut.uniformly_distributed_load",
+  "manufacturer_id": "walraven",
+  "rule_type": "SUPPORT_MEMBER_CAPACITY",
+  "status": "DOCUMENTED",
+  "applicability": {
+   "mep_domain": null,
+   "duct_shape": null,
+   "width_range_mm": null,
+   "height_range_mm": null,
+   "diameter_range_mm": null,
+   "orientation": null,
+   "documented_statements": []
+  },
+  "product_ids": [
+   "6505224",
+   "6505225",
+   "6505242",
+   "6505244",
+   "6505245",
+   "6505324",
+   "6505325",
+   "6505342",
+   "6505344",
+   "6505345",
+   "6505365",
+   "6505385",
+   "6505624",
+   "6505625",
+   "6505644",
+   "6505645",
+   "6505665",
+   "6505685"
+  ],
+  "value": null,
+  "unit": "N",
+  "table": {
+   "load_case": "UNIFORMLY_DISTRIBUTED_LOAD",
+   "heading": "Fixing channel: uniformly distributed load",
+   "span_unit": "mm",
+   "load_unit": "N",
+   "columns": [
+    "21|L",
+    "21|M",
+    "21|H",
+    "41|L",
+    "41|M",
+    "41|H",
+    "51|M",
+    "62|H",
+    "82|H",
+    "21|M-D",
+    "41|M-D",
+    "62|H-D"
+   ],
+   "cells": [
+    {
+     "profile": "21|L",
+     "span_mm": 200,
+     "allowed_load_n": 5963.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 200,
+     "allowed_load_n": 7153.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 200,
+     "allowed_load_n": 8018.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 200,
+     "allowed_load_n": 16065.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 200,
+     "allowed_load_n": 20341.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 200,
+     "allowed_load_n": 23496.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 200,
+     "allowed_load_n": 27413.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 200,
+     "allowed_load_n": 45067.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 200,
+     "allowed_load_n": 70585.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 200,
+     "allowed_load_n": 3820.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 200,
+     "allowed_load_n": 7000.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 200,
+     "allowed_load_n": 11515.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 400,
+     "allowed_load_n": 2978.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 400,
+     "allowed_load_n": 3572.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 400,
+     "allowed_load_n": 4004.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 400,
+     "allowed_load_n": 8027.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 400,
+     "allowed_load_n": 10164.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 400,
+     "allowed_load_n": 11740.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 400,
+     "allowed_load_n": 13699.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 400,
+     "allowed_load_n": 22524.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 400,
+     "allowed_load_n": 35280.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 400,
+     "allowed_load_n": 3815.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 400,
+     "allowed_load_n": 6992.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 400,
+     "allowed_load_n": 11502.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 600,
+     "allowed_load_n": 1981.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 600,
+     "allowed_load_n": 2376.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 600,
+     "allowed_load_n": 2663.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 600,
+     "allowed_load_n": 5346.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 600,
+     "allowed_load_n": 6769.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 600,
+     "allowed_load_n": 7818.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 600,
+     "allowed_load_n": 9125.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 600,
+     "allowed_load_n": 15005.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 600,
+     "allowed_load_n": 23506.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 600,
+     "allowed_load_n": 3809.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 600,
+     "allowed_load_n": 6983.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 600,
+     "allowed_load_n": 11489.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 800,
+     "allowed_load_n": 1155.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 800,
+     "allowed_load_n": 1394.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 800,
+     "allowed_load_n": 1575.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 800,
+     "allowed_load_n": 4004.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 800,
+     "allowed_load_n": 5070.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 800,
+     "allowed_load_n": 5855.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 800,
+     "allowed_load_n": 6835.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 800,
+     "allowed_load_n": 11242.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 800,
+     "allowed_load_n": 17616.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 800,
+     "allowed_load_n": 3803.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 800,
+     "allowed_load_n": 6975.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 800,
+     "allowed_load_n": 11476.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 1000,
+     "allowed_load_n": 733.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 1000,
+     "allowed_load_n": 885.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 1000,
+     "allowed_load_n": 999.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 1000,
+     "allowed_load_n": 3197.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 1000,
+     "allowed_load_n": 4048.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 1000,
+     "allowed_load_n": 4675.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 1000,
+     "allowed_load_n": 5460.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 1000,
+     "allowed_load_n": 8982.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 1000,
+     "allowed_load_n": 14078.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 1000,
+     "allowed_load_n": 3798.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 1000,
+     "allowed_load_n": 6967.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 1000,
+     "allowed_load_n": 11462.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 1200,
+     "allowed_load_n": 504.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 1200,
+     "allowed_load_n": 607.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 1200,
+     "allowed_load_n": 685.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 1200,
+     "allowed_load_n": 2644.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 1200,
+     "allowed_load_n": 3290.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 1200,
+     "allowed_load_n": 3830.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 1200,
+     "allowed_load_n": 4541.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 1200,
+     "allowed_load_n": 7473.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 1200,
+     "allowed_load_n": 11717.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 1200,
+     "allowed_load_n": 3121.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 1200,
+     "allowed_load_n": 6959.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 1200,
+     "allowed_load_n": 11449.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 1400,
+     "allowed_load_n": 364.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 1400,
+     "allowed_load_n": 439.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 1400,
+     "allowed_load_n": 494.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 1400,
+     "allowed_load_n": 1934.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 1400,
+     "allowed_load_n": 2407.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 1400,
+     "allowed_load_n": 2801.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 1400,
+     "allowed_load_n": 3884.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 1400,
+     "allowed_load_n": 6393.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 1400,
+     "allowed_load_n": 10028.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 1400,
+     "allowed_load_n": 2278.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 1400,
+     "allowed_load_n": 6950.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 1400,
+     "allowed_load_n": 11436.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 1600,
+     "allowed_load_n": 273.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 1600,
+     "allowed_load_n": 328.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 1600,
+     "allowed_load_n": 369.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 1600,
+     "allowed_load_n": 1472.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 1600,
+     "allowed_load_n": 1832.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 1600,
+     "allowed_load_n": 2131.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 1600,
+     "allowed_load_n": 3072.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 1600,
+     "allowed_load_n": 5581.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 1600,
+     "allowed_load_n": 8759.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 1600,
+     "allowed_load_n": 1729.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 1600,
+     "allowed_load_n": 6942.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 1600,
+     "allowed_load_n": 11423.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 1800,
+     "allowed_load_n": 209.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 1800,
+     "allowed_load_n": 252.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 1800,
+     "allowed_load_n": 283.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 1800,
+     "allowed_load_n": 1155.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 1800,
+     "allowed_load_n": 1436.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 1800,
+     "allowed_load_n": 1670.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 1800,
+     "allowed_load_n": 2415.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 1800,
+     "allowed_load_n": 4792.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 1800,
+     "allowed_load_n": 7770.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 1800,
+     "allowed_load_n": 1351.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 1800,
+     "allowed_load_n": 6406.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 1800,
+     "allowed_load_n": 11410.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 2000,
+     "allowed_load_n": 164.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 2000,
+     "allowed_load_n": 196.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 2000,
+     "allowed_load_n": 220.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 2000,
+     "allowed_load_n": 927.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 2000,
+     "allowed_load_n": 1152.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 2000,
+     "allowed_load_n": 1340.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 2000,
+     "allowed_load_n": 1943.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 2000,
+     "allowed_load_n": 3864.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 2000,
+     "allowed_load_n": 6978.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 2000,
+     "allowed_load_n": 1079.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 2000,
+     "allowed_load_n": 5750.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 2000,
+     "allowed_load_n": 11397.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 2200,
+     "allowed_load_n": 129.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 2200,
+     "allowed_load_n": 154.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 2200,
+     "allowed_load_n": 172.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 2200,
+     "allowed_load_n": 757.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 2200,
+     "allowed_load_n": 941.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 2200,
+     "allowed_load_n": 1093.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 2200,
+     "allowed_load_n": 1593.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 2200,
+     "allowed_load_n": 3175.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 2200,
+     "allowed_load_n": 6328.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 2200,
+     "allowed_load_n": 876.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 2200,
+     "allowed_load_n": 5211.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 2200,
+     "allowed_load_n": 11384.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 2400,
+     "allowed_load_n": 102.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 2400,
+     "allowed_load_n": 122.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 2400,
+     "allowed_load_n": 135.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 2400,
+     "allowed_load_n": 628.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 2400,
+     "allowed_load_n": 779.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 2400,
+     "allowed_load_n": 905.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 2400,
+     "allowed_load_n": 1326.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 2400,
+     "allowed_load_n": 2650.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 2400,
+     "allowed_load_n": 5537.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 2400,
+     "allowed_load_n": 720.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 2400,
+     "allowed_load_n": 4378.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 2400,
+     "allowed_load_n": 11207.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 2600,
+     "allowed_load_n": 81.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 2600,
+     "allowed_load_n": 96.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 2600,
+     "allowed_load_n": 106.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 2600,
+     "allowed_load_n": 526.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 2600,
+     "allowed_load_n": 653.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 2600,
+     "allowed_load_n": 757.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 2600,
+     "allowed_load_n": 1117.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 2600,
+     "allowed_load_n": 2240.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 2600,
+     "allowed_load_n": 4695.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 2600,
+     "allowed_load_n": 598.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 2600,
+     "allowed_load_n": 3707.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 2600,
+     "allowed_load_n": 10319.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 2800,
+     "allowed_load_n": 64.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 2800,
+     "allowed_load_n": 75.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 2800,
+     "allowed_load_n": 81.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 2800,
+     "allowed_load_n": 445.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 2800,
+     "allowed_load_n": 551.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 2800,
+     "allowed_load_n": 639.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 2800,
+     "allowed_load_n": 950.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 2800,
+     "allowed_load_n": 1913.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 2800,
+     "allowed_load_n": 4026.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 2800,
+     "allowed_load_n": 500.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 2800,
+     "allowed_load_n": 3173.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 2800,
+     "allowed_load_n": 9557.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 3000,
+     "allowed_load_n": 49.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 3000,
+     "allowed_load_n": 57.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 3000,
+     "allowed_load_n": 61.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 3000,
+     "allowed_load_n": 378.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 3000,
+     "allowed_load_n": 469.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 3000,
+     "allowed_load_n": 543.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 3000,
+     "allowed_load_n": 814.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 3000,
+     "allowed_load_n": 1648.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 3000,
+     "allowed_load_n": 3484.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 3000,
+     "allowed_load_n": 419.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 3000,
+     "allowed_load_n": 2741.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 3000,
+     "allowed_load_n": 8895.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 3200,
+     "allowed_load_n": 37.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 3200,
+     "allowed_load_n": 42.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 3200,
+     "allowed_load_n": 44.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 3200,
+     "allowed_load_n": 324.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 3200,
+     "allowed_load_n": 401.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 3200,
+     "allowed_load_n": 463.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 3200,
+     "allowed_load_n": 702.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 3200,
+     "allowed_load_n": 1430.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 3200,
+     "allowed_load_n": 3040.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 3200,
+     "allowed_load_n": 352.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 3200,
+     "allowed_load_n": 2386.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 3200,
+     "allowed_load_n": 8313.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 3400,
+     "allowed_load_n": 26.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 3400,
+     "allowed_load_n": 29.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 3400,
+     "allowed_load_n": 29.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 3400,
+     "allowed_load_n": 278.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 3400,
+     "allowed_load_n": 343.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 3400,
+     "allowed_load_n": 396.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 3400,
+     "allowed_load_n": 609.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 3400,
+     "allowed_load_n": 1248.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 3400,
+     "allowed_load_n": 2670.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 3400,
+     "allowed_load_n": 296.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 3400,
+     "allowed_load_n": 2090.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 3400,
+     "allowed_load_n": 7607.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 3600,
+     "allowed_load_n": 17.0
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 3600,
+     "allowed_load_n": 18.0
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 3600,
+     "allowed_load_n": 16.0
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 3600,
+     "allowed_load_n": 239.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 3600,
+     "allowed_load_n": 295.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 3600,
+     "allowed_load_n": 339.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 3600,
+     "allowed_load_n": 530.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 3600,
+     "allowed_load_n": 1094.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 3600,
+     "allowed_load_n": 2358.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 3600,
+     "allowed_load_n": 248.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 3600,
+     "allowed_load_n": 1841.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 3600,
+     "allowed_load_n": 6748.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 3800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 3800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 3800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 3800,
+     "allowed_load_n": 205.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 3800,
+     "allowed_load_n": 253.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 3800,
+     "allowed_load_n": 290.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 3800,
+     "allowed_load_n": 462.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 3800,
+     "allowed_load_n": 964.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 3800,
+     "allowed_load_n": 2093.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 3800,
+     "allowed_load_n": 206.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 3800,
+     "allowed_load_n": 1629.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 3800,
+     "allowed_load_n": 6019.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 4000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 4000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 4000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 4000,
+     "allowed_load_n": 176.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 4000,
+     "allowed_load_n": 216.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 4000,
+     "allowed_load_n": 248.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 4000,
+     "allowed_load_n": 404.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 4000,
+     "allowed_load_n": 851.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 4000,
+     "allowed_load_n": 1866.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 4000,
+     "allowed_load_n": 170.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 4000,
+     "allowed_load_n": 1447.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 4000,
+     "allowed_load_n": 5395.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 4200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 4200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 4200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 4200,
+     "allowed_load_n": 151.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 4200,
+     "allowed_load_n": 185.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 4200,
+     "allowed_load_n": 211.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 4200,
+     "allowed_load_n": 353.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 4200,
+     "allowed_load_n": 753.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 4200,
+     "allowed_load_n": 1670.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 4200,
+     "allowed_load_n": 138.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 4200,
+     "allowed_load_n": 1288.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 4200,
+     "allowed_load_n": 4856.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 4400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 4400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 4400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 4400,
+     "allowed_load_n": 128.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 4400,
+     "allowed_load_n": 156.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 4400,
+     "allowed_load_n": 178.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 4400,
+     "allowed_load_n": 308.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 4400,
+     "allowed_load_n": 667.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 4400,
+     "allowed_load_n": 1498.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 4400,
+     "allowed_load_n": 109.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 4400,
+     "allowed_load_n": 1150.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 4400,
+     "allowed_load_n": 4387.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 4600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 4600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 4600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 4600,
+     "allowed_load_n": 108.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 4600,
+     "allowed_load_n": 131.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 4600,
+     "allowed_load_n": 148.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 4600,
+     "allowed_load_n": 268.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 4600,
+     "allowed_load_n": 592.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 4600,
+     "allowed_load_n": 1347.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 4600,
+     "allowed_load_n": 84.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 4600,
+     "allowed_load_n": 1029.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 4600,
+     "allowed_load_n": 3976.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 4800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 4800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 4800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 4800,
+     "allowed_load_n": 90.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 4800,
+     "allowed_load_n": 109.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 4800,
+     "allowed_load_n": 122.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 4800,
+     "allowed_load_n": 233.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 4800,
+     "allowed_load_n": 524.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 4800,
+     "allowed_load_n": 1214.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 4800,
+     "allowed_load_n": 60.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 4800,
+     "allowed_load_n": 921.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 4800,
+     "allowed_load_n": 3614.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 5000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 5000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 5000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 5000,
+     "allowed_load_n": 74.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 5000,
+     "allowed_load_n": 89.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 5000,
+     "allowed_load_n": 98.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 5000,
+     "allowed_load_n": 201.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 5000,
+     "allowed_load_n": 464.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 5000,
+     "allowed_load_n": 1095.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 5000,
+     "allowed_load_n": 39.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 5000,
+     "allowed_load_n": 825.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 5000,
+     "allowed_load_n": 3293.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 5200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 5200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 5200,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 5200,
+     "allowed_load_n": 60.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 5200,
+     "allowed_load_n": 70.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 5200,
+     "allowed_load_n": 76.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 5200,
+     "allowed_load_n": 173.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 5200,
+     "allowed_load_n": 410.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 5200,
+     "allowed_load_n": 989.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 5200,
+     "allowed_load_n": 20.0
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 5200,
+     "allowed_load_n": 739.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 5200,
+     "allowed_load_n": 3006.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 5400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 5400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 5400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 5400,
+     "allowed_load_n": 46.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 5400,
+     "allowed_load_n": 53.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 5400,
+     "allowed_load_n": 56.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 5400,
+     "allowed_load_n": 146.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 5400,
+     "allowed_load_n": 362.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 5400,
+     "allowed_load_n": 894.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 5400,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 5400,
+     "allowed_load_n": 662.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 5400,
+     "allowed_load_n": 2750.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 5600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 5600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 5600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 5600,
+     "allowed_load_n": 34.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 5600,
+     "allowed_load_n": 38.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 5600,
+     "allowed_load_n": 38.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 5600,
+     "allowed_load_n": 123.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 5600,
+     "allowed_load_n": 317.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 5600,
+     "allowed_load_n": 808.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 5600,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 5600,
+     "allowed_load_n": 591.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 5600,
+     "allowed_load_n": 2519.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 5800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 5800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 5800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 5800,
+     "allowed_load_n": 22.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 5800,
+     "allowed_load_n": 23.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 5800,
+     "allowed_load_n": 21.0
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 5800,
+     "allowed_load_n": 101.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 5800,
+     "allowed_load_n": 277.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 5800,
+     "allowed_load_n": 730.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 5800,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 5800,
+     "allowed_load_n": 527.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 5800,
+     "allowed_load_n": 2310.0
+    },
+    {
+     "profile": "21|L",
+     "span_mm": 6000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|M",
+     "span_mm": 6000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "21|H",
+     "span_mm": 6000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|L",
+     "span_mm": 6000,
+     "allowed_load_n": 12.0
+    },
+    {
+     "profile": "41|M",
+     "span_mm": 6000,
+     "allowed_load_n": 10.0
+    },
+    {
+     "profile": "41|H",
+     "span_mm": 6000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "51|M",
+     "span_mm": 6000,
+     "allowed_load_n": 81.0
+    },
+    {
+     "profile": "62|H",
+     "span_mm": 6000,
+     "allowed_load_n": 240.0
+    },
+    {
+     "profile": "82|H",
+     "span_mm": 6000,
+     "allowed_load_n": 658.0
+    },
+    {
+     "profile": "21|M-D",
+     "span_mm": 6000,
+     "allowed_load_n": null
+    },
+    {
+     "profile": "41|M-D",
+     "span_mm": 6000,
+     "allowed_load_n": 469.0
+    },
+    {
+     "profile": "62|H-D",
+     "span_mm": 6000,
+     "allowed_load_n": 2121.0
+    }
+   ],
+   "calculation_basis": {
+    "deflection_limit": "L/200 (RAL-GZ 655/B)",
+    "overall_safety_factor": 1.54,
+    "kg_to_n": 9.8,
+    "load_basis": "static load at free bending support; values valid for the channel only",
+    "anchoring_excluded": "strength of anchoring not taken into account",
+    "slide_nut_statement": "load suspended beneath channels must not exceed the relevant safe load of the Walraven slide nut"
+   },
+   "meaning": "Maximum allowed load on the CHANNEL as a function of its own span between supports (SUPPORT_MEMBER_SPAN). Not a distance between duct supports. Hyphen = the span cannot be safely loaded (allowed_load_n null). Valid for the channel only; rods, slide nuts and anchors must be verified separately."
+  },
+  "quantity": "SUPPORT_MEMBER_SPAN",
+  "engineering_source": {
+   "type": "MANUFACTURER_DOCUMENT",
+   "manufacturer_id": "walraven",
+   "document_id": "walraven-rapidstrut-datasheet-int-2025",
+   "page": 7,
+   "table": "Fixing channel: uniformly distributed load",
+   "locator": "table of allowed loads by span and profile",
+   "quote": null,
+   "extraction_method": "PDF_TEXT_PARSE",
+   "verification_status": "MACHINE_EXTRACTED"
+  },
+  "description": "Walraven RapidStrut channel allowed load vs channel span for one load idealisation."
+ },
+ {
+  "rule_id": "walraven.support_member_capacity.rapidstrut.edition_conflict",
+  "manufacturer_id": "walraven",
+  "rule_type": "SUPPORT_MEMBER_CAPACITY",
+  "status": "DOCUMENTED",
+  "applicability": {
+   "mep_domain": null,
+   "duct_shape": null,
+   "width_range_mm": null,
+   "height_range_mm": null,
+   "diameter_range_mm": null,
+   "orientation": null,
+   "documented_statements": []
+  },
+  "product_ids": [
+   "6505224",
+   "6505225",
+   "6505242",
+   "6505244",
+   "6505245",
+   "6505324",
+   "6505325",
+   "6505342",
+   "6505344",
+   "6505345",
+   "6505365",
+   "6505385",
+   "6505624",
+   "6505625",
+   "6505644",
+   "6505645",
+   "6505665",
+   "6505685"
+  ],
+  "value": null,
+  "unit": "N",
+  "table": {
+   "kind": "edition_comparison",
+   "comparison": [
+    {
+     "span_mm": 400,
+     "profile": "41x41x2.5",
+     "int_2025_n": 5870.0,
+     "en_2018_n": 4757.0,
+     "difference_pct": 23.4
+    },
+    {
+     "span_mm": 600,
+     "profile": "41x41x2.5",
+     "int_2025_n": 3909.0,
+     "en_2018_n": 3171.0,
+     "difference_pct": 23.3
+    },
+    {
+     "span_mm": 800,
+     "profile": "41x41x2.5",
+     "int_2025_n": 2927.0,
+     "en_2018_n": 2378.0,
+     "difference_pct": 23.1
+    }
+   ],
+   "note": "Same nominal load case ('suspension on 1 point') in both editions; values differ because the calculation basis differs (2018: max bending stress 160 N/mm2; 2025: yield-based stress with overall safety factor 1.54). Which edition applies to a given project is NOT decided here; the newer edition is used as primary and the conflict is on the verification queue."
+  },
+  "quantity": "SUPPORT_MEMBER_SPAN",
+  "engineering_source": {
+   "type": "MANUFACTURER_DOCUMENT",
+   "manufacturer_id": "walraven",
+   "document_id": "walraven-rapidstrut-datasheet-en-2018",
+   "page": 4,
+   "table": "Fixing channel: suspension on 1 point (12/2018 edition)",
+   "locator": null,
+   "quote": null,
+   "extraction_method": "PDF_TEXT_PARSE",
+   "verification_status": "MACHINE_EXTRACTED"
+  },
+  "description": "Older (12/2018) and newer (2025) RapidStrut data sheets give different allowed loads for the same case. Recorded as a conflict; the newer edition is used as primary. Not a design value."
  }
 ]

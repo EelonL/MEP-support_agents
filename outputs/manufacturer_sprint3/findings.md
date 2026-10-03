@@ -36,7 +36,7 @@ Geometry QA view: `geometry_qa.html`.
 ## 3. What was missing
 
 * **Maximum support spacing for rectangular ducts - not in any acquired document.** Recorded as rule
-  `walraven.max_support_spacing.bracket_rectangular` with status `NOT_DOCUMENTED`, no value.
+  `walraven.mep_support_spacing.rectangular_duct (renamed in Sprint 3.5, was max_support_spacing.bracket_rectangular)` with status `NOT_DOCUMENTED`, no value.
 * Permitted duct size range for the brackets; orientation limits.
 * Load capacity of the threaded rods; bracket count and rivet count per support; rivet article.
 * Anchor / beam-clamp choice and capacity for fixing to the building (out of scope here, but undocumented for this family).

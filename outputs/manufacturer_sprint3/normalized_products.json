@@ -24,7 +24,10 @@
        "locator": "row Part No. 4125001, Type L",
        "quote": null,
        "extraction_method": "PDF_TEXT_PARSE",
-       "verification_status": "MACHINE_EXTRACTED"
+       "verification_status": "MACHINE_EXTRACTED",
+       "original_value": null,
+       "verification_note": null,
+       "verification_ref": null
       }
      },
      "thread": {
@@ -39,7 +42,10 @@
        "locator": "row Part No. 4125001, Type L",
        "quote": null,
        "extraction_method": "PDF_TEXT_PARSE",
-       "verification_status": "MACHINE_EXTRACTED"
+       "verification_status": "MACHINE_EXTRACTED",
+       "original_value": null,
+       "verification_note": null,
+       "verification_ref": null
       }
      },
      "max_allowed_load_fa_z": {
@@ -54,7 +60,10 @@
        "locator": "row Part No. 4125001, Type L",
        "quote": null,
        "extraction_method": "PDF_TEXT_PARSE",
-       "verification_status": "MACHINE_EXTRACTED"
+       "verification_status": "MACHINE_EXTRACTED",
+       "original_value": null,
+       "verification_note": null,
+       "verification_ref": null
       }
      },
      "pack_quantity": {
@@ -69,7 +78,10 @@
        "locator": "row Part No. 4125001, Type L",
        "quote": null,
        "extraction_method": "PDF_TEXT_PARSE",
-       "verification_status": "MACHINE_EXTRACTED"
+       "verification_status": "MACHINE_EXTRACTED",
+       "original_value": null,
+       "verification_note": null,
+       "verification_ref": null
       }
      },
      "pop_rivet_hole_diameter": {
@@ -84,7 +96,10 @@
        "locator": null,
        "quote": "with hole Ø 4.5 mm for pop-rivet connection",
        "extraction_method": "PDF_TEXT_PARSE",
-       "verification_status": "MACHINE_EXTRACTED"
+       "verification_status": "MACHINE_EXTRACTED",
+       "original_value": null,
+       "verification_note": null,
+       "verification_ref": null
       }
      },
      "material": {
@@ -99,7 +114,10 @@
        "locator": null,
        "quote": null,
        "extraction_method": "PDF_TEXT_PARSE",
-       "verification_status": "MACHINE_EXTRACTED"
+       "verification_status": "MACHINE_EXTRACTED",
+       "original_value": null,
+       "verification_note": null,
+       "verification_ref": null
       }
      }
     },
@@ -117,7 +135,10 @@
        "locator": "height of article 4125001 as quoted in a web-search summary",
        "quote": null,
        "extraction_method": "SECONDARY_WEB_SUMMARY",
-       "verification_status": "UNKNOWN"
+       "verification_status": "UNKNOWN",
+       "original_value": null,
+       "verification_note": null,
+       "verification_ref": null
       }
      },
      "width": {
@@ -133,7 +154,10 @@
        "locator": "width of article 4125001 as quoted in a web-search summary",
        "quote": null,
        "extraction_method": "SECONDARY_WEB_SUMMARY",
-       "verification_status": "UNKNOWN"
+       "verification_status": "UNKNOWN",
+       "original_value": null,
+       "verification_note": null,
+       "verification_ref": null
       }
      },
      "depth": {
@@ -149,7 +173,10 @@
        "locator": "depth of article 4125001 as quoted in a web-search summary",
        "quote": null,
        "extraction_method": "SECONDARY_WEB_SUMMARY",
-       "verification_status": "UNKNOWN"
+       "verification_status": "UNKNOWN",
+       "original_value": null,
+       "verification_note": null,
+       "verification_ref": null
       }
      }
     }
@@ -167,7 +194,10 @@
       "locator": null,
       "quote": "for fixing of rectangular air ducts",
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "duct_shape": {
@@ -182,7 +212,10 @@
       "locator": null,
       "quote": "for fixing of rectangular air ducts",
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "width_range_mm": null,
@@ -202,7 +235,10 @@
        "locator": null,
        "quote": "for fixing of rectangular air ducts",
        "extraction_method": "PDF_TEXT_PARSE",
-       "verification_status": "MACHINE_EXTRACTED"
+       "verification_status": "MACHINE_EXTRACTED",
+       "original_value": null,
+       "verification_note": null,
+       "verification_ref": null
       }
      }
     ]
@@ -219,7 +255,10 @@
      "locator": "row Part No. 4125001, Type L",
      "quote": null,
      "extraction_method": "PDF_TEXT_PARSE",
-     "verification_status": "MACHINE_EXTRACTED"
+     "verification_status": "MACHINE_EXTRACTED",
+     "original_value": null,
+     "verification_note": null,
+     "verification_ref": null
     }
    }
   },
@@ -247,7 +286,10 @@
        "locator": "row Part No. 4125003, Type Z",
        "quote": null,
        "extraction_method": "PDF_TEXT_PARSE",
-       "verification_status": "MACHINE_EXTRACTED"
+       "verification_status": "MACHINE_EXTRACTED",
+       "original_value": null,
+       "verification_note": null,
+       "verification_ref": null
       }
      },
      "thread": {
@@ -262,7 +304,10 @@
        "locator": "row Part No. 4125003, Type Z",
        "quote": null,
        "extraction_method": "PDF_TEXT_PARSE",
-       "verification_status": "MACHINE_EXTRACTED"
+       "verification_status": "MACHINE_EXTRACTED",
+       "original_value": null,
+       "verification_note": null,
+       "verification_ref": null
       }
      },
      "max_allowed_load_fa_z": {
@@ -277,7 +322,10 @@
        "locator": "row Part No. 4125003, Type Z",
        "quote": null,
        "extraction_method": "PDF_TEXT_PARSE",
-       "verification_status": "MACHINE_EXTRACTED"
+       "verification_status": "MACHINE_EXTRACTED",
+       "original_value": null,
+       "verification_note": null,
+       "verification_ref": null
       }
      },
      "pack_quantity": {
@@ -292,7 +340,10 @@
        "locator": "row Part No. 4125003, Type Z",
        "quote": null,
        "extraction_method": "PDF_TEXT_PARSE",
-       "verification_status": "MACHINE_EXTRACTED"
+       "verification_status": "MACHINE_EXTRACTED",
+       "original_value": null,
+       "verification_note": null,
+       "verification_ref": null
       }
      },
      "pop_rivet_hole_diameter": {
@@ -307,7 +358,10 @@
        "locator": null,
        "quote": "with hole Ø 4.5 mm for pop-rivet connection",
        "extraction_method": "PDF_TEXT_PARSE",
-       "verification_status": "MACHINE_EXTRACTED"
+       "verification_status": "MACHINE_EXTRACTED",
+       "original_value": null,
+       "verification_note": null,
+       "verification_ref": null
       }
      },
      "material": {
@@ -322,7 +376,10 @@
        "locator": null,
        "quote": null,
        "extraction_method": "PDF_TEXT_PARSE",
-       "verification_status": "MACHINE_EXTRACTED"
+       "verification_status": "MACHINE_EXTRACTED",
+       "original_value": null,
+       "verification_note": null,
+       "verification_ref": null
       }
      }
     },
@@ -340,7 +397,10 @@
        "locator": "height of article 4125003 as quoted in a web-search summary",
        "quote": null,
        "extraction_method": "SECONDARY_WEB_SUMMARY",
-       "verification_status": "UNKNOWN"
+       "verification_status": "UNKNOWN",
+       "original_value": null,
+       "verification_note": null,
+       "verification_ref": null
       }
      },
      "width": {
@@ -356,7 +416,10 @@
        "locator": "width of article 4125003 as quoted in a web-search summary",
        "quote": null,
        "extraction_method": "SECONDARY_WEB_SUMMARY",
-       "verification_status": "UNKNOWN"
+       "verification_status": "UNKNOWN",
+       "original_value": null,
+       "verification_note": null,
+       "verification_ref": null
       }
      },
      "depth": {
@@ -372,7 +435,10 @@
        "locator": "depth of article 4125003 as quoted in a web-search summary",
        "quote": null,
        "extraction_method": "SECONDARY_WEB_SUMMARY",
-       "verification_status": "UNKNOWN"
+       "verification_status": "UNKNOWN",
+       "original_value": null,
+       "verification_note": null,
+       "verification_ref": null
       }
      }
     }
@@ -390,7 +456,10 @@
       "locator": null,
       "quote": "for fixing of rectangular air ducts",
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "duct_shape": {
@@ -405,7 +474,10 @@
       "locator": null,
       "quote": "for fixing of rectangular air ducts",
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "width_range_mm": null,
@@ -425,7 +497,10 @@
        "locator": null,
        "quote": "for fixing of rectangular air ducts",
        "extraction_method": "PDF_TEXT_PARSE",
-       "verification_status": "MACHINE_EXTRACTED"
+       "verification_status": "MACHINE_EXTRACTED",
+       "original_value": null,
+       "verification_note": null,
+       "verification_ref": null
       }
      }
     ]
@@ -442,7 +517,10 @@
      "locator": "row Part No. 4125003, Type Z",
      "quote": null,
      "extraction_method": "PDF_TEXT_PARSE",
-     "verification_status": "MACHINE_EXTRACTED"
+     "verification_status": "MACHINE_EXTRACTED",
+     "original_value": null,
+     "verification_note": null,
+     "verification_ref": null
     }
    }
   }
@@ -467,7 +545,10 @@
       "locator": "row 630 3 010",
       "quote": null,
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "standard": {
@@ -482,7 +563,10 @@
       "locator": null,
       "quote": null,
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "material": {
@@ -497,7 +581,28 @@
       "locator": null,
       "quote": null,
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "strength_class": {
+     "value": "4.8",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 97,
+      "table": "BIS Threaded Rod",
+      "locator": "Features: strength class 4.8",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     }
    },
@@ -515,7 +620,10 @@
       "locator": "designation 'M10' of 630 3 010",
       "quote": null,
       "extraction_method": "DESIGNATION",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "stock_length": {
@@ -531,7 +639,10 @@
       "locator": "row 630 3 010",
       "quote": null,
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     }
    }
@@ -555,7 +666,10 @@
       "locator": "row 630 3 210",
       "quote": null,
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "standard": {
@@ -570,7 +684,10 @@
       "locator": null,
       "quote": null,
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "material": {
@@ -585,7 +702,28 @@
       "locator": null,
       "quote": null,
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "strength_class": {
+     "value": "4.8",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 97,
+      "table": "BIS Threaded Rod",
+      "locator": "Features: strength class 4.8",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     }
    },
@@ -603,7 +741,10 @@
       "locator": "designation 'M10' of 630 3 210",
       "quote": null,
       "extraction_method": "DESIGNATION",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "stock_length": {
@@ -619,7 +760,10 @@
       "locator": "row 630 3 210",
       "quote": null,
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     }
    }
@@ -643,7 +787,10 @@
       "locator": "row 650 2 210",
       "quote": "25 x 20 x 1,0",
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "material": {
@@ -658,7 +805,10 @@
       "locator": null,
       "quote": null,
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     }
    },
@@ -683,7 +833,10 @@
       "locator": "row 650 2 220",
       "quote": "25 x 40 x 1,2",
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "material": {
@@ -698,7 +851,10 @@
       "locator": null,
       "quote": null,
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     }
    },
@@ -723,7 +879,10 @@
       "locator": "row 650 2 310",
       "quote": "25 x 20 x 1,0",
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "material": {
@@ -738,7 +897,10 @@
       "locator": null,
       "quote": null,
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     }
    },
@@ -763,7 +925,10 @@
       "locator": "row 650 2 320",
       "quote": "25 x 40 x 1,2",
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "material": {
@@ -778,11 +943,3608 @@
       "locator": null,
       "quote": null,
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     }
    },
    "geometry_dimensions": {}
+  },
+  {
+   "component_id": "6505224",
+   "manufacturer_id": "walraven",
+   "product_family": "BIS RapidStrut Fixing Rail",
+   "name": "BIS RapidStrut Fixing Rail 41x21x1.5 2 m",
+   "kind": "RAIL",
+   "properties": {
+    "section_b_h_s_mm": {
+     "value": "41x21x1.5",
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 224",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length_m": {
+     "value": 2.0,
+     "unit": "m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 224",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "load_table_column": {
+     "value": "21|L",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "RapidStrut L (1.5 mm) / M (2.0 mm) / H (2.5 mm)",
+      "locator": "thickness code from data sheet legend; article-to-column mapping by section dimensions",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "mass_per_length": {
+     "value": 1.127,
+     "unit": "kg/m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "moment_of_inertia_iy": {
+     "value": 0.924,
+     "unit": "cm4",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_modulus_wy": {
+     "value": 0.792,
+     "unit": "cm3",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 224",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 21.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 224",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 1.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 224",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   }
+  },
+  {
+   "component_id": "6505324",
+   "manufacturer_id": "walraven",
+   "product_family": "BIS RapidStrut Fixing Rail",
+   "name": "BIS RapidStrut Fixing Rail 41x21x1.5 3 m",
+   "kind": "RAIL",
+   "properties": {
+    "section_b_h_s_mm": {
+     "value": "41x21x1.5",
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 324",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length_m": {
+     "value": 3.0,
+     "unit": "m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 324",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "load_table_column": {
+     "value": "21|L",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "RapidStrut L (1.5 mm) / M (2.0 mm) / H (2.5 mm)",
+      "locator": "thickness code from data sheet legend; article-to-column mapping by section dimensions",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "mass_per_length": {
+     "value": 1.127,
+     "unit": "kg/m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "moment_of_inertia_iy": {
+     "value": 0.924,
+     "unit": "cm4",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_modulus_wy": {
+     "value": 0.792,
+     "unit": "cm3",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 324",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 21.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 324",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 1.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 324",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   }
+  },
+  {
+   "component_id": "6505624",
+   "manufacturer_id": "walraven",
+   "product_family": "BIS RapidStrut Fixing Rail",
+   "name": "BIS RapidStrut Fixing Rail 41x21x1.5 6 m",
+   "kind": "RAIL",
+   "properties": {
+    "section_b_h_s_mm": {
+     "value": "41x21x1.5",
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 624",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length_m": {
+     "value": 6.0,
+     "unit": "m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 624",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "load_table_column": {
+     "value": "21|L",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "RapidStrut L (1.5 mm) / M (2.0 mm) / H (2.5 mm)",
+      "locator": "thickness code from data sheet legend; article-to-column mapping by section dimensions",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "mass_per_length": {
+     "value": 1.127,
+     "unit": "kg/m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "moment_of_inertia_iy": {
+     "value": 0.924,
+     "unit": "cm4",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_modulus_wy": {
+     "value": 0.792,
+     "unit": "cm3",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 624",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 21.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 624",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 1.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 624",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   }
+  },
+  {
+   "component_id": "6505225",
+   "manufacturer_id": "walraven",
+   "product_family": "BIS RapidStrut Fixing Rail",
+   "name": "BIS RapidStrut Fixing Rail 41x21x2.5 2 m",
+   "kind": "RAIL",
+   "properties": {
+    "section_b_h_s_mm": {
+     "value": "41x21x2.5",
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 225",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length_m": {
+     "value": 2.0,
+     "unit": "m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 225",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "load_table_column": {
+     "value": "21|H",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "RapidStrut L (1.5 mm) / M (2.0 mm) / H (2.5 mm)",
+      "locator": "thickness code from data sheet legend; article-to-column mapping by section dimensions",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "mass_per_length": {
+     "value": 1.741,
+     "unit": "kg/m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "moment_of_inertia_iy": {
+     "value": 1.261,
+     "unit": "cm4",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_modulus_wy": {
+     "value": 1.065,
+     "unit": "cm3",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 225",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 21.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 225",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 225",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   }
+  },
+  {
+   "component_id": "6505325",
+   "manufacturer_id": "walraven",
+   "product_family": "BIS RapidStrut Fixing Rail",
+   "name": "BIS RapidStrut Fixing Rail 41x21x2.5 3 m",
+   "kind": "RAIL",
+   "properties": {
+    "section_b_h_s_mm": {
+     "value": "41x21x2.5",
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 325",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length_m": {
+     "value": 3.0,
+     "unit": "m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 325",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "load_table_column": {
+     "value": "21|H",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "RapidStrut L (1.5 mm) / M (2.0 mm) / H (2.5 mm)",
+      "locator": "thickness code from data sheet legend; article-to-column mapping by section dimensions",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "mass_per_length": {
+     "value": 1.741,
+     "unit": "kg/m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "moment_of_inertia_iy": {
+     "value": 1.261,
+     "unit": "cm4",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_modulus_wy": {
+     "value": 1.065,
+     "unit": "cm3",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 325",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 21.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 325",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 325",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   }
+  },
+  {
+   "component_id": "6505625",
+   "manufacturer_id": "walraven",
+   "product_family": "BIS RapidStrut Fixing Rail",
+   "name": "BIS RapidStrut Fixing Rail 41x21x2.5 6 m",
+   "kind": "RAIL",
+   "properties": {
+    "section_b_h_s_mm": {
+     "value": "41x21x2.5",
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 625",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length_m": {
+     "value": 6.0,
+     "unit": "m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 625",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "load_table_column": {
+     "value": "21|H",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "RapidStrut L (1.5 mm) / M (2.0 mm) / H (2.5 mm)",
+      "locator": "thickness code from data sheet legend; article-to-column mapping by section dimensions",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "mass_per_length": {
+     "value": 1.741,
+     "unit": "kg/m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "moment_of_inertia_iy": {
+     "value": 1.261,
+     "unit": "cm4",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_modulus_wy": {
+     "value": 1.065,
+     "unit": "cm3",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 625",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 21.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 625",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 625",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   }
+  },
+  {
+   "component_id": "6505244",
+   "manufacturer_id": "walraven",
+   "product_family": "BIS RapidStrut Fixing Rail",
+   "name": "BIS RapidStrut Fixing Rail 41x41x1.5 2 m",
+   "kind": "RAIL",
+   "properties": {
+    "section_b_h_s_mm": {
+     "value": "41x41x1.5",
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 244",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length_m": {
+     "value": 2.0,
+     "unit": "m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 244",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "load_table_column": {
+     "value": "41|L",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "RapidStrut L (1.5 mm) / M (2.0 mm) / H (2.5 mm)",
+      "locator": "thickness code from data sheet legend; article-to-column mapping by section dimensions",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "mass_per_length": {
+     "value": 1.604,
+     "unit": "kg/m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "moment_of_inertia_iy": {
+     "value": 4.756,
+     "unit": "cm4",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_modulus_wy": {
+     "value": 2.186,
+     "unit": "cm3",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 244",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 244",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 1.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 244",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   }
+  },
+  {
+   "component_id": "6505344",
+   "manufacturer_id": "walraven",
+   "product_family": "BIS RapidStrut Fixing Rail",
+   "name": "BIS RapidStrut Fixing Rail 41x41x1.5 3 m",
+   "kind": "RAIL",
+   "properties": {
+    "section_b_h_s_mm": {
+     "value": "41x41x1.5",
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 344",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length_m": {
+     "value": 3.0,
+     "unit": "m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 344",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "load_table_column": {
+     "value": "41|L",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "RapidStrut L (1.5 mm) / M (2.0 mm) / H (2.5 mm)",
+      "locator": "thickness code from data sheet legend; article-to-column mapping by section dimensions",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "mass_per_length": {
+     "value": 1.604,
+     "unit": "kg/m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "moment_of_inertia_iy": {
+     "value": 4.756,
+     "unit": "cm4",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_modulus_wy": {
+     "value": 2.186,
+     "unit": "cm3",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 344",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 344",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 1.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 344",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   }
+  },
+  {
+   "component_id": "6505644",
+   "manufacturer_id": "walraven",
+   "product_family": "BIS RapidStrut Fixing Rail",
+   "name": "BIS RapidStrut Fixing Rail 41x41x1.5 6 m",
+   "kind": "RAIL",
+   "properties": {
+    "section_b_h_s_mm": {
+     "value": "41x41x1.5",
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 644",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length_m": {
+     "value": 6.0,
+     "unit": "m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 644",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "load_table_column": {
+     "value": "41|L",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "RapidStrut L (1.5 mm) / M (2.0 mm) / H (2.5 mm)",
+      "locator": "thickness code from data sheet legend; article-to-column mapping by section dimensions",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "mass_per_length": {
+     "value": 1.604,
+     "unit": "kg/m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "moment_of_inertia_iy": {
+     "value": 4.756,
+     "unit": "cm4",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_modulus_wy": {
+     "value": 2.186,
+     "unit": "cm3",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 644",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 644",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 1.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 644",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   }
+  },
+  {
+   "component_id": "6505242",
+   "manufacturer_id": "walraven",
+   "product_family": "BIS RapidStrut Fixing Rail",
+   "name": "BIS RapidStrut Fixing Rail 41x41x2 2 m",
+   "kind": "RAIL",
+   "properties": {
+    "section_b_h_s_mm": {
+     "value": "41x41x2",
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 242",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length_m": {
+     "value": 2.0,
+     "unit": "m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 242",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "load_table_column": {
+     "value": "41|M",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "RapidStrut L (1.5 mm) / M (2.0 mm) / H (2.5 mm)",
+      "locator": "thickness code from data sheet legend; article-to-column mapping by section dimensions",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "mass_per_length": {
+     "value": 2.076,
+     "unit": "kg/m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "moment_of_inertia_iy": {
+     "value": 5.92,
+     "unit": "cm4",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_modulus_wy": {
+     "value": 2.701,
+     "unit": "cm3",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 242",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 242",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 242",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   }
+  },
+  {
+   "component_id": "6505342",
+   "manufacturer_id": "walraven",
+   "product_family": "BIS RapidStrut Fixing Rail",
+   "name": "BIS RapidStrut Fixing Rail 41x41x2 3 m",
+   "kind": "RAIL",
+   "properties": {
+    "section_b_h_s_mm": {
+     "value": "41x41x2",
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 342",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length_m": {
+     "value": 3.0,
+     "unit": "m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 342",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "load_table_column": {
+     "value": "41|M",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "RapidStrut L (1.5 mm) / M (2.0 mm) / H (2.5 mm)",
+      "locator": "thickness code from data sheet legend; article-to-column mapping by section dimensions",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "mass_per_length": {
+     "value": 2.076,
+     "unit": "kg/m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "moment_of_inertia_iy": {
+     "value": 5.92,
+     "unit": "cm4",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_modulus_wy": {
+     "value": 2.701,
+     "unit": "cm3",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 342",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 342",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 342",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   }
+  },
+  {
+   "component_id": "6505245",
+   "manufacturer_id": "walraven",
+   "product_family": "BIS RapidStrut Fixing Rail",
+   "name": "BIS RapidStrut Fixing Rail 41x41x2.5 2 m",
+   "kind": "RAIL",
+   "properties": {
+    "section_b_h_s_mm": {
+     "value": "41x41x2.5",
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 245",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length_m": {
+     "value": 2.0,
+     "unit": "m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 245",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "load_table_column": {
+     "value": "41|H",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "RapidStrut L (1.5 mm) / M (2.0 mm) / H (2.5 mm)",
+      "locator": "thickness code from data sheet legend; article-to-column mapping by section dimensions",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "mass_per_length": {
+     "value": 2.526,
+     "unit": "kg/m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "moment_of_inertia_iy": {
+     "value": 6.893,
+     "unit": "cm4",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_modulus_wy": {
+     "value": 3.12,
+     "unit": "cm3",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 245",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 245",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 245",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   }
+  },
+  {
+   "component_id": "6505345",
+   "manufacturer_id": "walraven",
+   "product_family": "BIS RapidStrut Fixing Rail",
+   "name": "BIS RapidStrut Fixing Rail 41x41x2.5 3 m",
+   "kind": "RAIL",
+   "properties": {
+    "section_b_h_s_mm": {
+     "value": "41x41x2.5",
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 345",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length_m": {
+     "value": 3.0,
+     "unit": "m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 345",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "load_table_column": {
+     "value": "41|H",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "RapidStrut L (1.5 mm) / M (2.0 mm) / H (2.5 mm)",
+      "locator": "thickness code from data sheet legend; article-to-column mapping by section dimensions",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "mass_per_length": {
+     "value": 2.526,
+     "unit": "kg/m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "moment_of_inertia_iy": {
+     "value": 6.893,
+     "unit": "cm4",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_modulus_wy": {
+     "value": 3.12,
+     "unit": "cm3",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 345",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 345",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 345",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   }
+  },
+  {
+   "component_id": "6505645",
+   "manufacturer_id": "walraven",
+   "product_family": "BIS RapidStrut Fixing Rail",
+   "name": "BIS RapidStrut Fixing Rail 41x41x2.5 6 m",
+   "kind": "RAIL",
+   "properties": {
+    "section_b_h_s_mm": {
+     "value": "41x41x2.5",
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 645",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length_m": {
+     "value": 6.0,
+     "unit": "m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 645",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "load_table_column": {
+     "value": "41|H",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "RapidStrut L (1.5 mm) / M (2.0 mm) / H (2.5 mm)",
+      "locator": "thickness code from data sheet legend; article-to-column mapping by section dimensions",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "mass_per_length": {
+     "value": 2.526,
+     "unit": "kg/m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "moment_of_inertia_iy": {
+     "value": 6.893,
+     "unit": "cm4",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_modulus_wy": {
+     "value": 3.12,
+     "unit": "cm3",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 645",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 645",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 645",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   }
+  },
+  {
+   "component_id": "6505365",
+   "manufacturer_id": "walraven",
+   "product_family": "BIS RapidStrut Fixing Rail",
+   "name": "BIS RapidStrut Fixing Rail 41x62x2.5 3 m",
+   "kind": "RAIL",
+   "properties": {
+    "section_b_h_s_mm": {
+     "value": "41x62x2.5",
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 365",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length_m": {
+     "value": 3.0,
+     "unit": "m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 365",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "load_table_column": {
+     "value": "62|H",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "RapidStrut L (1.5 mm) / M (2.0 mm) / H (2.5 mm)",
+      "locator": "thickness code from data sheet legend; article-to-column mapping by section dimensions",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "mass_per_length": {
+     "value": 3.341,
+     "unit": "kg/m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "moment_of_inertia_iy": {
+     "value": 19.494,
+     "unit": "cm4",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_modulus_wy": {
+     "value": 5.984,
+     "unit": "cm3",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 365",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 62.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 365",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 365",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   }
+  },
+  {
+   "component_id": "6505665",
+   "manufacturer_id": "walraven",
+   "product_family": "BIS RapidStrut Fixing Rail",
+   "name": "BIS RapidStrut Fixing Rail 41x62x2.5 6 m",
+   "kind": "RAIL",
+   "properties": {
+    "section_b_h_s_mm": {
+     "value": "41x62x2.5",
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 665",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length_m": {
+     "value": 6.0,
+     "unit": "m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 665",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "load_table_column": {
+     "value": "62|H",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "RapidStrut L (1.5 mm) / M (2.0 mm) / H (2.5 mm)",
+      "locator": "thickness code from data sheet legend; article-to-column mapping by section dimensions",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "mass_per_length": {
+     "value": 3.341,
+     "unit": "kg/m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "moment_of_inertia_iy": {
+     "value": 19.494,
+     "unit": "cm4",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_modulus_wy": {
+     "value": 5.984,
+     "unit": "cm3",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 665",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 62.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 665",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 665",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   }
+  },
+  {
+   "component_id": "6505385",
+   "manufacturer_id": "walraven",
+   "product_family": "BIS RapidStrut Fixing Rail",
+   "name": "BIS RapidStrut Fixing Rail 41x82x2.5 3 m",
+   "kind": "RAIL",
+   "properties": {
+    "section_b_h_s_mm": {
+     "value": "41x82x2.5",
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 385",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length_m": {
+     "value": 3.0,
+     "unit": "m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 385",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "load_table_column": {
+     "value": "82|H",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "RapidStrut L (1.5 mm) / M (2.0 mm) / H (2.5 mm)",
+      "locator": "thickness code from data sheet legend; article-to-column mapping by section dimensions",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "mass_per_length": {
+     "value": 4.123,
+     "unit": "kg/m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "moment_of_inertia_iy": {
+     "value": 40.247,
+     "unit": "cm4",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_modulus_wy": {
+     "value": 9.437,
+     "unit": "cm3",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 385",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 82.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 385",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 385",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   }
+  },
+  {
+   "component_id": "6505685",
+   "manufacturer_id": "walraven",
+   "product_family": "BIS RapidStrut Fixing Rail",
+   "name": "BIS RapidStrut Fixing Rail 41x82x2.5 6 m",
+   "kind": "RAIL",
+   "properties": {
+    "section_b_h_s_mm": {
+     "value": "41x82x2.5",
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 685",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length_m": {
+     "value": 6.0,
+     "unit": "m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 685",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "load_table_column": {
+     "value": "82|H",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "RapidStrut L (1.5 mm) / M (2.0 mm) / H (2.5 mm)",
+      "locator": "thickness code from data sheet legend; article-to-column mapping by section dimensions",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "mass_per_length": {
+     "value": 4.123,
+     "unit": "kg/m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "moment_of_inertia_iy": {
+     "value": 40.247,
+     "unit": "cm4",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_modulus_wy": {
+     "value": 9.437,
+     "unit": "cm3",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-rapidstrut-datasheet-int-2025",
+      "page": 2,
+      "table": "Table of channel section properties",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 685",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 82.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 685",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-bis-ventilation-brochure-int",
+      "page": 10,
+      "table": "BIS RapidStrut Fixing Rail (pg)",
+      "locator": "row 650 5 685",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   }
+  },
+  {
+   "component_id": "665185110",
+   "manufacturer_id": "walraven",
+   "product_family": "BIS RapidStrut Slide Nut G2",
+   "name": "BIS RapidStrut Slide Nut G2 M10",
+   "kind": "SLIDE_NUT",
+   "properties": {
+    "thread": {
+     "value": "M10",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 55,
+      "table": "BIS RapidStrut Slide Nut G2 (BUP1000)",
+      "locator": "row 6651 8 5110",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "pack": {
+     "value": 20.0,
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 55,
+      "table": "BIS RapidStrut Slide Nut G2 (BUP1000)",
+      "locator": "row 6651 8 5110",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {}
+  },
+  {
+   "component_id": "6517010",
+   "manufacturer_id": "walraven",
+   "product_family": "BIS Strut Slide Nut (zp)",
+   "name": "BIS Strut Slide Nut (zp) M10",
+   "kind": "SLIDE_NUT",
+   "properties": {
+    "thread": {
+     "value": "M10",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 55,
+      "table": "BIS Strut Slide Nut (zp)",
+      "locator": "row 651 7 010",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "pack": {
+     "value": 100.0,
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 55,
+      "table": "BIS Strut Slide Nut (zp)",
+      "locator": "row 651 7 010",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {}
+  },
+  {
+   "component_id": "66588010",
+   "manufacturer_id": "walraven",
+   "product_family": "BIS Strut Washer - U-shaped",
+   "name": "BIS Strut Washer - U-shaped (BUP1000) d1 11.0 mm",
+   "kind": "WASHER",
+   "properties": {
+    "hole_diameter_mm": {
+     "value": 11.0,
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 58,
+      "table": "BIS Strut Washer - U-shaped",
+      "locator": "row 6658 8 010",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "pack": {
+     "value": 50.0,
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 58,
+      "table": "BIS Strut Washer - U-shaped",
+      "locator": "row 6658 8 010",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {}
+  },
+  {
+   "component_id": "4125006",
+   "manufacturer_id": "walraven",
+   "product_family": "BIS Rubber Absorption Piece",
+   "name": "BIS Rubber Absorption Piece M + F",
+   "kind": "ABSORPTION_PIECE",
+   "properties": {
+    "pack": {
+     "value": 50.0,
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 40,
+      "table": "BIS Rubber Absorption Piece",
+      "locator": "row 412 5 006",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "documented_use": {
+     "value": "noise insulating suspension of fixing rail in combination with threaded rod M10; suitable for RapidStrut rails and RapidRail profiles",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 40,
+      "table": "BIS Rubber Absorption Piece",
+      "locator": "Features and Benefits",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {}
+  },
+  {
+   "component_id": "63081010",
+   "manufacturer_id": "walraven",
+   "product_family": "BIS Threaded Rod",
+   "name": "BIS Threaded Rod M10 1 m (BUP1000)",
+   "kind": "THREADED_ROD",
+   "properties": {
+    "thread": {
+     "value": "M10",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 97,
+      "table": "BIS Threaded Rod (BUP1000)",
+      "locator": "row 6308 1 010",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length_m": {
+     "value": 1.0,
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 97,
+      "table": "BIS Threaded Rod (BUP1000)",
+      "locator": "row 6308 1 010",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "strength_class": {
+     "value": "4.8",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 97,
+      "table": "BIS Threaded Rod (BUP1000)",
+      "locator": "Features: material steel, strength class 4.8",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "standard": {
+     "value": "DIN 976-1",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 97,
+      "table": "BIS Threaded Rod (BUP1000)",
+      "locator": "row 6308 1 010",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {
+    "rod_diameter": {
+     "name": "rod_diameter",
+     "value": 10.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 97,
+      "table": "BIS Threaded Rod (BUP1000)",
+      "locator": "designation M10",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "stock_length": {
+     "name": "stock_length",
+     "value": 1000.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 97,
+      "table": "BIS Threaded Rod (BUP1000)",
+      "locator": "row 6308 1 010",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   }
+  },
+  {
+   "component_id": "63082010",
+   "manufacturer_id": "walraven",
+   "product_family": "BIS Threaded Rod",
+   "name": "BIS Threaded Rod M10 2 m (BUP1000)",
+   "kind": "THREADED_ROD",
+   "properties": {
+    "thread": {
+     "value": "M10",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 97,
+      "table": "BIS Threaded Rod (BUP1000)",
+      "locator": "row 6308 2 010",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length_m": {
+     "value": 2.0,
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 97,
+      "table": "BIS Threaded Rod (BUP1000)",
+      "locator": "row 6308 2 010",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "strength_class": {
+     "value": "4.8",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 97,
+      "table": "BIS Threaded Rod (BUP1000)",
+      "locator": "Features: material steel, strength class 4.8",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "standard": {
+     "value": "DIN 976-1",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 97,
+      "table": "BIS Threaded Rod (BUP1000)",
+      "locator": "row 6308 2 010",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {
+    "rod_diameter": {
+     "name": "rod_diameter",
+     "value": 10.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 97,
+      "table": "BIS Threaded Rod (BUP1000)",
+      "locator": "designation M10",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "stock_length": {
+     "name": "stock_length",
+     "value": 2000.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "walraven",
+      "document_id": "walraven-me-catalogue-2019",
+      "page": 97,
+      "table": "BIS Threaded Rod (BUP1000)",
+      "locator": "row 6308 2 010",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   }
   },
   {
    "component_id": "4125001",
@@ -803,7 +4565,10 @@
       "locator": "row Part No. 4125001, Type L",
       "quote": null,
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "thread": {
@@ -818,7 +4583,10 @@
       "locator": "row Part No. 4125001, Type L",
       "quote": null,
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "max_allowed_load_fa_z": {
@@ -833,7 +4601,10 @@
       "locator": "row Part No. 4125001, Type L",
       "quote": null,
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "pack_quantity": {
@@ -848,7 +4619,10 @@
       "locator": "row Part No. 4125001, Type L",
       "quote": null,
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "pop_rivet_hole_diameter": {
@@ -863,7 +4637,10 @@
       "locator": null,
       "quote": "with hole Ø 4.5 mm for pop-rivet connection",
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "material": {
@@ -878,7 +4655,10 @@
       "locator": null,
       "quote": null,
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     }
    },
@@ -896,7 +4676,10 @@
       "locator": "height of article 4125001 as quoted in a web-search summary",
       "quote": null,
       "extraction_method": "SECONDARY_WEB_SUMMARY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "width": {
@@ -912,7 +4695,10 @@
       "locator": "width of article 4125001 as quoted in a web-search summary",
       "quote": null,
       "extraction_method": "SECONDARY_WEB_SUMMARY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "depth": {
@@ -928,7 +4714,10 @@
       "locator": "depth of article 4125001 as quoted in a web-search summary",
       "quote": null,
       "extraction_method": "SECONDARY_WEB_SUMMARY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     }
    }
@@ -952,7 +4741,10 @@
       "locator": "row Part No. 4125003, Type Z",
       "quote": null,
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "thread": {
@@ -967,7 +4759,10 @@
       "locator": "row Part No. 4125003, Type Z",
       "quote": null,
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "max_allowed_load_fa_z": {
@@ -982,7 +4777,10 @@
       "locator": "row Part No. 4125003, Type Z",
       "quote": null,
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "pack_quantity": {
@@ -997,7 +4795,10 @@
       "locator": "row Part No. 4125003, Type Z",
       "quote": null,
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "pop_rivet_hole_diameter": {
@@ -1012,7 +4813,10 @@
       "locator": null,
       "quote": "with hole Ø 4.5 mm for pop-rivet connection",
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "material": {
@@ -1027,7 +4831,10 @@
       "locator": null,
       "quote": null,
       "extraction_method": "PDF_TEXT_PARSE",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     }
    },
@@ -1045,7 +4852,10 @@
       "locator": "height of article 4125003 as quoted in a web-search summary",
       "quote": null,
       "extraction_method": "SECONDARY_WEB_SUMMARY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "width": {
@@ -1061,7 +4871,10 @@
       "locator": "width of article 4125003 as quoted in a web-search summary",
       "quote": null,
       "extraction_method": "SECONDARY_WEB_SUMMARY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     "depth": {
@@ -1077,7 +4890,10 @@
       "locator": "depth of article 4125003 as quoted in a web-search summary",
       "quote": null,
       "extraction_method": "SECONDARY_WEB_SUMMARY",
-      "verification_status": "UNKNOWN"
+      "verification_status": "UNKNOWN",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     }
    }
@@ -1109,7 +4925,10 @@
         "locator": "row Part No. 4125001, Type L",
         "quote": null,
         "extraction_method": "PDF_TEXT_PARSE",
-        "verification_status": "MACHINE_EXTRACTED"
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       },
       "thread": {
@@ -1124,7 +4943,10 @@
         "locator": "row Part No. 4125001, Type L",
         "quote": null,
         "extraction_method": "PDF_TEXT_PARSE",
-        "verification_status": "MACHINE_EXTRACTED"
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       },
       "max_allowed_load_fa_z": {
@@ -1139,7 +4961,10 @@
         "locator": "row Part No. 4125001, Type L",
         "quote": null,
         "extraction_method": "PDF_TEXT_PARSE",
-        "verification_status": "MACHINE_EXTRACTED"
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       },
       "pack_quantity": {
@@ -1154,7 +4979,10 @@
         "locator": "row Part No. 4125001, Type L",
         "quote": null,
         "extraction_method": "PDF_TEXT_PARSE",
-        "verification_status": "MACHINE_EXTRACTED"
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       },
       "pop_rivet_hole_diameter": {
@@ -1169,7 +4997,10 @@
         "locator": null,
         "quote": "with hole Ø 4.5 mm for pop-rivet connection",
         "extraction_method": "PDF_TEXT_PARSE",
-        "verification_status": "MACHINE_EXTRACTED"
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       },
       "material": {
@@ -1184,7 +5015,10 @@
         "locator": null,
         "quote": null,
         "extraction_method": "PDF_TEXT_PARSE",
-        "verification_status": "MACHINE_EXTRACTED"
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       }
      },
@@ -1202,7 +5036,10 @@
         "locator": "height of article 4125001 as quoted in a web-search summary",
         "quote": null,
         "extraction_method": "SECONDARY_WEB_SUMMARY",
-        "verification_status": "UNKNOWN"
+        "verification_status": "UNKNOWN",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       },
       "width": {
@@ -1218,7 +5055,10 @@
         "locator": "width of article 4125001 as quoted in a web-search summary",
         "quote": null,
         "extraction_method": "SECONDARY_WEB_SUMMARY",
-        "verification_status": "UNKNOWN"
+        "verification_status": "UNKNOWN",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       },
       "depth": {
@@ -1234,7 +5074,10 @@
         "locator": "depth of article 4125001 as quoted in a web-search summary",
         "quote": null,
         "extraction_method": "SECONDARY_WEB_SUMMARY",
-        "verification_status": "UNKNOWN"
+        "verification_status": "UNKNOWN",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       }
      }
@@ -1258,7 +5101,10 @@
         "locator": "row Part No. 4125003, Type Z",
         "quote": null,
         "extraction_method": "PDF_TEXT_PARSE",
-        "verification_status": "MACHINE_EXTRACTED"
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       },
       "thread": {
@@ -1273,7 +5119,10 @@
         "locator": "row Part No. 4125003, Type Z",
         "quote": null,
         "extraction_method": "PDF_TEXT_PARSE",
-        "verification_status": "MACHINE_EXTRACTED"
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       },
       "max_allowed_load_fa_z": {
@@ -1288,7 +5137,10 @@
         "locator": "row Part No. 4125003, Type Z",
         "quote": null,
         "extraction_method": "PDF_TEXT_PARSE",
-        "verification_status": "MACHINE_EXTRACTED"
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       },
       "pack_quantity": {
@@ -1303,7 +5155,10 @@
         "locator": "row Part No. 4125003, Type Z",
         "quote": null,
         "extraction_method": "PDF_TEXT_PARSE",
-        "verification_status": "MACHINE_EXTRACTED"
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       },
       "pop_rivet_hole_diameter": {
@@ -1318,7 +5173,10 @@
         "locator": null,
         "quote": "with hole Ø 4.5 mm for pop-rivet connection",
         "extraction_method": "PDF_TEXT_PARSE",
-        "verification_status": "MACHINE_EXTRACTED"
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       },
       "material": {
@@ -1333,7 +5191,10 @@
         "locator": null,
         "quote": null,
         "extraction_method": "PDF_TEXT_PARSE",
-        "verification_status": "MACHINE_EXTRACTED"
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       }
      },
@@ -1351,7 +5212,10 @@
         "locator": "height of article 4125003 as quoted in a web-search summary",
         "quote": null,
         "extraction_method": "SECONDARY_WEB_SUMMARY",
-        "verification_status": "UNKNOWN"
+        "verification_status": "UNKNOWN",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       },
       "width": {
@@ -1367,7 +5231,10 @@
         "locator": "width of article 4125003 as quoted in a web-search summary",
         "quote": null,
         "extraction_method": "SECONDARY_WEB_SUMMARY",
-        "verification_status": "UNKNOWN"
+        "verification_status": "UNKNOWN",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       },
       "depth": {
@@ -1383,7 +5250,10 @@
         "locator": "depth of article 4125003 as quoted in a web-search summary",
         "quote": null,
         "extraction_method": "SECONDARY_WEB_SUMMARY",
-        "verification_status": "UNKNOWN"
+        "verification_status": "UNKNOWN",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       }
      }
@@ -1407,7 +5277,10 @@
         "locator": "row 630 3 010",
         "quote": null,
         "extraction_method": "PDF_TEXT_PARSE",
-        "verification_status": "MACHINE_EXTRACTED"
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       },
       "standard": {
@@ -1422,7 +5295,10 @@
         "locator": null,
         "quote": null,
         "extraction_method": "PDF_TEXT_PARSE",
-        "verification_status": "MACHINE_EXTRACTED"
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       },
       "material": {
@@ -1437,7 +5313,10 @@
         "locator": null,
         "quote": null,
         "extraction_method": "PDF_TEXT_PARSE",
-        "verification_status": "MACHINE_EXTRACTED"
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       }
      },
@@ -1455,7 +5334,10 @@
         "locator": "designation 'M10' of 630 3 010",
         "quote": null,
         "extraction_method": "DESIGNATION",
-        "verification_status": "MACHINE_EXTRACTED"
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       },
       "stock_length": {
@@ -1471,7 +5353,10 @@
         "locator": "row 630 3 010",
         "quote": null,
         "extraction_method": "PDF_TEXT_PARSE",
-        "verification_status": "MACHINE_EXTRACTED"
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       }
      }
@@ -1495,7 +5380,10 @@
         "locator": "row 630 3 210",
         "quote": null,
         "extraction_method": "PDF_TEXT_PARSE",
-        "verification_status": "MACHINE_EXTRACTED"
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       },
       "standard": {
@@ -1510,7 +5398,10 @@
         "locator": null,
         "quote": null,
         "extraction_method": "PDF_TEXT_PARSE",
-        "verification_status": "MACHINE_EXTRACTED"
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       },
       "material": {
@@ -1525,7 +5416,10 @@
         "locator": null,
         "quote": null,
         "extraction_method": "PDF_TEXT_PARSE",
-        "verification_status": "MACHINE_EXTRACTED"
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       }
      },
@@ -1543,7 +5437,10 @@
         "locator": "designation 'M10' of 630 3 210",
         "quote": null,
         "extraction_method": "DESIGNATION",
-        "verification_status": "MACHINE_EXTRACTED"
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       },
       "stock_length": {
@@ -1559,7 +5456,10 @@
         "locator": "row 630 3 210",
         "quote": null,
         "extraction_method": "PDF_TEXT_PARSE",
-        "verification_status": "MACHINE_EXTRACTED"
+        "verification_status": "MACHINE_EXTRACTED",
+        "original_value": null,
+        "verification_note": null,
+        "verification_ref": null
        }
       }
      }
@@ -1580,7 +5480,10 @@
       "locator": "thread designation M10 on bracket (datasheet) and rod (brochure)",
       "quote": null,
       "extraction_method": "DESIGNATION",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     {
@@ -1597,7 +5500,10 @@
       "locator": "thread designation M10 on bracket (datasheet) and rod (brochure)",
       "quote": null,
       "extraction_method": "DESIGNATION",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     {
@@ -1614,7 +5520,10 @@
       "locator": "thread designation M10 on bracket (datasheet) and rod (brochure)",
       "quote": null,
       "extraction_method": "DESIGNATION",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     },
     {
@@ -1631,7 +5540,10 @@
       "locator": "thread designation M10 on bracket (datasheet) and rod (brochure)",
       "quote": null,
       "extraction_method": "DESIGNATION",
-      "verification_status": "MACHINE_EXTRACTED"
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
      }
     }
    ],

@@ -1,0 +1,914 @@
+{
+ "manufacturer_id": "walraven",
+ "families": [
+  {
+   "family_id": "A",
+   "description": "A: BIS Support Bracket Rectangular Ductwork on M10 threaded rod",
+   "components": [
+    "4125001",
+    "4125003",
+    "6303010",
+    "6303210",
+    "UNRESOLVED: pop rivet (no article documented)"
+   ],
+   "entries": [
+    {
+     "field": "applicable_duct_type",
+     "family": "A: BIS Support Bracket Rectangular Ductwork on M10 threaded rod",
+     "status": "DOCUMENTED_MACHINE_EXTRACTED",
+     "summary": "Datasheet states 'for fixing of rectangular air ducts' (round ducts have a separate bracket family).",
+     "citations": [
+      {
+       "subject": "4125001 applicability",
+       "value": "for fixing of rectangular air ducts",
+       "source": "BIS Support Bracket Rectangular Ductwork (F 05 15), p.1, Features and benefits",
+       "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "4125003 applicability",
+       "value": "for fixing of rectangular air ducts",
+       "source": "BIS Support Bracket Rectangular Ductwork (F 05 15), p.1, Features and benefits",
+       "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      }
+     ],
+     "gaps": [],
+     "searched": []
+    },
+    {
+     "field": "applicable_duct_size_range",
+     "family": "A: BIS Support Bracket Rectangular Ductwork on M10 threaded rod",
+     "status": "NOT_DOCUMENTED",
+     "summary": "No permitted duct width/height range is printed for the brackets.",
+     "citations": [],
+     "gaps": [
+      "duct width/height limits",
+      "duct mass limit other than the bracket Fa,z"
+     ],
+     "searched": [
+      "walraven-bis-ventilation-brochure-int",
+      "walraven-duct-dimensions-weights-en-2019",
+      "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "walraven-me-catalogue-2019",
+      "walraven-rapidstrut-datasheet-en-2018",
+      "walraven-rapidstrut-datasheet-int-2025"
+     ]
+    },
+    {
+     "field": "duct_mass_or_supported_load",
+     "family": "A: BIS Support Bracket Rectangular Ductwork on M10 threaded rod",
+     "status": "DOCUMENTED_MACHINE_EXTRACTED",
+     "summary": "Tabulated duct mass (kg/m) by B x H for insulated and non-insulated ducts; sizes not in the table (e.g. 300 x 300) have no value.",
+     "citations": [
+      {
+       "subject": "walraven.duct_mass.non_insulated (325 cells, 200-3150 mm, H>=B)",
+       "value": "table",
+       "source": "Air Duct Dimensions and Weights (data sheet), p.2, Air Duct: non-insulated - Declaration of weight in kg/m",
+       "document_id": "walraven-duct-dimensions-weights-en-2019",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "walraven.duct_mass.insulated (325 cells, 200-3150 mm, H>=B)",
+       "value": "table",
+       "source": "Air Duct Dimensions and Weights (data sheet), p.3, Air Duct: insulated - Declaration of weight in kg/m",
+       "document_id": "walraven-duct-dimensions-weights-en-2019",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      }
+     ],
+     "gaps": [
+      "sizes between tabulated sizes (no interpolation)",
+      "insulation state of the actual duct"
+     ],
+     "searched": []
+    },
+    {
+     "field": "mep_support_spacing",
+     "family": "A: BIS Support Bracket Rectangular Ductwork on M10 threaded rod",
+     "status": "NOT_DOCUMENTED",
+     "summary": "No manufacturer rule for the distance between consecutive duct supports was found. Rail span tables exist but are SUPPORT_MEMBER_SPAN evidence and are excluded: walraven.support_member_capacity.rapidstrut.central_point_load, walraven.support_member_capacity.rapidstrut.two_equal_loads, walraven.support_member_capacity.rapidstrut.three_equal_loads, walraven.support_member_capacity.rapidstrut.uniformly_distributed_load, walraven.support_member_capacity.rapidstrut.edition_conflict",
+     "citations": [],
+     "gaps": [
+      "supports cannot be positioned along the duct from manufacturer evidence; tributary length must be an explicit experimental input or come from an external standard (not activated)"
+     ],
+     "searched": [
+      "walraven-bis-ventilation-brochure-int",
+      "walraven-duct-dimensions-weights-en-2019",
+      "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "walraven-me-catalogue-2019",
+      "walraven-rapidstrut-datasheet-en-2018",
+      "walraven-rapidstrut-datasheet-int-2025"
+     ]
+    },
+    {
+     "field": "support_member_capacity",
+     "family": "A: BIS Support Bracket Rectangular Ductwork on M10 threaded rod",
+     "status": "DOCUMENTED_MACHINE_EXTRACTED",
+     "summary": "Maximum allowed load Fa,z per bracket (L 490 N, Z 230 N); load case, safety factor and test basis are not defined.",
+     "citations": [
+      {
+       "subject": "4125001 Fa,z",
+       "value": "490.0 N",
+       "source": "BIS Support Bracket Rectangular Ductwork (F 05 15), p.1, Part No. / Type / R / Fa,z (N) / Pack",
+       "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "4125003 Fa,z",
+       "value": "230.0 N",
+       "source": "BIS Support Bracket Rectangular Ductwork (F 05 15), p.1, Part No. / Type / R / Fa,z (N) / Pack",
+       "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      }
+     ],
+     "gaps": [],
+     "searched": []
+    },
+    {
+     "field": "threaded_rod_compatibility",
+     "family": "A: BIS Support Bracket Rectangular Ductwork on M10 threaded rod",
+     "status": "DOCUMENTED_MACHINE_EXTRACTED",
+     "summary": "Compatibility is inferred from matching thread designations (bracket R = M10, rod M10); no document states the combination as a system.",
+     "citations": [
+      {
+       "subject": "4125001 -> 6303010",
+       "value": "M10 suspension rod for bracket",
+       "source": "Walraven Fixings for Ventilation Systems (brochure), p.17, BIS Threaded Rods",
+       "document_id": "walraven-bis-ventilation-brochure-int",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "4125001 -> 6303210",
+       "value": "M10 suspension rod for bracket",
+       "source": "Walraven Fixings for Ventilation Systems (brochure), p.17, BIS Threaded Rods",
+       "document_id": "walraven-bis-ventilation-brochure-int",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "4125003 -> 6303010",
+       "value": "M10 suspension rod for bracket",
+       "source": "Walraven Fixings for Ventilation Systems (brochure), p.17, BIS Threaded Rods",
+       "document_id": "walraven-bis-ventilation-brochure-int",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "4125003 -> 6303210",
+       "value": "M10 suspension rod for bracket",
+       "source": "Walraven Fixings for Ventilation Systems (brochure), p.17, BIS Threaded Rods",
+       "document_id": "walraven-bis-ventilation-brochure-int",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      }
+     ],
+     "gaps": [
+      "explicit manufacturer statement of the combination"
+     ],
+     "searched": []
+    },
+    {
+     "field": "threaded_rod_load_capacity",
+     "family": "A: BIS Support Bracket Rectangular Ductwork on M10 threaded rod",
+     "status": "NOT_DOCUMENTED",
+     "summary": "No load capacity is printed for the M10 threaded rods; only thread size, DIN 976-1 and steel strength class 4.8 are stated. A capacity derived from the class would be an external-standard value.",
+     "citations": [],
+     "gaps": [
+      "rod tensile capacity (manufacturer)"
+     ],
+     "searched": [
+      "walraven-bis-ventilation-brochure-int",
+      "walraven-duct-dimensions-weights-en-2019",
+      "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "walraven-me-catalogue-2019",
+      "walraven-rapidstrut-datasheet-en-2018",
+      "walraven-rapidstrut-datasheet-int-2025"
+     ]
+    },
+    {
+     "field": "number_of_rods_required",
+     "family": "A: BIS Support Bracket Rectangular Ductwork on M10 threaded rod",
+     "status": "NOT_DOCUMENTED",
+     "summary": "Neither the number of brackets per support nor the number of rods is documented.",
+     "citations": [],
+     "gaps": [
+      "brackets per support",
+      "rods per support"
+     ],
+     "searched": [
+      "walraven-bis-ventilation-brochure-int",
+      "walraven-duct-dimensions-weights-en-2019",
+      "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "walraven-me-catalogue-2019",
+      "walraven-rapidstrut-datasheet-en-2018",
+      "walraven-rapidstrut-datasheet-int-2025"
+     ]
+    },
+    {
+     "field": "rail_or_bracket_capacity",
+     "family": "A: BIS Support Bracket Rectangular Ductwork on M10 threaded rod",
+     "status": "DOCUMENTED_MACHINE_EXTRACTED",
+     "summary": "Bracket allowed load (same evidence as support_member_capacity).",
+     "citations": [
+      {
+       "subject": "4125001 Fa,z",
+       "value": "490.0 N",
+       "source": "BIS Support Bracket Rectangular Ductwork (F 05 15), p.1, Part No. / Type / R / Fa,z (N) / Pack",
+       "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "4125003 Fa,z",
+       "value": "230.0 N",
+       "source": "BIS Support Bracket Rectangular Ductwork (F 05 15), p.1, Part No. / Type / R / Fa,z (N) / Pack",
+       "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      }
+     ],
+     "gaps": [],
+     "searched": []
+    },
+    {
+     "field": "rail_allowable_span",
+     "family": "A: BIS Support Bracket Rectangular Ductwork on M10 threaded rod",
+     "status": "NOT_REQUIRED_FOR_CURRENT_SCOPE",
+     "summary": "This family has no rail, so there is no SUPPORT_MEMBER_SPAN.",
+     "citations": [],
+     "gaps": [],
+     "searched": []
+    },
+    {
+     "field": "compatible_connectors",
+     "family": "A: BIS Support Bracket Rectangular Ductwork on M10 threaded rod",
+     "status": "NOT_DOCUMENTED",
+     "summary": "Bracket-to-duct uses pop rivets (hole 4.5 mm is documented) but no rivet article or count is documented.",
+     "citations": [
+      {
+       "subject": "pop-rivet hole",
+       "value": "4.5 mm",
+       "source": "BIS Support Bracket Rectangular Ductwork (F 05 15), p.1, Features and benefits",
+       "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      }
+     ],
+     "gaps": [
+      "REQUIRED: pop-rivet article",
+      "rivet count"
+     ],
+     "searched": [
+      "walraven-bis-ventilation-brochure-int",
+      "walraven-duct-dimensions-weights-en-2019",
+      "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "walraven-me-catalogue-2019",
+      "walraven-rapidstrut-datasheet-en-2018",
+      "walraven-rapidstrut-datasheet-int-2025"
+     ]
+    },
+    {
+     "field": "connection_capacity",
+     "family": "A: BIS Support Bracket Rectangular Ductwork on M10 threaded rod",
+     "status": "NOT_DOCUMENTED",
+     "summary": "No safe load for the rivet connection to the duct wall is documented.",
+     "citations": [],
+     "gaps": [
+      "rivet shear/pull-out capacity"
+     ],
+     "searched": [
+      "walraven-bis-ventilation-brochure-int",
+      "walraven-duct-dimensions-weights-en-2019",
+      "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "walraven-me-catalogue-2019",
+      "walraven-rapidstrut-datasheet-en-2018",
+      "walraven-rapidstrut-datasheet-int-2025"
+     ]
+    },
+    {
+     "field": "structural_fixing_anchor_compatibility",
+     "family": "A: BIS Support Bracket Rectangular Ductwork on M10 threaded rod",
+     "status": "NOT_REQUIRED_FOR_CURRENT_SCOPE",
+     "summary": "Outside the research scope (scope ends at the top of the rod). The catalogue lists anchors and points to manufacturer calculation software, but no anchor-to-rod compatibility or capacity is documented here; see ENGINEERED_FIXING_HOST.",
+     "citations": [],
+     "gaps": [],
+     "searched": []
+    },
+    {
+     "field": "component_dimensions",
+     "family": "A: BIS Support Bracket Rectangular Ductwork on M10 threaded rod",
+     "status": "NOT_DOCUMENTED",
+     "summary": "Bracket: overall envelope only, from a secondary source (unverified); rod: diameter from the M10 designation.",
+     "citations": [
+      {
+       "subject": "4125001.geometry.height",
+       "value": "100.0 mm",
+       "source": "Walraven Support Bracket Rectangular Ductwork - product page",
+       "document_id": "walraven-web-bracket-rect-ductwork-page",
+       "verification": "UNKNOWN",
+       "note": ""
+      },
+      {
+       "subject": "4125001.geometry.width",
+       "value": "30.0 mm",
+       "source": "Walraven Support Bracket Rectangular Ductwork - product page",
+       "document_id": "walraven-web-bracket-rect-ductwork-page",
+       "verification": "UNKNOWN",
+       "note": ""
+      },
+      {
+       "subject": "4125001.geometry.depth",
+       "value": "40.0 mm",
+       "source": "Walraven Support Bracket Rectangular Ductwork - product page",
+       "document_id": "walraven-web-bracket-rect-ductwork-page",
+       "verification": "UNKNOWN",
+       "note": ""
+      },
+      {
+       "subject": "4125003.geometry.height",
+       "value": "63.0 mm",
+       "source": "Walraven Support Bracket Rectangular Ductwork - product page",
+       "document_id": "walraven-web-bracket-rect-ductwork-page",
+       "verification": "UNKNOWN",
+       "note": ""
+      },
+      {
+       "subject": "4125003.geometry.width",
+       "value": "30.0 mm",
+       "source": "Walraven Support Bracket Rectangular Ductwork - product page",
+       "document_id": "walraven-web-bracket-rect-ductwork-page",
+       "verification": "UNKNOWN",
+       "note": ""
+      },
+      {
+       "subject": "4125003.geometry.depth",
+       "value": "76.0 mm",
+       "source": "Walraven Support Bracket Rectangular Ductwork - product page",
+       "document_id": "walraven-web-bracket-rect-ductwork-page",
+       "verification": "UNKNOWN",
+       "note": ""
+      },
+      {
+       "subject": "6303010.geometry.rod_diameter",
+       "value": "10.0 mm",
+       "source": "Walraven Fixings for Ventilation Systems (brochure), p.17, BIS Threaded Rods",
+       "document_id": "walraven-bis-ventilation-brochure-int",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "6303210.geometry.rod_diameter",
+       "value": "10.0 mm",
+       "source": "Walraven Fixings for Ventilation Systems (brochure), p.17, BIS Threaded Rods",
+       "document_id": "walraven-bis-ventilation-brochure-int",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      }
+     ],
+     "gaps": [
+      "REQUIRED: bracket body/profile dimensions",
+      "REQUIRED: pop-rivet dimensions"
+     ],
+     "searched": []
+    },
+    {
+     "field": "component_article_numbers",
+     "family": "A: BIS Support Bracket Rectangular Ductwork on M10 threaded rod",
+     "status": "NOT_DOCUMENTED",
+     "summary": "Brackets 4125001/4125003 and M10 rods are identified; the pop rivet has no article.",
+     "citations": [
+      {
+       "subject": "article 4125001",
+       "value": "BIS Support Bracket Rectangular Ductwork Type L",
+       "source": "BIS Support Bracket Rectangular Ductwork (F 05 15), p.1, Part No. / Type / R / Fa,z (N) / Pack",
+       "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "article 4125003",
+       "value": "BIS Support Bracket Rectangular Ductwork Type Z",
+       "source": "BIS Support Bracket Rectangular Ductwork (F 05 15), p.1, Part No. / Type / R / Fa,z (N) / Pack",
+       "document_id": "walraven-f0515-bracket-rect-ductwork-en-uk",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "article 6303010",
+       "value": "BIS Threaded Rod M10 1 m",
+       "source": "Walraven Fixings for Ventilation Systems (brochure), p.17, BIS Threaded Rods",
+       "document_id": "walraven-bis-ventilation-brochure-int",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "article 6303210",
+       "value": "BIS Threaded Rod M10 2 m",
+       "source": "Walraven Fixings for Ventilation Systems (brochure), p.17, BIS Threaded Rods",
+       "document_id": "walraven-bis-ventilation-brochure-int",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      }
+     ],
+     "gaps": [
+      "REQUIRED: pop-rivet article"
+     ],
+     "searched": []
+    }
+   ]
+  },
+  {
+   "family_id": "B",
+   "description": "B: BIS RapidStrut channel trapeze on M10 threaded rods",
+   "components": [
+    "6505224",
+    "6505225",
+    "6505242",
+    "6505244",
+    "6505245",
+    "6505324",
+    "6505325",
+    "6505342",
+    "6505344",
+    "6505345",
+    "6505365",
+    "6505385",
+    "6505624",
+    "6505625",
+    "6505644",
+    "6505645",
+    "6505665",
+    "6505685",
+    "6303010",
+    "6303210",
+    "665185110",
+    "6517010",
+    "66588010",
+    "4125006"
+   ],
+   "entries": [
+    {
+     "field": "applicable_duct_type",
+     "family": "B: BIS RapidStrut channel trapeze on M10 threaded rods",
+     "status": "NOT_DOCUMENTED",
+     "summary": "The RapidStrut data sheet describes a universal channel (example load: hanging pipes); it makes no statement about supporting rectangular ducts. (The BIS Aero Rail is 'especially designed for support of air ducts' but has no load data.)",
+     "citations": [],
+     "gaps": [
+      "statement that RapidStrut channels carry rectangular ducts",
+      "duct-to-channel attachment"
+     ],
+     "searched": [
+      "walraven-bis-ventilation-brochure-int",
+      "walraven-duct-dimensions-weights-en-2019",
+      "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "walraven-me-catalogue-2019",
+      "walraven-rapidstrut-datasheet-en-2018",
+      "walraven-rapidstrut-datasheet-int-2025"
+     ]
+    },
+    {
+     "field": "applicable_duct_size_range",
+     "family": "B: BIS RapidStrut channel trapeze on M10 threaded rods",
+     "status": "NOT_DOCUMENTED",
+     "summary": "No duct size range (the channel capacity is independent of duct size and given only as load vs span).",
+     "citations": [],
+     "gaps": [],
+     "searched": [
+      "walraven-bis-ventilation-brochure-int",
+      "walraven-duct-dimensions-weights-en-2019",
+      "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "walraven-me-catalogue-2019",
+      "walraven-rapidstrut-datasheet-en-2018",
+      "walraven-rapidstrut-datasheet-int-2025"
+     ]
+    },
+    {
+     "field": "duct_mass_or_supported_load",
+     "family": "B: BIS RapidStrut channel trapeze on M10 threaded rods",
+     "status": "DOCUMENTED_MACHINE_EXTRACTED",
+     "summary": "Same documented duct mass table as family A.",
+     "citations": [
+      {
+       "subject": "walraven.duct_mass.non_insulated (325 cells, 200-3150 mm, H>=B)",
+       "value": "table",
+       "source": "Air Duct Dimensions and Weights (data sheet), p.2, Air Duct: non-insulated - Declaration of weight in kg/m",
+       "document_id": "walraven-duct-dimensions-weights-en-2019",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "walraven.duct_mass.insulated (325 cells, 200-3150 mm, H>=B)",
+       "value": "table",
+       "source": "Air Duct Dimensions and Weights (data sheet), p.3, Air Duct: insulated - Declaration of weight in kg/m",
+       "document_id": "walraven-duct-dimensions-weights-en-2019",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      }
+     ],
+     "gaps": [],
+     "searched": []
+    },
+    {
+     "field": "mep_support_spacing",
+     "family": "B: BIS RapidStrut channel trapeze on M10 threaded rods",
+     "status": "NOT_DOCUMENTED",
+     "summary": "No manufacturer rule for the distance between consecutive duct supports was found. Rail span tables exist but are SUPPORT_MEMBER_SPAN evidence and are excluded: walraven.support_member_capacity.rapidstrut.central_point_load, walraven.support_member_capacity.rapidstrut.two_equal_loads, walraven.support_member_capacity.rapidstrut.three_equal_loads, walraven.support_member_capacity.rapidstrut.uniformly_distributed_load, walraven.support_member_capacity.rapidstrut.edition_conflict",
+     "citations": [],
+     "gaps": [
+      "supports cannot be positioned along the duct from manufacturer evidence; tributary length must be an explicit experimental input or come from an external standard (not activated)"
+     ],
+     "searched": [
+      "walraven-bis-ventilation-brochure-int",
+      "walraven-duct-dimensions-weights-en-2019",
+      "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "walraven-me-catalogue-2019",
+      "walraven-rapidstrut-datasheet-en-2018",
+      "walraven-rapidstrut-datasheet-int-2025"
+     ]
+    },
+    {
+     "field": "support_member_capacity",
+     "family": "B: BIS RapidStrut channel trapeze on M10 threaded rods",
+     "status": "DOCUMENTED_MACHINE_EXTRACTED",
+     "summary": "Allowed channel load by span for 4 load idealisations and 12 channel types (L/200 deflection, overall safety factor 1.54). Valid for the channel only. Editions 12/2018 and 2025 disagree by ~23%.",
+     "citations": [
+      {
+       "subject": "CENTRAL_POINT_LOAD (360 cells)",
+       "value": "load table",
+       "source": "Walraven RapidStrut Channels - Technical Data Sheet (INT), p.4, Fixing channel: suspension on 1 point",
+       "document_id": "walraven-rapidstrut-datasheet-int-2025",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "TWO_EQUAL_LOADS (360 cells)",
+       "value": "load table",
+       "source": "Walraven RapidStrut Channels - Technical Data Sheet (INT), p.5, Fixing channel: 2 equal loads",
+       "document_id": "walraven-rapidstrut-datasheet-int-2025",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "THREE_EQUAL_LOADS (360 cells)",
+       "value": "load table",
+       "source": "Walraven RapidStrut Channels - Technical Data Sheet (INT), p.6, Fixing channel: 3 equal loads",
+       "document_id": "walraven-rapidstrut-datasheet-int-2025",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "UNIFORMLY_DISTRIBUTED_LOAD (360 cells)",
+       "value": "load table",
+       "source": "Walraven RapidStrut Channels - Technical Data Sheet (INT), p.7, Fixing channel: uniformly distributed load",
+       "document_id": "walraven-rapidstrut-datasheet-int-2025",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      }
+     ],
+     "gaps": [
+      "which load idealisation represents a duct on a trapeze (manufacturer does not say)",
+      "torsion measures for flanks >= 62 mm are mentioned, not quantified",
+      "EDITION CONFLICT: 2018 vs 2025 tables differ (rule walraven.support_member_capacity.rapidstrut.edition_conflict)"
+     ],
+     "searched": []
+    },
+    {
+     "field": "threaded_rod_compatibility",
+     "family": "B: BIS RapidStrut channel trapeze on M10 threaded rods",
+     "status": "DOCUMENTED_MACHINE_EXTRACTED",
+     "summary": "Rubber absorption piece is documented for rails in combination with M10 threaded rod; M10 slide nuts exist (thread designation).",
+     "citations": [
+      {
+       "subject": "4125006 documented use",
+       "value": "noise insulating suspension of fixing rail in combination with threaded rod M10; suitable for RapidStrut rails and RapidRail profiles",
+       "source": "Walraven Mechanical and Electrical catalogue, p.40, BIS Rubber Absorption Piece",
+       "document_id": "walraven-me-catalogue-2019",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "665185110 thread",
+       "value": "M10",
+       "source": "Walraven Mechanical and Electrical catalogue, p.55, BIS RapidStrut Slide Nut G2 (BUP1000)",
+       "document_id": "walraven-me-catalogue-2019",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "6517010 thread",
+       "value": "M10",
+       "source": "Walraven Mechanical and Electrical catalogue, p.55, BIS Strut Slide Nut (zp)",
+       "document_id": "walraven-me-catalogue-2019",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      }
+     ],
+     "gaps": [],
+     "searched": []
+    },
+    {
+     "field": "threaded_rod_load_capacity",
+     "family": "B: BIS RapidStrut channel trapeze on M10 threaded rods",
+     "status": "NOT_DOCUMENTED",
+     "summary": "No load capacity is printed for the M10 threaded rods; only thread size, DIN 976-1 and steel strength class 4.8 are stated. A capacity derived from the class would be an external-standard value.",
+     "citations": [],
+     "gaps": [
+      "rod tensile capacity (manufacturer)"
+     ],
+     "searched": [
+      "walraven-bis-ventilation-brochure-int",
+      "walraven-duct-dimensions-weights-en-2019",
+      "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "walraven-me-catalogue-2019",
+      "walraven-rapidstrut-datasheet-en-2018",
+      "walraven-rapidstrut-datasheet-int-2025"
+     ]
+    },
+    {
+     "field": "number_of_rods_required",
+     "family": "B: BIS RapidStrut channel trapeze on M10 threaded rods",
+     "status": "NOT_DOCUMENTED",
+     "summary": "Not documented. (Tables assume a free-bending support at each end; how many rods a trapeze needs is not stated.)",
+     "citations": [],
+     "gaps": [
+      "rods per trapeze"
+     ],
+     "searched": [
+      "walraven-bis-ventilation-brochure-int",
+      "walraven-duct-dimensions-weights-en-2019",
+      "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "walraven-me-catalogue-2019",
+      "walraven-rapidstrut-datasheet-en-2018",
+      "walraven-rapidstrut-datasheet-int-2025"
+     ]
+    },
+    {
+     "field": "rail_or_bracket_capacity",
+     "family": "B: BIS RapidStrut channel trapeze on M10 threaded rods",
+     "status": "DOCUMENTED_MACHINE_EXTRACTED",
+     "summary": "Channel allowed load vs span (same evidence as support_member_capacity).",
+     "citations": [
+      {
+       "subject": "CENTRAL_POINT_LOAD (360 cells)",
+       "value": "load table",
+       "source": "Walraven RapidStrut Channels - Technical Data Sheet (INT), p.4, Fixing channel: suspension on 1 point",
+       "document_id": "walraven-rapidstrut-datasheet-int-2025",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "TWO_EQUAL_LOADS (360 cells)",
+       "value": "load table",
+       "source": "Walraven RapidStrut Channels - Technical Data Sheet (INT), p.5, Fixing channel: 2 equal loads",
+       "document_id": "walraven-rapidstrut-datasheet-int-2025",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "THREE_EQUAL_LOADS (360 cells)",
+       "value": "load table",
+       "source": "Walraven RapidStrut Channels - Technical Data Sheet (INT), p.6, Fixing channel: 3 equal loads",
+       "document_id": "walraven-rapidstrut-datasheet-int-2025",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "UNIFORMLY_DISTRIBUTED_LOAD (360 cells)",
+       "value": "load table",
+       "source": "Walraven RapidStrut Channels - Technical Data Sheet (INT), p.7, Fixing channel: uniformly distributed load",
+       "document_id": "walraven-rapidstrut-datasheet-int-2025",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      }
+     ],
+     "gaps": [],
+     "searched": []
+    },
+    {
+     "field": "rail_allowable_span",
+     "family": "B: BIS RapidStrut channel trapeze on M10 threaded rods",
+     "status": "DOCUMENTED_MACHINE_EXTRACTED",
+     "summary": "The tables give allowed LOAD at each channel SPAN (SUPPORT_MEMBER_SPAN, 200-6000 mm); they define no maximum span as such and are not duct support spacing.",
+     "citations": [
+      {
+       "subject": "CENTRAL_POINT_LOAD (360 cells)",
+       "value": "load table",
+       "source": "Walraven RapidStrut Channels - Technical Data Sheet (INT), p.4, Fixing channel: suspension on 1 point",
+       "document_id": "walraven-rapidstrut-datasheet-int-2025",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "TWO_EQUAL_LOADS (360 cells)",
+       "value": "load table",
+       "source": "Walraven RapidStrut Channels - Technical Data Sheet (INT), p.5, Fixing channel: 2 equal loads",
+       "document_id": "walraven-rapidstrut-datasheet-int-2025",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "THREE_EQUAL_LOADS (360 cells)",
+       "value": "load table",
+       "source": "Walraven RapidStrut Channels - Technical Data Sheet (INT), p.6, Fixing channel: 3 equal loads",
+       "document_id": "walraven-rapidstrut-datasheet-int-2025",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "UNIFORMLY_DISTRIBUTED_LOAD (360 cells)",
+       "value": "load table",
+       "source": "Walraven RapidStrut Channels - Technical Data Sheet (INT), p.7, Fixing channel: uniformly distributed load",
+       "document_id": "walraven-rapidstrut-datasheet-int-2025",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      }
+     ],
+     "gaps": [],
+     "searched": []
+    },
+    {
+     "field": "compatible_connectors",
+     "family": "B: BIS RapidStrut channel trapeze on M10 threaded rods",
+     "status": "DOCUMENTED_MACHINE_EXTRACTED",
+     "summary": "Slide nut M10, U-shaped washer and rubber absorption piece articles; rail connectors (for splicing) are not needed for a single-span trapeze.",
+     "citations": [
+      {
+       "subject": "665185110",
+       "value": "BIS RapidStrut Slide Nut G2 M10",
+       "source": "Walraven Mechanical and Electrical catalogue, p.55, BIS RapidStrut Slide Nut G2 (BUP1000)",
+       "document_id": "walraven-me-catalogue-2019",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "6517010",
+       "value": "BIS Strut Slide Nut (zp) M10",
+       "source": "Walraven Mechanical and Electrical catalogue, p.55, BIS Strut Slide Nut (zp)",
+       "document_id": "walraven-me-catalogue-2019",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "66588010",
+       "value": "BIS Strut Washer - U-shaped (BUP1000) d1 11.0 mm",
+       "source": "Walraven Mechanical and Electrical catalogue, p.58, BIS Strut Washer - U-shaped",
+       "document_id": "walraven-me-catalogue-2019",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "4125006",
+       "value": "BIS Rubber Absorption Piece M + F",
+       "source": "Walraven Mechanical and Electrical catalogue, p.40, BIS Rubber Absorption Piece",
+       "document_id": "walraven-me-catalogue-2019",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      }
+     ],
+     "gaps": [
+      "explicit statement of the rod-through-channel arrangement"
+     ],
+     "searched": []
+    },
+    {
+     "field": "connection_capacity",
+     "family": "B: BIS RapidStrut channel trapeze on M10 threaded rods",
+     "status": "NOT_DOCUMENTED",
+     "summary": "The data sheet says the load must not exceed the safe load of the slide nut, but no slide-nut value is printed in any acquired document.",
+     "citations": [],
+     "gaps": [
+      "slide nut safe load (M10)"
+     ],
+     "searched": [
+      "walraven-bis-ventilation-brochure-int",
+      "walraven-duct-dimensions-weights-en-2019",
+      "walraven-f0515-bracket-rect-ductwork-en-uk",
+      "walraven-me-catalogue-2019",
+      "walraven-rapidstrut-datasheet-en-2018",
+      "walraven-rapidstrut-datasheet-int-2025"
+     ]
+    },
+    {
+     "field": "structural_fixing_anchor_compatibility",
+     "family": "B: BIS RapidStrut channel trapeze on M10 threaded rods",
+     "status": "NOT_REQUIRED_FOR_CURRENT_SCOPE",
+     "summary": "Outside the research scope (scope ends at the top of the rod). The data sheet explicitly excludes anchoring strength from the channel tables.",
+     "citations": [],
+     "gaps": [],
+     "searched": []
+    },
+    {
+     "field": "component_dimensions",
+     "family": "B: BIS RapidStrut channel trapeze on M10 threaded rods",
+     "status": "NOT_DOCUMENTED",
+     "summary": "Channel overall section B x H x s is documented; slide nut, U washer and absorption piece have no printed dimensions; the C-profile lip/flange geometry is not documented in text.",
+     "citations": [
+      {
+       "subject": "6505224.geometry.section",
+       "value": "41.0 mm",
+       "source": "Walraven Fixings for Ventilation Systems (brochure), p.10, BIS RapidStrut Fixing Rail (pg)",
+       "document_id": "walraven-bis-ventilation-brochure-int",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "6303010.geometry.rod_diameter",
+       "value": "10.0 mm",
+       "source": "Walraven Fixings for Ventilation Systems (brochure), p.17, BIS Threaded Rods",
+       "document_id": "walraven-bis-ventilation-brochure-int",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      }
+     ],
+     "gaps": [
+      "REQUIRED: slide nut dimensions",
+      "REQUIRED: washer outline",
+      "channel lip/flange geometry"
+     ],
+     "searched": []
+    },
+    {
+     "field": "component_article_numbers",
+     "family": "B: BIS RapidStrut channel trapeze on M10 threaded rods",
+     "status": "DOCUMENTED_MACHINE_EXTRACTED",
+     "summary": "Channels, M10 rods, M10 slide nut and U-washer articles are identified.",
+     "citations": [
+      {
+       "subject": "article 6505224",
+       "value": "BIS RapidStrut Fixing Rail 41x21x1.5 2 m",
+       "source": "Walraven Fixings for Ventilation Systems (brochure), p.10, BIS RapidStrut Fixing Rail (pg)",
+       "document_id": "walraven-bis-ventilation-brochure-int",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "article 6505225",
+       "value": "BIS RapidStrut Fixing Rail 41x21x2.5 2 m",
+       "source": "Walraven Fixings for Ventilation Systems (brochure), p.10, BIS RapidStrut Fixing Rail (pg)",
+       "document_id": "walraven-bis-ventilation-brochure-int",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "article 6505242",
+       "value": "BIS RapidStrut Fixing Rail 41x41x2 2 m",
+       "source": "Walraven Fixings for Ventilation Systems (brochure), p.10, BIS RapidStrut Fixing Rail (pg)",
+       "document_id": "walraven-bis-ventilation-brochure-int",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "article 6303010",
+       "value": "BIS Threaded Rod M10 1 m",
+       "source": "Walraven Fixings for Ventilation Systems (brochure), p.17, BIS Threaded Rods",
+       "document_id": "walraven-bis-ventilation-brochure-int",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "article 6303210",
+       "value": "BIS Threaded Rod M10 2 m",
+       "source": "Walraven Fixings for Ventilation Systems (brochure), p.17, BIS Threaded Rods",
+       "document_id": "walraven-bis-ventilation-brochure-int",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "article 665185110",
+       "value": "BIS RapidStrut Slide Nut G2 M10",
+       "source": "Walraven Mechanical and Electrical catalogue, p.55, BIS RapidStrut Slide Nut G2 (BUP1000)",
+       "document_id": "walraven-me-catalogue-2019",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      },
+      {
+       "subject": "article 66588010",
+       "value": "BIS Strut Washer - U-shaped (BUP1000) d1 11.0 mm",
+       "source": "Walraven Mechanical and Electrical catalogue, p.58, BIS Strut Washer - U-shaped",
+       "document_id": "walraven-me-catalogue-2019",
+       "verification": "MACHINE_EXTRACTED",
+       "note": ""
+      }
+     ],
+     "gaps": [],
+     "searched": []
+    }
+   ]
+  }
+ ],
+ "documents_searched": [
+  "walraven-bis-ventilation-brochure-int",
+  "walraven-duct-dimensions-weights-en-2019",
+  "walraven-f0515-bracket-rect-ductwork-en-uk",
+  "walraven-me-catalogue-2019",
+  "walraven-rapidstrut-datasheet-en-2018",
+  "walraven-rapidstrut-datasheet-int-2025"
+ ]
+}

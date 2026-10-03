@@ -74,3 +74,13 @@ intended role. `optimisation` will add OR-Tools and `agents` the OpenAI Agents S
 Synthetic IFC models (`tests/fixtures/builder.py`) with known geometry cover unit conversion, endpoint extraction,
 missing attributes, IFC-known vs. inferred vs. ambiguous connections, isolated segments, provenance preservation in
 JSON / GraphML, and the CLI. An integration test against a real model in `data/ifc/` is skipped when absent.
+
+
+## Manufacturer knowledge layer (Sprints 3 and 3.5)
+
+`src/mep_support/catalog/` holds the deterministic manufacturer layer. Principles: engineering provenance (`EngineeringSource`) and geometry provenance
+(`GeometrySource`) are separate types; every manufacturer value is `Cited` with document, page, table, extraction method and verification status; a missing value is
+`None` or an explicit `NOT_DOCUMENTED` rule; verification is a human, append-only step; `MEP_SUPPORT_SPACING` and `SUPPORT_MEMBER_SPAN` are different quantities.
+Data flow: manifest (URL + SHA-256) -> `extracted/` (machine parse) -> `normalized/` (typed models) -> repository -> applicability / calculation / geometry resolver /
+evidence matrix / BOM / readiness gate. Details and rationale: `docs/MANUFACTURER_LAYER_DESIGN.md`. No LLM is involved; the typed tool functions in `catalog/tools.py`
+are the future agent interface.
