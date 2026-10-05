@@ -1,0 +1,380 @@
+{
+ "note": "applicability is evaluated against the design-case duct system; a smoke-control rule never matches normal ventilation",
+ "design_case_duct_system": "NORMAL_VENTILATION_RECTANGULAR",
+ "statements": [
+  {
+   "statement_id": "ets.nordduct.table3.max_support_distance",
+   "applicable_system": "NORDDUCT_ROUND",
+   "kind": "MAX_SUPPORT_SPACING",
+   "text_original": "Taulukko 3. Kanavan halkaisija 80...1600 mm: Max. Tukien välinen etäisyys L = 3 m (kaikilla halkaisijoilla); katso RT 84-10818-et 03.2004",
+   "value": 3.0,
+   "original_unit": "m",
+   "normalized_value": 3000.0,
+   "normalized_unit": "mm",
+   "usable_as_rule": true,
+   "interpretation_note": "ROUND type-approved spiral ducts only. The table cites RT 84-10818 (2004), which was replaced in 2022; the value is a manufacturer's restatement of the superseded card.",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "source": {
+    "type": "MANUFACTURER_DOCUMENT",
+    "manufacturer_id": "etsnord",
+    "document_id": "etsnord-nordduct-manual",
+    "page": 2,
+    "table": "Taulukko 3",
+    "locator": "14 rows, diameter 80-1600 mm, L = 3 m",
+    "quote": "Max. Tukien välinen etäisyys L m",
+    "extraction_method": "PDF_TEXT_PARSE",
+    "verification_status": "MACHINE_EXTRACTED",
+    "original_value": null,
+    "verification_note": null,
+    "verification_ref": null
+   }
+  },
+  {
+   "statement_id": "ets.nordduct.hanger_distance_from_joint",
+   "applicable_system": "NORDDUCT_ROUND",
+   "kind": "HANGER_DISTANCE_FROM_JOINT",
+   "text_original": "Ripustimet asennetaan mahdollisimman lähelle liitospaikkaa – kuitenkin enintään metrin päähän liitoskohdasta.",
+   "value": 1.0,
+   "original_unit": "m",
+   "normalized_value": 1000.0,
+   "normalized_unit": "mm",
+   "usable_as_rule": true,
+   "interpretation_note": "round ducts",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "source": {
+    "type": "MANUFACTURER_DOCUMENT",
+    "manufacturer_id": "etsnord",
+    "document_id": "etsnord-nordduct-manual",
+    "page": 2,
+    "table": "3. Ilmanvaihtokanavien tukeminen",
+    "locator": null,
+    "quote": "Ripustimet asennetaan mahdollisimman lähelle liitospaikkaa –",
+    "extraction_method": "PDF_TEXT_PARSE",
+    "verification_status": "MACHINE_EXTRACTED",
+    "original_value": null,
+    "verification_note": null,
+    "verification_ref": null
+   }
+  },
+  {
+   "statement_id": "ets.nordduct.support_safety_factor",
+   "applicable_system": "NORDDUCT_ROUND",
+   "kind": "SUPPORT_SAFETY_FACTOR",
+   "text_original": "Tuet on hyvä valita vähintään 1,5-kertaisella varmuustekijällä (EVS-EN 12236:2002).",
+   "value": 1.5,
+   "original_unit": "1",
+   "normalized_value": 1.5,
+   "normalized_unit": "1",
+   "usable_as_rule": true,
+   "interpretation_note": "a recommendation ('on hyvä valita'), round ducts; points to EN 12236 for the strength requirement",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "source": {
+    "type": "MANUFACTURER_DOCUMENT",
+    "manufacturer_id": "etsnord",
+    "document_id": "etsnord-nordduct-manual",
+    "page": 2,
+    "table": "3. Ilmanvaihtokanavien tukeminen",
+    "locator": null,
+    "quote": "vähintään 1,5-kertaisella varmuustekijällä",
+    "extraction_method": "PDF_TEXT_PARSE",
+    "verification_status": "MACHINE_EXTRACTED",
+    "original_value": null,
+    "verification_note": null,
+    "verification_ref": null
+   }
+  },
+  {
+   "statement_id": "ets.nordsmoke_rect.one_joint_between_supports",
+   "applicable_system": "NORDSMOKE_RECTANGULAR",
+   "kind": "JOINTS_BETWEEN_SUPPORTS",
+   "text_original": "Asenna kannakepisteet niin lähelle kanavan liitoksia kuin mahdollista. Kahden kannakointipisteen välissä saa olla ainoastaan yksi liitoskohta.",
+   "value": 1.0,
+   "original_unit": "joints",
+   "normalized_value": 1.0,
+   "normalized_unit": "joints",
+   "usable_as_rule": true,
+   "interpretation_note": "SMOKE-CONTROL rectangular duct only; not a distance",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "source": {
+    "type": "MANUFACTURER_DOCUMENT",
+    "manufacturer_id": "etsnord",
+    "document_id": "etsnord-rdm28-nordsmoke-rect-install",
+    "page": 4,
+    "table": "3. Kanavan kannakointi ja lämpölaajenemisen kompensointi",
+    "locator": null,
+    "quote": "ainoastaan yksi liitoskohta",
+    "extraction_method": "PDF_TEXT_PARSE",
+    "verification_status": "MACHINE_EXTRACTED",
+    "original_value": null,
+    "verification_note": null,
+    "verification_ref": null
+   }
+  },
+  {
+   "statement_id": "ets.nordsmoke_rect.horizontal_support_hardware",
+   "applicable_system": "NORDSMOKE_RECTANGULAR",
+   "kind": "SUPPORT_HARDWARE",
+   "text_original": "Vaakakanavan kannakointiin ja kiinnitykseen käytetään teräskannakkeita, kierretankoa M8, U-kiskoa 30x30x2 tai L-profiili asennuskiskoa, kuusiomuttereita ja aluslevyjä.",
+   "value": null,
+   "original_unit": null,
+   "normalized_value": null,
+   "normalized_unit": null,
+   "usable_as_rule": true,
+   "interpretation_note": "SMOKE-CONTROL duct hardware (M8 rod, 30x30x2 U-rail); says nothing about normal ventilation ducts or Fischer FUS",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "source": {
+    "type": "MANUFACTURER_DOCUMENT",
+    "manufacturer_id": "etsnord",
+    "document_id": "etsnord-rdm28-nordsmoke-rect-install",
+    "page": 4,
+    "table": "3. Kanavan kannakointi",
+    "locator": null,
+    "quote": "kierretankoa M8 , U-kiskoa 30x30x2",
+    "extraction_method": "PDF_TEXT_PARSE",
+    "verification_status": "MACHINE_EXTRACTED",
+    "original_value": null,
+    "verification_note": null,
+    "verification_ref": null
+   }
+  },
+  {
+   "statement_id": "ets.nordsmoke_rect.compensator_rule",
+   "applicable_system": "NORDSMOKE_RECTANGULAR",
+   "kind": "COMPENSATOR_RULE",
+   "text_original": "Kompensaattoria on käytettävä kun kanavaosuus on yli 5 m pitkä. Kahden kompensaattorin välinen etäisyys max 10 m.",
+   "value": 10.0,
+   "original_unit": "m",
+   "normalized_value": 10000.0,
+   "normalized_unit": "mm",
+   "usable_as_rule": true,
+   "interpretation_note": "thermal expansion of smoke ducts; not a support spacing",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "source": {
+    "type": "MANUFACTURER_DOCUMENT",
+    "manufacturer_id": "etsnord",
+    "document_id": "etsnord-rdm28-nordsmoke-rect-install",
+    "page": 4,
+    "table": "3. ...lämpölaajenemisen kompensointi",
+    "locator": null,
+    "quote": "Kahden kompensaattorin välinen etäisyys max 10 m",
+    "extraction_method": "PDF_TEXT_PARSE",
+    "verification_status": "MACHINE_EXTRACTED",
+    "original_value": null,
+    "verification_note": null,
+    "verification_ref": null
+   }
+  },
+  {
+   "statement_id": "ets.nordsmoke_rect.figure_label_2000_p4",
+   "applicable_system": "NORDSMOKE_RECTANGULAR",
+   "kind": "FIGURE_LABEL",
+   "text_original": "max 2000 (dimension printed in an installation drawing)",
+   "value": 2000.0,
+   "original_unit": "mm",
+   "normalized_value": 2000.0,
+   "normalized_unit": "mm",
+   "usable_as_rule": false,
+   "interpretation_note": "The number is a drawing label near a compensator; the text does not define what distance it limits (support to compensator? support to support?). It must NOT be read as a support spacing without human interpretation of the figure.",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "source": {
+    "type": "MANUFACTURER_DOCUMENT",
+    "manufacturer_id": "etsnord",
+    "document_id": "etsnord-rdm28-nordsmoke-rect-install",
+    "page": 4,
+    "table": "installation figure",
+    "locator": "drawing text (extracted)",
+    "quote": "label 2000",
+    "extraction_method": "PDF_TEXT_PARSE",
+    "verification_status": "MACHINE_EXTRACTED",
+    "original_value": null,
+    "verification_note": null,
+    "verification_ref": null
+   }
+  },
+  {
+   "statement_id": "ets.nordsmoke_rect.figure_label_1500_p5",
+   "applicable_system": "NORDSMOKE_RECTANGULAR",
+   "kind": "FIGURE_LABEL",
+   "text_original": "1500 (dimension printed in an installation drawing)",
+   "value": 1500.0,
+   "original_unit": "mm",
+   "normalized_value": 1500.0,
+   "normalized_unit": "mm",
+   "usable_as_rule": false,
+   "interpretation_note": "The number is a drawing label near a compensator; the text does not define what distance it limits (support to compensator? support to support?). It must NOT be read as a support spacing without human interpretation of the figure.",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "source": {
+    "type": "MANUFACTURER_DOCUMENT",
+    "manufacturer_id": "etsnord",
+    "document_id": "etsnord-rdm28-nordsmoke-rect-install",
+    "page": 5,
+    "table": "installation figure",
+    "locator": "drawing text (extracted)",
+    "quote": "label 1500",
+    "extraction_method": "PDF_TEXT_PARSE",
+    "verification_status": "MACHINE_EXTRACTED",
+    "original_value": null,
+    "verification_note": null,
+    "verification_ref": null
+   }
+  },
+  {
+   "statement_id": "ets.nordrect.material_thickness",
+   "applicable_system": "NORDRECT_RECTANGULAR",
+   "kind": "MATERIAL_THICKNESS",
+   "text_original": "Pidemmän sivun pituus a,b ≤ 800: 0,7 mm; 800 < a,b ≤ 1400: 0,9 mm; a,b > 1400: 1,0 mm (kuumasinkitty teräslevy)",
+   "value": 0.9,
+   "original_unit": "mm",
+   "normalized_value": 0.9,
+   "normalized_unit": "mm",
+   "usable_as_rule": true,
+   "interpretation_note": "sheet thickness by longer side for hot-dip galvanised steel; for a 500 x 400 duct 0.7 mm. Not a mass (no flanges/profiles).",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "source": {
+    "type": "MANUFACTURER_DOCUMENT",
+    "manufacturer_id": "etsnord",
+    "document_id": "etsnord-nordrect-rdt002",
+    "page": 4,
+    "table": "4.1 Materiaalien ainevahvuudet",
+    "locator": null,
+    "quote": "800 < a, b <= 1400 0,9 mm",
+    "extraction_method": "PDF_TEXT_PARSE",
+    "verification_status": "MACHINE_EXTRACTED",
+    "original_value": null,
+    "verification_note": null,
+    "verification_ref": null
+   }
+  },
+  {
+   "statement_id": "ets.nordrect.no_spacing_statement",
+   "applicable_system": "NORDRECT_RECTANGULAR",
+   "kind": "NO_SPACING_STATEMENT",
+   "text_original": "(negative finding) the NORDrect catalogues contain no statement on duct support spacing",
+   "value": null,
+   "original_unit": null,
+   "normalized_value": null,
+   "normalized_unit": null,
+   "usable_as_rule": false,
+   "interpretation_note": "full-text search hits for kannak*/kannat*/ripust*/tukien väli in the NORDrect documents: {'etsnord-nordrect-rdt002': 0, 'etsnord-nordrect-2020': 0}. The normal-ventilation rectangular system documents no spacing; the NORDsmoke-rect installation manual covers smoke ducts only.",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "source": {
+    "type": "MANUFACTURER_DOCUMENT",
+    "manufacturer_id": "etsnord",
+    "document_id": "etsnord-nordrect-rdt002",
+    "page": null,
+    "table": null,
+    "locator": "full text of RDT-002 and the 2020 edition",
+    "quote": null,
+    "extraction_method": "NOT_DOCUMENTED",
+    "verification_status": "UNKNOWN",
+    "original_value": null,
+    "verification_note": null,
+    "verification_ref": null
+   }
+  }
+ ],
+ "applicability_to_design_case": [
+  {
+   "statement_id": "ets.nordduct.table3.max_support_distance",
+   "applicable_system": "NORDDUCT_ROUND",
+   "duct_system": "NORMAL_VENTILATION_RECTANGULAR",
+   "match": "NO_MATCH",
+   "reason": "round duct rule; the duct is rectangular"
+  },
+  {
+   "statement_id": "ets.nordduct.hanger_distance_from_joint",
+   "applicable_system": "NORDDUCT_ROUND",
+   "duct_system": "NORMAL_VENTILATION_RECTANGULAR",
+   "match": "NO_MATCH",
+   "reason": "round duct rule; the duct is rectangular"
+  },
+  {
+   "statement_id": "ets.nordduct.support_safety_factor",
+   "applicable_system": "NORDDUCT_ROUND",
+   "duct_system": "NORMAL_VENTILATION_RECTANGULAR",
+   "match": "NO_MATCH",
+   "reason": "round duct rule; the duct is rectangular"
+  },
+  {
+   "statement_id": "ets.nordsmoke_rect.one_joint_between_supports",
+   "applicable_system": "NORDSMOKE_RECTANGULAR",
+   "duct_system": "NORMAL_VENTILATION_RECTANGULAR",
+   "match": "NO_MATCH",
+   "reason": "smoke-control duct rule; it must not be applied to normal ventilation ductwork"
+  },
+  {
+   "statement_id": "ets.nordsmoke_rect.horizontal_support_hardware",
+   "applicable_system": "NORDSMOKE_RECTANGULAR",
+   "duct_system": "NORMAL_VENTILATION_RECTANGULAR",
+   "match": "NO_MATCH",
+   "reason": "smoke-control duct rule; it must not be applied to normal ventilation ductwork"
+  },
+  {
+   "statement_id": "ets.nordsmoke_rect.compensator_rule",
+   "applicable_system": "NORDSMOKE_RECTANGULAR",
+   "duct_system": "NORMAL_VENTILATION_RECTANGULAR",
+   "match": "NO_MATCH",
+   "reason": "smoke-control duct rule; it must not be applied to normal ventilation ductwork"
+  },
+  {
+   "statement_id": "ets.nordsmoke_rect.figure_label_2000_p4",
+   "applicable_system": "NORDSMOKE_RECTANGULAR",
+   "duct_system": "NORMAL_VENTILATION_RECTANGULAR",
+   "match": "NO_MATCH",
+   "reason": "smoke-control duct rule; it must not be applied to normal ventilation ductwork"
+  },
+  {
+   "statement_id": "ets.nordsmoke_rect.figure_label_1500_p5",
+   "applicable_system": "NORDSMOKE_RECTANGULAR",
+   "duct_system": "NORMAL_VENTILATION_RECTANGULAR",
+   "match": "NO_MATCH",
+   "reason": "smoke-control duct rule; it must not be applied to normal ventilation ductwork"
+  },
+  {
+   "statement_id": "ets.nordrect.material_thickness",
+   "applicable_system": "NORDRECT_RECTANGULAR",
+   "duct_system": "NORMAL_VENTILATION_RECTANGULAR",
+   "match": "CONDITIONAL_PRODUCT_SYSTEM_UNKNOWN",
+   "reason": "NORDrect is a normal-ventilation rectangular duct system; applies only if the duct really is a NORDrect duct, which the IFC does not state"
+  },
+  {
+   "statement_id": "ets.nordrect.no_spacing_statement",
+   "applicable_system": "NORDRECT_RECTANGULAR",
+   "duct_system": "NORMAL_VENTILATION_RECTANGULAR",
+   "match": "CONDITIONAL_PRODUCT_SYSTEM_UNKNOWN",
+   "reason": "NORDrect is a normal-ventilation rectangular duct system; applies only if the duct really is a NORDrect duct, which the IFC does not state"
+  }
+ ],
+ "applicability_to_other_duct_systems": {
+  "NORDSMOKE_RECTANGULAR": [
+   {
+    "statement_id": "ets.nordduct.table3.max_support_distance",
+    "applicable_system": "NORDDUCT_ROUND",
+    "duct_system": "NORDSMOKE_RECTANGULAR",
+    "match": "NO_MATCH",
+    "reason": "round duct rule; the duct is rectangular",
+    "statement": "ets.nordduct.table3.max_support_distance"
+   }
+  ],
+  "NORMAL_VENTILATION_RECTANGULAR": [
+   {
+    "statement_id": "ets.nordduct.table3.max_support_distance",
+    "applicable_system": "NORDDUCT_ROUND",
+    "duct_system": "NORMAL_VENTILATION_RECTANGULAR",
+    "match": "NO_MATCH",
+    "reason": "round duct rule; the duct is rectangular",
+    "statement": "ets.nordduct.table3.max_support_distance"
+   }
+  ],
+  "NORDDUCT_ROUND": [
+   {
+    "statement_id": "ets.nordduct.table3.max_support_distance",
+    "applicable_system": "NORDDUCT_ROUND",
+    "duct_system": "NORDDUCT_ROUND",
+    "match": "MATCH",
+    "reason": "same duct system",
+    "statement": "ets.nordduct.table3.max_support_distance"
+   }
+  ]
+ }
+}

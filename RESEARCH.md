@@ -33,6 +33,21 @@ not exist yet.
 **No claim is made that the system performs structural engineering or code-compliant support design.** Nothing here
 computes loads, spans, capacities or utilisation.
 
+## Evidence chain (Sprint 3.6)
+
+A support design decision is only as good as the evidence behind it. For one real rectangular duct the agent must construct
+and reason over a **traceable evidence chain** that draws on several independent authorities, each kept distinct:
+IFC (duct geometry), manufacturer documents (installation rules, channel capacity), manufacturer CAD (geometry),
+a distributor catalogue (Finnish product identity only), and engineering guidance/standards (support spacing).
+No single source is sufficient: a distributor is never an authority for capacity, smoke-duct rules never apply to normal
+ventilation ducts, and support-member span is not MEP support spacing. Missing evidence propagates through the evidence
+graph to every decision that depends on it, and values are never marked verified automatically.
+
+Result on the Medical Clinic case: readiness NOT_READY (current Finnish spacing source not accessible, assembly and
+load-case mapping undocumented). See `outputs/manufacturer_sprint36/findings.md`.
+
+**No claim is made that the output is a code-compliant design.**
+
 ## Reproducibility
 
 - Deterministic code paths; no randomness. Fixed canonical sign for axes.

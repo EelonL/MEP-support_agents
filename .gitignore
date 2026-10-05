@@ -7,6 +7,7 @@ outputs/*
 !outputs/medical_clinic/
 !outputs/manufacturer_sprint3/
 !outputs/manufacturer_sprint35/
+!outputs/manufacturer_sprint36/
 # keep small, reviewable Sprint 2.5 results; bulky graph/HTML/cache outputs stay ignored
 outputs/medical_clinic/**
 !outputs/medical_clinic/**/
@@ -28,3 +29,6 @@ data/ifc/medical_clinic/*
 data/manufacturers/*/documents/
 data/manufacturers/*/geometry/*
 !data/manufacturers/*/geometry/.gitkeep
+
+# Sprint 3.6 reference documents (copyrighted / theses): not committed
+data/standards/*/documents/

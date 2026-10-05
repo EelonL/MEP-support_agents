@@ -1,0 +1,73 @@
+{
+ "resolution": {
+  "77347": {
+   "name": "fischer Channel FUS 41/2,5 - 3 m",
+   "chosen_source": "SIMPLIFIED_PROXY",
+   "manufacturer_cad": false,
+   "log": [
+    "MANUFACTURER_IFC not used: no .ifc file for article 77347 in the geometry directory",
+    "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 77347 in the geometry directory",
+    "PARAMETRIC_GENERATED not used: no parametric recipe for RAIL: the documented dimensions (['length', 'section_height', 'section_width', 'wall_thickness']) do not define the shape, and nothing is guessed",
+    "SIMPLIFIED_PROXY used: overall section B x H documented; lip/flange geometry is not -> bounding box only",
+    "higher-priority sources were unavailable (see assessments)"
+   ]
+  },
+  "79744": {
+   "name": "fischer threaded rod G M10 x 1000",
+   "chosen_source": "SIMPLIFIED_PROXY",
+   "manufacturer_cad": false,
+   "log": [
+    "MANUFACTURER_IFC not used: no .ifc file for article 79744 in the geometry directory",
+    "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 79744 in the geometry directory",
+    "PARAMETRIC_GENERATED not used: CadQuery not importable (ImportError)",
+    "SIMPLIFIED_PROXY used: cylinder envelope",
+    "higher-priority sources were unavailable (see assessments)"
+   ]
+  },
+  "576593": {
+   "name": "fischer Adjustment wheel FAW M10",
+   "chosen_source": null,
+   "manufacturer_cad": false,
+   "log": [
+    "MANUFACTURER_IFC not used: no .ifc file for article 576593 in the geometry directory",
+    "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 576593 in the geometry directory",
+    "PARAMETRIC_GENERATED not used: no parametric recipe for SUSPENSION_ELEMENT: the documented dimensions (none) do not define the shape, and nothing is guessed",
+    "SIMPLIFIED_PROXY not used: no proxy rule for SUSPENSION_ELEMENT"
+   ]
+  },
+  "559763": {
+   "name": "fischer FCN Clix M10 (saddle nut, gvz)",
+   "chosen_source": null,
+   "manufacturer_cad": false,
+   "log": [
+    "MANUFACTURER_IFC not used: no .ifc file for article 559763 in the geometry directory",
+    "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 559763 in the geometry directory",
+    "PARAMETRIC_GENERATED not used: no parametric recipe for SLIDE_NUT: the documented dimensions (none) do not define the shape, and nothing is guessed",
+    "SIMPLIFIED_PROXY not used: no proxy rule for SLIDE_NUT"
+   ]
+  },
+  "547492": {
+   "name": "fischer Channel washer HK 41/10,5",
+   "chosen_source": null,
+   "manufacturer_cad": false,
+   "log": [
+    "MANUFACTURER_IFC not used: no .ifc file for article 547492 in the geometry directory",
+    "MANUFACTURER_BIM_CAD not used: no .stp/.step/.dxf/.dwg/.rfa file for article 547492 in the geometry directory",
+    "PARAMETRIC_GENERATED not used: no parametric recipe for WASHER: the documented dimensions (none) do not define the shape, and nothing is guessed",
+    "SIMPLIFIED_PROXY not used: no proxy rule for WASHER"
+   ]
+  },
+  "_cad_portal": {
+   "acquisition_status": "REACHABLE_INTERACTIVE_NOT_DOWNLOADED",
+   "note": "The product page links 'CAD Data' to a CADENAS CADClick portal. The portal answers HTTP 200 but delivers files only through its interactive web client; no direct STEP/IFC URL exists. Not downloaded: automating that client was judged outside 'normal public download mechanisms'. No manufacturer CAD file was obtained."
+  }
+ },
+ "manufacturer_cad_obtained": false,
+ "datasheet_dimensions_mm": {
+  "section_width": 41,
+  "section_height": 41,
+  "wall_thickness": 2.5,
+  "length_77347": 3000
+ },
+ "cad_vs_datasheet_comparison": "not performed: no manufacturer CAD file was obtained (see _cad_portal)"
+}

@@ -352,3 +352,33 @@ def catalog_evidence(
         raise typer.Exit(1)
     ex = cached_extraction(ifc, cache, ifc.stem)
     console.print(run_outputs35(repo, ex.elements, out, root))
+
+
+@app.command("catalog-s36")
+def catalog_s36(
+    hvac: Annotated[Path, typer.Argument(help="Eng-HVAC IFC.")],
+    host: Annotated[list[Path], typer.Option(help="Host IFC model(s) (architecture / structure); repeatable.")],
+    out: Annotated[Path, typer.Option(help="Output directory.")] = Path("outputs/manufacturer_sprint36"),
+    cache: Annotated[Path | None, typer.Option(help="Directory for cached extractions.")] = None,
+    rebuild: Annotated[bool, typer.Option(help="Re-run the Sprint 3.6 ingestion from the local documents first.")] = False,
+) -> None:
+    """Sprint 3.6: Finnish HVAC evidence chain (ETS NORD + Fischer + Dahl + spacing guidance) for one real Eng-HVAC duct."""
+    _check_files([hvac, *host])
+    root = Path(__file__).resolve().parents[2]
+    if rebuild:
+        from .catalog.ingest_s36 import run_all36
+
+        console.print(run_all36(root))
+    from .catalog.outputs36 import run_outputs36
+    from .catalog.s36_logic import load_bundle
+    from .research.cache import cached_extraction
+    from .topology.builder import build_topology
+
+    b = load_bundle(root)
+    problems = b.fischer.check_integrity()
+    if problems:
+        for p in problems:
+            console.print(f"[red]{p.where}: {p.problem}[/red]")
+        raise typer.Exit(1)
+    ex = cached_extraction(hvac, cache, hvac.stem)
+    console.print(run_outputs36(b, ex.elements, build_topology(ex), hvac, host, out, cache))

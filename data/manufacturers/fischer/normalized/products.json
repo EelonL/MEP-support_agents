@@ -1,0 +1,890 @@
+[
+ {
+  "product_id": "77347",
+  "manufacturer_id": "fischer",
+  "product_family": "fischer Channel FUS",
+  "name": "fischer Channel FUS 41/2,5 - 3 m",
+  "component": {
+   "component_id": "77347",
+   "manufacturer_id": "fischer",
+   "product_family": "fischer Channel FUS",
+   "name": "fischer Channel FUS 41/2,5 - 3 m",
+   "kind": "RAIL",
+   "properties": {
+    "mass_per_length": {
+     "value": 2.45,
+     "unit": "kg/m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "Technical data (FUS channels)",
+      "locator": "row FUS 41/2,5 - 3 m, column Profile weight",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "cross_section_area": {
+     "value": 3.0,
+     "unit": "cm2",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "Technical data (FUS channels)",
+      "locator": "row FUS 41/2,5 - 3 m, column Channel cross section",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "moment_of_inertia_iy": {
+     "value": 6.0,
+     "unit": "cm4",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "Technical data (FUS channels)",
+      "locator": "row FUS 41/2,5 - 3 m, column Iy",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "moment_of_inertia_iz": {
+     "value": 8.99,
+     "unit": "cm4",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "Technical data (FUS channels)",
+      "locator": "row FUS 41/2,5 - 3 m, column Iz",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_modulus_wy": {
+     "value": 2.85,
+     "unit": "cm3",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "Technical data (FUS channels)",
+      "locator": "row FUS 41/2,5 - 3 m, column Wy",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_modulus_wz": {
+     "value": 4.38,
+     "unit": "cm3",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "Technical data (FUS channels)",
+      "locator": "row FUS 41/2,5 - 3 m, column Wz",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "frec_1m_catalogue": {
+     "value": 2140.0,
+     "unit": "N",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "Technical data (FUS channels)",
+      "locator": "row FUS 41/2,5 - 3 m, column Max. recommended static load for 1m length",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "frec_2m_catalogue": {
+     "value": 760.0,
+     "unit": "N",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "Technical data (FUS channels)",
+      "locator": "row FUS 41/2,5 - 3 m, column Max. recommended static load for 2m length",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "load_table_code": {
+     "value": "FUS 41/2,5",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-lt-fus-t3",
+      "page": 1,
+      "table": "chart title",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "frec_3m_catalogue": {
+     "value": 340.0,
+     "unit": "N",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "Technical data (FUS channels)",
+      "locator": "row FUS 41/2,5 - 3 m, column Max. recommended static load for 3m length",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "article designation 'FUS 41/2,5'",
+      "locator": "FUS 41/2,5 - 3 m",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "article designation 'FUS 41/2,5'",
+      "locator": "FUS 41/2,5 - 3 m",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "article designation 'FUS 41/2,5'",
+      "locator": "FUS 41/2,5 - 3 m",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 3000.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "article designation 'FUS 41/2,5'",
+      "locator": "FUS 41/2,5 - 3 m",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   }
+  },
+  "applicability": {
+   "mep_domain": null,
+   "duct_shape": null,
+   "width_range_mm": null,
+   "height_range_mm": null,
+   "diameter_range_mm": null,
+   "orientation": null,
+   "documented_statements": [
+    {
+     "value": "Ventilation duct on suspended channel: FAW",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-fus-system-2025",
+      "page": 6,
+      "table": "Channel system FUS - application overview",
+      "locator": "caption of an application picture",
+      "quote": "Ventilation duct on suspended channel: FAW",
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   ]
+  },
+  "max_allowed_load_n": null
+ },
+ {
+  "product_id": "92295",
+  "manufacturer_id": "fischer",
+  "product_family": "fischer Channel FUS",
+  "name": "fischer Channel FUS 41/2,5 - 2 m",
+  "component": {
+   "component_id": "92295",
+   "manufacturer_id": "fischer",
+   "product_family": "fischer Channel FUS",
+   "name": "fischer Channel FUS 41/2,5 - 2 m",
+   "kind": "RAIL",
+   "properties": {
+    "mass_per_length": {
+     "value": 2.45,
+     "unit": "kg/m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "Technical data (FUS channels)",
+      "locator": "row FUS 41/2,5 - 2 m, column Profile weight",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "cross_section_area": {
+     "value": 3.0,
+     "unit": "cm2",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "Technical data (FUS channels)",
+      "locator": "row FUS 41/2,5 - 2 m, column Channel cross section",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "moment_of_inertia_iy": {
+     "value": 6.0,
+     "unit": "cm4",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "Technical data (FUS channels)",
+      "locator": "row FUS 41/2,5 - 2 m, column Iy",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "moment_of_inertia_iz": {
+     "value": 8.99,
+     "unit": "cm4",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "Technical data (FUS channels)",
+      "locator": "row FUS 41/2,5 - 2 m, column Iz",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_modulus_wy": {
+     "value": 2.85,
+     "unit": "cm3",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "Technical data (FUS channels)",
+      "locator": "row FUS 41/2,5 - 2 m, column Wy",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_modulus_wz": {
+     "value": 4.38,
+     "unit": "cm3",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "Technical data (FUS channels)",
+      "locator": "row FUS 41/2,5 - 2 m, column Wz",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "frec_1m_catalogue": {
+     "value": 2140.0,
+     "unit": "N",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "Technical data (FUS channels)",
+      "locator": "row FUS 41/2,5 - 2 m, column Max. recommended static load for 1m length",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "frec_2m_catalogue": {
+     "value": 760.0,
+     "unit": "N",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "Technical data (FUS channels)",
+      "locator": "row FUS 41/2,5 - 2 m, column Max. recommended static load for 2m length",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "load_table_code": {
+     "value": "FUS 41/2,5",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-lt-fus-t3",
+      "page": 1,
+      "table": "chart title",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "article designation 'FUS 41/2,5'",
+      "locator": "FUS 41/2,5 - 2 m",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "article designation 'FUS 41/2,5'",
+      "locator": "FUS 41/2,5 - 2 m",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "article designation 'FUS 41/2,5'",
+      "locator": "FUS 41/2,5 - 2 m",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 2000.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "article designation 'FUS 41/2,5'",
+      "locator": "FUS 41/2,5 - 2 m",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   }
+  },
+  "applicability": {
+   "mep_domain": null,
+   "duct_shape": null,
+   "width_range_mm": null,
+   "height_range_mm": null,
+   "diameter_range_mm": null,
+   "orientation": null,
+   "documented_statements": [
+    {
+     "value": "Ventilation duct on suspended channel: FAW",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-fus-system-2025",
+      "page": 6,
+      "table": "Channel system FUS - application overview",
+      "locator": "caption of an application picture",
+      "quote": "Ventilation duct on suspended channel: FAW",
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   ]
+  },
+  "max_allowed_load_n": null
+ },
+ {
+  "product_id": "77537",
+  "manufacturer_id": "fischer",
+  "product_family": "fischer Channel FUS",
+  "name": "fischer Channel FUS 41/2,5 - 6 m",
+  "component": {
+   "component_id": "77537",
+   "manufacturer_id": "fischer",
+   "product_family": "fischer Channel FUS",
+   "name": "fischer Channel FUS 41/2,5 - 6 m",
+   "kind": "RAIL",
+   "properties": {
+    "mass_per_length": {
+     "value": 2.45,
+     "unit": "kg/m",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "Technical data (FUS channels)",
+      "locator": "row FUS 41/2,5 - 6 m, column Profile weight",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "cross_section_area": {
+     "value": 3.0,
+     "unit": "cm2",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "Technical data (FUS channels)",
+      "locator": "row FUS 41/2,5 - 6 m, column Channel cross section",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "moment_of_inertia_iy": {
+     "value": 6.0,
+     "unit": "cm4",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "Technical data (FUS channels)",
+      "locator": "row FUS 41/2,5 - 6 m, column Iy",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "moment_of_inertia_iz": {
+     "value": 8.99,
+     "unit": "cm4",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "Technical data (FUS channels)",
+      "locator": "row FUS 41/2,5 - 6 m, column Iz",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_modulus_wy": {
+     "value": 2.85,
+     "unit": "cm3",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "Technical data (FUS channels)",
+      "locator": "row FUS 41/2,5 - 6 m, column Wy",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_modulus_wz": {
+     "value": 4.38,
+     "unit": "cm3",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "Technical data (FUS channels)",
+      "locator": "row FUS 41/2,5 - 6 m, column Wz",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "frec_1m_catalogue": {
+     "value": 2140.0,
+     "unit": "N",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "Technical data (FUS channels)",
+      "locator": "row FUS 41/2,5 - 6 m, column Max. recommended static load for 1m length",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "frec_2m_catalogue": {
+     "value": 760.0,
+     "unit": "N",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "Technical data (FUS channels)",
+      "locator": "row FUS 41/2,5 - 6 m, column Max. recommended static load for 2m length",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "load_table_code": {
+     "value": "FUS 41/2,5",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-lt-fus-t3",
+      "page": 1,
+      "table": "chart title",
+      "locator": null,
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "frec_3m_catalogue": {
+     "value": 340.0,
+     "unit": "N",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "Technical data (FUS channels)",
+      "locator": "row FUS 41/2,5 - 6 m, column Max. recommended static load for 3m length",
+      "quote": null,
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   },
+   "geometry_dimensions": {
+    "section_width": {
+     "name": "section_width",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "article designation 'FUS 41/2,5'",
+      "locator": "FUS 41/2,5 - 6 m",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "section_height": {
+     "name": "section_height",
+     "value": 41.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "article designation 'FUS 41/2,5'",
+      "locator": "FUS 41/2,5 - 6 m",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "wall_thickness": {
+     "name": "wall_thickness",
+     "value": 2.5,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "article designation 'FUS 41/2,5'",
+      "locator": "FUS 41/2,5 - 6 m",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    },
+    "length": {
+     "name": "length",
+     "value": 6000.0,
+     "unit": "mm",
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-channel-fus-2025",
+      "page": 3,
+      "table": "article designation 'FUS 41/2,5'",
+      "locator": "FUS 41/2,5 - 6 m",
+      "quote": null,
+      "extraction_method": "DESIGNATION",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   }
+  },
+  "applicability": {
+   "mep_domain": null,
+   "duct_shape": null,
+   "width_range_mm": null,
+   "height_range_mm": null,
+   "diameter_range_mm": null,
+   "orientation": null,
+   "documented_statements": [
+    {
+     "value": "Ventilation duct on suspended channel: FAW",
+     "unit": null,
+     "source": {
+      "type": "MANUFACTURER_DOCUMENT",
+      "manufacturer_id": "fischer",
+      "document_id": "fischer-vku-fus-system-2025",
+      "page": 6,
+      "table": "Channel system FUS - application overview",
+      "locator": "caption of an application picture",
+      "quote": "Ventilation duct on suspended channel: FAW",
+      "extraction_method": "PDF_TEXT_PARSE",
+      "verification_status": "MACHINE_EXTRACTED",
+      "original_value": null,
+      "verification_note": null,
+      "verification_ref": null
+     }
+    }
+   ]
+  },
+  "max_allowed_load_n": null
+ }
+]

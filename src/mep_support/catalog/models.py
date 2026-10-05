@@ -126,8 +126,10 @@ class ManufacturerDocument(BaseModel):
     licence_status: LicenceStatus = LicenceStatus.UNKNOWN
     licence_note: str | None = None
     sha256: str | None = None
-    acquisition_status: str = "ACQUIRED"  # ACQUIRED | BLOCKED | NOT_ATTEMPTED
+    acquisition_status: str = "ACQUIRED"  # ACQUIRED | BLOCKED | NOT_ATTEMPTED | USER_SUPPLIED | REACHABLE_*
     notes: str | None = None
+    source_authority: str | None = None  # Sprint 3.6: SourceAuthority value of the document (None for Sprint 3/3.5 manifests)
+    relevant_pages: str | None = None  # pages that carry the engineering-relevant statements
 
 
 # ---------------------------------------------------------------------------------------------- applicability

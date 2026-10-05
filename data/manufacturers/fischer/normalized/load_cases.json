@@ -1,0 +1,160 @@
+[
+ {
+  "load_case": "LC1_CENTRAL_POINT",
+  "manufacturer_label": "Load case 1",
+  "description": "single force F at mid-span of the channel (span L)",
+  "load_positions_fraction_of_span": [
+   0.5
+  ],
+  "load_meaning": "TOTAL_LOAD",
+  "meaning_basis": "figure: one arrow F at L/2",
+  "source": {
+   "type": "MANUFACTURER_DOCUMENT",
+   "manufacturer_id": "fischer",
+   "document_id": "fischer-lt-fus-t6",
+   "page": 1,
+   "table": "load-case figure",
+   "locator": null,
+   "quote": "L / 2 F",
+   "extraction_method": "PDF_TEXT_PARSE",
+   "verification_status": "MACHINE_EXTRACTED",
+   "original_value": null,
+   "verification_note": null,
+   "verification_ref": null
+  },
+  "consistency_check": {
+   "method": "simply supported channel of span L. Strength-governed (short spans): the moment capacity M is the same for all cases. LC1 central load: M = F L/4; LC2 two loads F at L/3 and 2L/3: M = F L/3; LC3 uniform, total F: M = F L/8, so F2/F1 = 3/4 and F3/F1 = 2 if F is PER load in LC2 and TOTAL in LC3. Deflection-governed (long spans, the tables use L/200): d1 = F1 L^3/(48 EI), d2 = 23 F2 L^3/(648 EI), d3 = 5 F3 L^3/(384 EI), so F2/F1 = 648/(23*48) = 0.587 and F3/F1 = 384/(5*48) = 1.6.",
+   "expected": {
+    "strength_governed": {
+     "F2_over_F1": 0.75,
+     "F3_over_F1": 2.0
+    },
+    "deflection_governed": {
+     "F2_over_F1": 0.587,
+     "F3_over_F1": 1.6
+    }
+   },
+   "digitised": {
+    "1000": {
+     "F2_over_F1": 0.7509,
+     "F3_over_F1": 1.9966
+    },
+    "1500": {
+     "F2_over_F1": 0.6151,
+     "F3_over_F1": 1.5954
+    },
+    "2000": {
+     "F2_over_F1": 0.6174,
+     "F3_over_F1": 1.5923
+    }
+   },
+   "reading": "FUS 41/2,5 at L=1000 mm matches the strength-governed ratios and at L>=1500 mm the deflection-governed ratios, which supports 'F per point load' for LC2 and 'F total' for LC3",
+   "caveat": "a derived consistency check on digitised curves, not a manufacturer statement; perforation and notch effects are not modelled"
+  }
+ },
+ {
+  "load_case": "LC2_TWO_POINT_LOADS",
+  "manufacturer_label": "Load case 2",
+  "description": "two equal forces F, at L/3 and 2L/3",
+  "load_positions_fraction_of_span": [
+   0.3333333333333333,
+   0.6666666666666666
+  ],
+  "load_meaning": "PER_POINT_LOAD",
+  "meaning_basis": "figure: two arrows each labelled F with L/3 spacing; per-load reading is supported by the moment-ratio check (F2/F1 ~ 0.75), not stated in text",
+  "source": {
+   "type": "MANUFACTURER_DOCUMENT",
+   "manufacturer_id": "fischer",
+   "document_id": "fischer-lt-fus-t6",
+   "page": 1,
+   "table": "load-case figure",
+   "locator": null,
+   "quote": "L / 3 L / 3 F F",
+   "extraction_method": "PDF_TEXT_PARSE",
+   "verification_status": "MACHINE_EXTRACTED",
+   "original_value": null,
+   "verification_note": null,
+   "verification_ref": null
+  },
+  "consistency_check": {
+   "method": "simply supported channel of span L. Strength-governed (short spans): the moment capacity M is the same for all cases. LC1 central load: M = F L/4; LC2 two loads F at L/3 and 2L/3: M = F L/3; LC3 uniform, total F: M = F L/8, so F2/F1 = 3/4 and F3/F1 = 2 if F is PER load in LC2 and TOTAL in LC3. Deflection-governed (long spans, the tables use L/200): d1 = F1 L^3/(48 EI), d2 = 23 F2 L^3/(648 EI), d3 = 5 F3 L^3/(384 EI), so F2/F1 = 648/(23*48) = 0.587 and F3/F1 = 384/(5*48) = 1.6.",
+   "expected": {
+    "strength_governed": {
+     "F2_over_F1": 0.75,
+     "F3_over_F1": 2.0
+    },
+    "deflection_governed": {
+     "F2_over_F1": 0.587,
+     "F3_over_F1": 1.6
+    }
+   },
+   "digitised": {
+    "1000": {
+     "F2_over_F1": 0.7509,
+     "F3_over_F1": 1.9966
+    },
+    "1500": {
+     "F2_over_F1": 0.6151,
+     "F3_over_F1": 1.5954
+    },
+    "2000": {
+     "F2_over_F1": 0.6174,
+     "F3_over_F1": 1.5923
+    }
+   },
+   "reading": "FUS 41/2,5 at L=1000 mm matches the strength-governed ratios and at L>=1500 mm the deflection-governed ratios, which supports 'F per point load' for LC2 and 'F total' for LC3",
+   "caveat": "a derived consistency check on digitised curves, not a manufacturer statement; perforation and notch effects are not modelled"
+  }
+ },
+ {
+  "load_case": "LC3_UNIFORM",
+  "manufacturer_label": "Load case 3",
+  "description": "uniformly distributed load q over the whole span, F = q x L",
+  "load_positions_fraction_of_span": null,
+  "load_meaning": "TOTAL_LOAD",
+  "meaning_basis": "figure text 'F = q x L' (F is the total load)",
+  "source": {
+   "type": "MANUFACTURER_DOCUMENT",
+   "manufacturer_id": "fischer",
+   "document_id": "fischer-lt-fus-t6",
+   "page": 1,
+   "table": "load-case figure",
+   "locator": null,
+   "quote": "F = q x L",
+   "extraction_method": "PDF_TEXT_PARSE",
+   "verification_status": "MACHINE_EXTRACTED",
+   "original_value": null,
+   "verification_note": null,
+   "verification_ref": null
+  },
+  "consistency_check": {
+   "method": "simply supported channel of span L. Strength-governed (short spans): the moment capacity M is the same for all cases. LC1 central load: M = F L/4; LC2 two loads F at L/3 and 2L/3: M = F L/3; LC3 uniform, total F: M = F L/8, so F2/F1 = 3/4 and F3/F1 = 2 if F is PER load in LC2 and TOTAL in LC3. Deflection-governed (long spans, the tables use L/200): d1 = F1 L^3/(48 EI), d2 = 23 F2 L^3/(648 EI), d3 = 5 F3 L^3/(384 EI), so F2/F1 = 648/(23*48) = 0.587 and F3/F1 = 384/(5*48) = 1.6.",
+   "expected": {
+    "strength_governed": {
+     "F2_over_F1": 0.75,
+     "F3_over_F1": 2.0
+    },
+    "deflection_governed": {
+     "F2_over_F1": 0.587,
+     "F3_over_F1": 1.6
+    }
+   },
+   "digitised": {
+    "1000": {
+     "F2_over_F1": 0.7509,
+     "F3_over_F1": 1.9966
+    },
+    "1500": {
+     "F2_over_F1": 0.6151,
+     "F3_over_F1": 1.5954
+    },
+    "2000": {
+     "F2_over_F1": 0.6174,
+     "F3_over_F1": 1.5923
+    }
+   },
+   "reading": "FUS 41/2,5 at L=1000 mm matches the strength-governed ratios and at L>=1500 mm the deflection-governed ratios, which supports 'F per point load' for LC2 and 'F total' for LC3",
+   "caveat": "a derived consistency check on digitised curves, not a manufacturer statement; perforation and notch effects are not modelled"
+  }
+ }
+]

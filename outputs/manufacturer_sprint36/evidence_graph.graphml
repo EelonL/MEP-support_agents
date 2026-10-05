@@ -1,0 +1,722 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d12" for="edge" attr.name="relation" attr.type="string" />
+  <key id="d11" for="node" attr.name="note" attr.type="string" />
+  <key id="d10" for="node" attr.name="meaning" attr.type="string" />
+  <key id="d9" for="node" attr.name="applicable_system" attr.type="string" />
+  <key id="d8" for="node" attr.name="range_m" attr.type="string" />
+  <key id="d7" for="node" attr.name="classification" attr.type="string" />
+  <key id="d6" for="node" attr.name="blocked" attr.type="boolean" />
+  <key id="d5" for="node" attr.name="blocked_by" attr.type="string" />
+  <key id="d4" for="node" attr.name="dims" attr.type="string" />
+  <key id="d3" for="node" attr.name="authority" attr.type="string" />
+  <key id="d2" for="node" attr.name="status" attr.type="string" />
+  <key id="d1" for="node" attr.name="label" attr.type="string" />
+  <key id="d0" for="node" attr.name="type" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6x">
+      <data key="d0">IFC_ELEMENT</data>
+      <data key="d1">IfcFlowSegment Rectangular Duct:Radius Elbows / Taps:715880</data>
+      <data key="d2">OK</data>
+      <data key="d3">IFC</data>
+      <data key="d4">{"width_mm": 500.0, "height_mm": 400.0}</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="DECISION:placement_readiness">
+      <data key="d0">DESIGN_DECISION</data>
+      <data key="d1">support placement readiness: NOT_READY</data>
+      <data key="d2">BLOCKED</data>
+      <data key="d7">NOT_READY</data>
+      <data key="d5">["CAD:fischer-77347", "GEOMETRY:547492", "GEOMETRY:559763", "GEOMETRY:576593", "RULE:load_case_mapping", "RULE:mep_support_spacing", "RULE:rod_capacity", "RULE:rods_per_support", "SPACING:RT 103447"]</data>
+      <data key="d6">True</data>
+    </node>
+    <node id="SPACING:RT 84-10818 / LVI 12-10370">
+      <data key="d0">ENGINEERING_RULE</data>
+      <data key="d1">RT 84-10818 / LVI 12-10370 (SUPERSEDED, METADATA_ONLY)</data>
+      <data key="d2">SUPERSEDED</data>
+      <data key="d3">ENGINEERING_GUIDANCE</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="DOC:rakennustieto-rt-84-10818">
+      <data key="d0">GUIDANCE_DOCUMENT</data>
+      <data key="d1">rakennustieto-rt-84-10818</data>
+      <data key="d2">OK</data>
+      <data key="d3">ENGINEERING_GUIDANCE</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="SPACING:RT 103428">
+      <data key="d0">ENGINEERING_RULE</data>
+      <data key="d1">RT 103428 (SUPERSEDED, METADATA_ONLY)</data>
+      <data key="d2">SUPERSEDED</data>
+      <data key="d3">ENGINEERING_GUIDANCE</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="DOC:rakennustieto-rt-103428">
+      <data key="d0">GUIDANCE_DOCUMENT</data>
+      <data key="d1">rakennustieto-rt-103428</data>
+      <data key="d2">OK</data>
+      <data key="d3">ENGINEERING_GUIDANCE</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="SPACING:RT 103447">
+      <data key="d0">ENGINEERING_RULE</data>
+      <data key="d1">RT 103447 (CURRENT, METADATA_ONLY)</data>
+      <data key="d2">MISSING</data>
+      <data key="d3">ENGINEERING_GUIDANCE</data>
+      <data key="d5">["SPACING:RT 103447"]</data>
+      <data key="d6">True</data>
+    </node>
+    <node id="DOC:rakennustieto-rt-103447">
+      <data key="d0">GUIDANCE_DOCUMENT</data>
+      <data key="d1">rakennustieto-rt-103447</data>
+      <data key="d2">OK</data>
+      <data key="d3">ENGINEERING_GUIDANCE</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="SPACING:Ahonen 2021 (Theseus) on RT 84-10818">
+      <data key="d0">ENGINEERING_RULE</data>
+      <data key="d1">Ahonen 2021 (Theseus) on RT 84-10818 (SECONDARY_REPORT_OF_SUPERSEDED, SECONDARY_REPORT)</data>
+      <data key="d2">SUPERSEDED</data>
+      <data key="d3">ENGINEERING_GUIDANCE</data>
+      <data key="d8">(2.0, 2.5)</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="DOC:thesis-ahonen-2021">
+      <data key="d0">GUIDANCE_DOCUMENT</data>
+      <data key="d1">thesis-ahonen-2021</data>
+      <data key="d2">OK</data>
+      <data key="d3">ENGINEERING_GUIDANCE</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="SPACING:Turunen 2025 (Theseus) on RT 84-10818">
+      <data key="d0">ENGINEERING_RULE</data>
+      <data key="d1">Turunen 2025 (Theseus) on RT 84-10818 (SECONDARY_REPORT_OF_SUPERSEDED, SECONDARY_REPORT)</data>
+      <data key="d2">SUPERSEDED</data>
+      <data key="d3">ENGINEERING_GUIDANCE</data>
+      <data key="d8">(2.0, 2.5)</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="DOC:thesis-turunen-2025">
+      <data key="d0">GUIDANCE_DOCUMENT</data>
+      <data key="d1">thesis-turunen-2025</data>
+      <data key="d2">OK</data>
+      <data key="d3">ENGINEERING_GUIDANCE</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="SPACING:ETS NORD NORDduct manual (round)">
+      <data key="d0">ENGINEERING_RULE</data>
+      <data key="d1">ETS NORD NORDduct manual (round) (UNKNOWN, FULL_TEXT_PUBLIC)</data>
+      <data key="d2">OK</data>
+      <data key="d3">MANUFACTURER_DOCUMENT</data>
+      <data key="d8">(3.0, 3.0)</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="DOC:etsnord-nordduct-manual">
+      <data key="d0">MANUFACTURER_DOCUMENT</data>
+      <data key="d1">etsnord-nordduct-manual</data>
+      <data key="d2">OK</data>
+      <data key="d3">MANUFACTURER_DOCUMENT</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="SPACING:SFS-EN 12236:2002">
+      <data key="d0">ENGINEERING_RULE</data>
+      <data key="d1">SFS-EN 12236:2002 (UNKNOWN, METADATA_ONLY)</data>
+      <data key="d2">OK</data>
+      <data key="d3">ENGINEERING_STANDARD</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="DOC:sfs-en-12236-2002">
+      <data key="d0">GUIDANCE_DOCUMENT</data>
+      <data key="d1">sfs-en-12236-2002</data>
+      <data key="d2">OK</data>
+      <data key="d3">ENGINEERING_STANDARD</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="RULE:mep_support_spacing">
+      <data key="d0">ENGINEERING_RULE</data>
+      <data key="d1">MEP_SUPPORT_SPACING usable for placement</data>
+      <data key="d2">MISSING</data>
+      <data key="d3">ENGINEERING_GUIDANCE</data>
+      <data key="d5">["RULE:mep_support_spacing", "SPACING:RT 103447"]</data>
+      <data key="d6">True</data>
+    </node>
+    <node id="ETS:ets.nordduct.table3.max_support_distance">
+      <data key="d0">ENGINEERING_RULE</data>
+      <data key="d1">ets.nordduct.table3.max_support_distance [NO_MATCH]</data>
+      <data key="d2">NOT_APPLICABLE</data>
+      <data key="d3">MANUFACTURER_DOCUMENT</data>
+      <data key="d9">NORDDUCT_ROUND</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="ETS:ets.nordduct.hanger_distance_from_joint">
+      <data key="d0">ENGINEERING_RULE</data>
+      <data key="d1">ets.nordduct.hanger_distance_from_joint [NO_MATCH]</data>
+      <data key="d2">NOT_APPLICABLE</data>
+      <data key="d3">MANUFACTURER_DOCUMENT</data>
+      <data key="d9">NORDDUCT_ROUND</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="ETS:ets.nordduct.support_safety_factor">
+      <data key="d0">ENGINEERING_RULE</data>
+      <data key="d1">ets.nordduct.support_safety_factor [NO_MATCH]</data>
+      <data key="d2">NOT_APPLICABLE</data>
+      <data key="d3">MANUFACTURER_DOCUMENT</data>
+      <data key="d9">NORDDUCT_ROUND</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="ETS:ets.nordsmoke_rect.one_joint_between_supports">
+      <data key="d0">ENGINEERING_RULE</data>
+      <data key="d1">ets.nordsmoke_rect.one_joint_between_supports [NO_MATCH]</data>
+      <data key="d2">NOT_APPLICABLE</data>
+      <data key="d3">MANUFACTURER_DOCUMENT</data>
+      <data key="d9">NORDSMOKE_RECTANGULAR</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="DOC:etsnord-rdm28-nordsmoke-rect-install">
+      <data key="d0">MANUFACTURER_DOCUMENT</data>
+      <data key="d1">etsnord-rdm28-nordsmoke-rect-install</data>
+      <data key="d2">OK</data>
+      <data key="d3">MANUFACTURER_DOCUMENT</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="ETS:ets.nordsmoke_rect.horizontal_support_hardware">
+      <data key="d0">ENGINEERING_RULE</data>
+      <data key="d1">ets.nordsmoke_rect.horizontal_support_hardware [NO_MATCH]</data>
+      <data key="d2">NOT_APPLICABLE</data>
+      <data key="d3">MANUFACTURER_DOCUMENT</data>
+      <data key="d9">NORDSMOKE_RECTANGULAR</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="ETS:ets.nordsmoke_rect.compensator_rule">
+      <data key="d0">ENGINEERING_RULE</data>
+      <data key="d1">ets.nordsmoke_rect.compensator_rule [NO_MATCH]</data>
+      <data key="d2">NOT_APPLICABLE</data>
+      <data key="d3">MANUFACTURER_DOCUMENT</data>
+      <data key="d9">NORDSMOKE_RECTANGULAR</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="ETS:ets.nordsmoke_rect.figure_label_2000_p4">
+      <data key="d0">ENGINEERING_RULE</data>
+      <data key="d1">ets.nordsmoke_rect.figure_label_2000_p4 [NO_MATCH]</data>
+      <data key="d2">NOT_APPLICABLE</data>
+      <data key="d3">MANUFACTURER_DOCUMENT</data>
+      <data key="d9">NORDSMOKE_RECTANGULAR</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="ETS:ets.nordsmoke_rect.figure_label_1500_p5">
+      <data key="d0">ENGINEERING_RULE</data>
+      <data key="d1">ets.nordsmoke_rect.figure_label_1500_p5 [NO_MATCH]</data>
+      <data key="d2">NOT_APPLICABLE</data>
+      <data key="d3">MANUFACTURER_DOCUMENT</data>
+      <data key="d9">NORDSMOKE_RECTANGULAR</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="ETS:ets.nordrect.material_thickness">
+      <data key="d0">ENGINEERING_RULE</data>
+      <data key="d1">ets.nordrect.material_thickness [CONDITIONAL_PRODUCT_SYSTEM_UNKNOWN]</data>
+      <data key="d2">OK</data>
+      <data key="d3">MANUFACTURER_DOCUMENT</data>
+      <data key="d9">NORDRECT_RECTANGULAR</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="DOC:etsnord-nordrect-rdt002">
+      <data key="d0">MANUFACTURER_DOCUMENT</data>
+      <data key="d1">etsnord-nordrect-rdt002</data>
+      <data key="d2">OK</data>
+      <data key="d3">MANUFACTURER_DOCUMENT</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="ETS:ets.nordrect.no_spacing_statement">
+      <data key="d0">ENGINEERING_RULE</data>
+      <data key="d1">ets.nordrect.no_spacing_statement [CONDITIONAL_PRODUCT_SYSTEM_UNKNOWN]</data>
+      <data key="d2">OK</data>
+      <data key="d3">MANUFACTURER_DOCUMENT</data>
+      <data key="d9">NORDRECT_RECTANGULAR</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="PRODUCT:fischer:77347">
+      <data key="d0">MANUFACTURER_PRODUCT</data>
+      <data key="d1">fischer FUS 41/2,5 - 3 m (77347)</data>
+      <data key="d2">OK</data>
+      <data key="d3">MANUFACTURER_PRODUCT_DATA</data>
+      <data key="d5">["CAD:fischer-77347"]</data>
+      <data key="d6">True</data>
+    </node>
+    <node id="PRODUCT:fischer:576593">
+      <data key="d0">MANUFACTURER_PRODUCT</data>
+      <data key="d1">fischer Adjustment wheel FAW M10 (576593)</data>
+      <data key="d2">OK</data>
+      <data key="d3">MANUFACTURER_PRODUCT_DATA</data>
+      <data key="d5">["GEOMETRY:576593"]</data>
+      <data key="d6">True</data>
+    </node>
+    <node id="PRODUCT:fischer:79744">
+      <data key="d0">MANUFACTURER_PRODUCT</data>
+      <data key="d1">fischer threaded rod G M10 x 1000 (79744)</data>
+      <data key="d2">OK</data>
+      <data key="d3">MANUFACTURER_PRODUCT_DATA</data>
+      <data key="d5">["RULE:rod_capacity"]</data>
+      <data key="d6">True</data>
+    </node>
+    <node id="PRODUCT:fischer:559763">
+      <data key="d0">MANUFACTURER_PRODUCT</data>
+      <data key="d1">fischer FCN Clix M10 (saddle nut, gvz) (559763)</data>
+      <data key="d2">OK</data>
+      <data key="d3">MANUFACTURER_PRODUCT_DATA</data>
+      <data key="d5">["GEOMETRY:559763"]</data>
+      <data key="d6">True</data>
+    </node>
+    <node id="PRODUCT:fischer:547492">
+      <data key="d0">MANUFACTURER_PRODUCT</data>
+      <data key="d1">fischer Channel washer HK 41/10,5 (547492)</data>
+      <data key="d2">OK</data>
+      <data key="d3">MANUFACTURER_PRODUCT_DATA</data>
+      <data key="d5">["GEOMETRY:547492"]</data>
+      <data key="d6">True</data>
+    </node>
+    <node id="DOC:fischer-vku-channel-fus-2025">
+      <data key="d0">MANUFACTURER_DOCUMENT</data>
+      <data key="d1">fischer-vku-channel-fus-2025</data>
+      <data key="d2">OK</data>
+      <data key="d3">MANUFACTURER_DOCUMENT</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="DOC:fischer-vku-fus-system-2025">
+      <data key="d0">MANUFACTURER_DOCUMENT</data>
+      <data key="d1">fischer-vku-fus-system-2025</data>
+      <data key="d2">OK</data>
+      <data key="d3">MANUFACTURER_DOCUMENT</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="DOC:fischer-eta-21-0140">
+      <data key="d0">MANUFACTURER_DOCUMENT</data>
+      <data key="d1">fischer-eta-21-0140</data>
+      <data key="d2">OK</data>
+      <data key="d3">MANUFACTURER_DOCUMENT</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="DOC:fischer-eta-22-0095">
+      <data key="d0">MANUFACTURER_DOCUMENT</data>
+      <data key="d1">fischer-eta-22-0095</data>
+      <data key="d2">OK</data>
+      <data key="d3">MANUFACTURER_DOCUMENT</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="DOC:fischer-lt-fus-t3">
+      <data key="d0">MANUFACTURER_DOCUMENT</data>
+      <data key="d1">fischer-lt-fus-t3</data>
+      <data key="d2">OK</data>
+      <data key="d3">MANUFACTURER_DOCUMENT</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="DOC:fischer-lt-fus-t6">
+      <data key="d0">MANUFACTURER_DOCUMENT</data>
+      <data key="d1">fischer-lt-fus-t6</data>
+      <data key="d2">OK</data>
+      <data key="d3">MANUFACTURER_DOCUMENT</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="LOADCASE:LC1_CENTRAL_POINT">
+      <data key="d0">ENGINEERING_RULE</data>
+      <data key="d1">Load case 1: single force F at mid-span of the channel (span L)</data>
+      <data key="d2">OK</data>
+      <data key="d3">MANUFACTURER_DOCUMENT</data>
+      <data key="d10">TOTAL_LOAD</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="LOADCASE:LC2_TWO_POINT_LOADS">
+      <data key="d0">ENGINEERING_RULE</data>
+      <data key="d1">Load case 2: two equal forces F, at L/3 and 2L/3</data>
+      <data key="d2">OK</data>
+      <data key="d3">MANUFACTURER_DOCUMENT</data>
+      <data key="d10">PER_POINT_LOAD</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="LOADCASE:LC3_UNIFORM">
+      <data key="d0">ENGINEERING_RULE</data>
+      <data key="d1">Load case 3: uniformly distributed load q over the whole span, F = q x L</data>
+      <data key="d2">OK</data>
+      <data key="d3">MANUFACTURER_DOCUMENT</data>
+      <data key="d10">TOTAL_LOAD</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="RULE:channel_capacity">
+      <data key="d0">ENGINEERING_RULE</data>
+      <data key="d1">FUS 41/2,5 allowed load vs span (digitised, 3 load cases)</data>
+      <data key="d2">MACHINE_EXTRACTED</data>
+      <data key="d3">MANUFACTURER_DOCUMENT</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="RULE:load_case_mapping">
+      <data key="d0">ENGINEERING_RULE</data>
+      <data key="d1">duct on suspended channel -&gt; load case (UNMAPPED)</data>
+      <data key="d2">MISSING</data>
+      <data key="d5">["RULE:load_case_mapping"]</data>
+      <data key="d6">True</data>
+    </node>
+    <node id="RULE:rods_per_support">
+      <data key="d0">ENGINEERING_RULE</data>
+      <data key="d1">rods per support / duct attachment</data>
+      <data key="d2">MISSING</data>
+      <data key="d5">["RULE:rods_per_support"]</data>
+      <data key="d6">True</data>
+    </node>
+    <node id="RULE:rod_capacity">
+      <data key="d0">ENGINEERING_RULE</data>
+      <data key="d1">M10 rod tension capacity</data>
+      <data key="d2">MISSING</data>
+      <data key="d11">not required by the gate; recorded</data>
+      <data key="d5">["RULE:rod_capacity"]</data>
+      <data key="d6">True</data>
+    </node>
+    <node id="DAHL:3219073">
+      <data key="d0">DISTRIBUTOR_PRODUCT</data>
+      <data key="d1">Dahl LVI 3219073</data>
+      <data key="d2">CONFIRMED_BY_DOCUMENTS</data>
+      <data key="d3">DISTRIBUTOR_CATALOG</data>
+      <data key="d5">["CAD:fischer-77347"]</data>
+      <data key="d6">True</data>
+    </node>
+    <node id="DAHL:3285162">
+      <data key="d0">DISTRIBUTOR_PRODUCT</data>
+      <data key="d1">Dahl LVI 3285162</data>
+      <data key="d2">CONFIRMED_BY_DOCUMENTS</data>
+      <data key="d3">DISTRIBUTOR_CATALOG</data>
+      <data key="d5">["GEOMETRY:559763"]</data>
+      <data key="d6">True</data>
+    </node>
+    <node id="DAHL:3219081">
+      <data key="d0">DISTRIBUTOR_PRODUCT</data>
+      <data key="d1">Dahl LVI 3219081</data>
+      <data key="d2">CONFIRMED_BY_DOCUMENTS</data>
+      <data key="d3">DISTRIBUTOR_CATALOG</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="PRODUCT:fischer:92295">
+      <data key="d0">MANUFACTURER_PRODUCT</data>
+      <data key="d1">fischer 92295</data>
+      <data key="d2">OK</data>
+      <data key="d3">MANUFACTURER_PRODUCT_DATA</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="GEOMETRY:77347">
+      <data key="d0">GEOMETRY_PROXY</data>
+      <data key="d1">fischer Channel FUS 41/2,5 - 3 m: SIMPLIFIED_PROXY</data>
+      <data key="d2">OK</data>
+      <data key="d3">DERIVED</data>
+      <data key="d5">["CAD:fischer-77347"]</data>
+      <data key="d6">True</data>
+    </node>
+    <node id="GEOMETRY:79744">
+      <data key="d0">GEOMETRY_PROXY</data>
+      <data key="d1">fischer threaded rod G M10 x 1000: SIMPLIFIED_PROXY</data>
+      <data key="d2">OK</data>
+      <data key="d3">DERIVED</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="GEOMETRY:576593">
+      <data key="d0">GEOMETRY_PROXY</data>
+      <data key="d1">fischer Adjustment wheel FAW M10: none</data>
+      <data key="d2">MISSING</data>
+      <data key="d3">DERIVED</data>
+      <data key="d5">["GEOMETRY:576593"]</data>
+      <data key="d6">True</data>
+    </node>
+    <node id="GEOMETRY:559763">
+      <data key="d0">GEOMETRY_PROXY</data>
+      <data key="d1">fischer FCN Clix M10 (saddle nut, gvz): none</data>
+      <data key="d2">MISSING</data>
+      <data key="d3">DERIVED</data>
+      <data key="d5">["GEOMETRY:559763"]</data>
+      <data key="d6">True</data>
+    </node>
+    <node id="GEOMETRY:547492">
+      <data key="d0">GEOMETRY_PROXY</data>
+      <data key="d1">fischer Channel washer HK 41/10,5: none</data>
+      <data key="d2">MISSING</data>
+      <data key="d3">DERIVED</data>
+      <data key="d5">["GEOMETRY:547492"]</data>
+      <data key="d6">True</data>
+    </node>
+    <node id="CAD:fischer-77347">
+      <data key="d0">CAD_OBJECT</data>
+      <data key="d1">fischer manufacturer CAD for 77347</data>
+      <data key="d2">MISSING</data>
+      <data key="d3">MANUFACTURER_CAD</data>
+      <data key="d11">REACHABLE_INTERACTIVE_NOT_DOWNLOADED</data>
+      <data key="d5">["CAD:fischer-77347"]</data>
+      <data key="d6">True</data>
+    </node>
+    <node id="HOST:22_kIllv127wWuzeSbBoPm">
+      <data key="d0">GEOMETRIC_HOST_CANDIDATE</data>
+      <data key="d1">IfcSlab slab_above (1.03 m)</data>
+      <data key="d2">CANDIDATE_ONLY</data>
+      <data key="d3">DERIVED</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="HOST:2t9idiDlv0ZBWxqSNhKbtC">
+      <data key="d0">GEOMETRIC_HOST_CANDIDATE</data>
+      <data key="d1">IfcBeam beam (0.4099 m)</data>
+      <data key="d2">CANDIDATE_ONLY</data>
+      <data key="d3">DERIVED</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="HOST:3NhaIUfh12PAdrGa$S3yIx">
+      <data key="d0">GEOMETRIC_HOST_CANDIDATE</data>
+      <data key="d1">IfcWallStandardCase wall (0.0969 m)</data>
+      <data key="d2">CANDIDATE_ONLY</data>
+      <data key="d3">DERIVED</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="HOST:3yX498NoH6cAogvPd4Ml6H">
+      <data key="d0">GEOMETRIC_HOST_CANDIDATE</data>
+      <data key="d1">IfcColumn column (1.4081 m)</data>
+      <data key="d2">CANDIDATE_ONLY</data>
+      <data key="d3">DERIVED</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <node id="CALC:duct_mass">
+      <data key="d0">CALCULATION</data>
+      <data key="d1">duct mass per metre (Walraven table): EXACT</data>
+      <data key="d2">OK</data>
+      <data key="d3">MANUFACTURER_DOCUMENT</data>
+      <data key="d5">[]</data>
+      <data key="d6">False</data>
+    </node>
+    <edge source="DECISION:placement_readiness" target="IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6x">
+      <data key="d12">APPLIES_TO</data>
+    </edge>
+    <edge source="DECISION:placement_readiness" target="SPACING:RT 84-10818 / LVI 12-10370">
+      <data key="d12">REQUIRES</data>
+    </edge>
+    <edge source="DECISION:placement_readiness" target="SPACING:RT 103428">
+      <data key="d12">REQUIRES</data>
+    </edge>
+    <edge source="DECISION:placement_readiness" target="SPACING:RT 103447">
+      <data key="d12">REQUIRES</data>
+    </edge>
+    <edge source="DECISION:placement_readiness" target="SPACING:Ahonen 2021 (Theseus) on RT 84-10818">
+      <data key="d12">REQUIRES</data>
+    </edge>
+    <edge source="DECISION:placement_readiness" target="SPACING:Turunen 2025 (Theseus) on RT 84-10818">
+      <data key="d12">REQUIRES</data>
+    </edge>
+    <edge source="DECISION:placement_readiness" target="SPACING:ETS NORD NORDduct manual (round)">
+      <data key="d12">SUPPORTED_BY</data>
+    </edge>
+    <edge source="DECISION:placement_readiness" target="SPACING:SFS-EN 12236:2002">
+      <data key="d12">SUPPORTED_BY</data>
+    </edge>
+    <edge source="DECISION:placement_readiness" target="RULE:mep_support_spacing">
+      <data key="d12">REQUIRES</data>
+    </edge>
+    <edge source="DECISION:placement_readiness" target="PRODUCT:fischer:77347">
+      <data key="d12">USES_PRODUCT</data>
+    </edge>
+    <edge source="DECISION:placement_readiness" target="PRODUCT:fischer:576593">
+      <data key="d12">USES_PRODUCT</data>
+    </edge>
+    <edge source="DECISION:placement_readiness" target="PRODUCT:fischer:79744">
+      <data key="d12">USES_PRODUCT</data>
+    </edge>
+    <edge source="DECISION:placement_readiness" target="PRODUCT:fischer:559763">
+      <data key="d12">USES_PRODUCT</data>
+    </edge>
+    <edge source="DECISION:placement_readiness" target="PRODUCT:fischer:547492">
+      <data key="d12">USES_PRODUCT</data>
+    </edge>
+    <edge source="DECISION:placement_readiness" target="RULE:load_case_mapping">
+      <data key="d12">REQUIRES</data>
+    </edge>
+    <edge source="DECISION:placement_readiness" target="RULE:rods_per_support">
+      <data key="d12">REQUIRES</data>
+    </edge>
+    <edge source="DECISION:placement_readiness" target="CALC:duct_mass">
+      <data key="d12">VALIDATED_BY</data>
+    </edge>
+    <edge source="SPACING:RT 84-10818 / LVI 12-10370" target="DOC:rakennustieto-rt-84-10818">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="SPACING:RT 103428" target="DOC:rakennustieto-rt-103428">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="SPACING:RT 103447" target="DOC:rakennustieto-rt-103447">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="SPACING:Ahonen 2021 (Theseus) on RT 84-10818" target="DOC:thesis-ahonen-2021">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="SPACING:Turunen 2025 (Theseus) on RT 84-10818" target="DOC:thesis-turunen-2025">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="SPACING:ETS NORD NORDduct manual (round)" target="DOC:etsnord-nordduct-manual">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="SPACING:SFS-EN 12236:2002" target="DOC:sfs-en-12236-2002">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="RULE:mep_support_spacing" target="SPACING:RT 103447">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="ETS:ets.nordduct.table3.max_support_distance" target="DOC:etsnord-nordduct-manual">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="ETS:ets.nordduct.hanger_distance_from_joint" target="DOC:etsnord-nordduct-manual">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="ETS:ets.nordduct.support_safety_factor" target="DOC:etsnord-nordduct-manual">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="ETS:ets.nordsmoke_rect.one_joint_between_supports" target="DOC:etsnord-rdm28-nordsmoke-rect-install">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="ETS:ets.nordsmoke_rect.horizontal_support_hardware" target="DOC:etsnord-rdm28-nordsmoke-rect-install">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="ETS:ets.nordsmoke_rect.compensator_rule" target="DOC:etsnord-rdm28-nordsmoke-rect-install">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="ETS:ets.nordsmoke_rect.figure_label_2000_p4" target="DOC:etsnord-rdm28-nordsmoke-rect-install">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="ETS:ets.nordsmoke_rect.figure_label_1500_p5" target="DOC:etsnord-rdm28-nordsmoke-rect-install">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="ETS:ets.nordrect.material_thickness" target="DOC:etsnord-nordrect-rdt002">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="ETS:ets.nordrect.material_thickness" target="IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6x">
+      <data key="d12">APPLIES_TO</data>
+    </edge>
+    <edge source="ETS:ets.nordrect.no_spacing_statement" target="DOC:etsnord-nordrect-rdt002">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="ETS:ets.nordrect.no_spacing_statement" target="IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6x">
+      <data key="d12">APPLIES_TO</data>
+    </edge>
+    <edge source="PRODUCT:fischer:77347" target="DOC:fischer-vku-channel-fus-2025">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="PRODUCT:fischer:77347" target="RULE:channel_capacity">
+      <data key="d12">SUPPORTED_BY</data>
+    </edge>
+    <edge source="PRODUCT:fischer:77347" target="GEOMETRY:77347">
+      <data key="d12">HAS_GEOMETRY</data>
+    </edge>
+    <edge source="PRODUCT:fischer:576593" target="DOC:fischer-vku-fus-system-2025">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="PRODUCT:fischer:576593" target="GEOMETRY:576593">
+      <data key="d12">HAS_GEOMETRY</data>
+    </edge>
+    <edge source="PRODUCT:fischer:79744" target="DOC:fischer-eta-22-0095">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="PRODUCT:fischer:79744" target="RULE:rod_capacity">
+      <data key="d12">REQUIRES</data>
+    </edge>
+    <edge source="PRODUCT:fischer:79744" target="GEOMETRY:79744">
+      <data key="d12">HAS_GEOMETRY</data>
+    </edge>
+    <edge source="PRODUCT:fischer:559763" target="DOC:fischer-vku-fus-system-2025">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="PRODUCT:fischer:559763" target="GEOMETRY:559763">
+      <data key="d12">HAS_GEOMETRY</data>
+    </edge>
+    <edge source="PRODUCT:fischer:547492" target="DOC:fischer-vku-fus-system-2025">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="PRODUCT:fischer:547492" target="GEOMETRY:547492">
+      <data key="d12">HAS_GEOMETRY</data>
+    </edge>
+    <edge source="LOADCASE:LC1_CENTRAL_POINT" target="DOC:fischer-lt-fus-t6">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="LOADCASE:LC2_TWO_POINT_LOADS" target="DOC:fischer-lt-fus-t6">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="LOADCASE:LC3_UNIFORM" target="DOC:fischer-lt-fus-t6">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="RULE:channel_capacity" target="DOC:fischer-lt-fus-t3">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="RULE:load_case_mapping" target="RULE:channel_capacity">
+      <data key="d12">SUPPORTED_BY</data>
+    </edge>
+    <edge source="RULE:rods_per_support" target="DOC:fischer-vku-fus-system-2025">
+      <data key="d12">DERIVED_FROM</data>
+    </edge>
+    <edge source="DAHL:3219073" target="PRODUCT:fischer:77347">
+      <data key="d12">IDENTIFIES</data>
+    </edge>
+    <edge source="DAHL:3285162" target="PRODUCT:fischer:559763">
+      <data key="d12">IDENTIFIES</data>
+    </edge>
+    <edge source="DAHL:3219081" target="PRODUCT:fischer:92295">
+      <data key="d12">IDENTIFIES</data>
+    </edge>
+    <edge source="GEOMETRY:77347" target="CAD:fischer-77347">
+      <data key="d12">REQUIRES</data>
+    </edge>
+    <edge source="HOST:22_kIllv127wWuzeSbBoPm" target="IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6x">
+      <data key="d12">APPLIES_TO</data>
+    </edge>
+    <edge source="HOST:2t9idiDlv0ZBWxqSNhKbtC" target="IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6x">
+      <data key="d12">APPLIES_TO</data>
+    </edge>
+    <edge source="HOST:3NhaIUfh12PAdrGa$S3yIx" target="IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6x">
+      <data key="d12">APPLIES_TO</data>
+    </edge>
+    <edge source="HOST:3yX498NoH6cAogvPd4Ml6H" target="IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6x">
+      <data key="d12">APPLIES_TO</data>
+    </edge>
+    <edge source="CALC:duct_mass" target="IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6x">
+      <data key="d12">APPLIES_TO</data>
+    </edge>
+  </graph>
+</graphml>

@@ -1,0 +1,128 @@
+{
+ "duct_dimensions": {
+  "property": "duct_dimensions",
+  "authority": "IFC",
+  "authority_label": "Eng-HVAC IFC (Revit export)",
+  "rationale": "the model is the design input",
+  "allowed_authorities": [
+   "IFC",
+   "DERIVED"
+  ]
+ },
+ "duct_installation_requirement": {
+  "property": "duct_installation_requirement",
+  "authority": "MANUFACTURER_DOCUMENT",
+  "authority_label": "ETS NORD installation documents",
+  "rationale": "installation conditions of a duct system are the duct manufacturer's; applies only to the matching system (e.g. NORDsmoke-rect is not normal ventilation)",
+  "allowed_authorities": [
+   "MANUFACTURER_DOCUMENT"
+  ]
+ },
+ "duct_mass_per_length": {
+  "property": "duct_mass_per_length",
+  "authority": "MANUFACTURER_DOCUMENT",
+  "authority_label": "Walraven 'Air Duct Dimensions and Weights' data sheet",
+  "rationale": "tabulated mass of rectangular ducts; cross-manufacturer data, not NORDrect-specific",
+  "allowed_authorities": [
+   "MANUFACTURER_DOCUMENT"
+  ]
+ },
+ "mep_support_spacing": {
+  "property": "mep_support_spacing",
+  "authority": "ENGINEERING_GUIDANCE",
+  "authority_label": "Rakennustieto RT/LVI cards (current: RT 103447)",
+  "rationale": "distance between consecutive duct supports is a design-guidance quantity; the numeric value must come from the current card, not a distributor",
+  "allowed_authorities": [
+   "ENGINEERING_GUIDANCE",
+   "ENGINEERING_STANDARD",
+   "MANUFACTURER_DOCUMENT"
+  ]
+ },
+ "support_member_span": {
+  "property": "support_member_span",
+  "authority": "MANUFACTURER_DOCUMENT",
+  "authority_label": "Fischer load tables",
+  "rationale": "span of the channel between its own supports; never spacing",
+  "allowed_authorities": [
+   "MANUFACTURER_DOCUMENT"
+  ]
+ },
+ "channel_capacity": {
+  "property": "channel_capacity",
+  "authority": "MANUFACTURER_DOCUMENT",
+  "authority_label": "Fischer FUS load tables / catalogue / ETA-21/0140",
+  "rationale": "capacity is published by the manufacturer; a distributor never overrides it",
+  "allowed_authorities": [
+   "MANUFACTURER_DOCUMENT",
+   "MANUFACTURER_PRODUCT_DATA"
+  ]
+ },
+ "load_case_definition": {
+  "property": "load_case_definition",
+  "authority": "MANUFACTURER_DOCUMENT",
+  "authority_label": "Fischer load tables (load-case figure)",
+  "rationale": "geometry of each load case",
+  "allowed_authorities": [
+   "MANUFACTURER_DOCUMENT"
+  ]
+ },
+ "channel_geometry": {
+  "property": "channel_geometry",
+  "authority": "MANUFACTURER_CAD",
+  "authority_label": "Fischer CAD/BIM",
+  "rationale": "shape comes from manufacturer CAD when available; otherwise a labelled proxy",
+  "allowed_authorities": [
+   "MANUFACTURER_CAD",
+   "MANUFACTURER_DOCUMENT"
+  ]
+ },
+ "product_identifier": {
+  "property": "product_identifier",
+  "authority": "MANUFACTURER_PRODUCT_DATA",
+  "authority_label": "Fischer article number",
+  "rationale": "the manufacturer defines its own article numbers",
+  "allowed_authorities": [
+   "MANUFACTURER_DOCUMENT",
+   "MANUFACTURER_PRODUCT_DATA",
+   "DISTRIBUTOR_CATALOG"
+  ]
+ },
+ "finnish_product_identifier": {
+  "property": "finnish_product_identifier",
+  "authority": "DISTRIBUTOR_CATALOG",
+  "authority_label": "Dahl (LVI number)",
+  "rationale": "the LVI number is the Finnish trade identifier assigned in the distributor/LVI catalogue",
+  "allowed_authorities": [
+   "DISTRIBUTOR_CATALOG"
+  ]
+ },
+ "rod_material_and_dimensions": {
+  "property": "rod_material_and_dimensions",
+  "authority": "MANUFACTURER_DOCUMENT",
+  "authority_label": "Fischer ETA-22/0095",
+  "rationale": "assessed material strengths and cross-section of the threaded rod",
+  "allowed_authorities": [
+   "MANUFACTURER_DOCUMENT"
+  ]
+ },
+ "structural_fixing_capacity": {
+  "property": "structural_fixing_capacity",
+  "authority": "MANUFACTURER_DOCUMENT",
+  "authority_label": "anchor manufacturer ETA / software",
+  "rationale": "out of the current research scope; geometry never provides it",
+  "allowed_authorities": [
+   "MANUFACTURER_DOCUMENT"
+  ]
+ },
+ "support_placement_tributary_length": {
+  "property": "support_placement_tributary_length",
+  "authority": "EXPERIMENTAL_INPUT",
+  "authority_label": "researcher",
+  "rationale": "until a current spacing rule is accessible it can only be an explicit experimental input",
+  "allowed_authorities": [
+   "EXPERIMENTAL_INPUT",
+   "ENGINEERING_GUIDANCE"
+  ]
+ },
+ "_note": "machine-readable mapping of which source authority controls which design property; distributors are identity-only"
+}

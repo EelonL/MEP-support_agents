@@ -1,0 +1,949 @@
+{
+ "nodes": [
+  {
+   "id": "IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6x",
+   "type": "IFC_ELEMENT",
+   "label": "IfcFlowSegment Rectangular Duct:Radius Elbows / Taps:715880",
+   "status": "OK",
+   "authority": "IFC",
+   "dims": "{\"width_mm\": 500.0, \"height_mm\": 400.0}",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "DECISION:placement_readiness",
+   "type": "DESIGN_DECISION",
+   "label": "support placement readiness: NOT_READY",
+   "status": "BLOCKED",
+   "classification": "NOT_READY",
+   "blocked_by": "[\"CAD:fischer-77347\", \"GEOMETRY:547492\", \"GEOMETRY:559763\", \"GEOMETRY:576593\", \"RULE:load_case_mapping\", \"RULE:mep_support_spacing\", \"RULE:rod_capacity\", \"RULE:rods_per_support\", \"SPACING:RT 103447\"]",
+   "blocked": true
+  },
+  {
+   "id": "SPACING:RT 84-10818 / LVI 12-10370",
+   "type": "ENGINEERING_RULE",
+   "label": "RT 84-10818 / LVI 12-10370 (SUPERSEDED, METADATA_ONLY)",
+   "status": "SUPERSEDED",
+   "authority": "ENGINEERING_GUIDANCE",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "DOC:rakennustieto-rt-84-10818",
+   "type": "GUIDANCE_DOCUMENT",
+   "label": "rakennustieto-rt-84-10818",
+   "status": "OK",
+   "authority": "ENGINEERING_GUIDANCE",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "SPACING:RT 103428",
+   "type": "ENGINEERING_RULE",
+   "label": "RT 103428 (SUPERSEDED, METADATA_ONLY)",
+   "status": "SUPERSEDED",
+   "authority": "ENGINEERING_GUIDANCE",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "DOC:rakennustieto-rt-103428",
+   "type": "GUIDANCE_DOCUMENT",
+   "label": "rakennustieto-rt-103428",
+   "status": "OK",
+   "authority": "ENGINEERING_GUIDANCE",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "SPACING:RT 103447",
+   "type": "ENGINEERING_RULE",
+   "label": "RT 103447 (CURRENT, METADATA_ONLY)",
+   "status": "MISSING",
+   "authority": "ENGINEERING_GUIDANCE",
+   "blocked_by": "[\"SPACING:RT 103447\"]",
+   "blocked": true
+  },
+  {
+   "id": "DOC:rakennustieto-rt-103447",
+   "type": "GUIDANCE_DOCUMENT",
+   "label": "rakennustieto-rt-103447",
+   "status": "OK",
+   "authority": "ENGINEERING_GUIDANCE",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "SPACING:Ahonen 2021 (Theseus) on RT 84-10818",
+   "type": "ENGINEERING_RULE",
+   "label": "Ahonen 2021 (Theseus) on RT 84-10818 (SECONDARY_REPORT_OF_SUPERSEDED, SECONDARY_REPORT)",
+   "status": "SUPERSEDED",
+   "authority": "ENGINEERING_GUIDANCE",
+   "range_m": "(2.0, 2.5)",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "DOC:thesis-ahonen-2021",
+   "type": "GUIDANCE_DOCUMENT",
+   "label": "thesis-ahonen-2021",
+   "status": "OK",
+   "authority": "ENGINEERING_GUIDANCE",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "SPACING:Turunen 2025 (Theseus) on RT 84-10818",
+   "type": "ENGINEERING_RULE",
+   "label": "Turunen 2025 (Theseus) on RT 84-10818 (SECONDARY_REPORT_OF_SUPERSEDED, SECONDARY_REPORT)",
+   "status": "SUPERSEDED",
+   "authority": "ENGINEERING_GUIDANCE",
+   "range_m": "(2.0, 2.5)",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "DOC:thesis-turunen-2025",
+   "type": "GUIDANCE_DOCUMENT",
+   "label": "thesis-turunen-2025",
+   "status": "OK",
+   "authority": "ENGINEERING_GUIDANCE",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "SPACING:ETS NORD NORDduct manual (round)",
+   "type": "ENGINEERING_RULE",
+   "label": "ETS NORD NORDduct manual (round) (UNKNOWN, FULL_TEXT_PUBLIC)",
+   "status": "OK",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "range_m": "(3.0, 3.0)",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "DOC:etsnord-nordduct-manual",
+   "type": "MANUFACTURER_DOCUMENT",
+   "label": "etsnord-nordduct-manual",
+   "status": "OK",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "SPACING:SFS-EN 12236:2002",
+   "type": "ENGINEERING_RULE",
+   "label": "SFS-EN 12236:2002 (UNKNOWN, METADATA_ONLY)",
+   "status": "OK",
+   "authority": "ENGINEERING_STANDARD",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "DOC:sfs-en-12236-2002",
+   "type": "GUIDANCE_DOCUMENT",
+   "label": "sfs-en-12236-2002",
+   "status": "OK",
+   "authority": "ENGINEERING_STANDARD",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "RULE:mep_support_spacing",
+   "type": "ENGINEERING_RULE",
+   "label": "MEP_SUPPORT_SPACING usable for placement",
+   "status": "MISSING",
+   "authority": "ENGINEERING_GUIDANCE",
+   "blocked_by": "[\"RULE:mep_support_spacing\", \"SPACING:RT 103447\"]",
+   "blocked": true
+  },
+  {
+   "id": "ETS:ets.nordduct.table3.max_support_distance",
+   "type": "ENGINEERING_RULE",
+   "label": "ets.nordduct.table3.max_support_distance [NO_MATCH]",
+   "status": "NOT_APPLICABLE",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "applicable_system": "NORDDUCT_ROUND",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "ETS:ets.nordduct.hanger_distance_from_joint",
+   "type": "ENGINEERING_RULE",
+   "label": "ets.nordduct.hanger_distance_from_joint [NO_MATCH]",
+   "status": "NOT_APPLICABLE",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "applicable_system": "NORDDUCT_ROUND",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "ETS:ets.nordduct.support_safety_factor",
+   "type": "ENGINEERING_RULE",
+   "label": "ets.nordduct.support_safety_factor [NO_MATCH]",
+   "status": "NOT_APPLICABLE",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "applicable_system": "NORDDUCT_ROUND",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "ETS:ets.nordsmoke_rect.one_joint_between_supports",
+   "type": "ENGINEERING_RULE",
+   "label": "ets.nordsmoke_rect.one_joint_between_supports [NO_MATCH]",
+   "status": "NOT_APPLICABLE",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "applicable_system": "NORDSMOKE_RECTANGULAR",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "DOC:etsnord-rdm28-nordsmoke-rect-install",
+   "type": "MANUFACTURER_DOCUMENT",
+   "label": "etsnord-rdm28-nordsmoke-rect-install",
+   "status": "OK",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "ETS:ets.nordsmoke_rect.horizontal_support_hardware",
+   "type": "ENGINEERING_RULE",
+   "label": "ets.nordsmoke_rect.horizontal_support_hardware [NO_MATCH]",
+   "status": "NOT_APPLICABLE",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "applicable_system": "NORDSMOKE_RECTANGULAR",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "ETS:ets.nordsmoke_rect.compensator_rule",
+   "type": "ENGINEERING_RULE",
+   "label": "ets.nordsmoke_rect.compensator_rule [NO_MATCH]",
+   "status": "NOT_APPLICABLE",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "applicable_system": "NORDSMOKE_RECTANGULAR",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "ETS:ets.nordsmoke_rect.figure_label_2000_p4",
+   "type": "ENGINEERING_RULE",
+   "label": "ets.nordsmoke_rect.figure_label_2000_p4 [NO_MATCH]",
+   "status": "NOT_APPLICABLE",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "applicable_system": "NORDSMOKE_RECTANGULAR",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "ETS:ets.nordsmoke_rect.figure_label_1500_p5",
+   "type": "ENGINEERING_RULE",
+   "label": "ets.nordsmoke_rect.figure_label_1500_p5 [NO_MATCH]",
+   "status": "NOT_APPLICABLE",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "applicable_system": "NORDSMOKE_RECTANGULAR",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "ETS:ets.nordrect.material_thickness",
+   "type": "ENGINEERING_RULE",
+   "label": "ets.nordrect.material_thickness [CONDITIONAL_PRODUCT_SYSTEM_UNKNOWN]",
+   "status": "OK",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "applicable_system": "NORDRECT_RECTANGULAR",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "DOC:etsnord-nordrect-rdt002",
+   "type": "MANUFACTURER_DOCUMENT",
+   "label": "etsnord-nordrect-rdt002",
+   "status": "OK",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "ETS:ets.nordrect.no_spacing_statement",
+   "type": "ENGINEERING_RULE",
+   "label": "ets.nordrect.no_spacing_statement [CONDITIONAL_PRODUCT_SYSTEM_UNKNOWN]",
+   "status": "OK",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "applicable_system": "NORDRECT_RECTANGULAR",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "PRODUCT:fischer:77347",
+   "type": "MANUFACTURER_PRODUCT",
+   "label": "fischer FUS 41/2,5 - 3 m (77347)",
+   "status": "OK",
+   "authority": "MANUFACTURER_PRODUCT_DATA",
+   "blocked_by": "[\"CAD:fischer-77347\"]",
+   "blocked": true
+  },
+  {
+   "id": "PRODUCT:fischer:576593",
+   "type": "MANUFACTURER_PRODUCT",
+   "label": "fischer Adjustment wheel FAW M10 (576593)",
+   "status": "OK",
+   "authority": "MANUFACTURER_PRODUCT_DATA",
+   "blocked_by": "[\"GEOMETRY:576593\"]",
+   "blocked": true
+  },
+  {
+   "id": "PRODUCT:fischer:79744",
+   "type": "MANUFACTURER_PRODUCT",
+   "label": "fischer threaded rod G M10 x 1000 (79744)",
+   "status": "OK",
+   "authority": "MANUFACTURER_PRODUCT_DATA",
+   "blocked_by": "[\"RULE:rod_capacity\"]",
+   "blocked": true
+  },
+  {
+   "id": "PRODUCT:fischer:559763",
+   "type": "MANUFACTURER_PRODUCT",
+   "label": "fischer FCN Clix M10 (saddle nut, gvz) (559763)",
+   "status": "OK",
+   "authority": "MANUFACTURER_PRODUCT_DATA",
+   "blocked_by": "[\"GEOMETRY:559763\"]",
+   "blocked": true
+  },
+  {
+   "id": "PRODUCT:fischer:547492",
+   "type": "MANUFACTURER_PRODUCT",
+   "label": "fischer Channel washer HK 41/10,5 (547492)",
+   "status": "OK",
+   "authority": "MANUFACTURER_PRODUCT_DATA",
+   "blocked_by": "[\"GEOMETRY:547492\"]",
+   "blocked": true
+  },
+  {
+   "id": "DOC:fischer-vku-channel-fus-2025",
+   "type": "MANUFACTURER_DOCUMENT",
+   "label": "fischer-vku-channel-fus-2025",
+   "status": "OK",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "DOC:fischer-vku-fus-system-2025",
+   "type": "MANUFACTURER_DOCUMENT",
+   "label": "fischer-vku-fus-system-2025",
+   "status": "OK",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "DOC:fischer-eta-21-0140",
+   "type": "MANUFACTURER_DOCUMENT",
+   "label": "fischer-eta-21-0140",
+   "status": "OK",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "DOC:fischer-eta-22-0095",
+   "type": "MANUFACTURER_DOCUMENT",
+   "label": "fischer-eta-22-0095",
+   "status": "OK",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "DOC:fischer-lt-fus-t3",
+   "type": "MANUFACTURER_DOCUMENT",
+   "label": "fischer-lt-fus-t3",
+   "status": "OK",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "DOC:fischer-lt-fus-t6",
+   "type": "MANUFACTURER_DOCUMENT",
+   "label": "fischer-lt-fus-t6",
+   "status": "OK",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "LOADCASE:LC1_CENTRAL_POINT",
+   "type": "ENGINEERING_RULE",
+   "label": "Load case 1: single force F at mid-span of the channel (span L)",
+   "status": "OK",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "meaning": "TOTAL_LOAD",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "LOADCASE:LC2_TWO_POINT_LOADS",
+   "type": "ENGINEERING_RULE",
+   "label": "Load case 2: two equal forces F, at L/3 and 2L/3",
+   "status": "OK",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "meaning": "PER_POINT_LOAD",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "LOADCASE:LC3_UNIFORM",
+   "type": "ENGINEERING_RULE",
+   "label": "Load case 3: uniformly distributed load q over the whole span, F = q x L",
+   "status": "OK",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "meaning": "TOTAL_LOAD",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "RULE:channel_capacity",
+   "type": "ENGINEERING_RULE",
+   "label": "FUS 41/2,5 allowed load vs span (digitised, 3 load cases)",
+   "status": "MACHINE_EXTRACTED",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "RULE:load_case_mapping",
+   "type": "ENGINEERING_RULE",
+   "label": "duct on suspended channel -> load case (UNMAPPED)",
+   "status": "MISSING",
+   "blocked_by": "[\"RULE:load_case_mapping\"]",
+   "blocked": true
+  },
+  {
+   "id": "RULE:rods_per_support",
+   "type": "ENGINEERING_RULE",
+   "label": "rods per support / duct attachment",
+   "status": "MISSING",
+   "blocked_by": "[\"RULE:rods_per_support\"]",
+   "blocked": true
+  },
+  {
+   "id": "RULE:rod_capacity",
+   "type": "ENGINEERING_RULE",
+   "label": "M10 rod tension capacity",
+   "status": "MISSING",
+   "note": "not required by the gate; recorded",
+   "blocked_by": "[\"RULE:rod_capacity\"]",
+   "blocked": true
+  },
+  {
+   "id": "DAHL:3219073",
+   "type": "DISTRIBUTOR_PRODUCT",
+   "label": "Dahl LVI 3219073",
+   "status": "CONFIRMED_BY_DOCUMENTS",
+   "authority": "DISTRIBUTOR_CATALOG",
+   "blocked_by": "[\"CAD:fischer-77347\"]",
+   "blocked": true
+  },
+  {
+   "id": "DAHL:3285162",
+   "type": "DISTRIBUTOR_PRODUCT",
+   "label": "Dahl LVI 3285162",
+   "status": "CONFIRMED_BY_DOCUMENTS",
+   "authority": "DISTRIBUTOR_CATALOG",
+   "blocked_by": "[\"GEOMETRY:559763\"]",
+   "blocked": true
+  },
+  {
+   "id": "DAHL:3219081",
+   "type": "DISTRIBUTOR_PRODUCT",
+   "label": "Dahl LVI 3219081",
+   "status": "CONFIRMED_BY_DOCUMENTS",
+   "authority": "DISTRIBUTOR_CATALOG",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "PRODUCT:fischer:92295",
+   "type": "MANUFACTURER_PRODUCT",
+   "label": "fischer 92295",
+   "status": "OK",
+   "authority": "MANUFACTURER_PRODUCT_DATA",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "GEOMETRY:77347",
+   "type": "GEOMETRY_PROXY",
+   "label": "fischer Channel FUS 41/2,5 - 3 m: SIMPLIFIED_PROXY",
+   "status": "OK",
+   "authority": "DERIVED",
+   "blocked_by": "[\"CAD:fischer-77347\"]",
+   "blocked": true
+  },
+  {
+   "id": "GEOMETRY:79744",
+   "type": "GEOMETRY_PROXY",
+   "label": "fischer threaded rod G M10 x 1000: SIMPLIFIED_PROXY",
+   "status": "OK",
+   "authority": "DERIVED",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "GEOMETRY:576593",
+   "type": "GEOMETRY_PROXY",
+   "label": "fischer Adjustment wheel FAW M10: none",
+   "status": "MISSING",
+   "authority": "DERIVED",
+   "blocked_by": "[\"GEOMETRY:576593\"]",
+   "blocked": true
+  },
+  {
+   "id": "GEOMETRY:559763",
+   "type": "GEOMETRY_PROXY",
+   "label": "fischer FCN Clix M10 (saddle nut, gvz): none",
+   "status": "MISSING",
+   "authority": "DERIVED",
+   "blocked_by": "[\"GEOMETRY:559763\"]",
+   "blocked": true
+  },
+  {
+   "id": "GEOMETRY:547492",
+   "type": "GEOMETRY_PROXY",
+   "label": "fischer Channel washer HK 41/10,5: none",
+   "status": "MISSING",
+   "authority": "DERIVED",
+   "blocked_by": "[\"GEOMETRY:547492\"]",
+   "blocked": true
+  },
+  {
+   "id": "CAD:fischer-77347",
+   "type": "CAD_OBJECT",
+   "label": "fischer manufacturer CAD for 77347",
+   "status": "MISSING",
+   "authority": "MANUFACTURER_CAD",
+   "note": "REACHABLE_INTERACTIVE_NOT_DOWNLOADED",
+   "blocked_by": "[\"CAD:fischer-77347\"]",
+   "blocked": true
+  },
+  {
+   "id": "HOST:22_kIllv127wWuzeSbBoPm",
+   "type": "GEOMETRIC_HOST_CANDIDATE",
+   "label": "IfcSlab slab_above (1.03 m)",
+   "status": "CANDIDATE_ONLY",
+   "authority": "DERIVED",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "HOST:2t9idiDlv0ZBWxqSNhKbtC",
+   "type": "GEOMETRIC_HOST_CANDIDATE",
+   "label": "IfcBeam beam (0.4099 m)",
+   "status": "CANDIDATE_ONLY",
+   "authority": "DERIVED",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "HOST:3NhaIUfh12PAdrGa$S3yIx",
+   "type": "GEOMETRIC_HOST_CANDIDATE",
+   "label": "IfcWallStandardCase wall (0.0969 m)",
+   "status": "CANDIDATE_ONLY",
+   "authority": "DERIVED",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "HOST:3yX498NoH6cAogvPd4Ml6H",
+   "type": "GEOMETRIC_HOST_CANDIDATE",
+   "label": "IfcColumn column (1.4081 m)",
+   "status": "CANDIDATE_ONLY",
+   "authority": "DERIVED",
+   "blocked_by": "[]",
+   "blocked": false
+  },
+  {
+   "id": "CALC:duct_mass",
+   "type": "CALCULATION",
+   "label": "duct mass per metre (Walraven table): EXACT",
+   "status": "OK",
+   "authority": "MANUFACTURER_DOCUMENT",
+   "blocked_by": "[]",
+   "blocked": false
+  }
+ ],
+ "edges": [
+  {
+   "source": "DECISION:placement_readiness",
+   "target": "IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6x",
+   "relation": "APPLIES_TO"
+  },
+  {
+   "source": "DECISION:placement_readiness",
+   "target": "SPACING:RT 84-10818 / LVI 12-10370",
+   "relation": "REQUIRES"
+  },
+  {
+   "source": "DECISION:placement_readiness",
+   "target": "SPACING:RT 103428",
+   "relation": "REQUIRES"
+  },
+  {
+   "source": "DECISION:placement_readiness",
+   "target": "SPACING:RT 103447",
+   "relation": "REQUIRES"
+  },
+  {
+   "source": "DECISION:placement_readiness",
+   "target": "SPACING:Ahonen 2021 (Theseus) on RT 84-10818",
+   "relation": "REQUIRES"
+  },
+  {
+   "source": "DECISION:placement_readiness",
+   "target": "SPACING:Turunen 2025 (Theseus) on RT 84-10818",
+   "relation": "REQUIRES"
+  },
+  {
+   "source": "DECISION:placement_readiness",
+   "target": "SPACING:ETS NORD NORDduct manual (round)",
+   "relation": "SUPPORTED_BY"
+  },
+  {
+   "source": "DECISION:placement_readiness",
+   "target": "SPACING:SFS-EN 12236:2002",
+   "relation": "SUPPORTED_BY"
+  },
+  {
+   "source": "DECISION:placement_readiness",
+   "target": "RULE:mep_support_spacing",
+   "relation": "REQUIRES"
+  },
+  {
+   "source": "DECISION:placement_readiness",
+   "target": "PRODUCT:fischer:77347",
+   "relation": "USES_PRODUCT"
+  },
+  {
+   "source": "DECISION:placement_readiness",
+   "target": "PRODUCT:fischer:576593",
+   "relation": "USES_PRODUCT"
+  },
+  {
+   "source": "DECISION:placement_readiness",
+   "target": "PRODUCT:fischer:79744",
+   "relation": "USES_PRODUCT"
+  },
+  {
+   "source": "DECISION:placement_readiness",
+   "target": "PRODUCT:fischer:559763",
+   "relation": "USES_PRODUCT"
+  },
+  {
+   "source": "DECISION:placement_readiness",
+   "target": "PRODUCT:fischer:547492",
+   "relation": "USES_PRODUCT"
+  },
+  {
+   "source": "DECISION:placement_readiness",
+   "target": "RULE:load_case_mapping",
+   "relation": "REQUIRES"
+  },
+  {
+   "source": "DECISION:placement_readiness",
+   "target": "RULE:rods_per_support",
+   "relation": "REQUIRES"
+  },
+  {
+   "source": "DECISION:placement_readiness",
+   "target": "CALC:duct_mass",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SPACING:RT 84-10818 / LVI 12-10370",
+   "target": "DOC:rakennustieto-rt-84-10818",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "SPACING:RT 103428",
+   "target": "DOC:rakennustieto-rt-103428",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "SPACING:RT 103447",
+   "target": "DOC:rakennustieto-rt-103447",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "SPACING:Ahonen 2021 (Theseus) on RT 84-10818",
+   "target": "DOC:thesis-ahonen-2021",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "SPACING:Turunen 2025 (Theseus) on RT 84-10818",
+   "target": "DOC:thesis-turunen-2025",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "SPACING:ETS NORD NORDduct manual (round)",
+   "target": "DOC:etsnord-nordduct-manual",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "SPACING:SFS-EN 12236:2002",
+   "target": "DOC:sfs-en-12236-2002",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "RULE:mep_support_spacing",
+   "target": "SPACING:RT 103447",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "ETS:ets.nordduct.table3.max_support_distance",
+   "target": "DOC:etsnord-nordduct-manual",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "ETS:ets.nordduct.hanger_distance_from_joint",
+   "target": "DOC:etsnord-nordduct-manual",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "ETS:ets.nordduct.support_safety_factor",
+   "target": "DOC:etsnord-nordduct-manual",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "ETS:ets.nordsmoke_rect.one_joint_between_supports",
+   "target": "DOC:etsnord-rdm28-nordsmoke-rect-install",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "ETS:ets.nordsmoke_rect.horizontal_support_hardware",
+   "target": "DOC:etsnord-rdm28-nordsmoke-rect-install",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "ETS:ets.nordsmoke_rect.compensator_rule",
+   "target": "DOC:etsnord-rdm28-nordsmoke-rect-install",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "ETS:ets.nordsmoke_rect.figure_label_2000_p4",
+   "target": "DOC:etsnord-rdm28-nordsmoke-rect-install",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "ETS:ets.nordsmoke_rect.figure_label_1500_p5",
+   "target": "DOC:etsnord-rdm28-nordsmoke-rect-install",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "ETS:ets.nordrect.material_thickness",
+   "target": "DOC:etsnord-nordrect-rdt002",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "ETS:ets.nordrect.material_thickness",
+   "target": "IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6x",
+   "relation": "APPLIES_TO"
+  },
+  {
+   "source": "ETS:ets.nordrect.no_spacing_statement",
+   "target": "DOC:etsnord-nordrect-rdt002",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "ETS:ets.nordrect.no_spacing_statement",
+   "target": "IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6x",
+   "relation": "APPLIES_TO"
+  },
+  {
+   "source": "PRODUCT:fischer:77347",
+   "target": "DOC:fischer-vku-channel-fus-2025",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "PRODUCT:fischer:77347",
+   "target": "RULE:channel_capacity",
+   "relation": "SUPPORTED_BY"
+  },
+  {
+   "source": "PRODUCT:fischer:77347",
+   "target": "GEOMETRY:77347",
+   "relation": "HAS_GEOMETRY"
+  },
+  {
+   "source": "PRODUCT:fischer:576593",
+   "target": "DOC:fischer-vku-fus-system-2025",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "PRODUCT:fischer:576593",
+   "target": "GEOMETRY:576593",
+   "relation": "HAS_GEOMETRY"
+  },
+  {
+   "source": "PRODUCT:fischer:79744",
+   "target": "DOC:fischer-eta-22-0095",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "PRODUCT:fischer:79744",
+   "target": "RULE:rod_capacity",
+   "relation": "REQUIRES"
+  },
+  {
+   "source": "PRODUCT:fischer:79744",
+   "target": "GEOMETRY:79744",
+   "relation": "HAS_GEOMETRY"
+  },
+  {
+   "source": "PRODUCT:fischer:559763",
+   "target": "DOC:fischer-vku-fus-system-2025",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "PRODUCT:fischer:559763",
+   "target": "GEOMETRY:559763",
+   "relation": "HAS_GEOMETRY"
+  },
+  {
+   "source": "PRODUCT:fischer:547492",
+   "target": "DOC:fischer-vku-fus-system-2025",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "PRODUCT:fischer:547492",
+   "target": "GEOMETRY:547492",
+   "relation": "HAS_GEOMETRY"
+  },
+  {
+   "source": "LOADCASE:LC1_CENTRAL_POINT",
+   "target": "DOC:fischer-lt-fus-t6",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "LOADCASE:LC2_TWO_POINT_LOADS",
+   "target": "DOC:fischer-lt-fus-t6",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "LOADCASE:LC3_UNIFORM",
+   "target": "DOC:fischer-lt-fus-t6",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "RULE:channel_capacity",
+   "target": "DOC:fischer-lt-fus-t3",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "RULE:load_case_mapping",
+   "target": "RULE:channel_capacity",
+   "relation": "SUPPORTED_BY"
+  },
+  {
+   "source": "RULE:rods_per_support",
+   "target": "DOC:fischer-vku-fus-system-2025",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "DAHL:3219073",
+   "target": "PRODUCT:fischer:77347",
+   "relation": "IDENTIFIES"
+  },
+  {
+   "source": "DAHL:3285162",
+   "target": "PRODUCT:fischer:559763",
+   "relation": "IDENTIFIES"
+  },
+  {
+   "source": "DAHL:3219081",
+   "target": "PRODUCT:fischer:92295",
+   "relation": "IDENTIFIES"
+  },
+  {
+   "source": "GEOMETRY:77347",
+   "target": "CAD:fischer-77347",
+   "relation": "REQUIRES"
+  },
+  {
+   "source": "HOST:22_kIllv127wWuzeSbBoPm",
+   "target": "IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6x",
+   "relation": "APPLIES_TO"
+  },
+  {
+   "source": "HOST:2t9idiDlv0ZBWxqSNhKbtC",
+   "target": "IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6x",
+   "relation": "APPLIES_TO"
+  },
+  {
+   "source": "HOST:3NhaIUfh12PAdrGa$S3yIx",
+   "target": "IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6x",
+   "relation": "APPLIES_TO"
+  },
+  {
+   "source": "HOST:3yX498NoH6cAogvPd4Ml6H",
+   "target": "IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6x",
+   "relation": "APPLIES_TO"
+  },
+  {
+   "source": "CALC:duct_mass",
+   "target": "IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6x",
+   "relation": "APPLIES_TO"
+  }
+ ],
+ "trace_of_decision": [
+  "CAD:fischer-77347",
+  "CALC:duct_mass",
+  "DOC:etsnord-nordduct-manual",
+  "DOC:fischer-eta-22-0095",
+  "DOC:fischer-lt-fus-t3",
+  "DOC:fischer-vku-channel-fus-2025",
+  "DOC:fischer-vku-fus-system-2025",
+  "DOC:rakennustieto-rt-103428",
+  "DOC:rakennustieto-rt-103447",
+  "DOC:rakennustieto-rt-84-10818",
+  "DOC:sfs-en-12236-2002",
+  "DOC:thesis-ahonen-2021",
+  "DOC:thesis-turunen-2025",
+  "GEOMETRY:547492",
+  "GEOMETRY:559763",
+  "GEOMETRY:576593",
+  "GEOMETRY:77347",
+  "GEOMETRY:79744",
+  "IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6x",
+  "PRODUCT:fischer:547492",
+  "PRODUCT:fischer:559763",
+  "PRODUCT:fischer:576593",
+  "PRODUCT:fischer:77347",
+  "PRODUCT:fischer:79744",
+  "RULE:channel_capacity",
+  "RULE:load_case_mapping",
+  "RULE:mep_support_spacing",
+  "RULE:rod_capacity",
+  "RULE:rods_per_support",
+  "SPACING:Ahonen 2021 (Theseus) on RT 84-10818",
+  "SPACING:ETS NORD NORDduct manual (round)",
+  "SPACING:RT 103428",
+  "SPACING:RT 103447",
+  "SPACING:RT 84-10818 / LVI 12-10370",
+  "SPACING:SFS-EN 12236:2002",
+  "SPACING:Turunen 2025 (Theseus) on RT 84-10818"
+ ],
+ "blocked_by": [
+  "CAD:fischer-77347",
+  "GEOMETRY:547492",
+  "GEOMETRY:559763",
+  "GEOMETRY:576593",
+  "RULE:load_case_mapping",
+  "RULE:mep_support_spacing",
+  "RULE:rod_capacity",
+  "RULE:rods_per_support",
+  "SPACING:RT 103447"
+ ]
+}

@@ -139,6 +139,7 @@ class CalculationStep(BaseModel):
 class CalcStatus(StrEnum):
     COMPUTED = "COMPUTED"
     UNRESOLVED = "UNRESOLVED"  # evidence or input missing; reasons listed
+    REJECTED = "REJECTED"  # the request itself is not allowed (e.g. unknown or unmapped load case); nothing was computed
 
 
 class CalculationResult(BaseModel):
