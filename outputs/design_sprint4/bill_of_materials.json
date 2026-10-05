@@ -1,0 +1,45 @@
+{
+ "note": "quantities derive from an experimental layout; LVI numbers are identity only (Dahl)",
+ "items": [
+  {
+   "article": "77347",
+   "name": "fischer Channel FUS 41/2,5 - 3 m",
+   "quantity": 2,
+   "note": "6 pieces cut to 800 mm, 3 per 3 m stock length (no kerf allowance)",
+   "lvi_number": "3219073",
+   "evidence": "DERIVED_VALUE"
+  },
+  {
+   "article": "79744",
+   "name": "fischer threaded rod G M10 x 1000",
+   "quantity": 6,
+   "note": "one stock rod per rod position, cut to length on site (cutting not documented)",
+   "lvi_number": null,
+   "evidence": "DERIVED_VALUE"
+  },
+  {
+   "article": "79745",
+   "name": "fischer threaded rod G M10 x 2000",
+   "quantity": 6,
+   "note": "one stock rod per rod position, cut to length on site (cutting not documented)",
+   "lvi_number": null,
+   "evidence": "DERIVED_VALUE"
+  },
+  {
+   "article": "559763",
+   "name": "fischer FCN Clix M10 (saddle nut, gvz)",
+   "quantity": 12,
+   "note": "FCN Clix M10 saddle nut: 1 per rod EXPERIMENTAL; the documents do not state the fitting count of a rod joint",
+   "lvi_number": "3285162",
+   "evidence": "EXPERIMENTAL_ASSUMPTION"
+  },
+  {
+   "article": "576593",
+   "name": "fischer Adjustment wheel FAW M10",
+   "quantity": 12,
+   "note": "FAW M10 adjustment wheel: 1 per rod EXPERIMENTAL; named only in the picture caption",
+   "lvi_number": null,
+   "evidence": "EXPERIMENTAL_ASSUMPTION"
+  }
+ ]
+}

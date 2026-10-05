@@ -382,3 +382,22 @@ def catalog_s36(
         raise typer.Exit(1)
     ex = cached_extraction(hvac, cache, hvac.stem)
     console.print(run_outputs36(b, ex.elements, build_topology(ex), hvac, host, out, cache))
+
+
+@app.command("design-s4")
+def design_s4(
+    hvac: Annotated[Path, typer.Argument(help="Eng-HVAC IFC.")],
+    host: Annotated[list[Path], typer.Option(help="Host IFC model(s) (architecture / structure); repeatable.")],
+    out: Annotated[Path, typer.Option(help="Output directory.")] = Path("outputs/design_sprint4"),
+    cache: Annotated[Path | None, typer.Option(help="Directory for cached extractions.")] = None,
+) -> None:
+    """Sprint 4: first automated support design for one real Eng-HVAC duct (experimental assumptions are tagged, never presented as source data)."""
+    _check_files([hvac, *host])
+    root = Path(__file__).resolve().parents[2]
+    from .catalog.s36_logic import load_bundle
+    from .design.outputs import run_design4
+    from .research.cache import cached_extraction
+    from .topology.builder import build_topology
+
+    ex = cached_extraction(hvac, cache, hvac.stem)
+    console.print(run_design4(load_bundle(root), ex.elements, build_topology(ex), hvac, host, out))

@@ -48,6 +48,13 @@ load-case mapping undocumented). See `outputs/manufacturer_sprint36/findings.md`
 
 **No claim is made that the output is a code-compliant design.**
 
+## First automated design (Sprint 4)
+
+One real duct segment is designed end to end (layout, loads, channel and joint checks, host candidates, BOM). Every value carries one of
+VERIFIED_SOURCE_DATA, UNVERIFIED_SOURCE_DATA, ENGINEERING_GUIDANCE, EXPERIMENTAL_ASSUMPTION or DERIVED_VALUE, and an assumption can never be
+tagged as source data. The Sprint 3.6 evidence gate stays NOT_READY: the demo replaces each blocker with an explicit experimental assumption
+(spacing, load case, rod count) and does not claim to have resolved it. **No code compliance is claimed.** See `outputs/design_sprint4/findings.md`.
+
 ## Reproducibility
 
 - Deterministic code paths; no randomness. Fixed canonical sign for axes.

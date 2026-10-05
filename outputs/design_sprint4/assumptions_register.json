@@ -1,0 +1,192 @@
+{
+ "definitions": {
+  "VERIFIED_SOURCE_DATA": "printed in a source document and confirmed by a human decision in the verification log",
+  "UNVERIFIED_SOURCE_DATA": "printed in / digitised from a source document; not yet human-verified",
+  "ENGINEERING_GUIDANCE": "published guidance (here: secondary report of a superseded Finnish card) - context only",
+  "EXPERIMENTAL_ASSUMPTION": "chosen by the researcher for this demonstration; NOT manufacturer data and NOT a rule",
+  "DERIVED_VALUE": "computed deterministically from tagged inputs or from the IFC geometry"
+ },
+ "experimental_assumptions": [
+  {
+   "name": "duct_insulation",
+   "value": "insulated",
+   "unit": null,
+   "evidence": "EXPERIMENTAL_ASSUMPTION",
+   "source_document": null,
+   "source_page": null,
+   "source_locator": null,
+   "derived_from": [],
+   "note": "the IFC does not state insulation; the heavier variant is used (conservative for load)"
+  },
+  {
+   "name": "max_support_spacing",
+   "value": 2.0,
+   "unit": "m",
+   "evidence": "EXPERIMENTAL_ASSUMPTION",
+   "source_document": null,
+   "source_page": null,
+   "source_locator": null,
+   "derived_from": [],
+   "note": "no accessible current source gives a value; set at the lower end of the 2.0-2.5 m secondary/superseded guidance. NOT a Finnish rule, NOT manufacturer data"
+  },
+  {
+   "name": "end_offset",
+   "value": 0.3,
+   "unit": "m",
+   "evidence": "EXPERIMENTAL_ASSUMPTION",
+   "source_document": null,
+   "source_page": null,
+   "source_locator": null,
+   "derived_from": [],
+   "note": "first/last support distance from the segment end; no accessible source (the ETS NORD hanger-from-joint rule is for round ducts)"
+  },
+  {
+   "name": "rods_per_support",
+   "value": 2,
+   "unit": null,
+   "evidence": "EXPERIMENTAL_ASSUMPTION",
+   "source_document": null,
+   "source_page": null,
+   "source_locator": null,
+   "derived_from": [],
+   "note": "fischer documents only the caption 'Ventilation duct on suspended channel: FAW'; rod count is not stated"
+  },
+  {
+   "name": "rod_offset_from_duct_side",
+   "value": 0.05,
+   "unit": "m",
+   "evidence": "EXPERIMENTAL_ASSUMPTION",
+   "source_document": null,
+   "source_page": null,
+   "source_locator": null,
+   "derived_from": [],
+   "note": "rod axis position relative to the duct; not documented"
+  },
+  {
+   "name": "channel_overhang_beyond_rod",
+   "value": 0.1,
+   "unit": "m",
+   "evidence": "EXPERIMENTAL_ASSUMPTION",
+   "source_document": null,
+   "source_page": null,
+   "source_locator": null,
+   "derived_from": [],
+   "note": "cut length of the channel; not documented"
+  },
+  {
+   "name": "load_case_mapping",
+   "value": "LC1_CENTRAL_POINT",
+   "unit": null,
+   "evidence": "EXPERIMENTAL_ASSUMPTION",
+   "source_document": null,
+   "source_page": null,
+   "source_locator": null,
+   "derived_from": [],
+   "note": "fischer does not state which load case a duct on a suspended channel is; LC1 is the researcher's mechanics argument (smallest total capacity)"
+  },
+  {
+   "name": "rod_tension_capacity",
+   "value": null,
+   "unit": "N",
+   "evidence": "EXPERIMENTAL_ASSUMPTION",
+   "source_document": null,
+   "source_page": null,
+   "source_locator": null,
+   "derived_from": [],
+   "note": "NOT DOCUMENTED by fischer for the G M10 rod; rod strength is therefore not checked and no value is invented"
+  }
+ ],
+ "unverified_source_data": [
+  {
+   "name": "duct_mass_per_length",
+   "value": 22.4,
+   "unit": "kg/m",
+   "evidence": "UNVERIFIED_SOURCE_DATA",
+   "source_document": "walraven-duct-dimensions-weights-en-2019",
+   "source_page": 3,
+   "source_locator": "Air Duct: insulated - Declaration of weight in kg/m",
+   "derived_from": [],
+   "note": "insulated; Walraven duct weight table - a different manufacturer's duct than the one installed (unknown)"
+  },
+  {
+   "name": "channel_mass_per_length",
+   "value": 2.45,
+   "unit": "kg/m",
+   "evidence": "UNVERIFIED_SOURCE_DATA",
+   "source_document": "fischer-vku-channel-fus-2025",
+   "source_page": 3,
+   "source_locator": "Technical data (FUS channels)",
+   "derived_from": [],
+   "note": "catalogue 2025; the web page prints 2.53 kg/m (edition conflict recorded, unresolved)"
+  },
+  {
+   "name": "channel_section_height",
+   "value": 0.041,
+   "unit": "m",
+   "evidence": "UNVERIFIED_SOURCE_DATA",
+   "source_document": "fischer-vku-channel-fus-2025",
+   "source_page": 3,
+   "source_locator": "Technical data (FUS channels)",
+   "derived_from": [],
+   "note": "from the product designation FUS 41/2,5"
+  },
+  {
+   "name": "nut_recommended_tension_load",
+   "value": 8000.0,
+   "unit": "N",
+   "evidence": "UNVERIFIED_SOURCE_DATA",
+   "source_document": "fischer-vku-fus-system-2025",
+   "source_page": 14,
+   "source_locator": "Connection pipe clamp to mounting channel",
+   "derived_from": [],
+   "note": "FCN Clix M10 in FUS 2.5 mm; the table is for pipe clamps - applicability to a rod joint is NOT established"
+  }
+ ],
+ "engineering_guidance": [
+  {
+   "name": "guidance_context_rectangular_duct_spacing_2.0-2.5m",
+   "value": [
+    2.0,
+    2.5
+   ],
+   "unit": "m",
+   "evidence": "ENGINEERING_GUIDANCE",
+   "source_document": "thesis-ahonen-2021",
+   "source_page": 14,
+   "source_locator": "3.1.2 RT 84-10818 (LVI 12-10370)",
+   "derived_from": [],
+   "note": "SECONDARY report (thesis) of the SUPERSEDED RT 84-10818; the current RT 103447 was not accessible. Context only - not used as a rule."
+  }
+ ],
+ "verified_source_data": [],
+ "sensitivity_to_assumed_spacing": [
+  {
+   "max_spacing_m": 1.5,
+   "n_supports": 8,
+   "max_tributary_m": 1.421,
+   "max_channel_utilisation": 0.0916,
+   "evidence": "EXPERIMENTAL_ASSUMPTION (spacing) -> DERIVED_VALUE"
+  },
+  {
+   "max_spacing_m": 2.0,
+   "n_supports": 6,
+   "max_tributary_m": 1.99,
+   "max_channel_utilisation": 0.1267,
+   "evidence": "EXPERIMENTAL_ASSUMPTION (spacing) -> DERIVED_VALUE"
+  },
+  {
+   "max_spacing_m": 2.5,
+   "n_supports": 5,
+   "max_tributary_m": 2.488,
+   "max_channel_utilisation": 0.1573,
+   "evidence": "EXPERIMENTAL_ASSUMPTION (spacing) -> DERIVED_VALUE"
+  },
+  {
+   "max_spacing_m": 3.0,
+   "n_supports": 5,
+   "max_tributary_m": 2.488,
+   "max_channel_utilisation": 0.1573,
+   "evidence": "EXPERIMENTAL_ASSUMPTION (spacing) -> DERIVED_VALUE"
+  }
+ ]
+}
