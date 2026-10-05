@@ -134,5 +134,39 @@
   "notes": "HTTP 403 / challenge page; not circumvented. Content not seen.",
   "source_authority": "ENGINEERING_GUIDANCE",
   "relevant_pages": null
+ },
+ {
+  "document_id": "psk-standardisointi-psk-7304",
+  "manufacturer_id": "finnish_guidance",
+  "title": "PSK 7304 (PSK Standardisointi product page; metadata only, tables not available)",
+  "document_type": "WEB_PAGE",
+  "source_url": "https://psk-standardisointi.fi/psk-7304-3/",
+  "retrieval_date": "2026-10-05",
+  "version_date": "page lists the 2024 version (published 2024-09-30; correction in O.2); the standard's numerical tables are not publicly viewable",
+  "local_filename": "psk-psk-7304-3.html",
+  "licence_status": "NOT_REDISTRIBUTABLE",
+  "licence_note": "public web page, reference only, not committed",
+  "sha256": "362023f11351f38e87fd93ce240e37a124decca309952dab7455fffe84605eba",
+  "acquisition_status": "ACQUIRED",
+  "notes": "page lists the 2024 version (published 2024-09-30; correction in O.2); the standard's numerical tables are not publicly viewable",
+  "source_authority": "ENGINEERING_STANDARD",
+  "relevant_pages": null
+ },
+ {
+  "document_id": "psk-standardisointi-psk-73-series",
+  "manufacturer_id": "finnish_guidance",
+  "title": "PSK 73 support standards published (PSK Standardisointi news page)",
+  "document_type": "WEB_PAGE",
+  "source_url": "https://psk-standardisointi.fi/psk-73-kannakointistandardeja-julkaistu/?lang=en",
+  "retrieval_date": "2026-10-05",
+  "version_date": "lists PSK 7304/7306/7307/7308/7310/7311 etc., 5th editions, news dated 2023-12-05",
+  "local_filename": "psk-psk-73-kannakointistandardeja-julkaistu.html",
+  "licence_status": "NOT_REDISTRIBUTABLE",
+  "licence_note": "public web page, reference only, not committed",
+  "sha256": "af7f5e68c4e1d752b780a8660f4effeaa060817815b0091d1fb8cdaa9acec296",
+  "acquisition_status": "ACQUIRED",
+  "notes": "lists PSK 7304/7306/7307/7308/7310/7311 etc., 5th editions, news dated 2023-12-05",
+  "source_authority": "ENGINEERING_STANDARD",
+  "relevant_pages": null
  }
 ]

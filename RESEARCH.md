@@ -64,6 +64,18 @@ UNRESOLVED decision. Every step emits a real-time event, and every decision keep
 the result is an infeasible layout reported with its causes; constraints are not weakened to obtain a design. **No claim is made that any result is a code-compliant design.**
 See `outputs/design_sprint5/findings.md` and `docs/CODEX_HANDOFF.md`.
 
+## Emerging experimental cases (Sprint 5.5)
+
+**CASE A - pipe support design (research hypothesis: relatively deterministic, high automation potential).** The measured pipe outside diameter, material and orientation select clamp families
+from a structured catalogue by deterministic range comparison; spacing comes from a rule base whose authority is explicit (current PSK 7304: value not available; thesis tables as
+ENGINEERING_GUIDANCE). **CASE B - rectangular duct support design (Sprint 5: spatially constrained, assembly and host selection harder).**
+
+This is recorded as a hypothesis, not a finding. What the first real run of Case A showed: clamp-size selection, stationing, host search and clash checking were fully automatic and reproducible,
+but "diameter -> clamp" is only dimensional compatibility. Before any product is chosen the system must derive the service, the load cases and the required support functions; for a pressurised
+hydronic pipe that exposed restraint, thermal and vertical-riser questions the evidence base cannot answer (a DEMO water-hammer screening with registered experimental assumptions was used to exercise
+the workflow). The case is therefore automatable for gravity supports and unresolved for full engineering; whether it is *simpler* than Case B has to be judged on more runs. See
+`outputs/design_sprint55/findings.md`. **No claim is made that any result is a code-compliant or fully engineered design.**
+
 ## Reproducibility
 
 - Deterministic code paths; no randomness. Fixed canonical sign for axes.

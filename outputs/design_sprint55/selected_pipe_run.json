@@ -1,0 +1,1406 @@
+{
+ "run_id": "PIPE-8f3f9942",
+ "base": {
+  "run_id": "RUN-8f3f9942",
+  "system": null,
+  "section_mm": [
+   113.3,
+   113.3
+  ],
+  "elements": [
+   {
+    "index": 0,
+    "uid": "NBU_MedicalClinic_Eng-MEP:2viOIFPJPBG9Lf0H$Hfze7",
+    "guid": "2viOIFPJPBG9Lf0H$Hfze7",
+    "ifc_class": "IfcFlowSegment",
+    "name": "Pipe Types:Mechanical Pipe:1070333",
+    "kind": "LINEAR_SEGMENT",
+    "subtype": "",
+    "station_start": 0.0,
+    "station_end": 0.2775424209999997,
+    "path": [
+     [
+      -42.436279921,
+      21.778570079,
+      8.57
+     ],
+     [
+      -42.1587375,
+      21.778570079,
+      8.57
+     ]
+    ],
+    "length": 0.2775424209999997,
+    "geometry_method": "IFC_AXIS",
+    "confidence": "HIGH",
+    "cross_section_m": [
+     0.11332214765502693,
+     0.1133221476550285
+    ],
+    "provenance": "DERIVED"
+   },
+   {
+    "index": 1,
+    "uid": "NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYnW",
+    "guid": "1go9Gb0ZH1owrkoDHLvYnW",
+    "ifc_class": "IfcFlowFitting",
+    "name": "M_Elbow - Generic:Elbow - Generic:Elbow - Generic:1070117",
+    "kind": "ELBOW",
+    "subtype": "ELBOW",
+    "station_start": 0.2775424209999997,
+    "station_end": 0.36980295329543195,
+    "path": [
+     [
+      -42.1587375,
+      21.778570079,
+      8.57
+     ],
+     [
+      -42.15681566287276,
+      21.778601527793107,
+      8.57
+     ],
+     [
+      -42.154895883696845,
+      21.778695840496272,
+      8.57
+     ],
+     [
+      -42.152980218219895,
+      21.778852916117092,
+      8.57
+     ],
+     [
+      -42.15107071778448,
+      21.779072586455058,
+      8.57
+     ],
+     [
+      -42.14916942713149,
+      21.779354616281665,
+      8.57
+     ],
+     [
+      -42.14727838221058,
+      21.779698703592317,
+      8.57
+     ],
+     [
+      -42.14539960800002,
+      21.780104479929697,
+      8.57
+     ],
+     [
+      -42.14353511633829,
+      21.780571510778348,
+      8.57
+     ],
+     [
+      -42.14168690376977,
+      21.781099296029932,
+      8.57
+     ],
+     [
+      -42.139856949406756,
+      21.781687270518784,
+      8.57
+     ],
+     [
+      -42.13804721281023,
+      21.782334804627094,
+      8.57
+     ],
+     [
+      -42.136259631891456,
+      21.78304120495912,
+      8.57
+     ],
+     [
+      -42.134496120836864,
+      21.783805715083695,
+      8.57
+     ],
+     [
+      -42.132758568058264,
+      21.784627516344226,
+      8.57
+     ],
+     [
+      -42.131048834170684,
+      21.78550572873534,
+      8.57
+     ],
+     [
+      -42.129368750000005,
+      21.786439411845212,
+      8.57
+     ],
+     [
+      -42.12772011462243,
+      21.787427565862583,
+      8.57
+     ],
+     [
+      -42.12610469343801,
+      21.788469132647382,
+      8.57
+     ],
+     [
+      -42.12452421628023,
+      21.7895629968638,
+      8.57
+     ],
+     [
+      -42.1229803755636,
+      21.790707987174645,
+      8.57
+     ],
+     [
+      -42.12147482447144,
+      21.79190287749561,
+      8.57
+     ],
+     [
+      -42.12000917518556,
+      21.793146388308205,
+      8.57
+     ],
+     [
+      -42.118584997159935,
+      21.794437188029914,
+      8.57
+     ],
+     [
+      -42.11720381544006,
+      21.795773894440057,
+      8.57
+     ],
+     [
+      -42.115867109029914,
+      21.79715507615993,
+      8.57
+     ],
+     [
+      -42.114576309308205,
+      21.79857925418556,
+      8.57
+     ],
+     [
+      -42.113332798495605,
+      21.800044903471438,
+      8.57
+     ],
+     [
+      -42.112137908174645,
+      21.8015504545636,
+      8.57
+     ],
+     [
+      -42.110992917863804,
+      21.80309429528023,
+      8.57
+     ],
+     [
+      -42.10989905364738,
+      21.804674772438013,
+      8.57
+     ],
+     [
+      -42.10885748686258,
+      21.806290193622424,
+      8.57
+     ],
+     [
+      -42.10786933284521,
+      21.807938829,
+      8.57
+     ],
+     [
+      -42.10693564973534,
+      21.809618913170684,
+      8.57
+     ],
+     [
+      -42.10605743734423,
+      21.81132864705826,
+      8.57
+     ],
+     [
+      -42.10523563608369,
+      21.813066199836864,
+      8.57
+     ],
+     [
+      -42.10447112595912,
+      21.814829710891456,
+      8.57
+     ],
+     [
+      -42.103764725627094,
+      21.81661729181023,
+      8.57
+     ],
+     [
+      -42.103117191518784,
+      21.818427028406756,
+      8.57
+     ],
+     [
+      -42.10252921702993,
+      21.820256982769767,
+      8.57
+     ],
+     [
+      -42.10200143177835,
+      21.822105195338292,
+      8.57
+     ],
+     [
+      -42.1015344009297,
+      21.82396968700002,
+      8.57
+     ],
+     [
+      -42.10112862459232,
+      21.82584846121058,
+      8.57
+     ],
+     [
+      -42.10078453728167,
+      21.827739506131486,
+      8.57
+     ],
+     [
+      -42.100502507455055,
+      21.829640796784474,
+      8.57
+     ],
+     [
+      -42.10028283711709,
+      21.831550297219895,
+      8.57
+     ],
+     [
+      -42.10012576149627,
+      21.833465962696845,
+      8.57
+     ],
+     [
+      -42.10003144879311,
+      21.835385741872756,
+      8.57
+     ],
+     [
+      -42.1,
+      21.837307579,
+      8.57
+     ]
+    ],
+    "length": 0.09226053229543224,
+    "geometry_method": "ARC_FROM_ADJACENT_AXES",
+    "confidence": "MEDIUM",
+    "cross_section_m": null,
+    "provenance": "DERIVED"
+   },
+   {
+    "index": 2,
+    "uid": "NBU_MedicalClinic_Eng-MEP:1uXQ_P7Ev6TBvnngzIiuSn",
+    "guid": "1uXQ_P7Ev6TBvnngzIiuSn",
+    "ifc_class": "IfcFlowSegment",
+    "name": "Pipe Types:Mechanical Pipe:1068030",
+    "kind": "LINEAR_SEGMENT",
+    "subtype": "",
+    "station_start": 0.36980295329543195,
+    "station_end": 9.659758474295431,
+    "path": [
+     [
+      -42.1,
+      21.837307579,
+      8.57
+     ],
+     [
+      -42.1,
+      31.1272631,
+      8.57
+     ]
+    ],
+    "length": 9.289955521,
+    "geometry_method": "IFC_AXIS",
+    "confidence": "HIGH",
+    "cross_section_m": [
+     0.11332214765502546,
+     0.11332214765502896
+    ],
+    "provenance": "DERIVED"
+   },
+   {
+    "index": 3,
+    "uid": "NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYt5",
+    "guid": "1go9Gb0ZH1owrkoDHLvYt5",
+    "ifc_class": "IfcFlowFitting",
+    "name": "M_Elbow - Generic:Elbow - Generic:Elbow - Generic:1070464",
+    "kind": "ELBOW",
+    "subtype": "ELBOW",
+    "station_start": 9.659758474295431,
+    "station_end": 9.752019006590864,
+    "path": [
+     [
+      -42.1,
+      31.1272631,
+      8.57
+     ],
+     [
+      -42.10003144879311,
+      31.129184937127246,
+      8.57
+     ],
+     [
+      -42.10012576149627,
+      31.131104716303156,
+      8.57
+     ],
+     [
+      -42.10028283711709,
+      31.133020381780106,
+      8.57
+     ],
+     [
+      -42.100502507455055,
+      31.134929882215527,
+      8.57
+     ],
+     [
+      -42.10078453728167,
+      31.136831172868515,
+      8.57
+     ],
+     [
+      -42.10112862459232,
+      31.13872221778942,
+      8.57
+     ],
+     [
+      -42.1015344009297,
+      31.14060099199998,
+      8.57
+     ],
+     [
+      -42.10200143177835,
+      31.14246548366171,
+      8.57
+     ],
+     [
+      -42.10252921702993,
+      31.144313696230235,
+      8.57
+     ],
+     [
+      -42.103117191518784,
+      31.146143650593245,
+      8.57
+     ],
+     [
+      -42.103764725627094,
+      31.147953387189773,
+      8.57
+     ],
+     [
+      -42.10447112595912,
+      31.149740968108546,
+      8.57
+     ],
+     [
+      -42.10523563608369,
+      31.151504479163137,
+      8.57
+     ],
+     [
+      -42.10605743734423,
+      31.15324203194174,
+      8.57
+     ],
+     [
+      -42.10693564973534,
+      31.154951765829317,
+      8.57
+     ],
+     [
+      -42.10786933284521,
+      31.15663185,
+      8.57
+     ],
+     [
+      -42.10885748686258,
+      31.158280485377578,
+      8.57
+     ],
+     [
+      -42.10989905364738,
+      31.15989590656199,
+      8.57
+     ],
+     [
+      -42.110992917863804,
+      31.161476383719773,
+      8.57
+     ],
+     [
+      -42.112137908174645,
+      31.1630202244364,
+      8.57
+     ],
+     [
+      -42.113332798495605,
+      31.164525775528563,
+      8.57
+     ],
+     [
+      -42.114576309308205,
+      31.16599142481444,
+      8.57
+     ],
+     [
+      -42.115867109029914,
+      31.16741560284007,
+      8.57
+     ],
+     [
+      -42.11720381544006,
+      31.168796784559945,
+      8.57
+     ],
+     [
+      -42.118584997159935,
+      31.170133490970088,
+      8.57
+     ],
+     [
+      -42.12000917518556,
+      31.171424290691796,
+      8.57
+     ],
+     [
+      -42.12147482447144,
+      31.172667801504392,
+      8.57
+     ],
+     [
+      -42.1229803755636,
+      31.173862691825356,
+      8.57
+     ],
+     [
+      -42.12452421628023,
+      31.1750076821362,
+      8.57
+     ],
+     [
+      -42.12610469343801,
+      31.17610154635262,
+      8.57
+     ],
+     [
+      -42.12772011462243,
+      31.17714311313742,
+      8.57
+     ],
+     [
+      -42.12936875,
+      31.17813126715479,
+      8.57
+     ],
+     [
+      -42.131048834170684,
+      31.17906495026466,
+      8.57
+     ],
+     [
+      -42.132758568058264,
+      31.179943162655775,
+      8.57
+     ],
+     [
+      -42.134496120836864,
+      31.180764963916307,
+      8.57
+     ],
+     [
+      -42.136259631891456,
+      31.181529474040882,
+      8.57
+     ],
+     [
+      -42.13804721281023,
+      31.182235874372907,
+      8.57
+     ],
+     [
+      -42.139856949406756,
+      31.182883408481217,
+      8.57
+     ],
+     [
+      -42.14168690376977,
+      31.18347138297007,
+      8.57
+     ],
+     [
+      -42.14353511633829,
+      31.183999168221654,
+      8.57
+     ],
+     [
+      -42.14539960800002,
+      31.184466199070304,
+      8.57
+     ],
+     [
+      -42.14727838221058,
+      31.184871975407685,
+      8.57
+     ],
+     [
+      -42.14916942713149,
+      31.185216062718336,
+      8.57
+     ],
+     [
+      -42.15107071778448,
+      31.185498092544943,
+      8.57
+     ],
+     [
+      -42.152980218219895,
+      31.18571776288291,
+      8.57
+     ],
+     [
+      -42.154895883696845,
+      31.18587483850373,
+      8.57
+     ],
+     [
+      -42.15681566287276,
+      31.185969151206894,
+      8.57
+     ],
+     [
+      -42.1587375,
+      31.1860006,
+      8.57
+     ]
+    ],
+    "length": 0.09226053229543237,
+    "geometry_method": "ARC_FROM_ADJACENT_AXES",
+    "confidence": "MEDIUM",
+    "cross_section_m": null,
+    "provenance": "DERIVED"
+   },
+   {
+    "index": 4,
+    "uid": "NBU_MedicalClinic_Eng-MEP:0DYQaBv_15fOus07a17wt3",
+    "guid": "0DYQaBv_15fOus07a17wt3",
+    "ifc_class": "IfcFlowSegment",
+    "name": "Pipe Types:Mechanical Pipe:1068090",
+    "kind": "LINEAR_SEGMENT",
+    "subtype": "",
+    "station_start": 9.752019006590864,
+    "station_end": 10.326991869590863,
+    "path": [
+     [
+      -42.1587375,
+      31.1860006,
+      8.57
+     ],
+     [
+      -42.733710363,
+      31.1860006,
+      8.57
+     ]
+    ],
+    "length": 0.5749728629999993,
+    "geometry_method": "IFC_AXIS",
+    "confidence": "HIGH",
+    "cross_section_m": [
+     0.11332214765502673,
+     0.1133221476550282
+    ],
+    "provenance": "DERIVED"
+   },
+   {
+    "index": 5,
+    "uid": "NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYt4",
+    "guid": "1go9Gb0ZH1owrkoDHLvYt4",
+    "ifc_class": "IfcFlowFitting",
+    "name": "M_Elbow - Generic:Elbow - Generic:Elbow - Generic:1070465",
+    "kind": "ELBOW",
+    "subtype": "ELBOW",
+    "station_start": 10.326991869590863,
+    "station_end": 10.419252401886295,
+    "path": [
+     [
+      -42.733710363,
+      31.1860006,
+      8.57
+     ],
+     [
+      -42.73563220012724,
+      31.1860006,
+      8.569968551206893
+     ],
+     [
+      -42.737551979303156,
+      31.1860006,
+      8.569874238503727
+     ],
+     [
+      -42.739467644780106,
+      31.1860006,
+      8.569717162882908
+     ],
+     [
+      -42.74137714521552,
+      31.1860006,
+      8.569497492544944
+     ],
+     [
+      -42.74327843586851,
+      31.1860006,
+      8.569215462718336
+     ],
+     [
+      -42.74516948078942,
+      31.1860006,
+      8.568871375407685
+     ],
+     [
+      -42.74704825499998,
+      31.1860006,
+      8.568465599070302
+     ],
+     [
+      -42.74891274666171,
+      31.1860006,
+      8.567998568221654
+     ],
+     [
+      -42.750760959230234,
+      31.1860006,
+      8.567470782970071
+     ],
+     [
+      -42.752590913593245,
+      31.1860006,
+      8.56688280848122
+     ],
+     [
+      -42.75440065018977,
+      31.1860006,
+      8.566235274372909
+     ],
+     [
+      -42.756188231108545,
+      31.1860006,
+      8.565528874040883
+     ],
+     [
+      -42.75795174216314,
+      31.1860006,
+      8.564764363916307
+     ],
+     [
+      -42.75968929494174,
+      31.1860006,
+      8.563942562655777
+     ],
+     [
+      -42.76139902882932,
+      31.1860006,
+      8.563064350264662
+     ],
+     [
+      -42.763079112999996,
+      31.1860006,
+      8.562130667154788
+     ],
+     [
+      -42.764727748377574,
+      31.1860006,
+      8.561142513137417
+     ],
+     [
+      -42.76634316956199,
+      31.1860006,
+      8.560100946352621
+     ],
+     [
+      -42.76792364671977,
+      31.1860006,
+      8.559007082136201
+     ],
+     [
+      -42.7694674874364,
+      31.1860006,
+      8.557862091825356
+     ],
+     [
+      -42.77097303852856,
+      31.1860006,
+      8.556667201504395
+     ],
+     [
+      -42.77243868781444,
+      31.1860006,
+      8.555423690691796
+     ],
+     [
+      -42.773862865840066,
+      31.1860006,
+      8.55413289097009
+     ],
+     [
+      -42.775244047559944,
+      31.1860006,
+      8.552796184559945
+     ],
+     [
+      -42.77658075397009,
+      31.1860006,
+      8.551415002840068
+     ],
+     [
+      -42.777871553691796,
+      31.1860006,
+      8.54999082481444
+     ],
+     [
+      -42.779115064504396,
+      31.1860006,
+      8.548525175528562
+     ],
+     [
+      -42.780309954825356,
+      31.1860006,
+      8.5470196244364
+     ],
+     [
+      -42.7814549451362,
+      31.1860006,
+      8.545475783719773
+     ],
+     [
+      -42.78254880935262,
+      31.1860006,
+      8.54389530656199
+     ],
+     [
+      -42.78359037613742,
+      31.1860006,
+      8.542279885377576
+     ],
+     [
+      -42.78457853015479,
+      31.1860006,
+      8.54063125
+     ],
+     [
+      -42.78551221326466,
+      31.1860006,
+      8.538951165829317
+     ],
+     [
+      -42.786390425655775,
+      31.1860006,
+      8.53724143194174
+     ],
+     [
+      -42.78721222691631,
+      31.1860006,
+      8.535503879163135
+     ],
+     [
+      -42.78797673704088,
+      31.1860006,
+      8.533740368108544
+     ],
+     [
+      -42.78868313737291,
+      31.1860006,
+      8.531952787189773
+     ],
+     [
+      -42.78933067148122,
+      31.1860006,
+      8.530143050593246
+     ],
+     [
+      -42.78991864597007,
+      31.1860006,
+      8.528313096230235
+     ],
+     [
+      -42.79044643122165,
+      31.1860006,
+      8.52646488366171
+     ],
+     [
+      -42.7909134620703,
+      31.1860006,
+      8.524600391999982
+     ],
+     [
+      -42.79131923840768,
+      31.1860006,
+      8.522721617789424
+     ],
+     [
+      -42.79166332571833,
+      31.1860006,
+      8.520830572868515
+     ],
+     [
+      -42.79194535554495,
+      31.1860006,
+      8.518929282215526
+     ],
+     [
+      -42.79216502588291,
+      31.1860006,
+      8.517019781780109
+     ],
+     [
+      -42.79232210150373,
+      31.1860006,
+      8.515104116303156
+     ],
+     [
+      -42.79241641420689,
+      31.1860006,
+      8.513184337127244
+     ],
+     [
+      -42.792447863,
+      31.1860006,
+      8.5112625
+     ]
+    ],
+    "length": 0.09226053229543212,
+    "geometry_method": "ARC_FROM_ADJACENT_AXES",
+    "confidence": "MEDIUM",
+    "cross_section_m": null,
+    "provenance": "DERIVED"
+   },
+   {
+    "index": 6,
+    "uid": "NBU_MedicalClinic_Eng-MEP:3pOcqMi8r2De3eYQdyYPRx",
+    "guid": "3pOcqMi8r2De3eYQdyYPRx",
+    "ifc_class": "IfcFlowSegment",
+    "name": "Pipe Types:Mechanical Pipe:1070460",
+    "kind": "LINEAR_SEGMENT",
+    "subtype": "",
+    "station_start": 10.419252401886295,
+    "station_end": 14.263677401886296,
+    "path": [
+     [
+      -42.792447863,
+      31.1860006,
+      8.5112625
+     ],
+     [
+      -42.792447863,
+      31.1860006,
+      4.6668375
+     ]
+    ],
+    "length": 3.844425000000001,
+    "geometry_method": "IFC_AXIS",
+    "confidence": "HIGH",
+    "cross_section_m": [
+     0.1133221476550195,
+     0.11332214765502516
+    ],
+    "provenance": "DERIVED"
+   },
+   {
+    "index": 7,
+    "uid": "NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYqu",
+    "guid": "1go9Gb0ZH1owrkoDHLvYqu",
+    "ifc_class": "IfcFlowFitting",
+    "name": "M_Elbow - Generic:Elbow - Generic:Elbow - Generic:1070461",
+    "kind": "ELBOW",
+    "subtype": "ELBOW",
+    "station_start": 14.263677401886296,
+    "station_end": 14.355937934181728,
+    "path": [
+     [
+      -42.792447863,
+      31.1860006,
+      4.6668375
+     ],
+     [
+      -42.792447863,
+      31.186032048793106,
+      4.6649156628727555
+     ],
+     [
+      -42.792447863,
+      31.18612636149627,
+      4.662995883696844
+     ],
+     [
+      -42.792447863,
+      31.18628343711709,
+      4.661080218219892
+     ],
+     [
+      -42.792447863,
+      31.186503107455056,
+      4.659170717784474
+     ],
+     [
+      -42.792447863,
+      31.186785137281664,
+      4.657269427131485
+     ],
+     [
+      -42.792447863,
+      31.187129224592315,
+      4.655378382210578
+     ],
+     [
+      -42.792447863,
+      31.187535000929696,
+      4.653499608000018
+     ],
+     [
+      -42.792447863,
+      31.188002031778346,
+      4.651635116338291
+     ],
+     [
+      -42.792447863,
+      31.18852981702993,
+      4.649786903769766
+     ],
+     [
+      -42.792447863,
+      31.189117791518782,
+      4.647956949406756
+     ],
+     [
+      -42.792447863,
+      31.189765325627093,
+      4.646147212810226
+     ],
+     [
+      -42.792447863,
+      31.190471725959117,
+      4.644359631891455
+     ],
+     [
+      -42.792447863,
+      31.191236236083693,
+      4.642596120836864
+     ],
+     [
+      -42.792447863,
+      31.192058037344225,
+      4.6408585680582615
+     ],
+     [
+      -42.792447863,
+      31.19293624973534,
+      4.639148834170683
+     ],
+     [
+      -42.792447863,
+      31.19386993284521,
+      4.63746875
+     ],
+     [
+      -42.792447863,
+      31.19485808686258,
+      4.635820114622424
+     ],
+     [
+      -42.792447863,
+      31.19589965364738,
+      4.6342046934380114
+     ],
+     [
+      -42.792447863,
+      31.1969935178638,
+      4.632624216280227
+     ],
+     [
+      -42.792447863,
+      31.198138508174644,
+      4.6310803755636005
+     ],
+     [
+      -42.792447863,
+      31.199333398495607,
+      4.629574824471438
+     ],
+     [
+      -42.792447863,
+      31.200576909308204,
+      4.62810917518556
+     ],
+     [
+      -42.792447863,
+      31.201867709029912,
+      4.6266849971599315
+     ],
+     [
+      -42.792447863,
+      31.203204415440055,
+      4.625303815440056
+     ],
+     [
+      -42.792447863,
+      31.20458559715993,
+      4.623967109029911
+     ],
+     [
+      -42.792447863,
+      31.20600977518556,
+      4.622676309308204
+     ],
+     [
+      -42.792447863,
+      31.207475424471436,
+      4.621432798495606
+     ],
+     [
+      -42.792447863,
+      31.2089809755636,
+      4.620237908174643
+     ],
+     [
+      -42.792447863,
+      31.210524816280227,
+      4.6190929178638
+     ],
+     [
+      -42.792447863,
+      31.21210529343801,
+      4.617999053647379
+     ],
+     [
+      -42.792447863,
+      31.213720714622422,
+      4.6169574868625824
+     ],
+     [
+      -42.792447863,
+      31.21536935,
+      4.615969332845212
+     ],
+     [
+      -42.792447863,
+      31.217049434170683,
+      4.615035649735339
+     ],
+     [
+      -42.792447863,
+      31.21875916805826,
+      4.614157437344224
+     ],
+     [
+      -42.792447863,
+      31.220496720836863,
+      4.613335636083693
+     ],
+     [
+      -42.792447863,
+      31.222260231891454,
+      4.612571125959119
+     ],
+     [
+      -42.792447863,
+      31.224047812810227,
+      4.6118647256270915
+     ],
+     [
+      -42.792447863,
+      31.225857549406754,
+      4.611217191518781
+     ],
+     [
+      -42.792447863,
+      31.227687503769765,
+      4.6106292170299294
+     ],
+     [
+      -42.792447863,
+      31.22953571633829,
+      4.610101431778346
+     ],
+     [
+      -42.792447863,
+      31.231400208000018,
+      4.609634400929698
+     ],
+     [
+      -42.792447863,
+      31.233278982210578,
+      4.6092286245923155
+     ],
+     [
+      -42.792447863,
+      31.235170027131485,
+      4.608884537281665
+     ],
+     [
+      -42.792447863,
+      31.237071317784473,
+      4.608602507455056
+     ],
+     [
+      -42.792447863,
+      31.238980818219893,
+      4.608382837117092
+     ],
+     [
+      -42.792447863,
+      31.240896483696844,
+      4.608225761496273
+     ],
+     [
+      -42.792447863,
+      31.242816262872754,
+      4.608131448793107
+     ],
+     [
+      -42.792447863,
+      31.2447381,
+      4.6081
+     ]
+    ],
+    "length": 0.09226053229543288,
+    "geometry_method": "ARC_FROM_ADJACENT_AXES",
+    "confidence": "MEDIUM",
+    "cross_section_m": null,
+    "provenance": "DERIVED"
+   },
+   {
+    "index": 8,
+    "uid": "NBU_MedicalClinic_Eng-MEP:1yy7UFqS9Ez9G8bEZwJj49",
+    "guid": "1yy7UFqS9Ez9G8bEZwJj49",
+    "ifc_class": "IfcFlowSegment",
+    "name": "Pipe Types:Mechanical Pipe:1070408",
+    "kind": "LINEAR_SEGMENT",
+    "subtype": "",
+    "station_start": 14.355937934181728,
+    "station_end": 14.642061320181728,
+    "path": [
+     [
+      -42.792447863,
+      31.2447381,
+      4.6081
+     ],
+     [
+      -42.792447863,
+      31.530861486,
+      4.6081
+     ]
+    ],
+    "length": 0.28612338599999987,
+    "geometry_method": "IFC_AXIS",
+    "confidence": "HIGH",
+    "cross_section_m": [
+     0.11332214765502105,
+     0.11332214765502507
+    ],
+    "provenance": "DERIVED"
+   }
+  ],
+  "total_length_m": 14.642061320181728,
+  "start_boundary": {
+   "side": "START",
+   "station": 0.0,
+   "xyz": [
+    -42.4363,
+    21.7786,
+    8.57
+   ],
+   "boundary_element_uid": "NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYrz",
+   "boundary_element_name": "M_Transition - Generic:Transition - Generic:Transition - Generic:1070392",
+   "boundary_kind": "TRANSITION",
+   "reason": "transition: the cross-section changes, so the run (and its loads) ends here"
+  },
+  "end_boundary": {
+   "side": "END",
+   "station": 14.6421,
+   "xyz": [
+    -42.7924,
+    31.5309,
+    4.6081
+   ],
+   "boundary_element_uid": "NBU_MedicalClinic_Eng-MEP:0JGTSjcSn7v8o$ZI4qc5Ms",
+   "boundary_element_name": "M_Air Handling Unit - Split System - Horizontal:63300000 J:63300000 J:570459",
+   "boundary_kind": "UNKNOWN",
+   "reason": "IfcFlowMovingDevice M_Air Handling Unit - Split System - Horizontal:63300000 J:63300000 J:570459: not traversed"
+  },
+  "branches": [],
+  "geometry_confidence": "MEDIUM (fitting paths are constructed from the adjacent segment axes, not read from the IFC)",
+  "connectivity_provenance": "IFC_PORT (topology edges; no geometric inference used to join elements)",
+  "seed_uid": "NBU_MedicalClinic_Eng-MEP:1uXQ_P7Ev6TBvnngzIiuSn",
+  "notes": []
+ },
+ "system_type": "Hydronic Return",
+ "system_name": "Hydronic Return 1",
+ "material": "Carbon Steel",
+ "material_source": "PSet_Revit_Type_Mechanical.Material",
+ "pipe_class": "Schedule 40",
+ "outside_diameter_mm": 114.3,
+ "outside_diameter_source": "PSet_Revit_Dimensions.Outer Diameter [IfcReal, unit not declared]; unit set to foot (x0.3048 m) because it reproduces the measured cross-section 0.1133 x 0.1133 m within 3%",
+ "insulation_state": "UNINSULATED",
+ "insulation_source": "PSet_Revit_Mechanical.Insulation Thickness = 0 (the IFC states no insulation thickness; a real installation may differ)",
+ "contents": "LIQUID",
+ "contents_source": "system type 'Hydronic Return' implies a water-based liquid (inferred, not stated by the IFC)",
+ "orientation_of_elements": {
+  "NBU_MedicalClinic_Eng-MEP:2viOIFPJPBG9Lf0H$Hfze7": "HORIZONTAL",
+  "NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYnW": "SLOPED",
+  "NBU_MedicalClinic_Eng-MEP:1uXQ_P7Ev6TBvnngzIiuSn": "HORIZONTAL",
+  "NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYt5": "SLOPED",
+  "NBU_MedicalClinic_Eng-MEP:0DYQaBv_15fOus07a17wt3": "HORIZONTAL",
+  "NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYt4": "SLOPED",
+  "NBU_MedicalClinic_Eng-MEP:3pOcqMi8r2De3eYQdyYPRx": "VERTICAL",
+  "NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYqu": "SLOPED",
+  "NBU_MedicalClinic_Eng-MEP:1yy7UFqS9Ez9G8bEZwJj49": "HORIZONTAL"
+ },
+ "regions": [
+  {
+   "region_id": "R1",
+   "kind": "HORIZONTAL_RUN",
+   "orientation": "HORIZONTAL",
+   "station_start": 0.0,
+   "station_end": 10.326991869590863,
+   "element_uids": [
+    "NBU_MedicalClinic_Eng-MEP:2viOIFPJPBG9Lf0H$Hfze7",
+    "NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYnW",
+    "NBU_MedicalClinic_Eng-MEP:1uXQ_P7Ev6TBvnngzIiuSn",
+    "NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYt5",
+    "NBU_MedicalClinic_Eng-MEP:0DYQaBv_15fOus07a17wt3"
+   ],
+   "bends_inside": [
+    "NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYnW",
+    "NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYt5"
+   ],
+   "notes": ""
+  },
+  {
+   "region_id": "R2",
+   "kind": "BEND_REGION",
+   "orientation": "SLOPED",
+   "station_start": 10.326991869590863,
+   "station_end": 10.419252401886295,
+   "element_uids": [
+    "NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYt4"
+   ],
+   "bends_inside": [],
+   "notes": "elbow between HORIZONTAL and VERTICAL pipe: no evidence for support requirements here"
+  },
+  {
+   "region_id": "R3",
+   "kind": "VERTICAL_RISER",
+   "orientation": "VERTICAL",
+   "station_start": 10.419252401886295,
+   "station_end": 14.263677401886296,
+   "element_uids": [
+    "NBU_MedicalClinic_Eng-MEP:3pOcqMi8r2De3eYQdyYPRx"
+   ],
+   "bends_inside": [],
+   "notes": ""
+  },
+  {
+   "region_id": "R4",
+   "kind": "BEND_REGION",
+   "orientation": "SLOPED",
+   "station_start": 14.263677401886296,
+   "station_end": 14.355937934181728,
+   "element_uids": [
+    "NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYqu"
+   ],
+   "bends_inside": [],
+   "notes": "elbow between VERTICAL and HORIZONTAL pipe: no evidence for support requirements here"
+  },
+  {
+   "region_id": "R5",
+   "kind": "HORIZONTAL_RUN",
+   "orientation": "HORIZONTAL",
+   "station_start": 14.355937934181728,
+   "station_end": 14.642061320181728,
+   "element_uids": [
+    "NBU_MedicalClinic_Eng-MEP:1yy7UFqS9Ez9G8bEZwJj49"
+   ],
+   "bends_inside": [],
+   "notes": ""
+  }
+ ],
+ "connectivity_provenance": "GEOMETRIC_INFERENCE (non-ambiguous edges only): the Eng-MEP model contains no IFC port connections, so continuity of the run is inferred from segment/fitting end proximity, not read from IFC",
+ "ifc_guids": [
+  "2viOIFPJPBG9Lf0H$Hfze7",
+  "1go9Gb0ZH1owrkoDHLvYnW",
+  "1uXQ_P7Ev6TBvnngzIiuSn",
+  "1go9Gb0ZH1owrkoDHLvYt5",
+  "0DYQaBv_15fOus07a17wt3",
+  "1go9Gb0ZH1owrkoDHLvYt4",
+  "3pOcqMi8r2De3eYQdyYPRx",
+  "1go9Gb0ZH1owrkoDHLvYqu",
+  "1yy7UFqS9Ez9G8bEZwJj49"
+ ],
+ "service": {
+  "medium": "WATER",
+  "pressure_regime": "PRESSURISED",
+  "thermal_regime": "UNKNOWN",
+  "system_type": "Hydronic Return",
+  "system_name": "Hydronic Return 1",
+  "basis": "system type 'Hydronic Return': a hydronic loop carries a water-based heat-carrier (glycol mixtures are possible); temperature not stated",
+  "confidence": "MEDIUM",
+  "inferred": true,
+  "evidence_class": "DERIVED_VALUE",
+  "note": "inferred from the Revit system type string; the IFC does not state the medium, pressure or temperature"
+ },
+ "inner_diameter_mm": 102.26,
+ "selection": {
+  "run_id": "PIPE-8f3f9942",
+  "seed_uid": "NBU_MedicalClinic_Eng-MEP:1uXQ_P7Ev6TBvnngzIiuSn",
+  "system_type": "Hydronic Return",
+  "material": "Carbon Steel",
+  "outside_diameter_mm": 114.3,
+  "insulation_state": "UNINSULATED",
+  "total_length_m": 14.642,
+  "n_segments": 5,
+  "n_fittings": 4,
+  "fitting_kinds": {
+   "ELBOW": 4
+  },
+  "lengths_by_orientation_m": {
+   "HORIZONTAL": 10.429,
+   "VERTICAL": 3.844,
+   "SLOPED": 0.0,
+   "UNKNOWN": 0.0
+  },
+  "start_boundary": "TRANSITION: transition: the cross-section changes, so the run (and its loads) ends",
+  "end_boundary": "UNKNOWN: IfcFlowMovingDevice M_Air Handling Unit - Split System - Horizontal:63",
+  "connectivity": "GEOMETRIC_INFERENCE (non-ambiguous edges only): the Eng-MEP ",
+  "eligible": true,
+  "ineligible_reasons": [],
+  "components": {
+   "length": 0.695,
+   "bends": 1.0,
+   "horizontal_share": 1.0,
+   "spacing_rule": 1.0,
+   "clamp_exists": 1.0,
+   "clear_boundaries": 0.5,
+   "nearby_structure": 0.917
+  },
+  "score": 0.8655,
+  "spacing_rule_status": "GUIDANCE_VALUE",
+  "compatible_clamps": 5,
+  "host_fraction": 0.9166666666666666
+ }
+}

@@ -1,0 +1,286 @@
+{
+ "clamp": {
+  "row": {
+   "manufacturer": "fischer",
+   "distributor": "Dahl",
+   "lvi_number": "3285266",
+   "pika_code": "WR08",
+   "alry_code": "9500",
+   "manufacturer_article": "562459",
+   "family": "FGRS",
+   "section_title": "Putkikannake M8/M10 FGRS",
+   "chapter": "ERISTETYT PUTKIKANNAKKEET",
+   "kind": "PIPE_CLAMP",
+   "specification_text": "108-115 mm M8/M10 Universal, erist.",
+   "od_min_mm": 108.0,
+   "od_max_mm": 115.0,
+   "nominal_size_label": null,
+   "thread_interface": [
+    "M8",
+    "M10"
+   ],
+   "sleeve_thread": null,
+   "lining": "INSULATING_LINING",
+   "material_or_coating": null,
+   "flange_thickness_min_mm": null,
+   "flange_thickness_max_mm": null,
+   "rod_diameter_mm": null,
+   "horizontal_applicability": "NOT_DOCUMENTED",
+   "vertical_applicability": "NOT_DOCUMENTED",
+   "suspension_only": "NOT_DOCUMENTED",
+   "load_capacity": "NOT_DOCUMENTED",
+   "pipe_material_restriction": "NOT_DOCUMENTED",
+   "document_id": "dahl-kannakkeet-kiinnitystarvikkeet-2025",
+   "page": 4,
+   "authority": "DISTRIBUTOR_CATALOG",
+   "verification_state": "MACHINE_EXTRACTED"
+  },
+  "result": "COMPATIBLE",
+  "reasons": [
+   "outside diameter 114.3 mm lies within the documented 108-115 mm range",
+   "documented thread interface M8/M10 includes M10",
+   "no documented restriction found for the stated pipe, orientation (horizontal rod suspension via the documented thread) and insulation"
+  ],
+  "not_documented": [
+   "horizontal applicability",
+   "vertical applicability",
+   "load capacity",
+   "pipe-material restriction"
+  ],
+  "dimensionally_compatible": true,
+  "engineering_suitability": "NOT_ESTABLISHED"
+ },
+ "clamp_alternatives": [
+  {
+   "row": {
+    "manufacturer": "fischer",
+    "distributor": "Dahl",
+    "lvi_number": "3233652",
+    "pika_code": "GA25",
+    "alry_code": "9500",
+    "manufacturer_article": "537992",
+    "family": "FRS",
+    "section_title": "Putkikannake FRS zink lamella",
+    "chapter": "ERISTÄMÄTTÖMÄT PUTKIPITIMET ERISTETYT TEOLLISUUSPITIMET",
+    "kind": "PIPE_CLAMP",
+    "specification_text": "108-116 M8/M10 ZL eristetty",
+    "od_min_mm": 108.0,
+    "od_max_mm": 116.0,
+    "nominal_size_label": null,
+    "thread_interface": [
+     "M8",
+     "M10"
+    ],
+    "sleeve_thread": null,
+    "lining": "INSULATING_LINING",
+    "material_or_coating": null,
+    "flange_thickness_min_mm": null,
+    "flange_thickness_max_mm": null,
+    "rod_diameter_mm": null,
+    "horizontal_applicability": "NOT_DOCUMENTED",
+    "vertical_applicability": "NOT_DOCUMENTED",
+    "suspension_only": "NOT_DOCUMENTED",
+    "load_capacity": "NOT_DOCUMENTED",
+    "pipe_material_restriction": "NOT_DOCUMENTED",
+    "document_id": "dahl-kannakkeet-kiinnitystarvikkeet-2025",
+    "page": 11,
+    "authority": "DISTRIBUTOR_CATALOG",
+    "verification_state": "MACHINE_EXTRACTED"
+   },
+   "result": "COMPATIBLE",
+   "reasons": [
+    "outside diameter 114.3 mm lies within the documented 108-116 mm range",
+    "documented thread interface M8/M10 includes M10",
+    "no documented restriction found for the stated pipe, orientation (horizontal rod suspension via the documented thread) and insulation"
+   ],
+   "not_documented": [
+    "horizontal applicability",
+    "vertical applicability",
+    "load capacity",
+    "pipe-material restriction"
+   ],
+   "dimensionally_compatible": true,
+   "engineering_suitability": "NOT_ESTABLISHED"
+  },
+  {
+   "row": {
+    "manufacturer": "fischer",
+    "distributor": "Dahl",
+    "lvi_number": "3233568",
+    "pika_code": "HX99",
+    "alry_code": "9500",
+    "manufacturer_article": "91506",
+    "family": "FRS",
+    "section_title": "Putkikannake 2-ruuvilla FRS",
+    "chapter": "ERISTETYT PUTKIKANNAKKEET",
+    "kind": "PIPE_CLAMP",
+    "specification_text": "108-116 mm M8/M10 eristetty",
+    "od_min_mm": 108.0,
+    "od_max_mm": 116.0,
+    "nominal_size_label": null,
+    "thread_interface": [
+     "M8",
+     "M10"
+    ],
+    "sleeve_thread": null,
+    "lining": "INSULATING_LINING",
+    "material_or_coating": null,
+    "flange_thickness_min_mm": null,
+    "flange_thickness_max_mm": null,
+    "rod_diameter_mm": null,
+    "horizontal_applicability": "NOT_DOCUMENTED",
+    "vertical_applicability": "NOT_DOCUMENTED",
+    "suspension_only": "NOT_DOCUMENTED",
+    "load_capacity": "NOT_DOCUMENTED",
+    "pipe_material_restriction": "NOT_DOCUMENTED",
+    "document_id": "dahl-kannakkeet-kiinnitystarvikkeet-2025",
+    "page": 4,
+    "authority": "DISTRIBUTOR_CATALOG",
+    "verification_state": "MACHINE_EXTRACTED"
+   },
+   "result": "COMPATIBLE",
+   "reasons": [
+    "outside diameter 114.3 mm lies within the documented 108-116 mm range",
+    "documented thread interface M8/M10 includes M10",
+    "no documented restriction found for the stated pipe, orientation (horizontal rod suspension via the documented thread) and insulation"
+   ],
+   "not_documented": [
+    "horizontal applicability",
+    "vertical applicability",
+    "load capacity",
+    "pipe-material restriction"
+   ],
+   "dimensionally_compatible": true,
+   "engineering_suitability": "NOT_ESTABLISHED"
+  },
+  {
+   "row": {
+    "manufacturer": "fischer",
+    "distributor": "Dahl",
+    "lvi_number": "3285070",
+    "pika_code": "JN44",
+    "alry_code": "9500",
+    "manufacturer_article": "539459",
+    "family": "FRS-L",
+    "section_title": "Putkikannake 2-ruuvilla FRS-L",
+    "chapter": "ERISTETYT PUTKIKANNAKKEET",
+    "kind": "PIPE_CLAMP",
+    "specification_text": "110-119 M8/M10 Universal, eristetty",
+    "od_min_mm": 110.0,
+    "od_max_mm": 119.0,
+    "nominal_size_label": null,
+    "thread_interface": [
+     "M8",
+     "M10"
+    ],
+    "sleeve_thread": null,
+    "lining": "INSULATING_LINING",
+    "material_or_coating": null,
+    "flange_thickness_min_mm": null,
+    "flange_thickness_max_mm": null,
+    "rod_diameter_mm": null,
+    "horizontal_applicability": "NOT_DOCUMENTED",
+    "vertical_applicability": "NOT_DOCUMENTED",
+    "suspension_only": "NOT_DOCUMENTED",
+    "load_capacity": "NOT_DOCUMENTED",
+    "pipe_material_restriction": "NOT_DOCUMENTED",
+    "document_id": "dahl-kannakkeet-kiinnitystarvikkeet-2025",
+    "page": 6,
+    "authority": "DISTRIBUTOR_CATALOG",
+    "verification_state": "MACHINE_EXTRACTED"
+   },
+   "result": "COMPATIBLE",
+   "reasons": [
+    "outside diameter 114.3 mm lies within the documented 110-119 mm range",
+    "documented thread interface M8/M10 includes M10",
+    "no documented restriction found for the stated pipe, orientation (horizontal rod suspension via the documented thread) and insulation"
+   ],
+   "not_documented": [
+    "horizontal applicability",
+    "vertical applicability",
+    "load capacity",
+    "pipe-material restriction"
+   ],
+   "dimensionally_compatible": true,
+   "engineering_suitability": "NOT_ESTABLISHED"
+  },
+  {
+   "row": {
+    "manufacturer": "fischer",
+    "distributor": "Dahl",
+    "lvi_number": "3233618",
+    "pika_code": "BG44",
+    "alry_code": "9500",
+    "manufacturer_article": "542421",
+    "family": "FRS",
+    "section_title": "Putkipidin HST A4 FRS",
+    "chapter": "ERISTETYT",
+    "kind": "PIPE_CLAMP",
+    "specification_text": "4\" 102-116 mm M8/10 eristetty A4",
+    "od_min_mm": 102.0,
+    "od_max_mm": 116.0,
+    "nominal_size_label": "4\"",
+    "thread_interface": [
+     "M8",
+     "M10"
+    ],
+    "sleeve_thread": null,
+    "lining": "INSULATING_LINING",
+    "material_or_coating": "A4 stainless",
+    "flange_thickness_min_mm": null,
+    "flange_thickness_max_mm": null,
+    "rod_diameter_mm": null,
+    "horizontal_applicability": "NOT_DOCUMENTED",
+    "vertical_applicability": "NOT_DOCUMENTED",
+    "suspension_only": "NOT_DOCUMENTED",
+    "load_capacity": "NOT_DOCUMENTED",
+    "pipe_material_restriction": "NOT_DOCUMENTED",
+    "document_id": "dahl-kannakkeet-kiinnitystarvikkeet-2025",
+    "page": 13,
+    "authority": "DISTRIBUTOR_CATALOG",
+    "verification_state": "MACHINE_EXTRACTED"
+   },
+   "result": "COMPATIBLE",
+   "reasons": [
+    "outside diameter 114.3 mm lies within the documented 102-116 mm range",
+    "documented thread interface M8/M10 includes M10",
+    "no documented restriction found for the stated pipe, orientation (horizontal rod suspension via the documented thread) and insulation"
+   ],
+   "not_documented": [
+    "horizontal applicability",
+    "vertical applicability",
+    "load capacity",
+    "pipe-material restriction"
+   ],
+   "dimensionally_compatible": true,
+   "engineering_suitability": "NOT_ESTABLISHED"
+  }
+ ],
+ "clamp_selection_rule": "narrowest documented range, centre distance, family, article",
+ "rod": {
+  "manufacturer": "fischer",
+  "family": "threaded rod G M10",
+  "articles": {
+   "79744": "1 m",
+   "79745": "2 m",
+   "557092": "3 m"
+  },
+  "thread": "M10",
+  "stress_area_mm2": 58.0,
+  "fub_n_per_mm2": 400.0,
+  "application": "threaded rod G is for use in dry interior areas",
+  "dahl_lvi": null,
+  "authority": "MANUFACTURER_DOCUMENT",
+  "verification": "MACHINE_EXTRACTED",
+  "note": "no recommended tension load is documented; no Dahl LVI number found for the fischer G rods in the supplied catalogues"
+ },
+ "attachments_used": [],
+ "attachment_strategies": [
+  "B_ROD_TO_OVERHEAD_HOST"
+ ],
+ "brace_member": {
+  "status": "NOT_SELECTED",
+  "reason": "no documented brace product, member size or capacity"
+ },
+ "geometry_hierarchy": "MANUFACTURER_IFC -> MANUFACTURER_BIM_CAD -> PARAMETRIC_GENERATED -> SIMPLIFIED_PROXY: no manufacturer geometry was obtained; clamp = SIMPLIFIED_PROXY ring (no dimensions printed), rod = parametric cylinder from the documented thread diameter"
+}

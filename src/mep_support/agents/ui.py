@@ -9,7 +9,7 @@ PAGE = r"""<!doctype html>
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.45 system-ui,Segoe UI,sans-serif;height:100vh;display:grid;grid-template-columns:420px 1fr;grid-template-rows:auto 1fr 210px;gap:8px;padding:8px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:0;overflow:auto}
 h2{margin:0 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-#brief{grid-column:1;grid-row:1;max-height:190px}#activity{grid-column:1;grid-row:2 / span 2}#model{grid-column:2;grid-row:2;padding:0;overflow:hidden;position:relative}#status{grid-column:2;grid-row:1;display:flex;gap:14px;flex-wrap:wrap;align-items:center}#inspect{grid-column:2;grid-row:3}
+#brief{grid-column:1;grid-row:1;max-height:190px}#activity{grid-column:1;grid-row:2 / span 2}#model{grid-column:2;grid-row:2;padding:0;overflow:hidden;position:relative}#status{grid-column:2;grid-row:1;display:flex;gap:14px;flex-wrap:wrap;align-items:center}#bottom{grid-column:2;grid-row:3;display:grid;grid-template-columns:minmax(250px,36%) 1fr;gap:8px;min-height:0}#bottom .panel{min-height:0;overflow:auto}#products{display:none}.sel{color:var(--ok);font-weight:600}.chipf{display:inline-block;padding:1px 7px;margin:1px 3px 1px 0;border-radius:8px;background:#243044;font-size:11px}.chipf.t{background:#12301c;color:var(--ok)}.chipf.f{background:#33290d;color:var(--warn)}
 #brieftext{white-space:pre-wrap;color:#c9d4e0}#plot{width:100%;height:100%}
 .ev{padding:3px 0;border-bottom:1px solid #1f2733;display:grid;grid-template-columns:52px 1fr;gap:6px}.ev .t{color:var(--mut);font-variant-numeric:tabular-nums}
 .chip{display:inline-block;font-size:10px;padding:0 5px;border-radius:8px;margin-right:5px;background:#243044;color:#a9c4ff}
@@ -24,10 +24,10 @@ button,select{background:#243044;color:var(--fg);border:1px solid var(--line);bo
 <div class="panel" id="status"><h2 style="margin:0;width:100%">Design status</h2></div>
 <div class="panel" id="activity"><h2>Agent activity <span id="mode" style="float:right"></span></h2><div id="log"></div></div>
 <div class="panel" id="model"><div id="plot"></div><div id="legend"></div></div>
-<div class="panel" id="inspect"><h2>Design inspection - click a support in the 3D view when the design is complete</h2><div id="insp">The final design is inspectable after DESIGN_COMPLETED.</div></div>
+<div id="bottom"><div class="panel" id="products"><h2>Product selection</h2><div id="prod"></div></div><div class="panel" id="inspect"><h2>Design inspection - click a support in the 3D view when the design is complete</h2><div id="insp">The final design is inspectable after DESIGN_COMPLETED.</div></div></div>
 <script>
 const MODE="__MODE__"; const REPLAY=__DATA__;
-let events=[], scene=null, finalDesign=null, selected=null, S={len:null,validation:'RUNNING',supports:0,reloc:0,coll:0,unres:0,tools:0,layout:'-',elapsed:0,done:false};
+let events=[], scene=null, finalDesign=null, selected=null, S={braces:0,len:null,validation:'RUNNING',supports:0,reloc:0,coll:0,unres:0,tools:0,layout:'-',elapsed:0,done:false};
 const $=id=>document.getElementById(id);
 const KEY=new Set(['RUN_RECONSTRUCTION_COMPLETED','SUPPORT_SYSTEM_SELECTED','FINAL_LAYOUT_ACCEPTED','NO_FEASIBLE_LAYOUT','DESIGN_COMPLETED','REPLAN_COMPLETED','BOM_GENERATED']);
 const BAD=new Set(['ROD_COLLISION_FOUND','CHANNEL_COLLISION_FOUND','HOST_NOT_FOUND','NO_FEASIBLE_LAYOUT','REVISION_FAILED','ERROR','TOOL_CALL_REJECTED']);
@@ -35,6 +35,15 @@ const WARN=new Set(['EVIDENCE_GAP_FOUND','UNRESOLVED_DECISION','ASSUMPTION_USED'
 const GOOD=new Set(['HOST_FOUND','SUPPORT_RELOCATED','SUPPORT_INSERTED','FINAL_LAYOUT_ACCEPTED','EVIDENCE_FOUND']);
 const HIDE=new Set(['TOOL_CALL_STARTED','SCENE_UPDATE','RELOCATION_TRY']);
 let tryCount=0;
+let prod={od:null,mat:null,ins:null,query:null,cands:[],selected:null,function:null,ready:null};
+function showProd(){const d=$('products'); d.style.display='block'; let h='';
+  if(prod.od!=null) h+='<div class="kv"><div>Pipe outside diameter</div><div><b>'+prod.od+' mm</b> ('+esc(prod.mat||'material unknown')+', '+esc(prod.ins||'')+')</div>';
+  if(prod.function) h+='<div>Required function</div><div>'+esc(prod.function)+'</div>';
+  if(prod.query) h+='<div>Catalogue query</div><div>'+esc(prod.query)+'</div>';
+  if(prod.cands.length) h+='<div>Compatible products</div><div><ul>'+prod.cands.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+  if(prod.selected) h+='<div>Selected</div><div class="sel">'+esc(prod.selected)+'</div>';
+  if(prod.ready){h+='<div>Readiness</div><div>'+Object.entries(prod.ready).filter(([k,v])=>typeof v==='boolean'||(v&&typeof v==='object')).map(([k,v])=>'<span class="chipf '+((v===true||(typeof v==='object'))?'t':'f')+'">'+k+(v===true?'':(v===false?' = no':''))+'</span>').join('')+'</div>';}
+  if(h) h+='</div>'; $('prod').innerHTML=h;}
 function fmt(t){return t.toFixed(1)+'s'}
 function addEvent(e){
   events.push(e); S.elapsed=e.t_rel_s;
@@ -44,6 +53,13 @@ function addEvent(e){
   if(e.event_type==='SUPPORT_RELOCATED') S.reloc++;
   if(e.event_type==='ROD_COLLISION_FOUND'||e.event_type==='CHANNEL_COLLISION_FOUND') S.coll++;
   if(e.event_type==='UNRESOLVED_DECISION') S.unres++;
+  if(e.event_type==='PIPE_DIAMETER_DETERMINED'){prod.od=e.data.od_mm;prod.mat=e.data.material;prod.ins=e.data.insulation;showProd();}
+  if(e.event_type==='SUPPORT_FUNCTIONS_DERIVED'){prod.function='VERTICAL_LOAD_SUPPORT (gravity) first; restraint functions per the derived loads';showProd();}
+  if(e.event_type==='CLAMP_CATALOG_QUERY'){prod.query=e.message;prod.cands=[];showProd();}
+  if(e.event_type==='CLAMP_CANDIDATE_FOUND'){prod.cands.push(e.message);showProd();}
+  if(e.event_type==='CLAMP_SELECTED'){prod.selected=e.message.split('. Reason')[0]+'. Reason'+e.message.split('. Reason')[1].split('. DIMENSIONALLY')[0];showProd();}
+  if(e.event_type==='DEMO_READINESS'){prod.ready=e.data;showProd();}
+  if(e.event_type==='BRACE_SELECTED') S.braces=(S.braces||0)+1;
   if(e.event_type==='BRIEF_RECEIVED') loadPayload(e.payload_ref,p=>{if(p&&p.brief)$('brieftext').textContent=p.brief.text;});
   if(e.event_type==='SCENE_UPDATE') loadPayload(e.payload_ref,p=>{scene=p;S.supports=p.supports.length;render();});
   if(e.event_type==='DESIGN_COMPLETED'){S.done=true;loadFinal();}
@@ -61,7 +77,7 @@ function loadFinal(){ if(MODE==='replay'){finalDesign=REPLAY.final;render();retu
 function status(){
   const el=$('status'); const cls=S.done?(S.validation):'RUNNING';
   el.innerHTML='<h2 style="margin:0;width:100%">Design status</h2>'
-   +st('Run length',S.len==null?'-':S.len.toFixed(1)+' m')+st('Layout',S.layout)+st('Supports',S.supports)+st('Relocations',S.reloc)+st('Collisions found',S.coll)+st('Unresolved',S.unres)+st('Tool calls',S.tools)+st('Elapsed',S.elapsed.toFixed(0)+' s')
+   +st('Run length',S.len==null?'-':S.len.toFixed(1)+' m')+st('Layout',S.layout)+st('Supports',S.supports)+st('Relocations',S.reloc)+(S.braces?st('Braces',S.braces):'')+st('Collisions found',S.coll)+st('Unresolved',S.unres)+st('Tool calls',S.tools)+st('Elapsed',S.elapsed.toFixed(0)+' s')
    +'<div class="stat"><span>Validation</span><b><span class="pill '+(S.done?S.validation:'RUNNING')+'">'+(S.done?S.validation:(S.validation==='RUNNING'?'RUNNING':S.validation+' (so far)'))+'</span></b></div>'
    +(S.done&&finalDesign?'<div class="stat"><span>Result</span><b><span class="pill '+(finalDesign.accepted?'ACCEPTED':'REJECTED')+'">'+(finalDesign.accepted?'LAYOUT ACCEPTED':'NO FEASIBLE LAYOUT')+'</span></b></div>':'');
 }
@@ -83,13 +99,29 @@ function render(){
   if(sx.length)T.push({type:'scatter3d',mode:'markers',x:sx,y:sy,z:sz,marker:{size:4,symbol:'square',color:'#58a6ff'},hovertext:sh,hoverinfo:'text',showlegend:false,name:'GEOMETRIC_HOST_CANDIDATE'});
   if(scene.collisions.length)T.push({type:'scatter3d',mode:'markers',x:scene.collisions.map(c=>c.at[0]),y:scene.collisions.map(c=>c.at[1]),z:scene.collisions.map(c=>c.at[2]),marker:{size:6,symbol:'x',color:'#ff4d4d'},hovertext:scene.collisions.map(c=>c.support+' '+c.subject+' x '+c.element),hoverinfo:'text',showlegend:false,name:'blocking collisions'});
   for(const o of scene.obstacles){const b=box(o);T.push({type:'scatter3d',mode:'lines',x:b.x,y:b.y,z:b.z,line:{width:2,color:'#ff7b72'},hovertext:o.name,hoverinfo:'text',showlegend:false});}
+  for(const b of (scene.braces||[])){const col=b.state==='SELECTED'?'#ff9f1c':'#f85149';
+    T.push({type:'scatter3d',mode:'lines',x:[b.start[0],b.end[0]],y:[b.start[1],b.end[1]],z:[b.start[2],b.end[2]],line:{width:5,color:col,dash:b.state==='SELECTED'?'solid':'dash'},hovertext:b.support_id+' brace '+(b.axial_n?b.sense.toLowerCase()+' '+b.axial_n.toFixed(0)+' N at '+b.angle_deg.toFixed(1)+' deg':'NO FEASIBLE BRACE'),hoverinfo:'text',showlegend:false});}
+  if((scene.bends||[]).length)T.push({type:'scatter3d',mode:'markers',x:scene.bends.map(b=>b.xyz[0]),y:scene.bends.map(b=>b.xyz[1]),z:scene.bends.map(b=>b.xyz[2]),marker:{size:4,color:'#b279a2',symbol:'diamond'},hovertext:scene.bends.map(b=>'bend: screening force '+b.force_n.map(v=>v.toFixed(0)).join(', ')+' N'),hoverinfo:'text',showlegend:false});
   const lay={margin:{l:0,r:0,t:0,b:0},paper_bgcolor:'#171d25',scene:{aspectmode:'data',bgcolor:'#0f1318',xaxis:{showgrid:false,visible:false},yaxis:{showgrid:false,visible:false},zaxis:{showgrid:false,visible:false}},uirevision:'keep'};
   Plotly.react('plot',T,lay,{responsive:true,displaylogo:false});
   $('legend').innerHTML='run elements <i style="background:#4c78a8"></i>segment<i style="background:#f58518"></i>elbow<i style="background:#b279a2"></i>tee &nbsp;|&nbsp; supports <i style="background:#3fb950"></i>accepted<i style="background:#f85149"></i>rejected<i style="background:#58a6ff"></i>host candidate<i style="background:#ff4d4d"></i>blocking collision &nbsp;|&nbsp; '+esc(scene.note||'');
   const pl=$('plot'); if(!pl._bound){pl._bound=true;pl.on('plotly_click',d=>{const p=d.points[0];if(p&&p.customdata)inspect(p.customdata);});}
   status();
 }
+function inspectPipe(id){
+  const t=finalDesign.support_traces[id], li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  const R=t.rule||{}, C=t.clamp, A=t.attachment, D=t.decision, X=t.restraint;
+  $('insp').innerHTML='<div class="kv"><div>Support</div><div><b>'+id+'</b> (GRAVITY_SUPPORT) @ station '+t.station_m.toFixed(2)+' m</div>'
+   +'<div>PIPE</div><div>GUID '+t.pipe.element_guid+', OD '+t.pipe.outside_diameter_mm+' mm, '+esc(t.pipe.material||'?')+', '+t.pipe.orientation+', system '+esc(t.pipe.system||'?')+', insulation '+t.pipe.insulation+(t.service?', service '+t.service.medium+' ('+t.service.confidence+')':'')+'</div>'
+   +'<div>RULE</div><div>spacing '+(R.max_support_spacing_m==null?'unresolved':R.max_support_spacing_m+' m')+' - '+esc(R.authority||'')+'; '+esc(R.edition||'')+(R.current_standard?'; current standard '+esc(R.current_standard.status):'')+'; verification '+esc(R.verification||'')+'</div>'
+   +'<div>CLAMP</div><div>fischer '+esc(C.family)+' '+C.od_range_mm.join('-')+' mm, thread '+esc(C.thread_interface.join('/'))+', manufacturer article <b>'+C.article+'</b>, Dahl LVI <b>'+C.lvi_number+'</b> ('+C.scope+'; '+C.engineering_suitability+')</div>'
+   +'<div>ATTACHMENT</div><div>'+esc(A.strategy)+' ['+A.status+'] rod '+(A.rod_length_m??'-')+' m ('+esc(A.rod_article||'-')+') to '+esc(A.host?A.host.class+' '+A.host.name:'no host')+'; geometry: '+esc(A.geometry)+li(A.components.map(c=>c.from+' -> '+c.to+' ['+c.interface+']'))+'</div>'
+   +'<div>DECISION</div><div>'+esc(D.required_because)+'; origin '+esc(D.origin)+(D.relocation?'; RELOCATED '+D.relocation.original_station.toFixed(2)+' -> '+D.relocation.new_station.toFixed(2)+' m ('+esc(D.relocation.reason.slice(0,110))+')':'')+'; alternatives rejected: '+esc((A.alternatives_rejected||[]).join(' | ').slice(0,260))+'</div>'
+   +(X?'<div>RESTRAINT</div><div>'+esc(X.support_object)+': horizontal screening load '+X.load.horizontal_magnitude_n.toFixed(0)+' N ('+esc(X.load.function)+'); '+(X.selected_brace?'brace '+esc(X.selected_brace.candidate_id)+' '+esc(X.selected_brace.axial_sense)+' '+X.selected_brace.axial_force_n.toFixed(0)+' N at '+X.selected_brace.actual_angle_deg.toFixed(1)+' deg, '+X.selected_brace.length_m.toFixed(2)+' m; combined reaction on structure '+esc(JSON.stringify(X.reaction.resultant_on_structure_n))+' N; anchors '+X.reaction.anchor_status:'NO FEASIBLE BRACE')+'</div>':'')
+   +'<div>UNRESOLVED</div><div>'+li(t.unresolved.map(u=>u.check+': '+u.message.slice(0,150)))+'</div></div>';
+}
 function inspect(id){
+  if(finalDesign&&finalDesign.support_traces&&finalDesign.support_traces[id]&&finalDesign.support_traces[id].pipe){return inspectPipe(id);}
   if(!finalDesign||!finalDesign.support_traces||!finalDesign.support_traces[id]){$('insp').textContent='The inspection data is available after the design is complete.';return;}
   const t=finalDesign.support_traces[id], sup=finalDesign.supports.find(s=>s.support_id===id);
   const li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';

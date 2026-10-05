@@ -1,0 +1,73 @@
+[
+ {
+  "document_id": "dahl-kannakkeet-kiinnitystarvikkeet-2025",
+  "file": "fischer-taskuesite-2025-web.pdf",
+  "sha256": "c74c8dc32d0362999efa158635d9040260d06d15c5b105a47112e730c3b8da6d",
+  "authority": "DISTRIBUTOR_CATALOG",
+  "role": "clamp / rod / beam-clamp identity and documented ranges, Fischer article numbers and Dahl LVI numbers",
+  "committed": false,
+  "note": "copyrighted; referenced by hash"
+ },
+ {
+  "document_id": "thesis-ahonen-2021",
+  "file": "Ahonen_Peetu_2021_theseus.pdf",
+  "sha256": "01b54efd89b7322d45d64383a44a759a327eff15652c4c63fc6a934fd4260a17",
+  "authority": "ENGINEERING_GUIDANCE",
+  "role": "reproduces the PSK 7304:2018 spacing tables (Appendix 1), bend/vertical/thermal discussion; relied on PSK 7304:2018, SFS 5364, RT 84-10818",
+  "committed": false
+ },
+ {
+  "document_id": "psk-standardisointi-psk-7304",
+  "file": "psk-psk-7304-3.html",
+  "sha256": "362023f11351f38e87fd93ce240e37a124decca309952dab7455fffe84605eba",
+  "authority": "ENGINEERING_STANDARD",
+  "role": "identifies the current PSK 7304 (2023/2024); numerical tables not available",
+  "committed": false
+ },
+ {
+  "document_id": "psk-standardisointi-psk-73-series",
+  "file": "psk-psk-73-kannakointistandardeja-julkaistu.html",
+  "sha256": "af7f5e68c4e1d752b780a8660f4effeaa060817815b0091d1fb8cdaa9acec296",
+  "authority": "ENGINEERING_STANDARD",
+  "role": "identifies PSK 7304/7306/7307/7308/7310/7311 (5th edition 2023)",
+  "committed": false
+ },
+ {
+  "document_id": "fischer-vku-threaded-rod-g",
+  "file": "VKU_THREADED-ROD-G_EN.pdf",
+  "sha256": "9ff523ff16b82660a023f48fb82167d4e99cfe5c9094acced23ef5dd51c7c2d9",
+  "authority": "MANUFACTURER_DOCUMENT",
+  "role": "fischer G rod: thread M10, steel class 4.8, stress area, strengths (no recommended load)",
+  "committed": false
+ },
+ {
+  "document_id": "ifc-NBU_MedicalClinic_Eng-MEP",
+  "file": "NBU_MedicalClinic_Eng-MEP.ifc",
+  "authority": "IFC",
+  "role": "pipe geometry, OD/ID, material, system type, insulation thickness; NO IFC port connections (connectivity inferred geometrically)"
+ },
+ {
+  "document_id": "ifc-NBU_MedicalClinic_Arch",
+  "file": "NBU_MedicalClinic_Arch.ifc",
+  "authority": "IFC",
+  "role": "host geometry and obstacles"
+ },
+ {
+  "document_id": "ifc-NBU_MedicalClinic_Eng-CON",
+  "file": "NBU_MedicalClinic_Eng-CON.ifc",
+  "authority": "IFC",
+  "role": "host geometry and obstacles"
+ },
+ {
+  "document_id": "ifc-NBU_MedicalClinic_Eng-HVAC",
+  "file": "NBU_MedicalClinic_Eng-HVAC.ifc",
+  "authority": "IFC",
+  "role": "host geometry and obstacles"
+ },
+ {
+  "document_id": "ifc-NBU_MedicalClinic_Eng-ELE",
+  "file": "NBU_MedicalClinic_Eng-ELE.ifc",
+  "authority": "IFC",
+  "role": "host geometry and obstacles"
+ }
+]

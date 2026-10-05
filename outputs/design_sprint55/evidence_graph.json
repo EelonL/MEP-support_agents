@@ -1,0 +1,1329 @@
+{
+ "nodes": [
+  {
+   "id": "BRIEF",
+   "type": "BRIEF",
+   "label": "BRIEF-PIPE-REFERENCE"
+  },
+  {
+   "id": "PIPE-8f3f9942",
+   "type": "PIPE_RUN",
+   "label": "PIPE-8f3f9942 14.6 m Carbon Steel OD 114.3"
+  },
+  {
+   "id": "IFC:NBU_MedicalClinic_Eng-MEP:2viOIFPJPBG9Lf0H$Hfze7",
+   "type": "IFC_ELEMENT",
+   "label": "LINEAR_SEGMENT Pipe Types:Mechanical Pipe:1070333",
+   "guid": "2viOIFPJPBG9Lf0H$Hfze7"
+  },
+  {
+   "id": "IFC:NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYnW",
+   "type": "IFC_ELEMENT",
+   "label": "ELBOW M_Elbow - Generic:Elbow - Generic:Elbow - Ge",
+   "guid": "1go9Gb0ZH1owrkoDHLvYnW"
+  },
+  {
+   "id": "IFC:NBU_MedicalClinic_Eng-MEP:1uXQ_P7Ev6TBvnngzIiuSn",
+   "type": "IFC_ELEMENT",
+   "label": "LINEAR_SEGMENT Pipe Types:Mechanical Pipe:1068030",
+   "guid": "1uXQ_P7Ev6TBvnngzIiuSn"
+  },
+  {
+   "id": "IFC:NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYt5",
+   "type": "IFC_ELEMENT",
+   "label": "ELBOW M_Elbow - Generic:Elbow - Generic:Elbow - Ge",
+   "guid": "1go9Gb0ZH1owrkoDHLvYt5"
+  },
+  {
+   "id": "IFC:NBU_MedicalClinic_Eng-MEP:0DYQaBv_15fOus07a17wt3",
+   "type": "IFC_ELEMENT",
+   "label": "LINEAR_SEGMENT Pipe Types:Mechanical Pipe:1068090",
+   "guid": "0DYQaBv_15fOus07a17wt3"
+  },
+  {
+   "id": "IFC:NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYt4",
+   "type": "IFC_ELEMENT",
+   "label": "ELBOW M_Elbow - Generic:Elbow - Generic:Elbow - Ge",
+   "guid": "1go9Gb0ZH1owrkoDHLvYt4"
+  },
+  {
+   "id": "IFC:NBU_MedicalClinic_Eng-MEP:3pOcqMi8r2De3eYQdyYPRx",
+   "type": "IFC_ELEMENT",
+   "label": "LINEAR_SEGMENT Pipe Types:Mechanical Pipe:1070460",
+   "guid": "3pOcqMi8r2De3eYQdyYPRx"
+  },
+  {
+   "id": "IFC:NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYqu",
+   "type": "IFC_ELEMENT",
+   "label": "ELBOW M_Elbow - Generic:Elbow - Generic:Elbow - Ge",
+   "guid": "1go9Gb0ZH1owrkoDHLvYqu"
+  },
+  {
+   "id": "IFC:NBU_MedicalClinic_Eng-MEP:1yy7UFqS9Ez9G8bEZwJj49",
+   "type": "IFC_ELEMENT",
+   "label": "LINEAR_SEGMENT Pipe Types:Mechanical Pipe:1070408",
+   "guid": "1yy7UFqS9Ez9G8bEZwJj49"
+  },
+  {
+   "id": "OD",
+   "type": "MEASURED_OD",
+   "label": "OD 114.3 mm",
+   "source": "PSet_Revit_Dimensions.Outer Diameter [IfcReal, unit not declared]; unit set to foot (x0.3048 m) because it reproduces the measured cross-section 0.1133 x 0.1133 m within 3%"
+  },
+  {
+   "id": "SERVICE",
+   "type": "SERVICE_CLASSIFICATION",
+   "label": "WATER (MEDIUM)"
+  },
+  {
+   "id": "LC:PIPE_SELF_WEIGHT",
+   "type": "LOAD_CASE",
+   "label": "PIPE_SELF_WEIGHT APPLICABLE",
+   "status": "APPLICABLE",
+   "evidence": "EXPERIMENTAL_ASSUMPTION"
+  },
+  {
+   "id": "LC:INSULATION_WEIGHT",
+   "type": "LOAD_CASE",
+   "label": "INSULATION_WEIGHT NOT_APPLICABLE",
+   "status": "NOT_APPLICABLE",
+   "evidence": "DERIVED_VALUE"
+  },
+  {
+   "id": "LC:CONTENT_WEIGHT",
+   "type": "LOAD_CASE",
+   "label": "CONTENT_WEIGHT APPLICABLE",
+   "status": "APPLICABLE",
+   "evidence": "EXPERIMENTAL_ASSUMPTION"
+  },
+  {
+   "id": "LC:COMPONENT_WEIGHT",
+   "type": "LOAD_CASE",
+   "label": "COMPONENT_WEIGHT UNRESOLVED",
+   "status": "UNRESOLVED",
+   "evidence": "NO_EVIDENCE"
+  },
+  {
+   "id": "LC:PRESSURE_THRUST",
+   "type": "LOAD_CASE",
+   "label": "PRESSURE_THRUST UNRESOLVED",
+   "status": "UNRESOLVED",
+   "evidence": "NO_EVIDENCE"
+  },
+  {
+   "id": "LC:PRESSURE_TRANSIENT",
+   "type": "LOAD_CASE",
+   "label": "PRESSURE_TRANSIENT APPLICABLE",
+   "status": "APPLICABLE",
+   "evidence": "DERIVED_VALUE"
+  },
+  {
+   "id": "LC:WATER_HAMMER",
+   "type": "LOAD_CASE",
+   "label": "WATER_HAMMER APPLICABLE",
+   "status": "APPLICABLE",
+   "evidence": "DERIVED_VALUE"
+  },
+  {
+   "id": "LC:THERMAL_ACTION",
+   "type": "LOAD_CASE",
+   "label": "THERMAL_ACTION UNRESOLVED",
+   "status": "UNRESOLVED",
+   "evidence": "NO_EVIDENCE"
+  },
+  {
+   "id": "LC:OTHER_STATIC_ACTION",
+   "type": "LOAD_CASE",
+   "label": "OTHER_STATIC_ACTION UNRESOLVED",
+   "status": "UNRESOLVED",
+   "evidence": "NO_EVIDENCE"
+  },
+  {
+   "id": "LC:OTHER_DYNAMIC_ACTION",
+   "type": "LOAD_CASE",
+   "label": "OTHER_DYNAMIC_ACTION UNRESOLVED",
+   "status": "UNRESOLVED",
+   "evidence": "NO_EVIDENCE"
+  },
+  {
+   "id": "FN-R1-VERTICAL_LOAD_SUPPORT",
+   "type": "REQUIRED_SUPPORT_FUNCTION",
+   "label": "VERTICAL_LOAD_SUPPORT REQUIRED (HORIZONTAL_RUN)",
+   "status": "REQUIRED"
+  },
+  {
+   "id": "FN-R1-LATERAL_RESTRAINT",
+   "type": "REQUIRED_SUPPORT_FUNCTION",
+   "label": "LATERAL_RESTRAINT REQUIRED (HORIZONTAL_RUN)",
+   "status": "REQUIRED"
+  },
+  {
+   "id": "FN-R1-AXIAL_RESTRAINT",
+   "type": "REQUIRED_SUPPORT_FUNCTION",
+   "label": "AXIAL_RESTRAINT REQUIRED (HORIZONTAL_RUN)",
+   "status": "REQUIRED"
+  },
+  {
+   "id": "FN-R1-DYNAMIC_RESTRAINT",
+   "type": "REQUIRED_SUPPORT_FUNCTION",
+   "label": "DYNAMIC_RESTRAINT REQUIRED (HORIZONTAL_RUN)",
+   "status": "REQUIRED"
+  },
+  {
+   "id": "FN-R1-FIXED_POINT",
+   "type": "REQUIRED_SUPPORT_FUNCTION",
+   "label": "FIXED_POINT REVIEW_REQUIRED (HORIZONTAL_RUN)",
+   "status": "REVIEW_REQUIRED"
+  },
+  {
+   "id": "FN-R1-GUIDE",
+   "type": "REQUIRED_SUPPORT_FUNCTION",
+   "label": "GUIDE REVIEW_REQUIRED (HORIZONTAL_RUN)",
+   "status": "REVIEW_REQUIRED"
+  },
+  {
+   "id": "FN-R1-SLIDING_SUPPORT",
+   "type": "REQUIRED_SUPPORT_FUNCTION",
+   "label": "SLIDING_SUPPORT REVIEW_REQUIRED (HORIZONTAL_RUN)",
+   "status": "REVIEW_REQUIRED"
+  },
+  {
+   "id": "FN-R2-VERTICAL_LOAD_SUPPORT",
+   "type": "REQUIRED_SUPPORT_FUNCTION",
+   "label": "VERTICAL_LOAD_SUPPORT UNRESOLVED (BEND_REGION)",
+   "status": "UNRESOLVED"
+  },
+  {
+   "id": "FN-R2-AXIAL_RESTRAINT",
+   "type": "REQUIRED_SUPPORT_FUNCTION",
+   "label": "AXIAL_RESTRAINT REQUIRED (BEND_REGION)",
+   "status": "REQUIRED"
+  },
+  {
+   "id": "FN-R3-VERTICAL_LOAD_SUPPORT",
+   "type": "REQUIRED_SUPPORT_FUNCTION",
+   "label": "VERTICAL_LOAD_SUPPORT REQUIRED (VERTICAL_RISER)",
+   "status": "REQUIRED"
+  },
+  {
+   "id": "FN-R3-FIXED_POINT",
+   "type": "REQUIRED_SUPPORT_FUNCTION",
+   "label": "FIXED_POINT UNRESOLVED (VERTICAL_RISER)",
+   "status": "UNRESOLVED"
+  },
+  {
+   "id": "FN-R3-LATERAL_RESTRAINT",
+   "type": "REQUIRED_SUPPORT_FUNCTION",
+   "label": "LATERAL_RESTRAINT REQUIRED (VERTICAL_RISER)",
+   "status": "REQUIRED"
+  },
+  {
+   "id": "FN-R3-GUIDE",
+   "type": "REQUIRED_SUPPORT_FUNCTION",
+   "label": "GUIDE UNRESOLVED (VERTICAL_RISER)",
+   "status": "UNRESOLVED"
+  },
+  {
+   "id": "FN-R4-VERTICAL_LOAD_SUPPORT",
+   "type": "REQUIRED_SUPPORT_FUNCTION",
+   "label": "VERTICAL_LOAD_SUPPORT UNRESOLVED (BEND_REGION)",
+   "status": "UNRESOLVED"
+  },
+  {
+   "id": "FN-R4-AXIAL_RESTRAINT",
+   "type": "REQUIRED_SUPPORT_FUNCTION",
+   "label": "AXIAL_RESTRAINT REQUIRED (BEND_REGION)",
+   "status": "REQUIRED"
+  },
+  {
+   "id": "FN-R5-VERTICAL_LOAD_SUPPORT",
+   "type": "REQUIRED_SUPPORT_FUNCTION",
+   "label": "VERTICAL_LOAD_SUPPORT REQUIRED (HORIZONTAL_RUN)",
+   "status": "REQUIRED"
+  },
+  {
+   "id": "FN-R5-LATERAL_RESTRAINT",
+   "type": "REQUIRED_SUPPORT_FUNCTION",
+   "label": "LATERAL_RESTRAINT REQUIRED (HORIZONTAL_RUN)",
+   "status": "REQUIRED"
+  },
+  {
+   "id": "FN-R5-AXIAL_RESTRAINT",
+   "type": "REQUIRED_SUPPORT_FUNCTION",
+   "label": "AXIAL_RESTRAINT REQUIRED (HORIZONTAL_RUN)",
+   "status": "REQUIRED"
+  },
+  {
+   "id": "FN-R5-DYNAMIC_RESTRAINT",
+   "type": "REQUIRED_SUPPORT_FUNCTION",
+   "label": "DYNAMIC_RESTRAINT REQUIRED (HORIZONTAL_RUN)",
+   "status": "REQUIRED"
+  },
+  {
+   "id": "FN-R5-FIXED_POINT",
+   "type": "REQUIRED_SUPPORT_FUNCTION",
+   "label": "FIXED_POINT REVIEW_REQUIRED (HORIZONTAL_RUN)",
+   "status": "REVIEW_REQUIRED"
+  },
+  {
+   "id": "FN-R5-GUIDE",
+   "type": "REQUIRED_SUPPORT_FUNCTION",
+   "label": "GUIDE REVIEW_REQUIRED (HORIZONTAL_RUN)",
+   "status": "REVIEW_REQUIRED"
+  },
+  {
+   "id": "FN-R5-SLIDING_SUPPORT",
+   "type": "REQUIRED_SUPPORT_FUNCTION",
+   "label": "SLIDING_SUPPORT REVIEW_REQUIRED (HORIZONTAL_RUN)",
+   "status": "REVIEW_REQUIRED"
+  },
+  {
+   "id": "RULE",
+   "type": "ENGINEERING_RULE",
+   "label": "spacing 4.2 m (ENGINEERING_GUIDANCE)",
+   "status": "GUIDANCE_VALUE"
+  },
+  {
+   "id": "DOC:thesis-ahonen-2021",
+   "type": "SOURCE_DOCUMENT",
+   "label": "thesis-ahonen-2021"
+  },
+  {
+   "id": "PSK7304",
+   "type": "ENGINEERING_STANDARD",
+   "label": "PSK 7304 current: SOURCE_IDENTIFIED_VALUE_NOT_AVAILABLE"
+  },
+  {
+   "id": "REQ:clamp_size",
+   "type": "CLAMP_SIZE_REQUIREMENT",
+   "label": "OD 114.3 mm within range"
+  },
+  {
+   "id": "PRODUCT:562459",
+   "type": "MANUFACTURER_PRODUCT",
+   "label": "fischer FGRS 562459 108-115 mm"
+  },
+  {
+   "id": "DAHL:3285266",
+   "type": "DISTRIBUTOR_IDENTITY",
+   "label": "Dahl LVI 3285266"
+  },
+  {
+   "id": "DOC:dahl-kannakkeet-kiinnitystarvikkeet-2025",
+   "type": "SOURCE_DOCUMENT",
+   "label": "dahl-kannakkeet-kiinnitystarvikkeet-2025"
+  },
+  {
+   "id": "ASSUMPTION:A_SUPPORT_MODE_PINNED",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_SUPPORT_MODE_PINNED",
+   "value": "PINNED"
+  },
+  {
+   "id": "ASSUMPTION:A_STEEL_DENSITY",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_STEEL_DENSITY",
+   "value": "7850.0"
+  },
+  {
+   "id": "ASSUMPTION:A_WATER_DENSITY",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_WATER_DENSITY",
+   "value": "1000.0"
+  },
+  {
+   "id": "ASSUMPTION:A_FLOW_VELOCITY",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_FLOW_VELOCITY",
+   "value": "1.5"
+  },
+  {
+   "id": "ASSUMPTION:A_VALVE_CLOSING_TIME",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_VALVE_CLOSING_TIME",
+   "value": "0.5"
+  },
+  {
+   "id": "ASSUMPTION:A_WATER_BULK_MODULUS",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_WATER_BULK_MODULUS",
+   "value": "2200000000.0"
+  },
+  {
+   "id": "ASSUMPTION:A_STEEL_YOUNGS_MODULUS",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_STEEL_YOUNGS_MODULUS",
+   "value": "200000000000.0"
+  },
+  {
+   "id": "ASSUMPTION:A_SCREENING_LENGTH",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_SCREENING_LENGTH",
+   "value": "run length"
+  },
+  {
+   "id": "ASSUMPTION:A_TRANSIENT_BEND_MODEL",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_TRANSIENT_BEND_MODEL",
+   "value": "F = dp x A x (d_in - d_out) at every elbow simultaneously"
+  },
+  {
+   "id": "ASSUMPTION:A_ROD_THREAD_M10",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_ROD_THREAD_M10",
+   "value": "M10"
+  },
+  {
+   "id": "ASSUMPTION:A_ENV_DRY_INTERIOR",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_ENV_DRY_INTERIOR",
+   "value": "DRY_INTERIOR"
+  },
+  {
+   "id": "ASSUMPTION:A_END_OFFSET",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_END_OFFSET",
+   "value": "0.1"
+  },
+  {
+   "id": "ASSUMPTION:A_MAX_END_OVERHANG",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_MAX_END_OVERHANG",
+   "value": "0.5 x the spacing"
+  },
+  {
+   "id": "ASSUMPTION:A_CLAMP_PROXY",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_CLAMP_PROXY",
+   "value": "{'width_m': 0.04, 'margin_m': 0.02}"
+  },
+  {
+   "id": "ASSUMPTION:A_CLEARANCE_WARNING",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_CLEARANCE_WARNING",
+   "value": "0.025"
+  },
+  {
+   "id": "ASSUMPTION:A_RELOCATION_WINDOW",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_RELOCATION_WINDOW",
+   "value": "1.5"
+  },
+  {
+   "id": "ASSUMPTION:A_STRAIGHT_HORIZONTAL_ALLOWED",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_STRAIGHT_HORIZONTAL_ALLOWED",
+   "value": "True"
+  },
+  {
+   "id": "ASSUMPTION:A_BRACE_ANGLE_RANGE",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_BRACE_ANGLE_RANGE",
+   "value": "{'min_deg': 30.0, 'max_deg': 60.0, 'step_deg': 5.0}"
+  },
+  {
+   "id": "ASSUMPTION:A_BRACE_ATTACH_HEIGHT",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_BRACE_ATTACH_HEIGHT",
+   "value": "0.05"
+  },
+  {
+   "id": "ASSUMPTION:A_BRACE_ENVELOPE",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_BRACE_ENVELOPE",
+   "value": "0.02"
+  },
+  {
+   "id": "ASSUMPTION:A_RESTRAINT_ASSIGNMENT",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_RESTRAINT_ASSIGNMENT",
+   "value": "nearest gravity support in the same design chain"
+  },
+  {
+   "id": "WH",
+   "type": "DERIVED_VALUE",
+   "label": "water hammer dp 87.9 kPa (MICHAUD_GRADUAL_CLOSURE)"
+  },
+  {
+   "id": "SUP-G-001",
+   "type": "GRAVITY_SUPPORT",
+   "label": "SUP-G-001 @ 0.50 m",
+   "station": 0.5,
+   "origin": "RELOCATED"
+  },
+  {
+   "id": "HOST:22_kIllv127wWuzeSbBoPm",
+   "type": "GEOMETRIC_HOST_CANDIDATE",
+   "label": "IfcSlab Basic Roof:EPDM Membrane on Rigid Insul on"
+  },
+  {
+   "id": "CHECK:host.rod:SUP-G-001",
+   "type": "VALIDATION",
+   "label": "host.rod PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:attachment.clash:SUP-G-001",
+   "type": "VALIDATION",
+   "label": "attachment.clash WARN",
+   "status": "WARN"
+  },
+  {
+   "id": "CHECK:clamp.clash:SUP-G-001",
+   "type": "VALIDATION",
+   "label": "clamp.clash PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:attachment.product:SUP-G-001",
+   "type": "VALIDATION",
+   "label": "attachment.product UNRESOLVED",
+   "status": "UNRESOLVED"
+  },
+  {
+   "id": "CHECK:capacity.clamp_rod_attachment:SUP-G-001",
+   "type": "VALIDATION",
+   "label": "capacity.clamp_rod_attachment UNRESOLVED",
+   "status": "UNRESOLVED"
+  },
+  {
+   "id": "CHECK:brace.feasible:SUP-G-001",
+   "type": "VALIDATION",
+   "label": "brace.feasible PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:combined.reaction:SUP-G-001",
+   "type": "VALIDATION",
+   "label": "combined.reaction PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:brace.member_capacity:SUP-G-001",
+   "type": "VALIDATION",
+   "label": "brace.member_capacity UNRESOLVED",
+   "status": "UNRESOLVED"
+  },
+  {
+   "id": "CHECK:anchor.capacity:SUP-G-001",
+   "type": "VALIDATION",
+   "label": "anchor.capacity UNRESOLVED",
+   "status": "UNRESOLVED"
+  },
+  {
+   "id": "SUP-G-002",
+   "type": "GRAVITY_SUPPORT",
+   "label": "SUP-G-002 @ 4.30 m",
+   "station": 4.3,
+   "origin": "CANDIDATE:C1"
+  },
+  {
+   "id": "CHECK:host.rod:SUP-G-002",
+   "type": "VALIDATION",
+   "label": "host.rod PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:attachment.clash:SUP-G-002",
+   "type": "VALIDATION",
+   "label": "attachment.clash WARN",
+   "status": "WARN"
+  },
+  {
+   "id": "CHECK:clamp.clash:SUP-G-002",
+   "type": "VALIDATION",
+   "label": "clamp.clash PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:attachment.product:SUP-G-002",
+   "type": "VALIDATION",
+   "label": "attachment.product UNRESOLVED",
+   "status": "UNRESOLVED"
+  },
+  {
+   "id": "CHECK:capacity.clamp_rod_attachment:SUP-G-002",
+   "type": "VALIDATION",
+   "label": "capacity.clamp_rod_attachment UNRESOLVED",
+   "status": "UNRESOLVED"
+  },
+  {
+   "id": "SUP-G-003",
+   "type": "GRAVITY_SUPPORT",
+   "label": "SUP-G-003 @ 8.50 m",
+   "station": 8.5,
+   "origin": "CANDIDATE:C1"
+  },
+  {
+   "id": "CHECK:host.rod:SUP-G-003",
+   "type": "VALIDATION",
+   "label": "host.rod PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:attachment.clash:SUP-G-003",
+   "type": "VALIDATION",
+   "label": "attachment.clash WARN",
+   "status": "WARN"
+  },
+  {
+   "id": "CHECK:clamp.clash:SUP-G-003",
+   "type": "VALIDATION",
+   "label": "clamp.clash PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:attachment.product:SUP-G-003",
+   "type": "VALIDATION",
+   "label": "attachment.product UNRESOLVED",
+   "status": "UNRESOLVED"
+  },
+  {
+   "id": "CHECK:capacity.clamp_rod_attachment:SUP-G-003",
+   "type": "VALIDATION",
+   "label": "capacity.clamp_rod_attachment UNRESOLVED",
+   "status": "UNRESOLVED"
+  },
+  {
+   "id": "CHECK:brace.feasible:SUP-G-003",
+   "type": "VALIDATION",
+   "label": "brace.feasible PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:combined.reaction:SUP-G-003",
+   "type": "VALIDATION",
+   "label": "combined.reaction PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:brace.member_capacity:SUP-G-003",
+   "type": "VALIDATION",
+   "label": "brace.member_capacity UNRESOLVED",
+   "status": "UNRESOLVED"
+  },
+  {
+   "id": "CHECK:anchor.capacity:SUP-G-003",
+   "type": "VALIDATION",
+   "label": "anchor.capacity UNRESOLVED",
+   "status": "UNRESOLVED"
+  },
+  {
+   "id": "SUP-R-001",
+   "type": "LATERAL_RESTRAINT",
+   "label": "SUP-R-001 brace SUP-G-001-B12 1587 N"
+  },
+  {
+   "id": "SUP-R-003",
+   "type": "LATERAL_RESTRAINT",
+   "label": "SUP-R-003 brace SUP-G-003-B01 833 N"
+  },
+  {
+   "id": "REV-1",
+   "type": "REVISION",
+   "label": "REV-1: RELOCATE SUP-G-001"
+  }
+ ],
+ "edges": [
+  {
+   "source": "PIPE-8f3f9942",
+   "target": "BRIEF",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "PIPE-8f3f9942",
+   "target": "IFC:NBU_MedicalClinic_Eng-MEP:2viOIFPJPBG9Lf0H$Hfze7",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "PIPE-8f3f9942",
+   "target": "IFC:NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYnW",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "PIPE-8f3f9942",
+   "target": "IFC:NBU_MedicalClinic_Eng-MEP:1uXQ_P7Ev6TBvnngzIiuSn",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "PIPE-8f3f9942",
+   "target": "IFC:NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYt5",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "PIPE-8f3f9942",
+   "target": "IFC:NBU_MedicalClinic_Eng-MEP:0DYQaBv_15fOus07a17wt3",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "PIPE-8f3f9942",
+   "target": "IFC:NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYt4",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "PIPE-8f3f9942",
+   "target": "IFC:NBU_MedicalClinic_Eng-MEP:3pOcqMi8r2De3eYQdyYPRx",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "PIPE-8f3f9942",
+   "target": "IFC:NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYqu",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "PIPE-8f3f9942",
+   "target": "IFC:NBU_MedicalClinic_Eng-MEP:1yy7UFqS9Ez9G8bEZwJj49",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "OD",
+   "target": "IFC:NBU_MedicalClinic_Eng-MEP:1uXQ_P7Ev6TBvnngzIiuSn",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "SERVICE",
+   "target": "IFC:NBU_MedicalClinic_Eng-MEP:1uXQ_P7Ev6TBvnngzIiuSn",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "LC:PIPE_SELF_WEIGHT",
+   "target": "SERVICE",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "LC:INSULATION_WEIGHT",
+   "target": "SERVICE",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "LC:CONTENT_WEIGHT",
+   "target": "SERVICE",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "LC:COMPONENT_WEIGHT",
+   "target": "SERVICE",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "LC:PRESSURE_THRUST",
+   "target": "SERVICE",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "LC:PRESSURE_TRANSIENT",
+   "target": "SERVICE",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "LC:WATER_HAMMER",
+   "target": "SERVICE",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "LC:THERMAL_ACTION",
+   "target": "SERVICE",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "LC:OTHER_STATIC_ACTION",
+   "target": "SERVICE",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "LC:OTHER_DYNAMIC_ACTION",
+   "target": "SERVICE",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R1-VERTICAL_LOAD_SUPPORT",
+   "target": "LC:PIPE_SELF_WEIGHT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R1-VERTICAL_LOAD_SUPPORT",
+   "target": "LC:CONTENT_WEIGHT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R1-VERTICAL_LOAD_SUPPORT",
+   "target": "LC:COMPONENT_WEIGHT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R1-LATERAL_RESTRAINT",
+   "target": "LC:PRESSURE_TRANSIENT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R1-LATERAL_RESTRAINT",
+   "target": "LC:WATER_HAMMER",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R1-LATERAL_RESTRAINT",
+   "target": "LC:PRESSURE_THRUST",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R1-LATERAL_RESTRAINT",
+   "target": "LC:OTHER_DYNAMIC_ACTION",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R1-LATERAL_RESTRAINT",
+   "target": "LC:OTHER_STATIC_ACTION",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R1-AXIAL_RESTRAINT",
+   "target": "LC:PRESSURE_TRANSIENT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R1-AXIAL_RESTRAINT",
+   "target": "LC:WATER_HAMMER",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R1-AXIAL_RESTRAINT",
+   "target": "LC:PRESSURE_THRUST",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R1-AXIAL_RESTRAINT",
+   "target": "LC:THERMAL_ACTION",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R1-DYNAMIC_RESTRAINT",
+   "target": "LC:PRESSURE_TRANSIENT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R1-DYNAMIC_RESTRAINT",
+   "target": "LC:WATER_HAMMER",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R1-DYNAMIC_RESTRAINT",
+   "target": "LC:OTHER_DYNAMIC_ACTION",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R1-FIXED_POINT",
+   "target": "LC:THERMAL_ACTION",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R1-GUIDE",
+   "target": "LC:THERMAL_ACTION",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R1-SLIDING_SUPPORT",
+   "target": "LC:THERMAL_ACTION",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R2-VERTICAL_LOAD_SUPPORT",
+   "target": "LC:PIPE_SELF_WEIGHT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R2-VERTICAL_LOAD_SUPPORT",
+   "target": "LC:CONTENT_WEIGHT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R2-VERTICAL_LOAD_SUPPORT",
+   "target": "LC:COMPONENT_WEIGHT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R2-AXIAL_RESTRAINT",
+   "target": "LC:PRESSURE_TRANSIENT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R2-AXIAL_RESTRAINT",
+   "target": "LC:WATER_HAMMER",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R2-AXIAL_RESTRAINT",
+   "target": "LC:PRESSURE_THRUST",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R2-AXIAL_RESTRAINT",
+   "target": "LC:THERMAL_ACTION",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R3-VERTICAL_LOAD_SUPPORT",
+   "target": "LC:PIPE_SELF_WEIGHT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R3-VERTICAL_LOAD_SUPPORT",
+   "target": "LC:CONTENT_WEIGHT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R3-VERTICAL_LOAD_SUPPORT",
+   "target": "LC:COMPONENT_WEIGHT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R3-FIXED_POINT",
+   "target": "LC:PIPE_SELF_WEIGHT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R3-FIXED_POINT",
+   "target": "LC:CONTENT_WEIGHT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R3-FIXED_POINT",
+   "target": "LC:THERMAL_ACTION",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R3-FIXED_POINT",
+   "target": "LC:COMPONENT_WEIGHT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R3-LATERAL_RESTRAINT",
+   "target": "LC:PRESSURE_TRANSIENT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R3-LATERAL_RESTRAINT",
+   "target": "LC:WATER_HAMMER",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R3-LATERAL_RESTRAINT",
+   "target": "LC:PRESSURE_THRUST",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R3-LATERAL_RESTRAINT",
+   "target": "LC:OTHER_DYNAMIC_ACTION",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R3-LATERAL_RESTRAINT",
+   "target": "LC:OTHER_STATIC_ACTION",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R3-GUIDE",
+   "target": "LC:THERMAL_ACTION",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R4-VERTICAL_LOAD_SUPPORT",
+   "target": "LC:PIPE_SELF_WEIGHT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R4-VERTICAL_LOAD_SUPPORT",
+   "target": "LC:CONTENT_WEIGHT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R4-VERTICAL_LOAD_SUPPORT",
+   "target": "LC:COMPONENT_WEIGHT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R4-AXIAL_RESTRAINT",
+   "target": "LC:PRESSURE_TRANSIENT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R4-AXIAL_RESTRAINT",
+   "target": "LC:WATER_HAMMER",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R4-AXIAL_RESTRAINT",
+   "target": "LC:PRESSURE_THRUST",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R4-AXIAL_RESTRAINT",
+   "target": "LC:THERMAL_ACTION",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R5-VERTICAL_LOAD_SUPPORT",
+   "target": "LC:PIPE_SELF_WEIGHT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R5-VERTICAL_LOAD_SUPPORT",
+   "target": "LC:CONTENT_WEIGHT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R5-VERTICAL_LOAD_SUPPORT",
+   "target": "LC:COMPONENT_WEIGHT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R5-LATERAL_RESTRAINT",
+   "target": "LC:PRESSURE_TRANSIENT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R5-LATERAL_RESTRAINT",
+   "target": "LC:WATER_HAMMER",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R5-LATERAL_RESTRAINT",
+   "target": "LC:PRESSURE_THRUST",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R5-LATERAL_RESTRAINT",
+   "target": "LC:OTHER_DYNAMIC_ACTION",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R5-LATERAL_RESTRAINT",
+   "target": "LC:OTHER_STATIC_ACTION",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R5-AXIAL_RESTRAINT",
+   "target": "LC:PRESSURE_TRANSIENT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R5-AXIAL_RESTRAINT",
+   "target": "LC:WATER_HAMMER",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R5-AXIAL_RESTRAINT",
+   "target": "LC:PRESSURE_THRUST",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R5-AXIAL_RESTRAINT",
+   "target": "LC:THERMAL_ACTION",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R5-DYNAMIC_RESTRAINT",
+   "target": "LC:PRESSURE_TRANSIENT",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R5-DYNAMIC_RESTRAINT",
+   "target": "LC:WATER_HAMMER",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R5-DYNAMIC_RESTRAINT",
+   "target": "LC:OTHER_DYNAMIC_ACTION",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R5-FIXED_POINT",
+   "target": "LC:THERMAL_ACTION",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R5-GUIDE",
+   "target": "LC:THERMAL_ACTION",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "FN-R5-SLIDING_SUPPORT",
+   "target": "LC:THERMAL_ACTION",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "RULE",
+   "target": "OD",
+   "relation": "APPLIES_TO"
+  },
+  {
+   "source": "RULE",
+   "target": "DOC:thesis-ahonen-2021",
+   "relation": "SUPPORTED_BY"
+  },
+  {
+   "source": "RULE",
+   "target": "PSK7304",
+   "relation": "SUPERSEDES_UNAVAILABLE"
+  },
+  {
+   "source": "REQ:clamp_size",
+   "target": "OD",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "PRODUCT:562459",
+   "target": "REQ:clamp_size",
+   "relation": "SATISFIES_DIMENSIONALLY"
+  },
+  {
+   "source": "PRODUCT:562459",
+   "target": "DOC:dahl-kannakkeet-kiinnitystarvikkeet-2025",
+   "relation": "SUPPORTED_BY"
+  },
+  {
+   "source": "DAHL:3285266",
+   "target": "PRODUCT:562459",
+   "relation": "IDENTIFIES"
+  },
+  {
+   "source": "WH",
+   "target": "ASSUMPTION:A_FLOW_VELOCITY",
+   "relation": "USES_ASSUMPTION"
+  },
+  {
+   "source": "WH",
+   "target": "ASSUMPTION:A_VALVE_CLOSING_TIME",
+   "relation": "USES_ASSUMPTION"
+  },
+  {
+   "source": "WH",
+   "target": "ASSUMPTION:A_WATER_DENSITY",
+   "relation": "USES_ASSUMPTION"
+  },
+  {
+   "source": "WH",
+   "target": "ASSUMPTION:A_WATER_BULK_MODULUS",
+   "relation": "USES_ASSUMPTION"
+  },
+  {
+   "source": "WH",
+   "target": "ASSUMPTION:A_STEEL_YOUNGS_MODULUS",
+   "relation": "USES_ASSUMPTION"
+  },
+  {
+   "source": "WH",
+   "target": "OD",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "SUP-G-001",
+   "target": "IFC:NBU_MedicalClinic_Eng-MEP:1uXQ_P7Ev6TBvnngzIiuSn",
+   "relation": "APPLIES_TO"
+  },
+  {
+   "source": "SUP-G-001",
+   "target": "RULE",
+   "relation": "SUPPORTED_BY"
+  },
+  {
+   "source": "SUP-G-001",
+   "target": "PRODUCT:562459",
+   "relation": "USES_PRODUCT"
+  },
+  {
+   "source": "SUP-G-001",
+   "target": "HOST:22_kIllv127wWuzeSbBoPm",
+   "relation": "HAS_GEOMETRY"
+  },
+  {
+   "source": "SUP-G-001",
+   "target": "CHECK:host.rod:SUP-G-001",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-G-001",
+   "target": "CHECK:attachment.clash:SUP-G-001",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-G-001",
+   "target": "CHECK:clamp.clash:SUP-G-001",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-G-001",
+   "target": "CHECK:attachment.product:SUP-G-001",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-G-001",
+   "target": "CHECK:capacity.clamp_rod_attachment:SUP-G-001",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-G-001",
+   "target": "CHECK:brace.feasible:SUP-G-001",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-G-001",
+   "target": "CHECK:combined.reaction:SUP-G-001",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-G-001",
+   "target": "CHECK:brace.member_capacity:SUP-G-001",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-G-001",
+   "target": "CHECK:anchor.capacity:SUP-G-001",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-G-001",
+   "target": "REV-1",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "SUP-G-002",
+   "target": "IFC:NBU_MedicalClinic_Eng-MEP:1uXQ_P7Ev6TBvnngzIiuSn",
+   "relation": "APPLIES_TO"
+  },
+  {
+   "source": "SUP-G-002",
+   "target": "RULE",
+   "relation": "SUPPORTED_BY"
+  },
+  {
+   "source": "SUP-G-002",
+   "target": "PRODUCT:562459",
+   "relation": "USES_PRODUCT"
+  },
+  {
+   "source": "SUP-G-002",
+   "target": "HOST:22_kIllv127wWuzeSbBoPm",
+   "relation": "HAS_GEOMETRY"
+  },
+  {
+   "source": "SUP-G-002",
+   "target": "CHECK:host.rod:SUP-G-002",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-G-002",
+   "target": "CHECK:attachment.clash:SUP-G-002",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-G-002",
+   "target": "CHECK:clamp.clash:SUP-G-002",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-G-002",
+   "target": "CHECK:attachment.product:SUP-G-002",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-G-002",
+   "target": "CHECK:capacity.clamp_rod_attachment:SUP-G-002",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-G-003",
+   "target": "IFC:NBU_MedicalClinic_Eng-MEP:1uXQ_P7Ev6TBvnngzIiuSn",
+   "relation": "APPLIES_TO"
+  },
+  {
+   "source": "SUP-G-003",
+   "target": "RULE",
+   "relation": "SUPPORTED_BY"
+  },
+  {
+   "source": "SUP-G-003",
+   "target": "PRODUCT:562459",
+   "relation": "USES_PRODUCT"
+  },
+  {
+   "source": "SUP-G-003",
+   "target": "HOST:22_kIllv127wWuzeSbBoPm",
+   "relation": "HAS_GEOMETRY"
+  },
+  {
+   "source": "SUP-G-003",
+   "target": "CHECK:host.rod:SUP-G-003",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-G-003",
+   "target": "CHECK:attachment.clash:SUP-G-003",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-G-003",
+   "target": "CHECK:clamp.clash:SUP-G-003",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-G-003",
+   "target": "CHECK:attachment.product:SUP-G-003",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-G-003",
+   "target": "CHECK:capacity.clamp_rod_attachment:SUP-G-003",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-G-003",
+   "target": "CHECK:brace.feasible:SUP-G-003",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-G-003",
+   "target": "CHECK:combined.reaction:SUP-G-003",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-G-003",
+   "target": "CHECK:brace.member_capacity:SUP-G-003",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-G-003",
+   "target": "CHECK:anchor.capacity:SUP-G-003",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-R-001",
+   "target": "SUP-G-001",
+   "relation": "ATTACHED_TO_ASSEMBLY"
+  },
+  {
+   "source": "SUP-R-001",
+   "target": "WH",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "SUP-R-001",
+   "target": "HOST:22_kIllv127wWuzeSbBoPm",
+   "relation": "HAS_GEOMETRY"
+  },
+  {
+   "source": "SUP-R-003",
+   "target": "SUP-G-003",
+   "relation": "ATTACHED_TO_ASSEMBLY"
+  },
+  {
+   "source": "SUP-R-003",
+   "target": "WH",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "SUP-R-003",
+   "target": "HOST:22_kIllv127wWuzeSbBoPm",
+   "relation": "HAS_GEOMETRY"
+  }
+ ]
+}

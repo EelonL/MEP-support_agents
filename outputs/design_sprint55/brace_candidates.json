@@ -1,0 +1,2024 @@
+{
+ "params": {
+  "angle_min_deg": 30.0,
+  "angle_max_deg": 60.0,
+  "angle_step_deg": 5.0,
+  "attach_height_m": 0.05,
+  "envelope_radius_m": 0.02,
+  "max_length_m": 6.0
+ },
+ "per_support": [
+  {
+   "support": "SUP-G-001",
+   "load_n": 1020.4,
+   "selected": "SUP-G-001-B12",
+   "candidates": [
+    {
+     "candidate_id": "SUP-G-001-B01",
+     "support_id": "SUP-G-001",
+     "side": "LEAN_AWAY_FROM_LOAD",
+     "target_angle_deg": 30.0,
+     "start": [
+      -42.1,
+      21.9675,
+      8.6971
+     ],
+     "end": [
+      -42.7772,
+      22.6447,
+      9.25
+     ],
+     "length_m": 1.1058,
+     "horizontal_projection_m": 0.9577,
+     "vertical_projection_m": 0.5529,
+     "actual_angle_deg": 30.0,
+     "load_direction": [
+      0.70711,
+      -0.70711,
+      0.0
+     ],
+     "horizontal_force_n": 1020.4,
+     "axial_force_n": 1178.26,
+     "axial_sense": "TENSION",
+     "vertical_reaction_on_assembly_n": 589.13,
+     "rod_tension_n": -17.48,
+     "host": {
+      "guid": "22_kIllv127wWuzeSbBoPm",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcSlab",
+      "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+      "hit_point": [
+       -42.7772,
+       22.6447,
+       9.25
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-001-B01",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -42.7772,
+        22.6447,
+        9.25
+       ],
+       "reason": "the rod ends at its intended host"
+      }
+     ],
+     "status": "REJECTED",
+     "reasons": [
+      "net uplift: the brace would unload the hanger rod below zero (rod tension -17 N): a hanger rod cannot take compression"
+     ]
+    },
+    {
+     "candidate_id": "SUP-G-001-B02",
+     "support_id": "SUP-G-001",
+     "side": "LEAN_AWAY_FROM_LOAD",
+     "target_angle_deg": 35.0,
+     "start": [
+      -42.1,
+      21.9675,
+      8.6971
+     ],
+     "end": [
+      -42.6584,
+      22.5259,
+      9.25
+     ],
+     "length_m": 0.964,
+     "horizontal_projection_m": 0.7896,
+     "vertical_projection_m": 0.5529,
+     "actual_angle_deg": 35.0,
+     "load_direction": [
+      0.70711,
+      -0.70711,
+      0.0
+     ],
+     "horizontal_force_n": 1020.4,
+     "axial_force_n": 1245.68,
+     "axial_sense": "TENSION",
+     "vertical_reaction_on_assembly_n": 714.49,
+     "rod_tension_n": -142.84,
+     "host": {
+      "guid": "22_kIllv127wWuzeSbBoPm",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcSlab",
+      "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+      "hit_point": [
+       -42.6584,
+       22.5259,
+       9.25
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-001-B02",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -42.6584,
+        22.5259,
+        9.25
+       ],
+       "reason": "the rod ends at its intended host"
+      },
+      {
+       "classification": "CLEARANCE_WARNING",
+       "subject": "brace:SUP-G-001-B02",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "0NwXg6Ayr9z88KpqSjwzBJ",
+       "ifc_class": "IfcBeam",
+       "name": "M_K-Series Bar Joist-Rod Web:14K1:14K1:189706",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0434,
+       "at": [
+        -42.4684,
+        22.3359,
+        9.0619
+       ],
+       "reason": "closer than the registered warning clearance (25 mm beyond the rod radius)"
+      }
+     ],
+     "status": "REJECTED",
+     "reasons": [
+      "net uplift: the brace would unload the hanger rod below zero (rod tension -143 N): a hanger rod cannot take compression"
+     ]
+    },
+    {
+     "candidate_id": "SUP-G-001-B03",
+     "support_id": "SUP-G-001",
+     "side": "LEAN_AWAY_FROM_LOAD",
+     "target_angle_deg": 40.0,
+     "start": [
+      -42.1,
+      21.9675,
+      8.6971
+     ],
+     "end": [
+      -42.4667,
+      22.3342,
+      9.1322
+     ],
+     "length_m": 0.6769,
+     "horizontal_projection_m": 0.5186,
+     "vertical_projection_m": 0.4351,
+     "actual_angle_deg": 40.0,
+     "load_direction": [
+      0.70711,
+      -0.70711,
+      0.0
+     ],
+     "horizontal_force_n": 1020.4,
+     "axial_force_n": 1332.04,
+     "axial_sense": "TENSION",
+     "vertical_reaction_on_assembly_n": 856.21,
+     "rod_tension_n": -284.56,
+     "host": {
+      "guid": "0NwXg6Ayr9z88KpqSjwzBJ",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcBeam",
+      "name": "M_K-Series Bar Joist-Rod Web:14K1:14K1:189706",
+      "hit_point": [
+       -42.4667,
+       22.3342,
+       9.1322
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-001-B03",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "0NwXg6Ayr9z88KpqSjwzBJ",
+       "ifc_class": "IfcBeam",
+       "name": "M_K-Series Bar Joist-Rod Web:14K1:14K1:189706",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -42.4667,
+        22.3342,
+        9.1322
+       ],
+       "reason": "the rod ends at its intended host"
+      }
+     ],
+     "status": "REJECTED",
+     "reasons": [
+      "net uplift: the brace would unload the hanger rod below zero (rod tension -285 N): a hanger rod cannot take compression"
+     ]
+    },
+    {
+     "candidate_id": "SUP-G-001-B04",
+     "support_id": "SUP-G-001",
+     "side": "LEAN_AWAY_FROM_LOAD",
+     "target_angle_deg": 45.0,
+     "start": [
+      -42.1,
+      21.9675,
+      8.6971
+     ],
+     "end": [
+      -42.4762,
+      22.3437,
+      9.2291
+     ],
+     "length_m": 0.7524,
+     "horizontal_projection_m": 0.532,
+     "vertical_projection_m": 0.532,
+     "actual_angle_deg": 45.0,
+     "load_direction": [
+      0.70711,
+      -0.70711,
+      0.0
+     ],
+     "horizontal_force_n": 1020.4,
+     "axial_force_n": 1443.06,
+     "axial_sense": "TENSION",
+     "vertical_reaction_on_assembly_n": 1020.4,
+     "rod_tension_n": -448.75,
+     "host": {
+      "guid": "0NwXg6Ayr9z88KpqSjwzBJ",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcBeam",
+      "name": "M_K-Series Bar Joist-Rod Web:14K1:14K1:189706",
+      "hit_point": [
+       -42.4762,
+       22.3437,
+       9.2291
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-001-B04",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0209,
+       "at": [
+        -42.4762,
+        22.3437,
+        9.2291
+       ],
+       "reason": "structural element adjoining the intended host at the rod end (e.g. a beam under a deck)"
+      },
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-001-B04",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "0NwXg6Ayr9z88KpqSjwzBJ",
+       "ifc_class": "IfcBeam",
+       "name": "M_K-Series Bar Joist-Rod Web:14K1:14K1:189706",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -42.4762,
+        22.3437,
+        9.2291
+       ],
+       "reason": "the rod ends at its intended host"
+      }
+     ],
+     "status": "REJECTED",
+     "reasons": [
+      "net uplift: the brace would unload the hanger rod below zero (rod tension -449 N): a hanger rod cannot take compression"
+     ]
+    },
+    {
+     "candidate_id": "SUP-G-001-B05",
+     "support_id": "SUP-G-001",
+     "side": "LEAN_AWAY_FROM_LOAD",
+     "target_angle_deg": 50.0,
+     "start": [
+      -42.1,
+      21.9675,
+      8.6971
+     ],
+     "end": [
+      -42.4281,
+      22.2956,
+      9.25
+     ],
+     "length_m": 0.7218,
+     "horizontal_projection_m": 0.4639,
+     "vertical_projection_m": 0.5529,
+     "actual_angle_deg": 50.0,
+     "load_direction": [
+      0.70711,
+      -0.70711,
+      0.0
+     ],
+     "horizontal_force_n": 1020.4,
+     "axial_force_n": 1587.46,
+     "axial_sense": "TENSION",
+     "vertical_reaction_on_assembly_n": 1216.06,
+     "rod_tension_n": -644.41,
+     "host": {
+      "guid": "22_kIllv127wWuzeSbBoPm",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcSlab",
+      "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+      "hit_point": [
+       -42.4281,
+       22.2956,
+       9.25
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-001-B05",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -42.4281,
+        22.2956,
+        9.25
+       ],
+       "reason": "the rod ends at its intended host"
+      },
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-001-B05",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "0NwXg6Ayr9z88KpqSjwzBJ",
+       "ifc_class": "IfcBeam",
+       "name": "M_K-Series Bar Joist-Rod Web:14K1:14K1:189706",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0066,
+       "at": [
+        -42.4281,
+        22.2956,
+        9.25
+       ],
+       "reason": "structural element adjoining the intended host at the rod end (e.g. a beam under a deck)"
+      }
+     ],
+     "status": "REJECTED",
+     "reasons": [
+      "net uplift: the brace would unload the hanger rod below zero (rod tension -644 N): a hanger rod cannot take compression"
+     ]
+    },
+    {
+     "candidate_id": "SUP-G-001-B06",
+     "support_id": "SUP-G-001",
+     "side": "LEAN_AWAY_FROM_LOAD",
+     "target_angle_deg": 55.0,
+     "start": [
+      -42.1,
+      21.9675,
+      8.6971
+     ],
+     "end": [
+      -42.3738,
+      22.2413,
+      9.25
+     ],
+     "length_m": 0.675,
+     "horizontal_projection_m": 0.3871,
+     "vertical_projection_m": 0.5529,
+     "actual_angle_deg": 55.0,
+     "load_direction": [
+      0.70711,
+      -0.70711,
+      0.0
+     ],
+     "horizontal_force_n": 1020.4,
+     "axial_force_n": 1779.01,
+     "axial_sense": "TENSION",
+     "vertical_reaction_on_assembly_n": 1457.28,
+     "rod_tension_n": -885.63,
+     "host": {
+      "guid": "22_kIllv127wWuzeSbBoPm",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcSlab",
+      "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+      "hit_point": [
+       -42.3738,
+       22.2413,
+       9.25
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-001-B06",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -42.3738,
+        22.2413,
+        9.25
+       ],
+       "reason": "the rod ends at its intended host"
+      }
+     ],
+     "status": "REJECTED",
+     "reasons": [
+      "net uplift: the brace would unload the hanger rod below zero (rod tension -886 N): a hanger rod cannot take compression"
+     ]
+    },
+    {
+     "candidate_id": "SUP-G-001-B07",
+     "support_id": "SUP-G-001",
+     "side": "LEAN_AWAY_FROM_LOAD",
+     "target_angle_deg": 60.0,
+     "start": [
+      -42.1,
+      21.9675,
+      8.6971
+     ],
+     "end": [
+      -42.3257,
+      22.1932,
+      9.25
+     ],
+     "length_m": 0.6384,
+     "horizontal_projection_m": 0.3192,
+     "vertical_projection_m": 0.5529,
+     "actual_angle_deg": 60.0,
+     "load_direction": [
+      0.70711,
+      -0.70711,
+      0.0
+     ],
+     "horizontal_force_n": 1020.4,
+     "axial_force_n": 2040.79,
+     "axial_sense": "TENSION",
+     "vertical_reaction_on_assembly_n": 1767.38,
+     "rod_tension_n": -1195.73,
+     "host": {
+      "guid": "22_kIllv127wWuzeSbBoPm",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcSlab",
+      "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+      "hit_point": [
+       -42.3257,
+       22.1932,
+       9.25
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-001-B07",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -42.3257,
+        22.1932,
+        9.25
+       ],
+       "reason": "the rod ends at its intended host"
+      }
+     ],
+     "status": "REJECTED",
+     "reasons": [
+      "net uplift: the brace would unload the hanger rod below zero (rod tension -1196 N): a hanger rod cannot take compression"
+     ]
+    },
+    {
+     "candidate_id": "SUP-G-001-B08",
+     "support_id": "SUP-G-001",
+     "side": "LEAN_TOWARD_LOAD",
+     "target_angle_deg": 30.0,
+     "start": [
+      -42.1,
+      21.9675,
+      8.6971
+     ],
+     "end": [
+      -41.4228,
+      21.2903,
+      9.25
+     ],
+     "length_m": 1.1058,
+     "horizontal_projection_m": 0.9577,
+     "vertical_projection_m": 0.5529,
+     "actual_angle_deg": 30.0,
+     "load_direction": [
+      0.70711,
+      -0.70711,
+      0.0
+     ],
+     "horizontal_force_n": 1020.4,
+     "axial_force_n": 1178.26,
+     "axial_sense": "COMPRESSION",
+     "vertical_reaction_on_assembly_n": -589.13,
+     "rod_tension_n": 1160.78,
+     "host": {
+      "guid": "22_kIllv127wWuzeSbBoPm",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcSlab",
+      "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+      "hit_point": [
+       -41.4228,
+       21.2903,
+       9.25
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "BLOCKING",
+       "subject": "brace:SUP-G-001-B08",
+       "model": "NBU_MedicalClinic_Arch",
+       "guid": "3NhaIUfh12PAdrGa$S3y_H",
+       "ifc_class": "IfcWallStandardCase",
+       "name": "Basic Wall:Interior - Partition (92mm Stud):213032",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0003,
+       "at": [
+        -41.7767,
+        21.6442,
+        8.9611
+       ],
+       "reason": "the swept volume meets this element (axis crosses its surface)"
+      },
+      {
+       "classification": "BLOCKING",
+       "subject": "brace:SUP-G-001-B08",
+       "model": "NBU_MedicalClinic_Arch",
+       "guid": "3NhaIUfh12PAdrGa$S3yZI",
+       "ifc_class": "IfcWallStandardCase",
+       "name": "Basic Wall:Interior - Partition (92mm Stud):214891",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.002,
+       "at": [
+        -41.673,
+        21.5405,
+        9.0458
+       ],
+       "reason": "the swept volume meets this element (axis crosses its surface)"
+      },
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-001-B08",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -41.4228,
+        21.2903,
+        9.25
+       ],
+       "reason": "the rod ends at its intended host"
+      }
+     ],
+     "status": "REJECTED",
+     "reasons": [
+      "path blocked by STRUCTURE IfcWallStandardCase Basic Wall:Interior - Partition (92mm St; STRUCTURE IfcWallStandardCase Basic Wall:Interior - Partition (92mm St"
+     ]
+    },
+    {
+     "candidate_id": "SUP-G-001-B09",
+     "support_id": "SUP-G-001",
+     "side": "LEAN_TOWARD_LOAD",
+     "target_angle_deg": 35.0,
+     "start": [
+      -42.1,
+      21.9675,
+      8.6971
+     ],
+     "end": [
+      -41.574,
+      21.4415,
+      9.218
+     ],
+     "length_m": 0.9082,
+     "horizontal_projection_m": 0.7439,
+     "vertical_projection_m": 0.5209,
+     "actual_angle_deg": 35.0,
+     "load_direction": [
+      0.70711,
+      -0.70711,
+      0.0
+     ],
+     "horizontal_force_n": 1020.4,
+     "axial_force_n": 1245.68,
+     "axial_sense": "COMPRESSION",
+     "vertical_reaction_on_assembly_n": -714.49,
+     "rod_tension_n": 1286.14,
+     "host": {
+      "guid": "0NwXg6Ayr9z88KpqSjwzBI",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcBeam",
+      "name": "M_K-Series Bar Joist-Rod Web:14K1:14K1:189707",
+      "hit_point": [
+       -41.574,
+       21.4415,
+       9.218
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "BLOCKING",
+       "subject": "brace:SUP-G-001-B09",
+       "model": "NBU_MedicalClinic_Arch",
+       "guid": "3NhaIUfh12PAdrGa$S3y_H",
+       "ifc_class": "IfcWallStandardCase",
+       "name": "Basic Wall:Interior - Partition (92mm Stud):213032",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0007,
+       "at": [
+        -41.7763,
+        21.6438,
+        9.0177
+       ],
+       "reason": "the swept volume meets this element (axis crosses its surface)"
+      },
+      {
+       "classification": "BLOCKING",
+       "subject": "brace:SUP-G-001-B09",
+       "model": "NBU_MedicalClinic_Arch",
+       "guid": "3NhaIUfh12PAdrGa$S3yZI",
+       "ifc_class": "IfcWallStandardCase",
+       "name": "Basic Wall:Interior - Partition (92mm Stud):214891",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0013,
+       "at": [
+        -41.6722,
+        21.5397,
+        9.1207
+       ],
+       "reason": "the swept volume meets this element (axis crosses its surface)"
+      },
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-001-B09",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.032,
+       "at": [
+        -41.574,
+        21.4415,
+        9.218
+       ],
+       "reason": "structural element adjoining the intended host at the rod end (e.g. a beam under a deck)"
+      },
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-001-B09",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "0NwXg6Ayr9z88KpqSjwzBI",
+       "ifc_class": "IfcBeam",
+       "name": "M_K-Series Bar Joist-Rod Web:14K1:14K1:189707",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -41.574,
+        21.4415,
+        9.218
+       ],
+       "reason": "the rod ends at its intended host"
+      }
+     ],
+     "status": "REJECTED",
+     "reasons": [
+      "path blocked by STRUCTURE IfcWallStandardCase Basic Wall:Interior - Partition (92mm St; STRUCTURE IfcWallStandardCase Basic Wall:Interior - Partition (92mm St"
+     ]
+    },
+    {
+     "candidate_id": "SUP-G-001-B10",
+     "support_id": "SUP-G-001",
+     "side": "LEAN_TOWARD_LOAD",
+     "target_angle_deg": 40.0,
+     "start": [
+      -42.1,
+      21.9675,
+      8.6971
+     ],
+     "end": [
+      -41.6341,
+      21.5016,
+      9.25
+     ],
+     "length_m": 0.8602,
+     "horizontal_projection_m": 0.6589,
+     "vertical_projection_m": 0.5529,
+     "actual_angle_deg": 40.0,
+     "load_direction": [
+      0.70711,
+      -0.70711,
+      0.0
+     ],
+     "horizontal_force_n": 1020.4,
+     "axial_force_n": 1332.04,
+     "axial_sense": "COMPRESSION",
+     "vertical_reaction_on_assembly_n": -856.21,
+     "rod_tension_n": 1427.86,
+     "host": {
+      "guid": "22_kIllv127wWuzeSbBoPm",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcSlab",
+      "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+      "hit_point": [
+       -41.6341,
+       21.5016,
+       9.25
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "BLOCKING",
+       "subject": "brace:SUP-G-001-B10",
+       "model": "NBU_MedicalClinic_Arch",
+       "guid": "3NhaIUfh12PAdrGa$S3y_H",
+       "ifc_class": "IfcWallStandardCase",
+       "name": "Basic Wall:Interior - Partition (92mm Stud):213032",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0003,
+       "at": [
+        -41.7198,
+        21.5873,
+        9.1483
+       ],
+       "reason": "the swept volume meets this element (axis crosses its surface)"
+      },
+      {
+       "classification": "CLEARANCE_WARNING",
+       "subject": "brace:SUP-G-001-B10",
+       "model": "NBU_MedicalClinic_Arch",
+       "guid": "3NhaIUfh12PAdrGa$S3yZI",
+       "ifc_class": "IfcWallStandardCase",
+       "name": "Basic Wall:Interior - Partition (92mm Stud):214891",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0376,
+       "at": [
+        -41.6983,
+        21.5658,
+        9.1737
+       ],
+       "reason": "closer than the registered warning clearance (25 mm beyond the rod radius)"
+      },
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-001-B10",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -41.6341,
+        21.5016,
+        9.25
+       ],
+       "reason": "the rod ends at its intended host"
+      },
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-001-B10",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "0NwXg6Ayr9z88KpqSjwzBI",
+       "ifc_class": "IfcBeam",
+       "name": "M_K-Series Bar Joist-Rod Web:14K1:14K1:189707",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0316,
+       "at": [
+        -41.6341,
+        21.5016,
+        9.25
+       ],
+       "reason": "structural element adjoining the intended host at the rod end (e.g. a beam under a deck)"
+      }
+     ],
+     "status": "REJECTED",
+     "reasons": [
+      "path blocked by STRUCTURE IfcWallStandardCase Basic Wall:Interior - Partition (92mm St"
+     ]
+    },
+    {
+     "candidate_id": "SUP-G-001-B11",
+     "support_id": "SUP-G-001",
+     "side": "LEAN_TOWARD_LOAD",
+     "target_angle_deg": 45.0,
+     "start": [
+      -42.1,
+      21.9675,
+      8.6971
+     ],
+     "end": [
+      -41.709,
+      21.5765,
+      9.25
+     ],
+     "length_m": 0.7819,
+     "horizontal_projection_m": 0.5529,
+     "vertical_projection_m": 0.5529,
+     "actual_angle_deg": 45.0,
+     "load_direction": [
+      0.70711,
+      -0.70711,
+      0.0
+     ],
+     "horizontal_force_n": 1020.4,
+     "axial_force_n": 1443.06,
+     "axial_sense": "COMPRESSION",
+     "vertical_reaction_on_assembly_n": -1020.4,
+     "rod_tension_n": 1592.05,
+     "host": {
+      "guid": "22_kIllv127wWuzeSbBoPm",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcSlab",
+      "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+      "hit_point": [
+       -41.709,
+       21.5765,
+       9.25
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "BLOCKING",
+       "subject": "brace:SUP-G-001-B11",
+       "model": "NBU_MedicalClinic_Arch",
+       "guid": "3NhaIUfh12PAdrGa$S3y_H",
+       "ifc_class": "IfcWallStandardCase",
+       "name": "Basic Wall:Interior - Partition (92mm Stud):213032",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0042,
+       "at": [
+        -41.7783,
+        21.6458,
+        9.152
+       ],
+       "reason": "the swept volume meets this element"
+      },
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-001-B11",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -41.709,
+        21.5765,
+        9.25
+       ],
+       "reason": "the rod ends at its intended host"
+      }
+     ],
+     "status": "REJECTED",
+     "reasons": [
+      "path blocked by STRUCTURE IfcWallStandardCase Basic Wall:Interior - Partition (92mm St"
+     ]
+    },
+    {
+     "candidate_id": "SUP-G-001-B12",
+     "support_id": "SUP-G-001",
+     "side": "LEAN_TOWARD_LOAD",
+     "target_angle_deg": 50.0,
+     "start": [
+      -42.1,
+      21.9675,
+      8.6971
+     ],
+     "end": [
+      -41.7719,
+      21.6394,
+      9.25
+     ],
+     "length_m": 0.7218,
+     "horizontal_projection_m": 0.4639,
+     "vertical_projection_m": 0.5529,
+     "actual_angle_deg": 50.0,
+     "load_direction": [
+      0.70711,
+      -0.70711,
+      0.0
+     ],
+     "horizontal_force_n": 1020.4,
+     "axial_force_n": 1587.46,
+     "axial_sense": "COMPRESSION",
+     "vertical_reaction_on_assembly_n": -1216.06,
+     "rod_tension_n": 1787.71,
+     "host": {
+      "guid": "22_kIllv127wWuzeSbBoPm",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcSlab",
+      "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+      "hit_point": [
+       -41.7719,
+       21.6394,
+       9.25
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "CLEARANCE_WARNING",
+       "subject": "brace:SUP-G-001-B12",
+       "model": "NBU_MedicalClinic_Arch",
+       "guid": "3NhaIUfh12PAdrGa$S3y_H",
+       "ifc_class": "IfcWallStandardCase",
+       "name": "Basic Wall:Interior - Partition (92mm Stud):213032",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0478,
+       "at": [
+        -41.8169,
+        21.6844,
+        9.1743
+       ],
+       "reason": "closer than the registered warning clearance (25 mm beyond the rod radius)"
+      },
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-001-B12",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -41.7719,
+        21.6394,
+        9.25
+       ],
+       "reason": "the rod ends at its intended host"
+      }
+     ],
+     "status": "VALID",
+     "reasons": []
+    },
+    {
+     "candidate_id": "SUP-G-001-B13",
+     "support_id": "SUP-G-001",
+     "side": "LEAN_TOWARD_LOAD",
+     "target_angle_deg": 55.0,
+     "start": [
+      -42.1,
+      21.9675,
+      8.6971
+     ],
+     "end": [
+      -41.8262,
+      21.6937,
+      9.25
+     ],
+     "length_m": 0.675,
+     "horizontal_projection_m": 0.3871,
+     "vertical_projection_m": 0.5529,
+     "actual_angle_deg": 55.0,
+     "load_direction": [
+      0.70711,
+      -0.70711,
+      0.0
+     ],
+     "horizontal_force_n": 1020.4,
+     "axial_force_n": 1779.01,
+     "axial_sense": "COMPRESSION",
+     "vertical_reaction_on_assembly_n": -1457.28,
+     "rod_tension_n": 2028.93,
+     "host": {
+      "guid": "22_kIllv127wWuzeSbBoPm",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcSlab",
+      "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+      "hit_point": [
+       -41.8262,
+       21.6937,
+       9.25
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-001-B13",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -41.8262,
+        21.6937,
+        9.25
+       ],
+       "reason": "the rod ends at its intended host"
+      }
+     ],
+     "status": "VALID",
+     "reasons": []
+    },
+    {
+     "candidate_id": "SUP-G-001-B14",
+     "support_id": "SUP-G-001",
+     "side": "LEAN_TOWARD_LOAD",
+     "target_angle_deg": 60.0,
+     "start": [
+      -42.1,
+      21.9675,
+      8.6971
+     ],
+     "end": [
+      -41.8743,
+      21.7418,
+      9.25
+     ],
+     "length_m": 0.6384,
+     "horizontal_projection_m": 0.3192,
+     "vertical_projection_m": 0.5529,
+     "actual_angle_deg": 60.0,
+     "load_direction": [
+      0.70711,
+      -0.70711,
+      0.0
+     ],
+     "horizontal_force_n": 1020.4,
+     "axial_force_n": 2040.79,
+     "axial_sense": "COMPRESSION",
+     "vertical_reaction_on_assembly_n": -1767.38,
+     "rod_tension_n": 2339.03,
+     "host": {
+      "guid": "22_kIllv127wWuzeSbBoPm",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcSlab",
+      "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+      "hit_point": [
+       -41.8743,
+       21.7418,
+       9.25
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-001-B14",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -41.8743,
+        21.7418,
+        9.25
+       ],
+       "reason": "the rod ends at its intended host"
+      }
+     ],
+     "status": "VALID",
+     "reasons": []
+    }
+   ]
+  },
+  {
+   "support": "SUP-G-003",
+   "load_n": 721.53,
+   "selected": "SUP-G-003-B01",
+   "candidates": [
+    {
+     "candidate_id": "SUP-G-003-B01",
+     "support_id": "SUP-G-003",
+     "side": "LEAN_AWAY_FROM_LOAD",
+     "target_angle_deg": 30.0,
+     "start": [
+      -42.1,
+      29.9675,
+      8.6971
+     ],
+     "end": [
+      -42.1,
+      29.0098,
+      9.25
+     ],
+     "length_m": 1.1058,
+     "horizontal_projection_m": 0.9577,
+     "vertical_projection_m": 0.5529,
+     "actual_angle_deg": 30.0,
+     "load_direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "horizontal_force_n": 721.53,
+     "axial_force_n": 833.15,
+     "axial_sense": "TENSION",
+     "vertical_reaction_on_assembly_n": 416.58,
+     "rod_tension_n": 540.76,
+     "host": {
+      "guid": "22_kIllv127wWuzeSbBoPm",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcSlab",
+      "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+      "hit_point": [
+       -42.1,
+       29.0098,
+       9.25
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-003-B01",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -42.1,
+        29.0098,
+        9.25
+       ],
+       "reason": "the rod ends at its intended host"
+      }
+     ],
+     "status": "VALID",
+     "reasons": []
+    },
+    {
+     "candidate_id": "SUP-G-003-B02",
+     "support_id": "SUP-G-003",
+     "side": "LEAN_AWAY_FROM_LOAD",
+     "target_angle_deg": 35.0,
+     "start": [
+      -42.1,
+      29.9675,
+      8.6971
+     ],
+     "end": [
+      -42.1,
+      29.1779,
+      9.25
+     ],
+     "length_m": 0.964,
+     "horizontal_projection_m": 0.7896,
+     "vertical_projection_m": 0.5529,
+     "actual_angle_deg": 35.0,
+     "load_direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "horizontal_force_n": 721.53,
+     "axial_force_n": 880.83,
+     "axial_sense": "TENSION",
+     "vertical_reaction_on_assembly_n": 505.22,
+     "rod_tension_n": 452.12,
+     "host": {
+      "guid": "22_kIllv127wWuzeSbBoPm",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcSlab",
+      "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+      "hit_point": [
+       -42.1,
+       29.1779,
+       9.25
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-003-B02",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -42.1,
+        29.1779,
+        9.25
+       ],
+       "reason": "the rod ends at its intended host"
+      }
+     ],
+     "status": "VALID",
+     "reasons": []
+    },
+    {
+     "candidate_id": "SUP-G-003-B03",
+     "support_id": "SUP-G-003",
+     "side": "LEAN_AWAY_FROM_LOAD",
+     "target_angle_deg": 40.0,
+     "start": [
+      -42.1,
+      29.9675,
+      8.6971
+     ],
+     "end": [
+      -42.1,
+      29.3086,
+      9.25
+     ],
+     "length_m": 0.8602,
+     "horizontal_projection_m": 0.6589,
+     "vertical_projection_m": 0.5529,
+     "actual_angle_deg": 40.0,
+     "load_direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "horizontal_force_n": 721.53,
+     "axial_force_n": 941.89,
+     "axial_sense": "TENSION",
+     "vertical_reaction_on_assembly_n": 605.44,
+     "rod_tension_n": 351.9,
+     "host": {
+      "guid": "22_kIllv127wWuzeSbBoPm",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcSlab",
+      "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+      "hit_point": [
+       -42.1,
+       29.3086,
+       9.25
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-003-B03",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -42.1,
+        29.3086,
+        9.25
+       ],
+       "reason": "the rod ends at its intended host"
+      }
+     ],
+     "status": "VALID",
+     "reasons": []
+    },
+    {
+     "candidate_id": "SUP-G-003-B04",
+     "support_id": "SUP-G-003",
+     "side": "LEAN_AWAY_FROM_LOAD",
+     "target_angle_deg": 45.0,
+     "start": [
+      -42.1,
+      29.9675,
+      8.6971
+     ],
+     "end": [
+      -42.1,
+      29.4146,
+      9.25
+     ],
+     "length_m": 0.7819,
+     "horizontal_projection_m": 0.5529,
+     "vertical_projection_m": 0.5529,
+     "actual_angle_deg": 45.0,
+     "load_direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "horizontal_force_n": 721.53,
+     "axial_force_n": 1020.4,
+     "axial_sense": "TENSION",
+     "vertical_reaction_on_assembly_n": 721.53,
+     "rod_tension_n": 235.81,
+     "host": {
+      "guid": "22_kIllv127wWuzeSbBoPm",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcSlab",
+      "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+      "hit_point": [
+       -42.1,
+       29.4146,
+       9.25
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-003-B04",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -42.1,
+        29.4146,
+        9.25
+       ],
+       "reason": "the rod ends at its intended host"
+      }
+     ],
+     "status": "VALID",
+     "reasons": []
+    },
+    {
+     "candidate_id": "SUP-G-003-B05",
+     "support_id": "SUP-G-003",
+     "side": "LEAN_AWAY_FROM_LOAD",
+     "target_angle_deg": 50.0,
+     "start": [
+      -42.1,
+      29.9675,
+      8.6971
+     ],
+     "end": [
+      -42.1,
+      29.5036,
+      9.25
+     ],
+     "length_m": 0.7218,
+     "horizontal_projection_m": 0.4639,
+     "vertical_projection_m": 0.5529,
+     "actual_angle_deg": 50.0,
+     "load_direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "horizontal_force_n": 721.53,
+     "axial_force_n": 1122.5,
+     "axial_sense": "TENSION",
+     "vertical_reaction_on_assembly_n": 859.89,
+     "rod_tension_n": 97.45,
+     "host": {
+      "guid": "22_kIllv127wWuzeSbBoPm",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcSlab",
+      "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+      "hit_point": [
+       -42.1,
+       29.5036,
+       9.25
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-003-B05",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -42.1,
+        29.5036,
+        9.25
+       ],
+       "reason": "the rod ends at its intended host"
+      }
+     ],
+     "status": "VALID",
+     "reasons": []
+    },
+    {
+     "candidate_id": "SUP-G-003-B06",
+     "support_id": "SUP-G-003",
+     "side": "LEAN_AWAY_FROM_LOAD",
+     "target_angle_deg": 55.0,
+     "start": [
+      -42.1,
+      29.9675,
+      8.6971
+     ],
+     "end": [
+      -42.1,
+      29.5804,
+      9.25
+     ],
+     "length_m": 0.675,
+     "horizontal_projection_m": 0.3871,
+     "vertical_projection_m": 0.5529,
+     "actual_angle_deg": 55.0,
+     "load_direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "horizontal_force_n": 721.53,
+     "axial_force_n": 1257.95,
+     "axial_sense": "TENSION",
+     "vertical_reaction_on_assembly_n": 1030.45,
+     "rod_tension_n": -73.11,
+     "host": {
+      "guid": "22_kIllv127wWuzeSbBoPm",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcSlab",
+      "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+      "hit_point": [
+       -42.1,
+       29.5804,
+       9.25
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-003-B06",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -42.1,
+        29.5804,
+        9.25
+       ],
+       "reason": "the rod ends at its intended host"
+      }
+     ],
+     "status": "REJECTED",
+     "reasons": [
+      "net uplift: the brace would unload the hanger rod below zero (rod tension -73 N): a hanger rod cannot take compression"
+     ]
+    },
+    {
+     "candidate_id": "SUP-G-003-B07",
+     "support_id": "SUP-G-003",
+     "side": "LEAN_AWAY_FROM_LOAD",
+     "target_angle_deg": 60.0,
+     "start": [
+      -42.1,
+      29.9675,
+      8.6971
+     ],
+     "end": [
+      -42.1,
+      29.6483,
+      9.25
+     ],
+     "length_m": 0.6384,
+     "horizontal_projection_m": 0.3192,
+     "vertical_projection_m": 0.5529,
+     "actual_angle_deg": 60.0,
+     "load_direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "horizontal_force_n": 721.53,
+     "axial_force_n": 1443.06,
+     "axial_sense": "TENSION",
+     "vertical_reaction_on_assembly_n": 1249.73,
+     "rod_tension_n": -292.39,
+     "host": {
+      "guid": "22_kIllv127wWuzeSbBoPm",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcSlab",
+      "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+      "hit_point": [
+       -42.1,
+       29.6483,
+       9.25
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-003-B07",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -42.1,
+        29.6483,
+        9.25
+       ],
+       "reason": "the rod ends at its intended host"
+      }
+     ],
+     "status": "REJECTED",
+     "reasons": [
+      "net uplift: the brace would unload the hanger rod below zero (rod tension -292 N): a hanger rod cannot take compression"
+     ]
+    },
+    {
+     "candidate_id": "SUP-G-003-B08",
+     "support_id": "SUP-G-003",
+     "side": "LEAN_TOWARD_LOAD",
+     "target_angle_deg": 30.0,
+     "start": [
+      -42.1,
+      29.9675,
+      8.6971
+     ],
+     "end": [
+      -42.1,
+      30.9252,
+      9.25
+     ],
+     "length_m": 1.1058,
+     "horizontal_projection_m": 0.9577,
+     "vertical_projection_m": 0.5529,
+     "actual_angle_deg": 30.0,
+     "load_direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "horizontal_force_n": 721.53,
+     "axial_force_n": 833.15,
+     "axial_sense": "COMPRESSION",
+     "vertical_reaction_on_assembly_n": -416.58,
+     "rod_tension_n": 1373.92,
+     "host": {
+      "guid": "22_kIllv127wWuzeSbBoPm",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcSlab",
+      "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+      "hit_point": [
+       -42.1,
+       30.9252,
+       9.25
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-003-B08",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -42.1,
+        30.9252,
+        9.25
+       ],
+       "reason": "the rod ends at its intended host"
+      }
+     ],
+     "status": "VALID",
+     "reasons": []
+    },
+    {
+     "candidate_id": "SUP-G-003-B09",
+     "support_id": "SUP-G-003",
+     "side": "LEAN_TOWARD_LOAD",
+     "target_angle_deg": 35.0,
+     "start": [
+      -42.1,
+      29.9675,
+      8.6971
+     ],
+     "end": [
+      -42.1,
+      30.7571,
+      9.25
+     ],
+     "length_m": 0.964,
+     "horizontal_projection_m": 0.7896,
+     "vertical_projection_m": 0.5529,
+     "actual_angle_deg": 35.0,
+     "load_direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "horizontal_force_n": 721.53,
+     "axial_force_n": 880.83,
+     "axial_sense": "COMPRESSION",
+     "vertical_reaction_on_assembly_n": -505.22,
+     "rod_tension_n": 1462.56,
+     "host": {
+      "guid": "22_kIllv127wWuzeSbBoPm",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcSlab",
+      "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+      "hit_point": [
+       -42.1,
+       30.7571,
+       9.25
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-003-B09",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -42.1,
+        30.7571,
+        9.25
+       ],
+       "reason": "the rod ends at its intended host"
+      }
+     ],
+     "status": "VALID",
+     "reasons": []
+    },
+    {
+     "candidate_id": "SUP-G-003-B10",
+     "support_id": "SUP-G-003",
+     "side": "LEAN_TOWARD_LOAD",
+     "target_angle_deg": 40.0,
+     "start": [
+      -42.1,
+      29.9675,
+      8.6971
+     ],
+     "end": [
+      -42.1,
+      30.6264,
+      9.25
+     ],
+     "length_m": 0.8602,
+     "horizontal_projection_m": 0.6589,
+     "vertical_projection_m": 0.5529,
+     "actual_angle_deg": 40.0,
+     "load_direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "horizontal_force_n": 721.53,
+     "axial_force_n": 941.89,
+     "axial_sense": "COMPRESSION",
+     "vertical_reaction_on_assembly_n": -605.44,
+     "rod_tension_n": 1562.78,
+     "host": {
+      "guid": "22_kIllv127wWuzeSbBoPm",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcSlab",
+      "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+      "hit_point": [
+       -42.1,
+       30.6264,
+       9.25
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-003-B10",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -42.1,
+        30.6264,
+        9.25
+       ],
+       "reason": "the rod ends at its intended host"
+      }
+     ],
+     "status": "VALID",
+     "reasons": []
+    },
+    {
+     "candidate_id": "SUP-G-003-B11",
+     "support_id": "SUP-G-003",
+     "side": "LEAN_TOWARD_LOAD",
+     "target_angle_deg": 45.0,
+     "start": [
+      -42.1,
+      29.9675,
+      8.6971
+     ],
+     "end": [
+      -42.1,
+      30.5204,
+      9.25
+     ],
+     "length_m": 0.7819,
+     "horizontal_projection_m": 0.5529,
+     "vertical_projection_m": 0.5529,
+     "actual_angle_deg": 45.0,
+     "load_direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "horizontal_force_n": 721.53,
+     "axial_force_n": 1020.4,
+     "axial_sense": "COMPRESSION",
+     "vertical_reaction_on_assembly_n": -721.53,
+     "rod_tension_n": 1678.87,
+     "host": {
+      "guid": "22_kIllv127wWuzeSbBoPm",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcSlab",
+      "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+      "hit_point": [
+       -42.1,
+       30.5204,
+       9.25
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-003-B11",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -42.1,
+        30.5204,
+        9.25
+       ],
+       "reason": "the rod ends at its intended host"
+      }
+     ],
+     "status": "VALID",
+     "reasons": []
+    },
+    {
+     "candidate_id": "SUP-G-003-B12",
+     "support_id": "SUP-G-003",
+     "side": "LEAN_TOWARD_LOAD",
+     "target_angle_deg": 50.0,
+     "start": [
+      -42.1,
+      29.9675,
+      8.6971
+     ],
+     "end": [
+      -42.1,
+      30.4314,
+      9.25
+     ],
+     "length_m": 0.7218,
+     "horizontal_projection_m": 0.4639,
+     "vertical_projection_m": 0.5529,
+     "actual_angle_deg": 50.0,
+     "load_direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "horizontal_force_n": 721.53,
+     "axial_force_n": 1122.5,
+     "axial_sense": "COMPRESSION",
+     "vertical_reaction_on_assembly_n": -859.89,
+     "rod_tension_n": 1817.23,
+     "host": {
+      "guid": "22_kIllv127wWuzeSbBoPm",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcSlab",
+      "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+      "hit_point": [
+       -42.1,
+       30.4314,
+       9.25
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-003-B12",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -42.1,
+        30.4314,
+        9.25
+       ],
+       "reason": "the rod ends at its intended host"
+      }
+     ],
+     "status": "VALID",
+     "reasons": []
+    },
+    {
+     "candidate_id": "SUP-G-003-B13",
+     "support_id": "SUP-G-003",
+     "side": "LEAN_TOWARD_LOAD",
+     "target_angle_deg": 55.0,
+     "start": [
+      -42.1,
+      29.9675,
+      8.6971
+     ],
+     "end": [
+      -42.1,
+      30.3546,
+      9.25
+     ],
+     "length_m": 0.675,
+     "horizontal_projection_m": 0.3871,
+     "vertical_projection_m": 0.5529,
+     "actual_angle_deg": 55.0,
+     "load_direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "horizontal_force_n": 721.53,
+     "axial_force_n": 1257.95,
+     "axial_sense": "COMPRESSION",
+     "vertical_reaction_on_assembly_n": -1030.45,
+     "rod_tension_n": 1987.79,
+     "host": {
+      "guid": "22_kIllv127wWuzeSbBoPm",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcSlab",
+      "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+      "hit_point": [
+       -42.1,
+       30.3546,
+       9.25
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-003-B13",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -42.1,
+        30.3546,
+        9.25
+       ],
+       "reason": "the rod ends at its intended host"
+      }
+     ],
+     "status": "VALID",
+     "reasons": []
+    },
+    {
+     "candidate_id": "SUP-G-003-B14",
+     "support_id": "SUP-G-003",
+     "side": "LEAN_TOWARD_LOAD",
+     "target_angle_deg": 60.0,
+     "start": [
+      -42.1,
+      29.9675,
+      8.6971
+     ],
+     "end": [
+      -42.1,
+      30.2867,
+      9.25
+     ],
+     "length_m": 0.6384,
+     "horizontal_projection_m": 0.3192,
+     "vertical_projection_m": 0.5529,
+     "actual_angle_deg": 60.0,
+     "load_direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "horizontal_force_n": 721.53,
+     "axial_force_n": 1443.06,
+     "axial_sense": "COMPRESSION",
+     "vertical_reaction_on_assembly_n": -1249.73,
+     "rod_tension_n": 2207.07,
+     "host": {
+      "guid": "22_kIllv127wWuzeSbBoPm",
+      "model": "NBU_MedicalClinic_Eng-CON",
+      "class": "IfcSlab",
+      "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+      "hit_point": [
+       -42.1,
+       30.2867,
+       9.25
+      ],
+      "classification": "GEOMETRIC_HOST_CANDIDATE",
+      "anchor_design": "NOT_ENGINEERED"
+     },
+     "collisions": [
+      {
+       "classification": "TOUCHING_TARGET_HOST",
+       "subject": "brace:SUP-G-003-B14",
+       "model": "NBU_MedicalClinic_Eng-CON",
+       "guid": "22_kIllv127wWuzeSbBoPm",
+       "ifc_class": "IfcSlab",
+       "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+       "category": "STRUCTURE",
+       "min_distance_m": 0.0,
+       "at": [
+        -42.1,
+        30.2867,
+        9.25
+       ],
+       "reason": "the rod ends at its intended host"
+      }
+     ],
+     "status": "VALID",
+     "reasons": []
+    }
+   ]
+  }
+ ]
+}

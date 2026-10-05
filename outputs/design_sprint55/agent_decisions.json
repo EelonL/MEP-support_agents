@@ -1,0 +1,853 @@
+{
+ "policy": "deterministic_pipe_manager_v1",
+ "decisions": [
+  {
+   "tool": "list_pipe_run_candidates",
+   "args": {},
+   "rationale": "the brief says 'the selected pipe run': enumerate and rank the real pipe runs first",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "select_pipe_run",
+   "args": {
+    "which": "TOP_RANKED"
+   },
+   "rationale": "select the highest-ranked eligible run (deterministic score)",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "inspect_pipe_run",
+   "args": {},
+   "rationale": "reconstruct the run, measure the outside diameter and classify orientation",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_SUPPORT_MODE_PINNED"
+   },
+   "rationale": "an input the evidence base lacks may only enter as a registered assumption",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_STEEL_DENSITY"
+   },
+   "rationale": "an input the evidence base lacks may only enter as a registered assumption",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_WATER_DENSITY"
+   },
+   "rationale": "an input the evidence base lacks may only enter as a registered assumption",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "determine_support_functions",
+   "args": {},
+   "rationale": "determine service, load cases and required support functions BEFORE any product is considered",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "get_support_rules",
+   "args": {
+    "topic": "GRAVITY_SUPPORT_SPACING"
+   },
+   "rationale": "query the rule evidence for GRAVITY_SUPPORT_SPACING",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "get_support_rules",
+   "args": {
+    "topic": "BEND_FITTINGS"
+   },
+   "rationale": "query the rule evidence for BEND_FITTINGS",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "get_support_rules",
+   "args": {
+    "topic": "VERTICAL_PIPE"
+   },
+   "rationale": "query the rule evidence for VERTICAL_PIPE",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "get_support_rules",
+   "args": {
+    "topic": "THERMAL_MOVEMENT"
+   },
+   "rationale": "query the rule evidence for THERMAL_MOVEMENT",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "get_support_rules",
+   "args": {
+    "topic": "RESTRAINT_AND_FIXED_POINTS"
+   },
+   "rationale": "query the rule evidence for RESTRAINT_AND_FIXED_POINTS",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "get_support_rules",
+   "args": {
+    "topic": "STANDARDS_OVERVIEW"
+   },
+   "rationale": "query the rule evidence for STANDARDS_OVERVIEW",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_FLOW_VELOCITY"
+   },
+   "rationale": "demo water-hammer screening needs operating data: only registered experimental assumptions may supply it",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_VALVE_CLOSING_TIME"
+   },
+   "rationale": "demo water-hammer screening needs operating data: only registered experimental assumptions may supply it",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_WATER_BULK_MODULUS"
+   },
+   "rationale": "demo water-hammer screening needs operating data: only registered experimental assumptions may supply it",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_STEEL_YOUNGS_MODULUS"
+   },
+   "rationale": "demo water-hammer screening needs operating data: only registered experimental assumptions may supply it",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_SCREENING_LENGTH"
+   },
+   "rationale": "demo water-hammer screening needs operating data: only registered experimental assumptions may supply it",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_TRANSIENT_BEND_MODEL"
+   },
+   "rationale": "demo water-hammer screening needs operating data: only registered experimental assumptions may supply it",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "calculate_water_hammer",
+   "args": {},
+   "rationale": "pressurised liquid: derive the transient and the bend restraint loads deterministically",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_ROD_THREAD_M10"
+   },
+   "rationale": "the rod thread and environment are not documented as requirements; register them before product selection",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_ENV_DRY_INTERIOR"
+   },
+   "rationale": "the rod thread and environment are not documented as requirements; register them before product selection",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "find_compatible_pipe_clamps",
+   "args": {
+    "required_connection": "M10",
+    "environment": "DRY_INTERIOR"
+   },
+   "rationale": "query the structured catalogue by the measured outside diameter (deterministic range comparison)",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "select_clamp",
+   "args": {},
+   "rationale": "select a dimensionally compatible clamp by the documented tie-break rule",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_END_OFFSET"
+   },
+   "rationale": "geometry and placement parameters without evidence are registered assumptions",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_MAX_END_OVERHANG"
+   },
+   "rationale": "geometry and placement parameters without evidence are registered assumptions",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_CLAMP_PROXY"
+   },
+   "rationale": "geometry and placement parameters without evidence are registered assumptions",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_CLEARANCE_WARNING"
+   },
+   "rationale": "geometry and placement parameters without evidence are registered assumptions",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_RELOCATION_WINDOW"
+   },
+   "rationale": "geometry and placement parameters without evidence are registered assumptions",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_STRAIGHT_HORIZONTAL_ALLOWED"
+   },
+   "rationale": "geometry and placement parameters without evidence are registered assumptions",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_BRACE_ANGLE_RANGE"
+   },
+   "rationale": "geometry and placement parameters without evidence are registered assumptions",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_BRACE_ATTACH_HEIGHT"
+   },
+   "rationale": "geometry and placement parameters without evidence are registered assumptions",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_BRACE_ENVELOPE"
+   },
+   "rationale": "geometry and placement parameters without evidence are registered assumptions",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_RESTRAINT_ASSIGNMENT"
+   },
+   "rationale": "geometry and placement parameters without evidence are registered assumptions",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "load_spatial_context",
+   "args": {},
+   "rationale": "all geometric checks need the nearby geometry of every model",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "generate_support_stations",
+   "args": {},
+   "rationale": "generate several candidate gravity-support layouts per design chain",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "start_layout",
+   "args": {
+    "candidate_id": "C1"
+   },
+   "rationale": "C1: fewest supports without a feasible host/attachment path (1) among spacing-satisfying candidates",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "find_hosts",
+   "args": {
+    "layout_id": "V1"
+   },
+   "rationale": "host candidates",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "check_attachment_paths",
+   "args": {
+    "layout_id": "V1"
+   },
+   "rationale": "full rod-path collision check",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "check_support_geometry",
+   "args": {
+    "layout_id": "V1"
+   },
+   "rationale": "clamp envelope check",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "design_braces",
+   "args": {
+    "layout_id": "V1"
+   },
+   "rationale": "restraint loads -> directional brace candidates -> combined reactions",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "validate_layout",
+   "args": {
+    "layout_id": "V1"
+   },
+   "rationale": "whole-layout validation",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "revise_layout",
+   "args": {
+    "layout_id": "V1"
+   },
+   "rationale": "2 FAIL check(s): try a deterministic relocation/insertion for SUP-G-001",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "find_hosts",
+   "args": {
+    "layout_id": "V2"
+   },
+   "rationale": "host candidates",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "check_attachment_paths",
+   "args": {
+    "layout_id": "V2"
+   },
+   "rationale": "full rod-path collision check",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "check_support_geometry",
+   "args": {
+    "layout_id": "V2"
+   },
+   "rationale": "clamp envelope check",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "design_braces",
+   "args": {
+    "layout_id": "V2"
+   },
+   "rationale": "restraint loads -> directional brace candidates -> combined reactions",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "generate_bom",
+   "args": {
+    "layout_id": "V2"
+   },
+   "rationale": "bill of materials of the current layout",
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "finalize_design",
+   "args": {
+    "layout_id": "V2"
+   },
+   "rationale": "accept only if no FAIL check remains; write outputs and the evidence trace",
+   "decider": "deterministic_pipe_manager_v1"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "list_pipe_run_candidates",
+   "specialist": "RUN_ANALYSIS",
+   "args": {},
+   "ok": true,
+   "duration_s": 27.85,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "select_pipe_run",
+   "specialist": "RUN_ANALYSIS",
+   "args": {
+    "which": "TOP_RANKED"
+   },
+   "ok": true,
+   "duration_s": 0.001,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "inspect_pipe_run",
+   "specialist": "RUN_ANALYSIS",
+   "args": {},
+   "ok": true,
+   "duration_s": 0.956,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_SUPPORT_MODE_PINNED"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_STEEL_DENSITY"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_WATER_DENSITY"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "determine_support_functions",
+   "specialist": "ENGINEERING_REVIEW",
+   "args": {},
+   "ok": true,
+   "duration_s": 0.006,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "get_support_rules",
+   "specialist": "EVIDENCE",
+   "args": {
+    "topic": "GRAVITY_SUPPORT_SPACING"
+   },
+   "ok": true,
+   "duration_s": 0.001,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "get_support_rules",
+   "specialist": "EVIDENCE",
+   "args": {
+    "topic": "BEND_FITTINGS"
+   },
+   "ok": true,
+   "duration_s": 0.001,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "get_support_rules",
+   "specialist": "EVIDENCE",
+   "args": {
+    "topic": "VERTICAL_PIPE"
+   },
+   "ok": true,
+   "duration_s": 0.001,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "get_support_rules",
+   "specialist": "EVIDENCE",
+   "args": {
+    "topic": "THERMAL_MOVEMENT"
+   },
+   "ok": true,
+   "duration_s": 0.001,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "get_support_rules",
+   "specialist": "EVIDENCE",
+   "args": {
+    "topic": "RESTRAINT_AND_FIXED_POINTS"
+   },
+   "ok": true,
+   "duration_s": 0.001,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "get_support_rules",
+   "specialist": "EVIDENCE",
+   "args": {
+    "topic": "STANDARDS_OVERVIEW"
+   },
+   "ok": true,
+   "duration_s": 0.001,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_FLOW_VELOCITY"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_VALVE_CLOSING_TIME"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_WATER_BULK_MODULUS"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_STEEL_YOUNGS_MODULUS"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_SCREENING_LENGTH"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_TRANSIENT_BEND_MODEL"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "calculate_water_hammer",
+   "specialist": "ENGINEERING_REVIEW",
+   "args": {},
+   "ok": true,
+   "duration_s": 0.007,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_ROD_THREAD_M10"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_ENV_DRY_INTERIOR"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "find_compatible_pipe_clamps",
+   "specialist": "EVIDENCE",
+   "args": {
+    "required_connection": "M10",
+    "environment": "DRY_INTERIOR"
+   },
+   "ok": true,
+   "duration_s": 0.004,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "select_clamp",
+   "specialist": "EVIDENCE",
+   "args": {},
+   "ok": true,
+   "duration_s": 0.001,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_END_OFFSET"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_MAX_END_OVERHANG"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_CLAMP_PROXY"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_CLEARANCE_WARNING"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_RELOCATION_WINDOW"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_STRAIGHT_HORIZONTAL_ALLOWED"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_BRACE_ANGLE_RANGE"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_BRACE_ATTACH_HEIGHT"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_BRACE_ENVELOPE"
+   },
+   "ok": true,
+   "duration_s": 0.001,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_RESTRAINT_ASSIGNMENT"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "load_spatial_context",
+   "specialist": "SPATIAL_VALIDATION",
+   "args": {},
+   "ok": true,
+   "duration_s": 2.708,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "generate_support_stations",
+   "specialist": "SUPPORT_PLANNING",
+   "args": {},
+   "ok": true,
+   "duration_s": 0.14,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "start_layout",
+   "specialist": "SUPPORT_PLANNING",
+   "args": {
+    "candidate_id": "C1"
+   },
+   "ok": true,
+   "duration_s": 0.001,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "find_hosts",
+   "specialist": "SPATIAL_VALIDATION",
+   "args": {
+    "layout_id": "V1"
+   },
+   "ok": true,
+   "duration_s": 0.001,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "check_attachment_paths",
+   "specialist": "SPATIAL_VALIDATION",
+   "args": {
+    "layout_id": "V1"
+   },
+   "ok": true,
+   "duration_s": 0.001,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "check_support_geometry",
+   "specialist": "SPATIAL_VALIDATION",
+   "args": {
+    "layout_id": "V1"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "design_braces",
+   "specialist": "SUPPORT_PLANNING",
+   "args": {
+    "layout_id": "V1"
+   },
+   "ok": true,
+   "duration_s": 0.828,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "validate_layout",
+   "specialist": "ENGINEERING_REVIEW",
+   "args": {
+    "layout_id": "V1"
+   },
+   "ok": true,
+   "duration_s": 0.002,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "revise_layout",
+   "specialist": "SUPPORT_PLANNING",
+   "args": {
+    "layout_id": "V1"
+   },
+   "ok": true,
+   "duration_s": 0.667,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "find_hosts",
+   "specialist": "SPATIAL_VALIDATION",
+   "args": {
+    "layout_id": "V2"
+   },
+   "ok": true,
+   "duration_s": 0.001,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "check_attachment_paths",
+   "specialist": "SPATIAL_VALIDATION",
+   "args": {
+    "layout_id": "V2"
+   },
+   "ok": true,
+   "duration_s": 0.001,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "check_support_geometry",
+   "specialist": "SPATIAL_VALIDATION",
+   "args": {
+    "layout_id": "V2"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "design_braces",
+   "specialist": "SUPPORT_PLANNING",
+   "args": {
+    "layout_id": "V2"
+   },
+   "ok": true,
+   "duration_s": 0.003,
+   "decider": "deterministic_pipe_manager_v1"
+  },
+  {
+   "tool": "generate_bom",
+   "specialist": "SUPPORT_PLANNING",
+   "args": {
+    "layout_id": "V2"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_pipe_manager_v1"
+  }
+ ]
+}

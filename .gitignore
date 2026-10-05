@@ -10,6 +10,7 @@ outputs/*
 !outputs/manufacturer_sprint36/
 !outputs/design_sprint4/
 !outputs/design_sprint5/
+!outputs/design_sprint55/
 # keep small, reviewable Sprint 2.5 results; bulky graph/HTML/cache outputs stay ignored
 outputs/medical_clinic/**
 !outputs/medical_clinic/**/
@@ -39,3 +40,5 @@ data/standards/*/documents/
 outputs/design_sprint5/plotly.min.js
 outputs/design_sprint5/payloads.json
 outputs/.cache/
+outputs/design_sprint55/plotly.min.js
+outputs/design_sprint55/payloads.json

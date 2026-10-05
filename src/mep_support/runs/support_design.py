@@ -23,6 +23,16 @@ from .zones import PlanParams, SupportZone, ZoneStatus, usable_intervals
 EmitFn = Callable[[str, str, dict], None]
 
 
+def _build(ctx, x: float):
+    ad = getattr(ctx, "adapter", None)
+    return ad.build(x) if ad is not None else build_support(ctx, x)
+
+
+def _validate(ctx, layout):
+    ad = getattr(ctx, "adapter", None)
+    return ad.validate(layout) if ad is not None else validate_layout(ctx, layout)
+
+
 @dataclass
 class Params5(DesignParams):
     max_end_overhang_m: float = 1.0
@@ -50,6 +60,7 @@ class RunContext:
     nut_n: float
     assumptions: dict[str, Tagged] = field(default_factory=dict)
     cache: dict = field(default_factory=dict)
+    adapter: object | None = None  # optional: an object with build(x) / validate(layout) / feasibility_row(x) so the same relocation and revision engine serves other assemblies (Sprint 5.5 pipes)
 
 
 # ------------------------------------------------------------------------------------------------ models
@@ -115,6 +126,7 @@ class Layout(BaseModel):
     parent: str | None = None
     supports: list[LayoutSupport]
     next_support_number: int
+    id_prefix: str = "SUP"
 
     def ordered(self) -> list[LayoutSupport]:
         return sorted(self.supports, key=lambda s: s.station)
@@ -370,14 +382,23 @@ def _stations_near(ctx: RunContext, x0: float) -> list[float]:
     return out
 
 
-def _gaps_ok(ctx: RunContext, xs: list[float]) -> tuple[bool, list[str]]:
+def _violations(ctx, xs: list[float]) -> list[tuple]:
+    """Spacing violations of a set of stations: ('gap', a, b), ('start', lo, x0), ('end', xN, hi). The adapter (if any) supplies its own, e.g. chain-aware, rules."""
+    ad = getattr(ctx, "adapter", None)
+    if ad is not None and hasattr(ad, "violations"):
+        return ad.violations(xs)
     p, L = ctx.params, ctx.run.total_length_m
     xs = sorted(xs)
-    bad = [f"gap {xs[i]:.2f}->{xs[i + 1]:.2f} = {xs[i + 1] - xs[i]:.2f} m" for i in range(len(xs) - 1) if xs[i + 1] - xs[i] > p.max_spacing_m + 1e-9]
+    out = [("gap", xs[i], xs[i + 1]) for i in range(len(xs) - 1) if xs[i + 1] - xs[i] > p.max_spacing_m + 1e-9]
     if xs and L - xs[-1] > p.max_end_overhang_m + 1e-9:
-        bad.append(f"end overhang {L - xs[-1]:.2f} m")
+        out.append(("end", xs[-1], L))
     if xs and xs[0] - 0.0 > p.max_end_overhang_m + 1e-9 and not _in_unresolved(ctx, 0.0, xs[0] - p.max_end_overhang_m):
-        bad.append(f"start overhang {xs[0]:.2f} m")
+        out.append(("start", 0.0, xs[0]))
+    return out
+
+
+def _gaps_ok(ctx: RunContext, xs: list[float]) -> tuple[bool, list[str]]:
+    bad = [f"{k} {a:.2f}->{b:.2f} = {b - a:.2f} m" for k, a, b in _violations(ctx, xs)]
     return (not bad), bad
 
 
@@ -392,7 +413,7 @@ def find_relocation(ctx: RunContext, layout: Layout, support_id: str, reason: st
         if abs(x - cur.station) < 1e-9 or any(abs(x - o) < p.min_support_separation_m for o in others):
             continue
         tested += 1
-        g = build_support(ctx, x)
+        g = _build(ctx, x)
         if emit:
             emit("RELOCATION_TRY", "spatial_validation", {"support_id": support_id, "station": x, "delta_m": round(x - cur.station, 3), "support_ok": g.support_ok,
                                                            "message": f"Testing alternative station {x:.2f} m for {support_id}: {'feasible' if g.support_ok else 'blocked'}"})
@@ -415,25 +436,27 @@ def find_relocation(ctx: RunContext, layout: Layout, support_id: str, reason: st
 
 
 def _find_insertion(ctx: RunContext, xs: list[float], emit: EmitFn | None = None, reason: str = "relocation would exceed the registered spacing") -> Change | None:
-    """Insert one support into the first violated gap at a station that passes the support checks and repairs the gap."""
-    p, L = ctx.params, ctx.run.total_length_m
+    """Insert one support at a station that passes the support checks and repairs the first violated gap / overhang."""
+    p = ctx.params
     xs = sorted(xs)
-    for i in range(len(xs) - 1):
-        a, b = xs[i], xs[i + 1]
-        if b - a > p.max_spacing_m + 1e-9:
-            cands = sorted(set(round(x, 4) for x in _all_between(ctx, a, b)), key=lambda x: abs(x - (a + b) / 2))
-            for x in cands:
-                if x - a <= p.max_spacing_m + 1e-9 and b - x <= p.max_spacing_m + 1e-9 and build_support(ctx, x).support_ok:
-                    if emit:
-                        emit("SUPPORT_INSERTED", "support_planning", {"station": x, "message": f"Inserting a support at {x:.2f} m to keep the gap {a:.2f}->{b:.2f} m within the registered spacing"})
-                    return Change(action="INSERT", support_id="", from_station=None, to_station=x, distance_moved_m=None, reason=reason, constraints_affected=["max_support_spacing"], assumptions_affected=["max_support_spacing"])
-            return None
-    if xs and L - xs[-1] > p.max_end_overhang_m + 1e-9:
-        cands = sorted(set(round(x, 4) for x in _all_between(ctx, xs[-1], L)), key=lambda x: -x)
+    for kind, a, b in _violations(ctx, xs):
+        lo, hi = (a, b)
+        if kind == "gap":
+            cands = sorted(set(round(x, 4) for x in _all_between(ctx, lo, hi)), key=lambda x: abs(x - (lo + hi) / 2))
+            ok = lambda x: x - lo <= p.max_spacing_m + 1e-9 and hi - x <= p.max_spacing_m + 1e-9
+        elif kind == "end":
+            cands = sorted(set(round(x, 4) for x in _all_between(ctx, lo, hi)), key=lambda x: -x)
+            ok = lambda x: x - lo <= p.max_spacing_m + 1e-9 and hi - x <= p.max_end_overhang_m + 1e-9
+        else:  # start
+            cands = sorted(set(round(x, 4) for x in _all_between(ctx, lo, hi)))
+            ok = lambda x: hi - x <= p.max_spacing_m + 1e-9 and x - lo <= p.max_end_overhang_m + 1e-9
         for x in cands:
-            if x - xs[-1] <= p.max_spacing_m + 1e-9 and L - x <= p.max_end_overhang_m + 1e-9 and build_support(ctx, x).support_ok:
-                return Change(action="INSERT", support_id="", from_station=None, to_station=x, distance_moved_m=None, reason="end overhang exceeds the registered limit", constraints_affected=["max_end_overhang"],
-                              assumptions_affected=["max_end_overhang"])
+            if ok(x) and _build(ctx, x).support_ok:
+                if emit:
+                    emit("SUPPORT_INSERTED", "support_planning", {"station": x, "message": f"Inserting a support at {x:.2f} m to repair the {kind} {lo:.2f}->{hi:.2f} m"})
+                return Change(action="INSERT", support_id="", from_station=None, to_station=x, distance_moved_m=None, reason=reason if kind == "gap" else f"{kind} overhang exceeds the registered limit",
+                              constraints_affected=["max_support_spacing" if kind == "gap" else "max_end_overhang"], assumptions_affected=["max_support_spacing" if kind == "gap" else "max_end_overhang"])
+        return None
     return None
 
 
@@ -460,16 +483,16 @@ def apply_changes(layout: Layout, changes: list[Change], new_id: str) -> Layout:
                             "constraints_affected": ch.constraints_affected, "assumptions_affected": ch.assumptions_affected}
             s.station, s.origin = ch.to_station, "RELOCATED"
         else:
-            sid = f"SUP-{n:03d}"
+            sid = f"{layout.id_prefix}-{n:03d}"
             n += 1
             ch.support_id = sid
             sups.append(LayoutSupport(support_id=sid, station=ch.to_station, origin="INSERTED", desired_station=ch.to_station, reason=ch.reason))
-    return Layout(layout_id=new_id, candidate_id=layout.candidate_id, parent=layout.layout_id, supports=sups, next_support_number=n)
+    return Layout(layout_id=new_id, candidate_id=layout.candidate_id, parent=layout.layout_id, supports=sups, next_support_number=n, id_prefix=layout.id_prefix)
 
 
-def initial_layout(candidate_id: str, stations: list[float], layout_id: str = "V1") -> Layout:
-    sups = [LayoutSupport(support_id=f"SUP-{i + 1:03d}", station=x, origin=f"CANDIDATE:{candidate_id}", desired_station=x, reason="required to keep the run within the registered spacing") for i, x in enumerate(sorted(stations))]
-    return Layout(layout_id=layout_id, candidate_id=candidate_id, supports=sups, next_support_number=len(sups) + 1)
+def initial_layout(candidate_id: str, stations: list[float], layout_id: str = "V1", id_prefix: str = "SUP") -> Layout:
+    sups = [LayoutSupport(support_id=f"{id_prefix}-{i + 1:03d}", station=x, origin=f"CANDIDATE:{candidate_id}", desired_station=x, reason="required to keep the run within the registered spacing") for i, x in enumerate(sorted(stations))]
+    return Layout(layout_id=layout_id, candidate_id=candidate_id, supports=sups, next_support_number=len(sups) + 1, id_prefix=id_prefix)
 
 
 def revision_step(ctx: RunContext, layout: Layout, val: LayoutValidationResult, skip: set[str], parent_rev: str | None, rev_no: int, emit: EmitFn | None = None, new_layout_id: str | None = None):
@@ -485,7 +508,7 @@ def revision_step(ctx: RunContext, layout: Layout, val: LayoutValidationResult, 
     if emit:
         emit("LAYOUT_REVISION_STARTED", "support_planning", {"layout": layout.layout_id, "issue": issue.check_id, "subject": issue.subject,
                                                              "message": f"{layout.layout_id}: {issue.check_id} failed for {issue.subject}: {issue.message[:110]}"})
-    if sid and issue.check_id in ("host.rod", "rod_path.clash", "channel.clash", "assembly.rod_stock", "zone.allowed"):
+    if sid and issue.check_id in ("host.rod", "rod_path.clash", "channel.clash", "assembly.rod_stock", "zone.allowed", "attachment.clash", "clamp.clash", "brace.feasible"):
         plan = find_relocation(ctx, layout, sid, f"{issue.check_id}: {issue.message[:140]}", emit)
     else:  # spacing failure: insert a support
         ch = _find_insertion(ctx, layout.stations(), emit, reason=f"{issue.check_id}: {issue.message[:140]}")
@@ -496,7 +519,7 @@ def revision_step(ctx: RunContext, layout: Layout, val: LayoutValidationResult, 
             emit("REVISION_FAILED", "support_planning", {"subject": issue.subject, "message": f"No deterministic repair found for {issue.check_id} at {issue.subject} within the relocation window"})
         return layout, val, None, {"layout": layout.layout_id, "check": issue.check_id, "subject": issue.subject, "message": issue.message, "tried": "relocation within the registered window; insertion"}
     nxt = apply_changes(layout, plan["changes"], new_layout_id or f"V{rev_no + 1}")
-    nval = validate_layout(ctx, nxt)
+    nval = _validate(ctx, nxt)
     rev = DesignRevision(revision_id=f"REV-{rev_no}", parent_revision=parent_rev, candidate_id=layout.candidate_id, changes=plan["changes"],
                          reason=f"{issue.check_id} failed for {issue.subject}: {issue.message}", validation_before={"layout": layout.layout_id, "status": val.status.value, "counts": val.counts},
                          validation_after={"layout": nxt.layout_id, "status": nval.status.value, "counts": nval.counts}, layout_after=nxt.layout_id)
@@ -510,7 +533,7 @@ def revision_step(ctx: RunContext, layout: Layout, val: LayoutValidationResult, 
 def revise_until_stable(ctx: RunContext, layout: Layout, emit: EmitFn | None = None):
     """Repeat revision_step until no repairable failure is left. Returns (final layout, revisions, validation of every version, unfixable failures)."""
     revisions, unfixable = [], []
-    cur, val = layout, validate_layout(ctx, layout)
+    cur, val = layout, _validate(ctx, layout)
     validations = [val]
     skip: set[str] = set()
     parent = None
@@ -545,6 +568,11 @@ def feasibility_map(ctx: RunContext, emit: EmitFn | None = None) -> FeasibilityM
         k = math.ceil(a / p.relocation_step_m - 1e-9)
         while k * p.relocation_step_m <= b + 1e-9:
             x = round(k * p.relocation_step_m, 4)
+            if getattr(ctx, "adapter", None) is not None:
+                row = ctx.adapter.feasibility_row(x)
+                rows.append({"station": x, **row})
+                k += 1
+                continue
             g = build_support(ctx, x)
             reasons = []
             for r in g.rods:
@@ -564,6 +592,13 @@ def feasibility_map(ctx: RunContext, emit: EmitFn | None = None) -> FeasibilityM
     ok_x = [r["station"] for r in rows if r["ok"]]
     L = ctx.run.total_length_m
     stretches = []
+    if getattr(ctx, "adapter", None) is not None and hasattr(ctx.adapter, "stretches"):
+        fm = FeasibilityMap(step_m=p.relocation_step_m, stations=rows, infeasible_stretches=ctx.adapter.stretches(rows))
+        ctx.cache["feasibility"] = fm
+        if emit:
+            emit("FEASIBILITY_MAP_COMPLETED", "spatial_validation", {"tested": len(rows), "feasible": len(ok_x), "unbridgeable_stretches": len(fm.infeasible_stretches),
+                                                                     "message": f"Tested {len(rows)} stations: {len(ok_x)} feasible, {len(fm.infeasible_stretches)} stretch(es) cannot be bridged"})
+        return fm
     pts = [None] + ok_x + [None]
     for lo, hi in zip(pts, pts[1:]):
         a = 0.0 if lo is None else lo
@@ -586,6 +621,9 @@ def feasibility_map(ctx: RunContext, emit: EmitFn | None = None) -> FeasibilityM
 def replan_global(ctx: RunContext, emit: EmitFn | None = None) -> tuple[list[float] | None, FeasibilityMap]:
     """Minimum-support layout over all feasible stations satisfying the registered gaps (ties: fewest clearance warnings). None if none exists."""
     fm = feasibility_map(ctx, emit)
+    ad = getattr(ctx, "adapter", None)
+    if ad is not None and hasattr(ad, "replan"):
+        return ad.replan(fm), fm
     p, L = ctx.params, ctx.run.total_length_m
     cand = [r for r in fm.stations if r["ok"]]
     n = len(cand)
@@ -625,6 +663,9 @@ def best_effort_stations(ctx: RunContext, fm: FeasibilityMap) -> list[float]:
     """When no layout satisfies every registered constraint: the individually feasible stations, farthest-first within the spacing, jumping over
     unbridgeable stretches (they stay as FAIL spacing checks). Used only to show what CAN be supported; never presented as a valid design."""
     p = ctx.params
+    ad = getattr(ctx, "adapter", None)
+    if ad is not None and hasattr(ad, "best_effort"):
+        return ad.best_effort(fm)
     ok = [r["station"] for r in fm.stations if r["ok"]]
     if not ok:
         return []

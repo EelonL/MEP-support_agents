@@ -1,0 +1,810 @@
+{
+ "classes": [
+  "BLOCKING",
+  "CLEARANCE_WARNING",
+  "TOUCHING_TARGET_HOST",
+  "EXPECTED_ASSEMBLY_CONTACT"
+ ],
+ "rod": "swept volume radius 5 mm from the clamp interface to the host, sampled every 10 mm plus exact axis-triangle crossing; clamp: proxy ring envelope; brace: line envelope",
+ "per_layout": {
+  "V1": {
+   "counts_rod_and_clamp": {
+    "BLOCKING": 1,
+    "CLEARANCE_WARNING": 3,
+    "TOUCHING_TARGET_HOST": 3,
+    "EXPECTED_ASSEMBLY_CONTACT": 3
+   },
+   "collisions": [
+    {
+     "support": "SUP-G-001",
+     "classification": "CLEARANCE_WARNING",
+     "subject": "rod",
+     "model": "NBU_MedicalClinic_Eng-MEP",
+     "guid": "2viOIFPJPBG9Lf0H$Hfze7",
+     "ifc_class": "IfcFlowSegment",
+     "name": "Pipe Types:Mechanical Pipe:1070333",
+     "category": "RUN_ELEMENT",
+     "min_distance_m": 0.02,
+     "at": [
+      -42.3363,
+      21.7786,
+      8.6471
+     ],
+     "reason": "closer than the registered warning clearance (25 mm beyond the rod radius)"
+    },
+    {
+     "support": "SUP-G-001",
+     "classification": "TOUCHING_TARGET_HOST",
+     "subject": "rod",
+     "model": "NBU_MedicalClinic_Eng-CON",
+     "guid": "22_kIllv127wWuzeSbBoPm",
+     "ifc_class": "IfcSlab",
+     "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0,
+     "at": [
+      -42.3363,
+      21.7786,
+      9.25
+     ],
+     "reason": "the rod ends at its intended host"
+    },
+    {
+     "support": "SUP-G-001",
+     "classification": "EXPECTED_ASSEMBLY_CONTACT",
+     "subject": "clamp",
+     "model": "NBU_MedicalClinic_Eng-MEP",
+     "guid": "2viOIFPJPBG9Lf0H$Hfze7",
+     "ifc_class": "IfcFlowSegment",
+     "name": "Pipe Types:Mechanical Pipe:1070333",
+     "category": "RUN_ELEMENT",
+     "min_distance_m": 0.0567,
+     "at": [
+      -42.3563,
+      21.7786,
+      8.57
+     ],
+     "reason": "the supported duct rests on its own support"
+    },
+    {
+     "support": "SUP-G-001",
+     "classification": "BLOCKING",
+     "subject": "clamp",
+     "model": "NBU_MedicalClinic_Eng-MEP",
+     "guid": "1go9Gb0ZH1owrkoDHLvYrz",
+     "ifc_class": "IfcFlowFitting",
+     "name": "M_Transition - Generic:Transition - Generic:Transition - Generic:1070392",
+     "category": "SERVICE",
+     "min_distance_m": 0.08,
+     "at": [
+      -42.3563,
+      21.7786,
+      8.57
+     ],
+     "reason": "the swept volume meets this element"
+    },
+    {
+     "support": "SUP-G-002",
+     "classification": "CLEARANCE_WARNING",
+     "subject": "rod",
+     "model": "NBU_MedicalClinic_Eng-MEP",
+     "guid": "1uXQ_P7Ev6TBvnngzIiuSn",
+     "ifc_class": "IfcFlowSegment",
+     "name": "Pipe Types:Mechanical Pipe:1068030",
+     "category": "RUN_ELEMENT",
+     "min_distance_m": 0.02,
+     "at": [
+      -42.1,
+      25.7675,
+      8.6471
+     ],
+     "reason": "closer than the registered warning clearance (25 mm beyond the rod radius)"
+    },
+    {
+     "support": "SUP-G-002",
+     "classification": "TOUCHING_TARGET_HOST",
+     "subject": "rod",
+     "model": "NBU_MedicalClinic_Eng-CON",
+     "guid": "22_kIllv127wWuzeSbBoPm",
+     "ifc_class": "IfcSlab",
+     "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0,
+     "at": [
+      -42.1,
+      25.7675,
+      9.25
+     ],
+     "reason": "the rod ends at its intended host"
+    },
+    {
+     "support": "SUP-G-002",
+     "classification": "EXPECTED_ASSEMBLY_CONTACT",
+     "subject": "clamp",
+     "model": "NBU_MedicalClinic_Eng-MEP",
+     "guid": "1uXQ_P7Ev6TBvnngzIiuSn",
+     "ifc_class": "IfcFlowSegment",
+     "name": "Pipe Types:Mechanical Pipe:1068030",
+     "category": "RUN_ELEMENT",
+     "min_distance_m": 0.0567,
+     "at": [
+      -42.1,
+      25.7775,
+      8.57
+     ],
+     "reason": "the supported duct rests on its own support"
+    },
+    {
+     "support": "SUP-G-003",
+     "classification": "CLEARANCE_WARNING",
+     "subject": "rod",
+     "model": "NBU_MedicalClinic_Eng-MEP",
+     "guid": "1uXQ_P7Ev6TBvnngzIiuSn",
+     "ifc_class": "IfcFlowSegment",
+     "name": "Pipe Types:Mechanical Pipe:1068030",
+     "category": "RUN_ELEMENT",
+     "min_distance_m": 0.02,
+     "at": [
+      -42.1,
+      29.9675,
+      8.6471
+     ],
+     "reason": "closer than the registered warning clearance (25 mm beyond the rod radius)"
+    },
+    {
+     "support": "SUP-G-003",
+     "classification": "TOUCHING_TARGET_HOST",
+     "subject": "rod",
+     "model": "NBU_MedicalClinic_Eng-CON",
+     "guid": "22_kIllv127wWuzeSbBoPm",
+     "ifc_class": "IfcSlab",
+     "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0,
+     "at": [
+      -42.1,
+      29.9675,
+      9.25
+     ],
+     "reason": "the rod ends at its intended host"
+    },
+    {
+     "support": "SUP-G-003",
+     "classification": "EXPECTED_ASSEMBLY_CONTACT",
+     "subject": "clamp",
+     "model": "NBU_MedicalClinic_Eng-MEP",
+     "guid": "1uXQ_P7Ev6TBvnngzIiuSn",
+     "ifc_class": "IfcFlowSegment",
+     "name": "Pipe Types:Mechanical Pipe:1068030",
+     "category": "RUN_ELEMENT",
+     "min_distance_m": 0.0567,
+     "at": [
+      -42.1,
+      29.9475,
+      8.57
+     ],
+     "reason": "the supported duct rests on its own support"
+    }
+   ],
+   "brace_candidate_collisions": 16,
+   "brace_candidate_collision_sample": [
+    {
+     "support": "SUP-G-001",
+     "candidate": "SUP-G-001-B01",
+     "classification": "CLEARANCE_WARNING",
+     "subject": "brace:SUP-G-001-B01",
+     "model": "NBU_MedicalClinic_Eng-CON",
+     "guid": "0NwXg6Ayr9z88KpqSjwzBJ",
+     "ifc_class": "IfcBeam",
+     "name": "M_K-Series Bar Joist-Rod Web:14K1:14K1:189706",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0439,
+     "at": [
+      -42.5376,
+      21.9799,
+      8.8615
+     ],
+     "reason": "closer than the registered warning clearance (25 mm beyond the rod radius)"
+    },
+    {
+     "support": "SUP-G-001",
+     "candidate": "SUP-G-001-B02",
+     "classification": "BLOCKING",
+     "subject": "brace:SUP-G-001-B02",
+     "model": "NBU_MedicalClinic_Eng-CON",
+     "guid": "0NwXg6Ayr9z88KpqSjwzBJ",
+     "ifc_class": "IfcBeam",
+     "name": "M_K-Series Bar Joist-Rod Web:14K1:14K1:189706",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.019,
+     "at": [
+      -42.5205,
+      21.9628,
+      8.8795
+     ],
+     "reason": "the swept volume meets this element"
+    },
+    {
+     "support": "SUP-G-001",
+     "candidate": "SUP-G-001-B07",
+     "classification": "BLOCKING",
+     "subject": "brace:SUP-G-001-B07",
+     "model": "NBU_MedicalClinic_Eng-CON",
+     "guid": "0NwXg6Ayr9z88KpqSjwzBJ",
+     "ifc_class": "IfcBeam",
+     "name": "M_K-Series Bar Joist-Rod Web:14K1:14K1:189706",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0104,
+     "at": [
+      -42.4844,
+      21.9267,
+      9.0599
+     ],
+     "reason": "the swept volume meets this element"
+    },
+    {
+     "support": "SUP-G-001",
+     "candidate": "SUP-G-001-B08",
+     "classification": "BLOCKING",
+     "subject": "brace:SUP-G-001-B08",
+     "model": "NBU_MedicalClinic_Arch",
+     "guid": "3NhaIUfh12PAdrGa$S3y_H",
+     "ifc_class": "IfcWallStandardCase",
+     "name": "Basic Wall:Interior - Partition (92mm Stud):213032",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0001,
+     "at": [
+      -42.2021,
+      21.6444,
+      8.8067
+     ],
+     "reason": "the swept volume meets this element (axis crosses its surface)"
+    },
+    {
+     "support": "SUP-G-001",
+     "candidate": "SUP-G-001-B08",
+     "classification": "BLOCKING",
+     "subject": "brace:SUP-G-001-B08",
+     "model": "NBU_MedicalClinic_Arch",
+     "guid": "3NhaIUfh12PAdrGa$S3yZI",
+     "ifc_class": "IfcWallStandardCase",
+     "name": "Basic Wall:Interior - Partition (92mm Stud):214891",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0019,
+     "at": [
+      -41.9703,
+      21.4126,
+      8.996
+     ],
+     "reason": "the swept volume meets this element (axis crosses its surface)"
+    },
+    {
+     "support": "SUP-G-001",
+     "candidate": "SUP-G-001-B09",
+     "classification": "BLOCKING",
+     "subject": "brace:SUP-G-001-B09",
+     "model": "NBU_MedicalClinic_Arch",
+     "guid": "3NhaIUfh12PAdrGa$S3y_H",
+     "ifc_class": "IfcWallStandardCase",
+     "name": "Basic Wall:Interior - Partition (92mm Stud):213032",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0009,
+     "at": [
+      -42.0773,
+      21.5196,
+      8.9536
+     ],
+     "reason": "the swept volume meets this element (axis crosses its surface)"
+    },
+    {
+     "support": "SUP-G-001",
+     "candidate": "SUP-G-001-B09",
+     "classification": "BLOCKING",
+     "subject": "brace:SUP-G-001-B09",
+     "model": "NBU_MedicalClinic_Arch",
+     "guid": "3NhaIUfh12PAdrGa$S3yZI",
+     "ifc_class": "IfcWallStandardCase",
+     "name": "Basic Wall:Interior - Partition (92mm Stud):214891",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0015,
+     "at": [
+      -41.9737,
+      21.416,
+      9.0562
+     ],
+     "reason": "the swept volume meets this element (axis crosses its surface)"
+    },
+    {
+     "support": "SUP-G-001",
+     "candidate": "SUP-G-001-B10",
+     "classification": "BLOCKING",
+     "subject": "brace:SUP-G-001-B10",
+     "model": "NBU_MedicalClinic_Arch",
+     "guid": "3NhaIUfh12PAdrGa$S3y_H",
+     "ifc_class": "IfcWallStandardCase",
+     "name": "Basic Wall:Interior - Partition (92mm Stud):213032",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0003,
+     "at": [
+      -42.2024,
+      21.6447,
+      8.856
+     ],
+     "reason": "the swept volume meets this element (axis crosses its surface)"
+    },
+    {
+     "support": "SUP-G-001",
+     "candidate": "SUP-G-001-B10",
+     "classification": "BLOCKING",
+     "subject": "brace:SUP-G-001-B10",
+     "model": "NBU_MedicalClinic_Arch",
+     "guid": "3NhaIUfh12PAdrGa$S3yZI",
+     "ifc_class": "IfcWallStandardCase",
+     "name": "Basic Wall:Interior - Partition (92mm Stud):214891",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0,
+     "at": [
+      -41.9721,
+      21.4144,
+      9.1293
+     ],
+     "reason": "the swept volume meets this element (axis crosses its surface)"
+    },
+    {
+     "support": "SUP-G-001",
+     "candidate": "SUP-G-001-B11",
+     "classification": "BLOCKING",
+     "subject": "brace:SUP-G-001-B11",
+     "model": "NBU_MedicalClinic_Arch",
+     "guid": "3NhaIUfh12PAdrGa$S3y_H",
+     "ifc_class": "IfcWallStandardCase",
+     "name": "Basic Wall:Interior - Partition (92mm Stud):213032",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0005,
+     "at": [
+      -42.2027,
+      21.645,
+      8.8861
+     ],
+     "reason": "the swept volume meets this element (axis crosses its surface)"
+    },
+    {
+     "support": "SUP-G-001",
+     "candidate": "SUP-G-001-B11",
+     "classification": "BLOCKING",
+     "subject": "brace:SUP-G-001-B11",
+     "model": "NBU_MedicalClinic_Arch",
+     "guid": "3NhaIUfh12PAdrGa$S3yZI",
+     "ifc_class": "IfcWallStandardCase",
+     "name": "Basic Wall:Interior - Partition (92mm Stud):214891",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0023,
+     "at": [
+      -42.0938,
+      21.5361,
+      9.04
+     ],
+     "reason": "the swept volume meets this element (axis crosses its surface)"
+    },
+    {
+     "support": "SUP-G-001",
+     "candidate": "SUP-G-001-B12",
+     "classification": "BLOCKING",
+     "subject": "brace:SUP-G-001-B12",
+     "model": "NBU_MedicalClinic_Arch",
+     "guid": "3NhaIUfh12PAdrGa$S3y_H",
+     "ifc_class": "IfcWallStandardCase",
+     "name": "Basic Wall:Interior - Partition (92mm Stud):213032",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0007,
+     "at": [
+      -42.2015,
+      21.6438,
+      8.9243
+     ],
+     "reason": "the swept volume meets this element (axis crosses its surface)"
+    },
+    {
+     "support": "SUP-G-001",
+     "candidate": "SUP-G-001-B12",
+     "classification": "BLOCKING",
+     "subject": "brace:SUP-G-001-B12",
+     "model": "NBU_MedicalClinic_Arch",
+     "guid": "3NhaIUfh12PAdrGa$S3yZI",
+     "ifc_class": "IfcWallStandardCase",
+     "name": "Basic Wall:Interior - Partition (92mm Stud):214891",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.002,
+     "at": [
+      -42.0981,
+      21.5404,
+      9.0985
+     ],
+     "reason": "the swept volume meets this element (axis crosses its surface)"
+    },
+    {
+     "support": "SUP-G-001",
+     "candidate": "SUP-G-001-B13",
+     "classification": "BLOCKING",
+     "subject": "brace:SUP-G-001-B13",
+     "model": "NBU_MedicalClinic_Arch",
+     "guid": "3NhaIUfh12PAdrGa$S3y_H",
+     "ifc_class": "IfcWallStandardCase",
+     "name": "Basic Wall:Interior - Partition (92mm Stud):213032",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0013,
+     "at": [
+      -42.2034,
+      21.6457,
+      8.9654
+     ],
+     "reason": "the swept volume meets this element (axis crosses its surface)"
+    },
+    {
+     "support": "SUP-G-001",
+     "candidate": "SUP-G-001-B13",
+     "classification": "BLOCKING",
+     "subject": "brace:SUP-G-001-B13",
+     "model": "NBU_MedicalClinic_Arch",
+     "guid": "3NhaIUfh12PAdrGa$S3yZI",
+     "ifc_class": "IfcWallStandardCase",
+     "name": "Basic Wall:Interior - Partition (92mm Stud):214891",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0154,
+     "at": [
+      -42.1109,
+      21.5532,
+      9.1524
+     ],
+     "reason": "the swept volume meets this element"
+    },
+    {
+     "support": "SUP-G-001",
+     "candidate": "SUP-G-001-B14",
+     "classification": "BLOCKING",
+     "subject": "brace:SUP-G-001-B14",
+     "model": "NBU_MedicalClinic_Arch",
+     "guid": "3NhaIUfh12PAdrGa$S3y_H",
+     "ifc_class": "IfcWallStandardCase",
+     "name": "Basic Wall:Interior - Partition (92mm Stud):213032",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0001,
+     "at": [
+      -42.2023,
+      21.6446,
+      9.0254
+     ],
+     "reason": "the swept volume meets this element (axis crosses its surface)"
+    }
+   ]
+  },
+  "V2": {
+   "counts_rod_and_clamp": {
+    "BLOCKING": 0,
+    "CLEARANCE_WARNING": 3,
+    "TOUCHING_TARGET_HOST": 3,
+    "EXPECTED_ASSEMBLY_CONTACT": 3
+   },
+   "collisions": [
+    {
+     "support": "SUP-G-001",
+     "classification": "CLEARANCE_WARNING",
+     "subject": "rod",
+     "model": "NBU_MedicalClinic_Eng-MEP",
+     "guid": "1uXQ_P7Ev6TBvnngzIiuSn",
+     "ifc_class": "IfcFlowSegment",
+     "name": "Pipe Types:Mechanical Pipe:1068030",
+     "category": "RUN_ELEMENT",
+     "min_distance_m": 0.02,
+     "at": [
+      -42.1,
+      21.9675,
+      8.6471
+     ],
+     "reason": "closer than the registered warning clearance (25 mm beyond the rod radius)"
+    },
+    {
+     "support": "SUP-G-001",
+     "classification": "TOUCHING_TARGET_HOST",
+     "subject": "rod",
+     "model": "NBU_MedicalClinic_Eng-CON",
+     "guid": "22_kIllv127wWuzeSbBoPm",
+     "ifc_class": "IfcSlab",
+     "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0,
+     "at": [
+      -42.1,
+      21.9675,
+      9.25
+     ],
+     "reason": "the rod ends at its intended host"
+    },
+    {
+     "support": "SUP-G-001",
+     "classification": "EXPECTED_ASSEMBLY_CONTACT",
+     "subject": "clamp",
+     "model": "NBU_MedicalClinic_Eng-MEP",
+     "guid": "1uXQ_P7Ev6TBvnngzIiuSn",
+     "ifc_class": "IfcFlowSegment",
+     "name": "Pipe Types:Mechanical Pipe:1068030",
+     "category": "RUN_ELEMENT",
+     "min_distance_m": 0.0567,
+     "at": [
+      -42.1,
+      21.9575,
+      8.57
+     ],
+     "reason": "the supported duct rests on its own support"
+    },
+    {
+     "support": "SUP-G-002",
+     "classification": "CLEARANCE_WARNING",
+     "subject": "rod",
+     "model": "NBU_MedicalClinic_Eng-MEP",
+     "guid": "1uXQ_P7Ev6TBvnngzIiuSn",
+     "ifc_class": "IfcFlowSegment",
+     "name": "Pipe Types:Mechanical Pipe:1068030",
+     "category": "RUN_ELEMENT",
+     "min_distance_m": 0.02,
+     "at": [
+      -42.1,
+      25.7675,
+      8.6471
+     ],
+     "reason": "closer than the registered warning clearance (25 mm beyond the rod radius)"
+    },
+    {
+     "support": "SUP-G-002",
+     "classification": "TOUCHING_TARGET_HOST",
+     "subject": "rod",
+     "model": "NBU_MedicalClinic_Eng-CON",
+     "guid": "22_kIllv127wWuzeSbBoPm",
+     "ifc_class": "IfcSlab",
+     "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0,
+     "at": [
+      -42.1,
+      25.7675,
+      9.25
+     ],
+     "reason": "the rod ends at its intended host"
+    },
+    {
+     "support": "SUP-G-002",
+     "classification": "EXPECTED_ASSEMBLY_CONTACT",
+     "subject": "clamp",
+     "model": "NBU_MedicalClinic_Eng-MEP",
+     "guid": "1uXQ_P7Ev6TBvnngzIiuSn",
+     "ifc_class": "IfcFlowSegment",
+     "name": "Pipe Types:Mechanical Pipe:1068030",
+     "category": "RUN_ELEMENT",
+     "min_distance_m": 0.0567,
+     "at": [
+      -42.1,
+      25.7775,
+      8.57
+     ],
+     "reason": "the supported duct rests on its own support"
+    },
+    {
+     "support": "SUP-G-003",
+     "classification": "CLEARANCE_WARNING",
+     "subject": "rod",
+     "model": "NBU_MedicalClinic_Eng-MEP",
+     "guid": "1uXQ_P7Ev6TBvnngzIiuSn",
+     "ifc_class": "IfcFlowSegment",
+     "name": "Pipe Types:Mechanical Pipe:1068030",
+     "category": "RUN_ELEMENT",
+     "min_distance_m": 0.02,
+     "at": [
+      -42.1,
+      29.9675,
+      8.6471
+     ],
+     "reason": "closer than the registered warning clearance (25 mm beyond the rod radius)"
+    },
+    {
+     "support": "SUP-G-003",
+     "classification": "TOUCHING_TARGET_HOST",
+     "subject": "rod",
+     "model": "NBU_MedicalClinic_Eng-CON",
+     "guid": "22_kIllv127wWuzeSbBoPm",
+     "ifc_class": "IfcSlab",
+     "name": "Basic Roof:EPDM Membrane on Rigid Insul on Metal Deck:190761",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0,
+     "at": [
+      -42.1,
+      29.9675,
+      9.25
+     ],
+     "reason": "the rod ends at its intended host"
+    },
+    {
+     "support": "SUP-G-003",
+     "classification": "EXPECTED_ASSEMBLY_CONTACT",
+     "subject": "clamp",
+     "model": "NBU_MedicalClinic_Eng-MEP",
+     "guid": "1uXQ_P7Ev6TBvnngzIiuSn",
+     "ifc_class": "IfcFlowSegment",
+     "name": "Pipe Types:Mechanical Pipe:1068030",
+     "category": "RUN_ELEMENT",
+     "min_distance_m": 0.0567,
+     "at": [
+      -42.1,
+      29.9475,
+      8.57
+     ],
+     "reason": "the supported duct rests on its own support"
+    }
+   ],
+   "brace_candidate_collisions": 9,
+   "brace_candidate_collision_sample": [
+    {
+     "support": "SUP-G-001",
+     "candidate": "SUP-G-001-B02",
+     "classification": "CLEARANCE_WARNING",
+     "subject": "brace:SUP-G-001-B02",
+     "model": "NBU_MedicalClinic_Eng-CON",
+     "guid": "0NwXg6Ayr9z88KpqSjwzBJ",
+     "ifc_class": "IfcBeam",
+     "name": "M_K-Series Bar Joist-Rod Web:14K1:14K1:189706",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0434,
+     "at": [
+      -42.4684,
+      22.3359,
+      9.0619
+     ],
+     "reason": "closer than the registered warning clearance (25 mm beyond the rod radius)"
+    },
+    {
+     "support": "SUP-G-001",
+     "candidate": "SUP-G-001-B08",
+     "classification": "BLOCKING",
+     "subject": "brace:SUP-G-001-B08",
+     "model": "NBU_MedicalClinic_Arch",
+     "guid": "3NhaIUfh12PAdrGa$S3y_H",
+     "ifc_class": "IfcWallStandardCase",
+     "name": "Basic Wall:Interior - Partition (92mm Stud):213032",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0003,
+     "at": [
+      -41.7767,
+      21.6442,
+      8.9611
+     ],
+     "reason": "the swept volume meets this element (axis crosses its surface)"
+    },
+    {
+     "support": "SUP-G-001",
+     "candidate": "SUP-G-001-B08",
+     "classification": "BLOCKING",
+     "subject": "brace:SUP-G-001-B08",
+     "model": "NBU_MedicalClinic_Arch",
+     "guid": "3NhaIUfh12PAdrGa$S3yZI",
+     "ifc_class": "IfcWallStandardCase",
+     "name": "Basic Wall:Interior - Partition (92mm Stud):214891",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.002,
+     "at": [
+      -41.673,
+      21.5405,
+      9.0458
+     ],
+     "reason": "the swept volume meets this element (axis crosses its surface)"
+    },
+    {
+     "support": "SUP-G-001",
+     "candidate": "SUP-G-001-B09",
+     "classification": "BLOCKING",
+     "subject": "brace:SUP-G-001-B09",
+     "model": "NBU_MedicalClinic_Arch",
+     "guid": "3NhaIUfh12PAdrGa$S3y_H",
+     "ifc_class": "IfcWallStandardCase",
+     "name": "Basic Wall:Interior - Partition (92mm Stud):213032",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0007,
+     "at": [
+      -41.7763,
+      21.6438,
+      9.0177
+     ],
+     "reason": "the swept volume meets this element (axis crosses its surface)"
+    },
+    {
+     "support": "SUP-G-001",
+     "candidate": "SUP-G-001-B09",
+     "classification": "BLOCKING",
+     "subject": "brace:SUP-G-001-B09",
+     "model": "NBU_MedicalClinic_Arch",
+     "guid": "3NhaIUfh12PAdrGa$S3yZI",
+     "ifc_class": "IfcWallStandardCase",
+     "name": "Basic Wall:Interior - Partition (92mm Stud):214891",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0013,
+     "at": [
+      -41.6722,
+      21.5397,
+      9.1207
+     ],
+     "reason": "the swept volume meets this element (axis crosses its surface)"
+    },
+    {
+     "support": "SUP-G-001",
+     "candidate": "SUP-G-001-B10",
+     "classification": "BLOCKING",
+     "subject": "brace:SUP-G-001-B10",
+     "model": "NBU_MedicalClinic_Arch",
+     "guid": "3NhaIUfh12PAdrGa$S3y_H",
+     "ifc_class": "IfcWallStandardCase",
+     "name": "Basic Wall:Interior - Partition (92mm Stud):213032",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0003,
+     "at": [
+      -41.7198,
+      21.5873,
+      9.1483
+     ],
+     "reason": "the swept volume meets this element (axis crosses its surface)"
+    },
+    {
+     "support": "SUP-G-001",
+     "candidate": "SUP-G-001-B10",
+     "classification": "CLEARANCE_WARNING",
+     "subject": "brace:SUP-G-001-B10",
+     "model": "NBU_MedicalClinic_Arch",
+     "guid": "3NhaIUfh12PAdrGa$S3yZI",
+     "ifc_class": "IfcWallStandardCase",
+     "name": "Basic Wall:Interior - Partition (92mm Stud):214891",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0376,
+     "at": [
+      -41.6983,
+      21.5658,
+      9.1737
+     ],
+     "reason": "closer than the registered warning clearance (25 mm beyond the rod radius)"
+    },
+    {
+     "support": "SUP-G-001",
+     "candidate": "SUP-G-001-B11",
+     "classification": "BLOCKING",
+     "subject": "brace:SUP-G-001-B11",
+     "model": "NBU_MedicalClinic_Arch",
+     "guid": "3NhaIUfh12PAdrGa$S3y_H",
+     "ifc_class": "IfcWallStandardCase",
+     "name": "Basic Wall:Interior - Partition (92mm Stud):213032",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0042,
+     "at": [
+      -41.7783,
+      21.6458,
+      9.152
+     ],
+     "reason": "the swept volume meets this element"
+    },
+    {
+     "support": "SUP-G-001",
+     "candidate": "SUP-G-001-B12",
+     "classification": "CLEARANCE_WARNING",
+     "subject": "brace:SUP-G-001-B12",
+     "model": "NBU_MedicalClinic_Arch",
+     "guid": "3NhaIUfh12PAdrGa$S3y_H",
+     "ifc_class": "IfcWallStandardCase",
+     "name": "Basic Wall:Interior - Partition (92mm Stud):213032",
+     "category": "STRUCTURE",
+     "min_distance_m": 0.0478,
+     "at": [
+      -41.8169,
+      21.6844,
+      9.1743
+     ],
+     "reason": "closer than the registered warning clearance (25 mm beyond the rod radius)"
+    }
+   ]
+  }
+ }
+}

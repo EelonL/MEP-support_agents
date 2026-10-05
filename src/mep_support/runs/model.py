@@ -34,14 +34,19 @@ def classify_fitting(e: MepElement) -> tuple[RunElementKind, str]:
         return RunElementKind.LINEAR_SEGMENT, ""
     n = (e.source.name or "") + " " + (e.source.type_name or "")
     low = n.lower()
-    if "elbow" in low:
+    word = lambda w: re.search(rf"(?<![a-z]){w}(?![a-z])", low) is not None  # '_' and ':' separate words in family names such as M_Tee - Generic
+    if "valve" in low:
+        return RunElementKind.OTHER_FITTING, "VALVE"
+    if word("elbow") or word("bend"):
         return RunElementKind.ELBOW, "ELBOW"
     if "takeoff" in low or "take off" in low or "tap" in low.split(":")[0]:
         return RunElementKind.OTHER_FITTING, "TAKEOFF"
-    if re.search(r"\btee\b", low):
+    if word("tee") or word("wye") or word("cross"):
         return RunElementKind.TEE, "TEE"
-    if "transition" in low:
+    if word("transition") or word("reducer"):
         return RunElementKind.TRANSITION, "TRANSITION"
+    if word("coupling") or word("union"):
+        return RunElementKind.OTHER_FITTING, "COUPLING"
     if e.category == ElementCategory.FITTING:
         return RunElementKind.OTHER_FITTING, "OTHER"
     return RunElementKind.UNKNOWN, ""
@@ -304,6 +309,14 @@ def reconstruct_run(elements: list[MepElement], topo, seed_uid: str, section_tol
                     prev, cur = cur, segs[0]
                     continue
                 return chain, None, ("BOUNDARY", cur.uid, f"elbow does not lead to exactly one same-size segment ({len(onward)} onward neighbours)")
+            if kind == RunElementKind.OTHER_FITTING and sub in ("COUPLING", "VALVE"):
+                onward = [v for v in g.neighbors(cur.uid) if v != prev.uid and by.get(v) is not None]
+                segs = [by[v] for v in onward if by[v].category == ElementCategory.SEGMENT and _same_section(by[v], ref, section_tol_m)]
+                if len(segs) == 1 and len(onward) == 1:
+                    chain.append(cur)
+                    prev, cur = cur, segs[0]
+                    continue
+                return chain, None, ("BOUNDARY", cur.uid, f"{sub.lower()} does not lead to exactly one same-size segment ({len(onward)} onward neighbours)")
             if kind in (RunElementKind.TEE, RunElementKind.OTHER_FITTING):
                 onward = [v for v in g.neighbors(cur.uid) if v != prev.uid and by.get(v) is not None]
                 segs = [by[v] for v in onward if by[v].category == ElementCategory.SEGMENT and _same_section(by[v], ref, section_tol_m)]

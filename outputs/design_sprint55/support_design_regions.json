@@ -1,0 +1,985 @@
+{
+ "regions": [
+  {
+   "region_id": "R1",
+   "kind": "HORIZONTAL_RUN",
+   "orientation": "HORIZONTAL",
+   "station_start": 0.0,
+   "station_end": 10.326991869590863,
+   "element_uids": [
+    "NBU_MedicalClinic_Eng-MEP:2viOIFPJPBG9Lf0H$Hfze7",
+    "NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYnW",
+    "NBU_MedicalClinic_Eng-MEP:1uXQ_P7Ev6TBvnngzIiuSn",
+    "NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYt5",
+    "NBU_MedicalClinic_Eng-MEP:0DYQaBv_15fOus07a17wt3"
+   ],
+   "bends_inside": [
+    "NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYnW",
+    "NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYt5"
+   ],
+   "notes": ""
+  },
+  {
+   "region_id": "R2",
+   "kind": "BEND_REGION",
+   "orientation": "SLOPED",
+   "station_start": 10.326991869590863,
+   "station_end": 10.419252401886295,
+   "element_uids": [
+    "NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYt4"
+   ],
+   "bends_inside": [],
+   "notes": "elbow between HORIZONTAL and VERTICAL pipe: no evidence for support requirements here"
+  },
+  {
+   "region_id": "R3",
+   "kind": "VERTICAL_RISER",
+   "orientation": "VERTICAL",
+   "station_start": 10.419252401886295,
+   "station_end": 14.263677401886296,
+   "element_uids": [
+    "NBU_MedicalClinic_Eng-MEP:3pOcqMi8r2De3eYQdyYPRx"
+   ],
+   "bends_inside": [],
+   "notes": ""
+  },
+  {
+   "region_id": "R4",
+   "kind": "BEND_REGION",
+   "orientation": "SLOPED",
+   "station_start": 14.263677401886296,
+   "station_end": 14.355937934181728,
+   "element_uids": [
+    "NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYqu"
+   ],
+   "bends_inside": [],
+   "notes": "elbow between VERTICAL and HORIZONTAL pipe: no evidence for support requirements here"
+  },
+  {
+   "region_id": "R5",
+   "kind": "HORIZONTAL_RUN",
+   "orientation": "HORIZONTAL",
+   "station_start": 14.355937934181728,
+   "station_end": 14.642061320181728,
+   "element_uids": [
+    "NBU_MedicalClinic_Eng-MEP:1yy7UFqS9Ez9G8bEZwJj49"
+   ],
+   "bends_inside": [],
+   "notes": ""
+  }
+ ],
+ "zones": [
+  {
+   "zone_id": "Z0",
+   "station_start": 0.0,
+   "station_end": 0.2775424209999997,
+   "element_uid": "NBU_MedicalClinic_Eng-MEP:2viOIFPJPBG9Lf0H$Hfze7",
+   "element_kind": "LINEAR_SEGMENT",
+   "status": "ALLOWED",
+   "basis": "EXPERIMENTAL_ASSUMPTION",
+   "reason": "straight horizontal pipe segment: a gravity clamp may be placed (registered assumption); region R1",
+   "unresolved_decision": null
+  },
+  {
+   "zone_id": "Z1",
+   "station_start": 0.2775424209999997,
+   "station_end": 0.36980295329543195,
+   "element_uid": "NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYnW",
+   "element_kind": "ELBOW",
+   "status": "UNRESOLVED",
+   "basis": "NO_EVIDENCE",
+   "reason": "elbow body: no authoritative support-near-fitting rule (PSK 7304 bend correction factors not available)",
+   "unresolved_decision": "FITTING_SUPPORT_RULE_NOT_DOCUMENTED"
+  },
+  {
+   "zone_id": "Z2",
+   "station_start": 0.36980295329543195,
+   "station_end": 9.659758474295431,
+   "element_uid": "NBU_MedicalClinic_Eng-MEP:1uXQ_P7Ev6TBvnngzIiuSn",
+   "element_kind": "LINEAR_SEGMENT",
+   "status": "ALLOWED",
+   "basis": "EXPERIMENTAL_ASSUMPTION",
+   "reason": "straight horizontal pipe segment: a gravity clamp may be placed (registered assumption); region R1",
+   "unresolved_decision": null
+  },
+  {
+   "zone_id": "Z3",
+   "station_start": 9.659758474295431,
+   "station_end": 9.752019006590864,
+   "element_uid": "NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYt5",
+   "element_kind": "ELBOW",
+   "status": "UNRESOLVED",
+   "basis": "NO_EVIDENCE",
+   "reason": "elbow body: no authoritative support-near-fitting rule (PSK 7304 bend correction factors not available)",
+   "unresolved_decision": "FITTING_SUPPORT_RULE_NOT_DOCUMENTED"
+  },
+  {
+   "zone_id": "Z4",
+   "station_start": 9.752019006590864,
+   "station_end": 10.326991869590863,
+   "element_uid": "NBU_MedicalClinic_Eng-MEP:0DYQaBv_15fOus07a17wt3",
+   "element_kind": "LINEAR_SEGMENT",
+   "status": "ALLOWED",
+   "basis": "EXPERIMENTAL_ASSUMPTION",
+   "reason": "straight horizontal pipe segment: a gravity clamp may be placed (registered assumption); region R1",
+   "unresolved_decision": null
+  },
+  {
+   "zone_id": "Z5",
+   "station_start": 10.326991869590863,
+   "station_end": 10.419252401886295,
+   "element_uid": "NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYt4",
+   "element_kind": "ELBOW",
+   "status": "UNRESOLVED",
+   "basis": "NO_EVIDENCE",
+   "reason": "elbow body: no authoritative support-near-fitting rule (PSK 7304 bend correction factors not available)",
+   "unresolved_decision": "FITTING_SUPPORT_RULE_NOT_DOCUMENTED"
+  },
+  {
+   "zone_id": "Z6",
+   "station_start": 10.419252401886295,
+   "station_end": 14.263677401886296,
+   "element_uid": "NBU_MedicalClinic_Eng-MEP:3pOcqMi8r2De3eYQdyYPRx",
+   "element_kind": "LINEAR_SEGMENT",
+   "status": "UNRESOLVED",
+   "basis": "NO_EVIDENCE",
+   "reason": "vertical pipe: the horizontal spacing logic is not applied; gravity load transfer, fixed point and lateral restraint need separate evidence",
+   "unresolved_decision": "UNRESOLVED_VERTICAL_SUPPORT_DESIGN"
+  },
+  {
+   "zone_id": "Z7",
+   "station_start": 14.263677401886296,
+   "station_end": 14.355937934181728,
+   "element_uid": "NBU_MedicalClinic_Eng-MEP:1go9Gb0ZH1owrkoDHLvYqu",
+   "element_kind": "ELBOW",
+   "status": "UNRESOLVED",
+   "basis": "NO_EVIDENCE",
+   "reason": "elbow body: no authoritative support-near-fitting rule (PSK 7304 bend correction factors not available)",
+   "unresolved_decision": "FITTING_SUPPORT_RULE_NOT_DOCUMENTED"
+  },
+  {
+   "zone_id": "Z8",
+   "station_start": 14.355937934181728,
+   "station_end": 14.642061320181728,
+   "element_uid": "NBU_MedicalClinic_Eng-MEP:1yy7UFqS9Ez9G8bEZwJj49",
+   "element_kind": "LINEAR_SEGMENT",
+   "status": "ALLOWED",
+   "basis": "EXPERIMENTAL_ASSUMPTION",
+   "reason": "straight horizontal pipe segment: a gravity clamp may be placed (registered assumption); region R5",
+   "unresolved_decision": null
+  }
+ ],
+ "design_chains": [
+  [
+   0.0,
+   10.419252401886295
+  ],
+  [
+   14.263677401886296,
+   14.642061320181728
+  ]
+ ],
+ "load_cases": {
+  "cases": [
+   {
+    "kind": "PIPE_SELF_WEIGHT",
+    "status": "APPLICABLE",
+    "basis": "steel pipe wall: A = pi/4 (OD^2 - ID^2), q = A x rho x g",
+    "evidence_class": "EXPERIMENTAL_ASSUMPTION",
+    "inputs": {
+     "od_mm": 114.3,
+     "id_mm": 102.26,
+     "steel_density_kg_m3": 7850.0,
+     "density_source": "assumed (no project source states a density)",
+     "wall_mm": 6.02
+    },
+    "missing_inputs": [],
+    "line_load_n_per_m": 157.647,
+    "method": "q = pi/4 (OD^2 - ID^2) x rho x g (OD and ID from the IFC, density assumed)",
+    "unresolved_load_case": false
+   },
+   {
+    "kind": "INSULATION_WEIGHT",
+    "status": "NOT_APPLICABLE",
+    "basis": "the IFC states Insulation Thickness = 0 (a real installation may differ)",
+    "evidence_class": "DERIVED_VALUE",
+    "inputs": {},
+    "missing_inputs": [],
+    "line_load_n_per_m": null,
+    "method": null,
+    "unresolved_load_case": false
+   },
+   {
+    "kind": "CONTENT_WEIGHT",
+    "status": "APPLICABLE",
+    "basis": "water-filled pipe (system type 'Hydronic Return': a hydronic loop carries a water-based heat-carrier (glycol mixtures are possible); temperature not stated); full pipe",
+    "evidence_class": "EXPERIMENTAL_ASSUMPTION",
+    "inputs": {
+     "id_mm": 102.26,
+     "water_density_kg_m3": 1000.0,
+     "density_source": "assumed 1000 kg/m3; the operating temperature and any glycol content are unknown"
+    },
+    "missing_inputs": [],
+    "line_load_n_per_m": 80.542,
+    "method": "q = pi/4 ID^2 x rho x g, full pipe",
+    "unresolved_load_case": false
+   },
+   {
+    "kind": "COMPONENT_WEIGHT",
+    "status": "UNRESOLVED",
+    "basis": "4 fitting(s) in the run (elbows/tees/valves); no component masses are available in the model or the evidence base",
+    "evidence_class": "NO_EVIDENCE",
+    "inputs": {},
+    "missing_inputs": [
+     "fitting and component masses"
+    ],
+    "line_load_n_per_m": null,
+    "method": null,
+    "unresolved_load_case": true
+   },
+   {
+    "kind": "PRESSURE_THRUST",
+    "status": "UNRESOLVED",
+    "basis": "unbalanced pressure thrust acts at 4 bend/branch/transition point(s) and at the run ends; the operating pressure is unknown",
+    "evidence_class": "NO_EVIDENCE",
+    "inputs": {},
+    "missing_inputs": [
+     "operating pressure",
+     "joint type (restrained or not)"
+    ],
+    "line_load_n_per_m": null,
+    "method": null,
+    "unresolved_load_case": true
+   },
+   {
+    "kind": "PRESSURE_TRANSIENT",
+    "status": "APPLICABLE",
+    "basis": "DEMO screening transient from registered experimental operating assumptions (flow velocity, valve closing time, fluid constants)",
+    "evidence_class": "DERIVED_VALUE",
+    "inputs": {
+     "model": "MICHAUD_GRADUAL_CLOSURE",
+     "regime": "GRADUAL_CLOSURE",
+     "delta_p_pa": 87852.4,
+     "wave_speed_m_s": 1361.48,
+     "critical_time_s": 0.02151,
+     "closure_time_s": 0.5,
+     "input_provenance": {
+      "pipe_length": "DERIVED_VALUE",
+      "inner_diameter": "DERIVED_VALUE",
+      "wall_thickness": "DERIVED_VALUE",
+      "flow_velocity": "EXPERIMENTAL_ASSUMPTION",
+      "valve_closing_time": "EXPERIMENTAL_ASSUMPTION",
+      "fluid_density": "EXPERIMENTAL_ASSUMPTION",
+      "water_bulk_modulus": "EXPERIMENTAL_ASSUMPTION",
+      "steel_youngs_modulus": "EXPERIMENTAL_ASSUMPTION",
+      "wave_speed": "DERIVED_VALUE"
+     }
+    },
+    "missing_inputs": [],
+    "line_load_n_per_m": null,
+    "method": "MICHAUD_GRADUAL_CLOSURE",
+    "unresolved_load_case": false
+   },
+   {
+    "kind": "WATER_HAMMER",
+    "status": "APPLICABLE",
+    "basis": "MICHAUD_GRADUAL_CLOSURE screening: dp = 87.9 kPa (DERIVED_VALUE; its inputs are EXPERIMENTAL_ASSUMPTIONs). A DEMO load, not a surge analysis",
+    "evidence_class": "DERIVED_VALUE",
+    "inputs": {
+     "model": "MICHAUD_GRADUAL_CLOSURE",
+     "regime": "GRADUAL_CLOSURE",
+     "delta_p_pa": 87852.4,
+     "wave_speed_m_s": 1361.48,
+     "critical_time_s": 0.02151,
+     "closure_time_s": 0.5,
+     "input_provenance": {
+      "pipe_length": "DERIVED_VALUE",
+      "inner_diameter": "DERIVED_VALUE",
+      "wall_thickness": "DERIVED_VALUE",
+      "flow_velocity": "EXPERIMENTAL_ASSUMPTION",
+      "valve_closing_time": "EXPERIMENTAL_ASSUMPTION",
+      "fluid_density": "EXPERIMENTAL_ASSUMPTION",
+      "water_bulk_modulus": "EXPERIMENTAL_ASSUMPTION",
+      "steel_youngs_modulus": "EXPERIMENTAL_ASSUMPTION",
+      "wave_speed": "DERIVED_VALUE"
+     }
+    },
+    "missing_inputs": [],
+    "line_load_n_per_m": null,
+    "method": "MICHAUD_GRADUAL_CLOSURE",
+    "unresolved_load_case": false
+   },
+   {
+    "kind": "THERMAL_ACTION",
+    "status": "UNRESOLVED",
+    "basis": "thermal movement dL = alpha x L x dT may matter (steel pipe, unknown service); operating and installation temperatures are not in the model: THERMAL_MOVEMENT_REVIEW_REQUIRED",
+    "evidence_class": "NO_EVIDENCE",
+    "inputs": {},
+    "missing_inputs": [
+     "operating temperature",
+     "installation temperature",
+     "locations of restraining or compensating points"
+    ],
+    "line_load_n_per_m": null,
+    "method": null,
+    "unresolved_load_case": true
+   },
+   {
+    "kind": "OTHER_STATIC_ACTION",
+    "status": "UNRESOLVED",
+    "basis": "snow, wind, seismic or other imposed static actions are not evaluated (no project data)",
+    "evidence_class": "NO_EVIDENCE",
+    "inputs": {},
+    "missing_inputs": [
+     "design actions"
+    ],
+    "line_load_n_per_m": null,
+    "method": null,
+    "unresolved_load_case": true
+   },
+   {
+    "kind": "OTHER_DYNAMIC_ACTION",
+    "status": "UNRESOLVED",
+    "basis": "pump / equipment vibration or other dynamic actions are not evaluated (no project data)",
+    "evidence_class": "NO_EVIDENCE",
+    "inputs": {},
+    "missing_inputs": [
+     "equipment data"
+    ],
+    "line_load_n_per_m": null,
+    "method": null,
+    "unresolved_load_case": true
+   }
+  ]
+ },
+ "required_support_functions": [
+  {
+   "function_id": "FN-R1-VERTICAL_LOAD_SUPPORT",
+   "function": "VERTICAL_LOAD_SUPPORT",
+   "region_id": "R1",
+   "region_kind": "HORIZONTAL_RUN",
+   "status": "REQUIRED",
+   "basis": "gravity actions on a horizontal pipe: PIPE_SELF_WEIGHT, CONTENT_WEIGHT; unresolved: COMPONENT_WEIGHT",
+   "load_cases": [
+    "PIPE_SELF_WEIGHT",
+    "CONTENT_WEIGHT",
+    "COMPONENT_WEIGHT"
+   ],
+   "unresolved_load_cases": [
+    "COMPONENT_WEIGHT"
+   ],
+   "rule_chain": "GRAVITY_SUPPORT_SPACING",
+   "design_status": "STATIONS_GENERATED",
+   "physically_separate_from_gravity_support": false
+  },
+  {
+   "function_id": "FN-R1-LATERAL_RESTRAINT",
+   "function": "LATERAL_RESTRAINT",
+   "region_id": "R1",
+   "region_kind": "HORIZONTAL_RUN",
+   "status": "REQUIRED",
+   "basis": "no lateral action applies",
+   "load_cases": [
+    "PRESSURE_TRANSIENT",
+    "WATER_HAMMER",
+    "PRESSURE_THRUST",
+    "OTHER_DYNAMIC_ACTION",
+    "OTHER_STATIC_ACTION"
+   ],
+   "unresolved_load_cases": [
+    "PRESSURE_THRUST",
+    "OTHER_DYNAMIC_ACTION",
+    "OTHER_STATIC_ACTION"
+   ],
+   "rule_chain": "LATERAL_RESTRAINT_SPACING",
+   "design_status": "NOT_DESIGNED",
+   "physically_separate_from_gravity_support": true
+  },
+  {
+   "function_id": "FN-R1-AXIAL_RESTRAINT",
+   "function": "AXIAL_RESTRAINT",
+   "region_id": "R1",
+   "region_kind": "HORIZONTAL_RUN",
+   "status": "REQUIRED",
+   "basis": "pressure thrust and thermal movement act along the pipe; not resisted by rod hangers",
+   "load_cases": [
+    "PRESSURE_TRANSIENT",
+    "WATER_HAMMER",
+    "PRESSURE_THRUST",
+    "THERMAL_ACTION"
+   ],
+   "unresolved_load_cases": [
+    "PRESSURE_THRUST",
+    "THERMAL_ACTION"
+   ],
+   "rule_chain": "LATERAL_RESTRAINT_SPACING",
+   "design_status": "NOT_DESIGNED",
+   "physically_separate_from_gravity_support": true
+  },
+  {
+   "function_id": "FN-R1-DYNAMIC_RESTRAINT",
+   "function": "DYNAMIC_RESTRAINT",
+   "region_id": "R1",
+   "region_kind": "HORIZONTAL_RUN",
+   "status": "REQUIRED",
+   "basis": "no dynamic action applies",
+   "load_cases": [
+    "PRESSURE_TRANSIENT",
+    "WATER_HAMMER",
+    "OTHER_DYNAMIC_ACTION"
+   ],
+   "unresolved_load_cases": [
+    "OTHER_DYNAMIC_ACTION"
+   ],
+   "rule_chain": "DYNAMIC_RESTRAINT_REQUIREMENT",
+   "design_status": "NOT_DESIGNED",
+   "physically_separate_from_gravity_support": true
+  },
+  {
+   "function_id": "FN-R1-FIXED_POINT",
+   "function": "FIXED_POINT",
+   "region_id": "R1",
+   "region_kind": "HORIZONTAL_RUN",
+   "status": "REVIEW_REQUIRED",
+   "basis": "thermal movement review: where a pipe is restrained, guided or allowed to slide depends on the thermal action, which is unresolved (THERMAL_MOVEMENT_REVIEW_REQUIRED)",
+   "load_cases": [
+    "THERMAL_ACTION"
+   ],
+   "unresolved_load_cases": [
+    "THERMAL_ACTION"
+   ],
+   "rule_chain": "FIXED_POINT_LOCATION",
+   "design_status": "NOT_DESIGNED",
+   "physically_separate_from_gravity_support": true
+  },
+  {
+   "function_id": "FN-R1-GUIDE",
+   "function": "GUIDE",
+   "region_id": "R1",
+   "region_kind": "HORIZONTAL_RUN",
+   "status": "REVIEW_REQUIRED",
+   "basis": "thermal movement review: where a pipe is restrained, guided or allowed to slide depends on the thermal action, which is unresolved (THERMAL_MOVEMENT_REVIEW_REQUIRED)",
+   "load_cases": [
+    "THERMAL_ACTION"
+   ],
+   "unresolved_load_cases": [
+    "THERMAL_ACTION"
+   ],
+   "rule_chain": "GUIDE_LOCATION",
+   "design_status": "NOT_DESIGNED",
+   "physically_separate_from_gravity_support": true
+  },
+  {
+   "function_id": "FN-R1-SLIDING_SUPPORT",
+   "function": "SLIDING_SUPPORT",
+   "region_id": "R1",
+   "region_kind": "HORIZONTAL_RUN",
+   "status": "REVIEW_REQUIRED",
+   "basis": "thermal movement review: where a pipe is restrained, guided or allowed to slide depends on the thermal action, which is unresolved (THERMAL_MOVEMENT_REVIEW_REQUIRED)",
+   "load_cases": [
+    "THERMAL_ACTION"
+   ],
+   "unresolved_load_cases": [
+    "THERMAL_ACTION"
+   ],
+   "rule_chain": "GUIDE_LOCATION",
+   "design_status": "NOT_DESIGNED",
+   "physically_separate_from_gravity_support": true
+  },
+  {
+   "function_id": "FN-R2-VERTICAL_LOAD_SUPPORT",
+   "function": "VERTICAL_LOAD_SUPPORT",
+   "region_id": "R2",
+   "region_kind": "BEND_REGION",
+   "status": "UNRESOLVED",
+   "basis": "FITTING_SUPPORT_RULE_NOT_DOCUMENTED: support near an elbow (L/U/Z correction factors not available)",
+   "load_cases": [
+    "PIPE_SELF_WEIGHT",
+    "CONTENT_WEIGHT",
+    "COMPONENT_WEIGHT"
+   ],
+   "unresolved_load_cases": [
+    "COMPONENT_WEIGHT"
+   ],
+   "rule_chain": "GRAVITY_SUPPORT_SPACING",
+   "design_status": "NOT_DESIGNED",
+   "physically_separate_from_gravity_support": false
+  },
+  {
+   "function_id": "FN-R2-AXIAL_RESTRAINT",
+   "function": "AXIAL_RESTRAINT",
+   "region_id": "R2",
+   "region_kind": "BEND_REGION",
+   "status": "REQUIRED",
+   "basis": "pressure thrust acts at bends",
+   "load_cases": [
+    "PRESSURE_TRANSIENT",
+    "WATER_HAMMER",
+    "PRESSURE_THRUST",
+    "THERMAL_ACTION"
+   ],
+   "unresolved_load_cases": [
+    "PRESSURE_THRUST",
+    "THERMAL_ACTION"
+   ],
+   "rule_chain": "LATERAL_RESTRAINT_SPACING",
+   "design_status": "NOT_DESIGNED",
+   "physically_separate_from_gravity_support": true
+  },
+  {
+   "function_id": "FN-R3-VERTICAL_LOAD_SUPPORT",
+   "function": "VERTICAL_LOAD_SUPPORT",
+   "region_id": "R3",
+   "region_kind": "VERTICAL_RISER",
+   "status": "REQUIRED",
+   "basis": "a vertical pipe's weight (self, contents, insulation, components) must be carried to the structure; the load path is not determined by any documented evidence",
+   "load_cases": [
+    "PIPE_SELF_WEIGHT",
+    "CONTENT_WEIGHT",
+    "COMPONENT_WEIGHT"
+   ],
+   "unresolved_load_cases": [
+    "COMPONENT_WEIGHT"
+   ],
+   "rule_chain": "GRAVITY_SUPPORT_SPACING",
+   "design_status": "UNRESOLVED_VERTICAL_SUPPORT_DESIGN",
+   "physically_separate_from_gravity_support": false
+  },
+  {
+   "function_id": "FN-R3-FIXED_POINT",
+   "function": "FIXED_POINT",
+   "region_id": "R3",
+   "region_kind": "VERTICAL_RISER",
+   "status": "UNRESOLVED",
+   "basis": "per the thesis (citing PSK 7304) a vertical pipe's weight is carried by a fixed point, spring or constant-force hanger; clamp-and-rod hangers are not such supports; location rule not available",
+   "load_cases": [
+    "PIPE_SELF_WEIGHT",
+    "CONTENT_WEIGHT",
+    "THERMAL_ACTION",
+    "COMPONENT_WEIGHT"
+   ],
+   "unresolved_load_cases": [
+    "THERMAL_ACTION",
+    "COMPONENT_WEIGHT"
+   ],
+   "rule_chain": "FIXED_POINT_LOCATION",
+   "design_status": "UNRESOLVED_VERTICAL_SUPPORT_DESIGN",
+   "physically_separate_from_gravity_support": true
+  },
+  {
+   "function_id": "FN-R3-LATERAL_RESTRAINT",
+   "function": "LATERAL_RESTRAINT",
+   "region_id": "R3",
+   "region_kind": "VERTICAL_RISER",
+   "status": "REQUIRED",
+   "basis": "a vertical riser needs lateral guidance; spacing and forces unknown",
+   "load_cases": [
+    "PRESSURE_TRANSIENT",
+    "WATER_HAMMER",
+    "PRESSURE_THRUST",
+    "OTHER_DYNAMIC_ACTION",
+    "OTHER_STATIC_ACTION"
+   ],
+   "unresolved_load_cases": [
+    "PRESSURE_THRUST",
+    "OTHER_DYNAMIC_ACTION",
+    "OTHER_STATIC_ACTION"
+   ],
+   "rule_chain": "LATERAL_RESTRAINT_SPACING",
+   "design_status": "UNRESOLVED_VERTICAL_SUPPORT_DESIGN",
+   "physically_separate_from_gravity_support": true
+  },
+  {
+   "function_id": "FN-R3-GUIDE",
+   "function": "GUIDE",
+   "region_id": "R3",
+   "region_kind": "VERTICAL_RISER",
+   "status": "UNRESOLVED",
+   "basis": "guides along a riser depend on thermal movement (unresolved)",
+   "load_cases": [
+    "THERMAL_ACTION"
+   ],
+   "unresolved_load_cases": [
+    "THERMAL_ACTION"
+   ],
+   "rule_chain": "GUIDE_LOCATION",
+   "design_status": "UNRESOLVED_VERTICAL_SUPPORT_DESIGN",
+   "physically_separate_from_gravity_support": true
+  },
+  {
+   "function_id": "FN-R4-VERTICAL_LOAD_SUPPORT",
+   "function": "VERTICAL_LOAD_SUPPORT",
+   "region_id": "R4",
+   "region_kind": "BEND_REGION",
+   "status": "UNRESOLVED",
+   "basis": "FITTING_SUPPORT_RULE_NOT_DOCUMENTED: support near an elbow (L/U/Z correction factors not available)",
+   "load_cases": [
+    "PIPE_SELF_WEIGHT",
+    "CONTENT_WEIGHT",
+    "COMPONENT_WEIGHT"
+   ],
+   "unresolved_load_cases": [
+    "COMPONENT_WEIGHT"
+   ],
+   "rule_chain": "GRAVITY_SUPPORT_SPACING",
+   "design_status": "NOT_DESIGNED",
+   "physically_separate_from_gravity_support": false
+  },
+  {
+   "function_id": "FN-R4-AXIAL_RESTRAINT",
+   "function": "AXIAL_RESTRAINT",
+   "region_id": "R4",
+   "region_kind": "BEND_REGION",
+   "status": "REQUIRED",
+   "basis": "pressure thrust acts at bends",
+   "load_cases": [
+    "PRESSURE_TRANSIENT",
+    "WATER_HAMMER",
+    "PRESSURE_THRUST",
+    "THERMAL_ACTION"
+   ],
+   "unresolved_load_cases": [
+    "PRESSURE_THRUST",
+    "THERMAL_ACTION"
+   ],
+   "rule_chain": "LATERAL_RESTRAINT_SPACING",
+   "design_status": "NOT_DESIGNED",
+   "physically_separate_from_gravity_support": true
+  },
+  {
+   "function_id": "FN-R5-VERTICAL_LOAD_SUPPORT",
+   "function": "VERTICAL_LOAD_SUPPORT",
+   "region_id": "R5",
+   "region_kind": "HORIZONTAL_RUN",
+   "status": "REQUIRED",
+   "basis": "gravity actions on a horizontal pipe: PIPE_SELF_WEIGHT, CONTENT_WEIGHT; unresolved: COMPONENT_WEIGHT",
+   "load_cases": [
+    "PIPE_SELF_WEIGHT",
+    "CONTENT_WEIGHT",
+    "COMPONENT_WEIGHT"
+   ],
+   "unresolved_load_cases": [
+    "COMPONENT_WEIGHT"
+   ],
+   "rule_chain": "GRAVITY_SUPPORT_SPACING",
+   "design_status": "STATIONS_GENERATED",
+   "physically_separate_from_gravity_support": false
+  },
+  {
+   "function_id": "FN-R5-LATERAL_RESTRAINT",
+   "function": "LATERAL_RESTRAINT",
+   "region_id": "R5",
+   "region_kind": "HORIZONTAL_RUN",
+   "status": "REQUIRED",
+   "basis": "no lateral action applies",
+   "load_cases": [
+    "PRESSURE_TRANSIENT",
+    "WATER_HAMMER",
+    "PRESSURE_THRUST",
+    "OTHER_DYNAMIC_ACTION",
+    "OTHER_STATIC_ACTION"
+   ],
+   "unresolved_load_cases": [
+    "PRESSURE_THRUST",
+    "OTHER_DYNAMIC_ACTION",
+    "OTHER_STATIC_ACTION"
+   ],
+   "rule_chain": "LATERAL_RESTRAINT_SPACING",
+   "design_status": "NOT_DESIGNED",
+   "physically_separate_from_gravity_support": true
+  },
+  {
+   "function_id": "FN-R5-AXIAL_RESTRAINT",
+   "function": "AXIAL_RESTRAINT",
+   "region_id": "R5",
+   "region_kind": "HORIZONTAL_RUN",
+   "status": "REQUIRED",
+   "basis": "pressure thrust and thermal movement act along the pipe; not resisted by rod hangers",
+   "load_cases": [
+    "PRESSURE_TRANSIENT",
+    "WATER_HAMMER",
+    "PRESSURE_THRUST",
+    "THERMAL_ACTION"
+   ],
+   "unresolved_load_cases": [
+    "PRESSURE_THRUST",
+    "THERMAL_ACTION"
+   ],
+   "rule_chain": "LATERAL_RESTRAINT_SPACING",
+   "design_status": "NOT_DESIGNED",
+   "physically_separate_from_gravity_support": true
+  },
+  {
+   "function_id": "FN-R5-DYNAMIC_RESTRAINT",
+   "function": "DYNAMIC_RESTRAINT",
+   "region_id": "R5",
+   "region_kind": "HORIZONTAL_RUN",
+   "status": "REQUIRED",
+   "basis": "no dynamic action applies",
+   "load_cases": [
+    "PRESSURE_TRANSIENT",
+    "WATER_HAMMER",
+    "OTHER_DYNAMIC_ACTION"
+   ],
+   "unresolved_load_cases": [
+    "OTHER_DYNAMIC_ACTION"
+   ],
+   "rule_chain": "DYNAMIC_RESTRAINT_REQUIREMENT",
+   "design_status": "NOT_DESIGNED",
+   "physically_separate_from_gravity_support": true
+  },
+  {
+   "function_id": "FN-R5-FIXED_POINT",
+   "function": "FIXED_POINT",
+   "region_id": "R5",
+   "region_kind": "HORIZONTAL_RUN",
+   "status": "REVIEW_REQUIRED",
+   "basis": "thermal movement review: where a pipe is restrained, guided or allowed to slide depends on the thermal action, which is unresolved (THERMAL_MOVEMENT_REVIEW_REQUIRED)",
+   "load_cases": [
+    "THERMAL_ACTION"
+   ],
+   "unresolved_load_cases": [
+    "THERMAL_ACTION"
+   ],
+   "rule_chain": "FIXED_POINT_LOCATION",
+   "design_status": "NOT_DESIGNED",
+   "physically_separate_from_gravity_support": true
+  },
+  {
+   "function_id": "FN-R5-GUIDE",
+   "function": "GUIDE",
+   "region_id": "R5",
+   "region_kind": "HORIZONTAL_RUN",
+   "status": "REVIEW_REQUIRED",
+   "basis": "thermal movement review: where a pipe is restrained, guided or allowed to slide depends on the thermal action, which is unresolved (THERMAL_MOVEMENT_REVIEW_REQUIRED)",
+   "load_cases": [
+    "THERMAL_ACTION"
+   ],
+   "unresolved_load_cases": [
+    "THERMAL_ACTION"
+   ],
+   "rule_chain": "GUIDE_LOCATION",
+   "design_status": "NOT_DESIGNED",
+   "physically_separate_from_gravity_support": true
+  },
+  {
+   "function_id": "FN-R5-SLIDING_SUPPORT",
+   "function": "SLIDING_SUPPORT",
+   "region_id": "R5",
+   "region_kind": "HORIZONTAL_RUN",
+   "status": "REVIEW_REQUIRED",
+   "basis": "thermal movement review: where a pipe is restrained, guided or allowed to slide depends on the thermal action, which is unresolved (THERMAL_MOVEMENT_REVIEW_REQUIRED)",
+   "load_cases": [
+    "THERMAL_ACTION"
+   ],
+   "unresolved_load_cases": [
+    "THERMAL_ACTION"
+   ],
+   "rule_chain": "GUIDE_LOCATION",
+   "design_status": "NOT_DESIGNED",
+   "physically_separate_from_gravity_support": true
+  }
+ ],
+ "brace_requirements": [
+  {
+   "requirement_id": "BR-R1-LATERAL",
+   "region_id": "R1",
+   "directions": [
+    "LATERAL"
+   ],
+   "status": "UNRESOLVED_RESTRAINT_REQUIREMENT",
+   "reason": "no lateral action applies",
+   "unresolved_load_cases": [
+    "PRESSURE_THRUST",
+    "OTHER_DYNAMIC_ACTION",
+    "OTHER_STATIC_ACTION"
+   ],
+   "forces": "CANNOT_BE_DETERMINED_FROM_AVAILABLE_DATA",
+   "brace_angle": "NOT_SPECIFIED",
+   "member_size": "NOT_SPECIFIED",
+   "capacity": "NOT_DOCUMENTED",
+   "geometry": "NOT_GENERATED",
+   "rule_chain": "LATERAL_RESTRAINT_SPACING: NOT_DOCUMENTED"
+  },
+  {
+   "requirement_id": "BR-R1-AXIAL",
+   "region_id": "R1",
+   "directions": [
+    "AXIAL"
+   ],
+   "status": "UNRESOLVED_RESTRAINT_REQUIREMENT",
+   "reason": "pressure thrust and thermal movement act along the pipe; not resisted by rod hangers",
+   "unresolved_load_cases": [
+    "PRESSURE_THRUST",
+    "THERMAL_ACTION"
+   ],
+   "forces": "CANNOT_BE_DETERMINED_FROM_AVAILABLE_DATA",
+   "brace_angle": "NOT_SPECIFIED",
+   "member_size": "NOT_SPECIFIED",
+   "capacity": "NOT_DOCUMENTED",
+   "geometry": "NOT_GENERATED",
+   "rule_chain": "LATERAL_RESTRAINT_SPACING: NOT_DOCUMENTED"
+  },
+  {
+   "requirement_id": "BR-R1-DYNAMIC",
+   "region_id": "R1",
+   "directions": [
+    "DYNAMIC"
+   ],
+   "status": "UNRESOLVED_RESTRAINT_REQUIREMENT",
+   "reason": "no dynamic action applies",
+   "unresolved_load_cases": [
+    "OTHER_DYNAMIC_ACTION"
+   ],
+   "forces": "CANNOT_BE_DETERMINED_FROM_AVAILABLE_DATA",
+   "brace_angle": "NOT_SPECIFIED",
+   "member_size": "NOT_SPECIFIED",
+   "capacity": "NOT_DOCUMENTED",
+   "geometry": "NOT_GENERATED",
+   "rule_chain": "LATERAL_RESTRAINT_SPACING: NOT_DOCUMENTED"
+  },
+  {
+   "requirement_id": "BR-R2-AXIAL",
+   "region_id": "R2",
+   "directions": [
+    "AXIAL"
+   ],
+   "status": "UNRESOLVED_RESTRAINT_REQUIREMENT",
+   "reason": "pressure thrust acts at bends",
+   "unresolved_load_cases": [
+    "PRESSURE_THRUST",
+    "THERMAL_ACTION"
+   ],
+   "forces": "CANNOT_BE_DETERMINED_FROM_AVAILABLE_DATA",
+   "brace_angle": "NOT_SPECIFIED",
+   "member_size": "NOT_SPECIFIED",
+   "capacity": "NOT_DOCUMENTED",
+   "geometry": "NOT_GENERATED",
+   "rule_chain": "LATERAL_RESTRAINT_SPACING: NOT_DOCUMENTED"
+  },
+  {
+   "requirement_id": "BR-R3-LATERAL",
+   "region_id": "R3",
+   "directions": [
+    "LATERAL"
+   ],
+   "status": "UNRESOLVED_RESTRAINT_REQUIREMENT",
+   "reason": "a vertical riser needs lateral guidance; spacing and forces unknown",
+   "unresolved_load_cases": [
+    "PRESSURE_THRUST",
+    "OTHER_DYNAMIC_ACTION",
+    "OTHER_STATIC_ACTION"
+   ],
+   "forces": "CANNOT_BE_DETERMINED_FROM_AVAILABLE_DATA",
+   "brace_angle": "NOT_SPECIFIED",
+   "member_size": "NOT_SPECIFIED",
+   "capacity": "NOT_DOCUMENTED",
+   "geometry": "NOT_GENERATED",
+   "rule_chain": "LATERAL_RESTRAINT_SPACING: NOT_DOCUMENTED"
+  },
+  {
+   "requirement_id": "BR-R4-AXIAL",
+   "region_id": "R4",
+   "directions": [
+    "AXIAL"
+   ],
+   "status": "UNRESOLVED_RESTRAINT_REQUIREMENT",
+   "reason": "pressure thrust acts at bends",
+   "unresolved_load_cases": [
+    "PRESSURE_THRUST",
+    "THERMAL_ACTION"
+   ],
+   "forces": "CANNOT_BE_DETERMINED_FROM_AVAILABLE_DATA",
+   "brace_angle": "NOT_SPECIFIED",
+   "member_size": "NOT_SPECIFIED",
+   "capacity": "NOT_DOCUMENTED",
+   "geometry": "NOT_GENERATED",
+   "rule_chain": "LATERAL_RESTRAINT_SPACING: NOT_DOCUMENTED"
+  },
+  {
+   "requirement_id": "BR-R5-LATERAL",
+   "region_id": "R5",
+   "directions": [
+    "LATERAL"
+   ],
+   "status": "UNRESOLVED_RESTRAINT_REQUIREMENT",
+   "reason": "no lateral action applies",
+   "unresolved_load_cases": [
+    "PRESSURE_THRUST",
+    "OTHER_DYNAMIC_ACTION",
+    "OTHER_STATIC_ACTION"
+   ],
+   "forces": "CANNOT_BE_DETERMINED_FROM_AVAILABLE_DATA",
+   "brace_angle": "NOT_SPECIFIED",
+   "member_size": "NOT_SPECIFIED",
+   "capacity": "NOT_DOCUMENTED",
+   "geometry": "NOT_GENERATED",
+   "rule_chain": "LATERAL_RESTRAINT_SPACING: NOT_DOCUMENTED"
+  },
+  {
+   "requirement_id": "BR-R5-AXIAL",
+   "region_id": "R5",
+   "directions": [
+    "AXIAL"
+   ],
+   "status": "UNRESOLVED_RESTRAINT_REQUIREMENT",
+   "reason": "pressure thrust and thermal movement act along the pipe; not resisted by rod hangers",
+   "unresolved_load_cases": [
+    "PRESSURE_THRUST",
+    "THERMAL_ACTION"
+   ],
+   "forces": "CANNOT_BE_DETERMINED_FROM_AVAILABLE_DATA",
+   "brace_angle": "NOT_SPECIFIED",
+   "member_size": "NOT_SPECIFIED",
+   "capacity": "NOT_DOCUMENTED",
+   "geometry": "NOT_GENERATED",
+   "rule_chain": "LATERAL_RESTRAINT_SPACING: NOT_DOCUMENTED"
+  },
+  {
+   "requirement_id": "BR-R5-DYNAMIC",
+   "region_id": "R5",
+   "directions": [
+    "DYNAMIC"
+   ],
+   "status": "UNRESOLVED_RESTRAINT_REQUIREMENT",
+   "reason": "no dynamic action applies",
+   "unresolved_load_cases": [
+    "OTHER_DYNAMIC_ACTION"
+   ],
+   "forces": "CANNOT_BE_DETERMINED_FROM_AVAILABLE_DATA",
+   "brace_angle": "NOT_SPECIFIED",
+   "member_size": "NOT_SPECIFIED",
+   "capacity": "NOT_DOCUMENTED",
+   "geometry": "NOT_GENERATED",
+   "rule_chain": "LATERAL_RESTRAINT_SPACING: NOT_DOCUMENTED"
+  }
+ ],
+ "brace_options_documented": [
+  {
+   "candidate_id": "BC-1",
+   "description": "diagonal brace formed from a modular rail system (FUS / FLS rails with channel nuts)",
+   "components_in_catalogue": [
+    "FUS",
+    "FLS",
+    "FCN",
+    "FSM"
+   ],
+   "documented_for_restraint": "NOT_DOCUMENTED",
+   "geometry": "NOT_GENERATED",
+   "reasons": [
+    "the catalogue documents the rail components, but no brace angle, member size, capacity or attachment detail for restraining a pipe",
+    "no geometry is generated until a documented assembly strategy exists"
+   ]
+  },
+  {
+   "candidate_id": "BC-2",
+   "description": "standardised guide / fixed-point supports (PSK 7306)",
+   "components_in_catalogue": [],
+   "documented_for_restraint": "NOT_DOCUMENTED",
+   "geometry": "NOT_GENERATED",
+   "reasons": [
+    "PSK 7306 is identified but its content is not available; no Fischer/Dahl product is documented as a guide or fixed point"
+   ]
+  }
+ ]
+}

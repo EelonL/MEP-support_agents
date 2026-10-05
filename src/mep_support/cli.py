@@ -441,3 +441,37 @@ def demo_s5(
     from .agents.server import serve_live
 
     serve_live(root, out, port, open_browser=not no_browser)
+
+
+@app.command("design-s55")
+def design_s55(
+    out: Annotated[Path, typer.Option(help="Output directory.")] = Path("outputs/design_sprint55"),
+    quiet: Annotated[bool, typer.Option(help="Do not print the live event stream.")] = False,
+) -> None:
+    """Sprint 5.5: automated pipe-support design reference case (real Eng-MEP pipe run). Rule-based manager, no LLM, no API key."""
+    root = Path(__file__).resolve().parents[2]
+    from .agents.events import EventBus
+    from .agents.manager import run_with_policy
+    from .agents.pipe_policy import PipeManagerPolicy
+    from .agents.pipe_session import PipeDesignSession
+
+    bus = EventBus(None, out / "agent_trace.jsonl")
+    if not quiet:
+        skip = {"TOOL_CALL_STARTED", "SCENE_UPDATE", "RELOCATION_TRY"}
+        bus.subscribe(lambda e: None if e.event_type in skip else console.print(f"[dim]{e.t_rel_s:7.1f}s[/dim] [cyan]{e.actor:20s}[/cyan] {e.message}", highlight=False))
+    s = PipeDesignSession(root, bus, out_dir=out)
+    run_with_policy(s, PipeManagerPolicy())
+    console.print(s.metrics)
+
+
+@app.command("demo-s55")
+def demo_s55(
+    out: Annotated[Path, typer.Option(help="Output directory.")] = Path("outputs/design_sprint55"),
+    port: Annotated[int, typer.Option(help="Local port.")] = 8766,
+    no_browser: Annotated[bool, typer.Option(help="Do not open a browser window.")] = False,
+) -> None:
+    """Sprint 5.5 live demo (pipe-support mode): starts the design immediately and serves the real-time view."""
+    root = Path(__file__).resolve().parents[2]
+    from .agents.server import serve_live_pipe
+
+    serve_live_pipe(root, out, port, open_browser=not no_browser)
