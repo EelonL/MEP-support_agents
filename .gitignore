@@ -9,6 +9,7 @@ outputs/*
 !outputs/manufacturer_sprint35/
 !outputs/manufacturer_sprint36/
 !outputs/design_sprint4/
+!outputs/design_sprint5/
 # keep small, reviewable Sprint 2.5 results; bulky graph/HTML/cache outputs stay ignored
 outputs/medical_clinic/**
 !outputs/medical_clinic/**/
@@ -33,3 +34,8 @@ data/manufacturers/*/geometry/*
 
 # Sprint 3.6 reference documents (copyrighted / theses): not committed
 data/standards/*/documents/
+
+# Sprint 5: bulky generated viewer assets
+outputs/design_sprint5/plotly.min.js
+outputs/design_sprint5/payloads.json
+outputs/.cache/

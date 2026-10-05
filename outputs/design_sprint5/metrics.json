@@ -1,0 +1,41 @@
+{
+ "run_length_m": 16.995480418792692,
+ "ifc_elements_in_run": 5,
+ "fittings": 2,
+ "segments": 3,
+ "branches_recorded": 5,
+ "initial_support_candidates": 32,
+ "candidate_layouts": 4,
+ "rejected_candidates": 4,
+ "initial_supports": 9,
+ "final_supports": 4,
+ "relocations": 0,
+ "insertions": 4,
+ "layout_revisions": 1,
+ "layout_versions": 2,
+ "rod_path_collisions_blocking_initial_layout": 9,
+ "blocking_collisions_final_layout": 0,
+ "validation_counts_initial": {
+  "PASS": 59,
+  "WARN": 5,
+  "FAIL": 13,
+  "UNRESOLVED": 15
+ },
+ "validation_counts_final": {
+  "PASS": 30,
+  "WARN": 5,
+  "FAIL": 2,
+  "UNRESOLVED": 9
+ },
+ "engineering_checks_passed_final": 8,
+ "engineering_checks_unresolved_final": 9,
+ "source_backed_design_inputs": 5,
+ "engineering_guidance_inputs": 1,
+ "experimental_assumptions_used": 11,
+ "agent_tool_calls": 43,
+ "agent_decisions": 44,
+ "feasible_stations_on_grid": 93,
+ "stations_tested_on_grid": 248,
+ "runtime_s": 60.39,
+ "events": 505
+}

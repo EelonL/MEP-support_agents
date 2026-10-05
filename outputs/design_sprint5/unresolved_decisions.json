@@ -1,0 +1,174 @@
+{
+ "unresolved_checks": [
+  {
+   "check": "capacity.rod",
+   "instances": 4,
+   "message": "NOT_CHECKED: rod tension capacity is not documented by fischer",
+   "evidence": "NO_EVIDENCE"
+  },
+  {
+   "check": "zone.unresolved",
+   "instances": 3,
+   "message": "how to support a non-horizontal duct section: not horizontal: the documented fischer assembly is a duct on a suspended channel; no evidence for supporting a vertical/inclined duct",
+   "evidence": "NO_EVIDENCE"
+  },
+  {
+   "check": "assembly.completeness",
+   "instances": 1,
+   "message": "rods per support, duct-to-channel attachment and the FAW/nut quantities are not documented (caption-level evidence only)",
+   "evidence": "NO_EVIDENCE"
+  },
+  {
+   "check": "loads.unresolved_zones",
+   "instances": 1,
+   "message": "the duct weight inside UNRESOLVED zones beyond the registered end overhang is carried by no support in this design",
+   "evidence": "NO_EVIDENCE"
+  }
+ ],
+ "evidence_gaps": [
+  {
+   "item": "MEP support spacing for a rectangular ventilation duct",
+   "why": "availability ONLY_SUPERSEDED_SECONDARY_VALUE: current source RT 103447 not accessible; ETS NORD rules do not apply to this duct system (NORMAL_VENTILATION_RECTANGULAR)"
+  },
+  {
+   "item": "duct self-weight from a source",
+   "why": "a mass can be calculated but only from a conditional thickness and an assumed density, so it is an EXPERIMENTAL_ASSUMPTION, not source data"
+  },
+  {
+   "item": "support requirements near elbows, tees and transitions",
+   "why": "no authoritative source; ETS NORD hanger-from-joint rules cover round ducts only"
+  },
+  {
+   "item": "which fischer load case a duct on a suspended channel is",
+   "why": "not documented; the experimental LC1 mapping is a registered assumption"
+  },
+  {
+   "item": "G M10 rod tension capacity",
+   "why": "NOT_DOCUMENTED (only strengths in the ETA); rod strength is not checked"
+  },
+  {
+   "item": "number of rods per suspended channel",
+   "why": "not documented in the supplied fischer documents"
+  },
+  {
+   "item": "how the duct is attached to / rests on the channel",
+   "why": "not documented in the supplied fischer documents"
+  },
+  {
+   "item": "which load case represents a duct on the channel",
+   "why": "not documented in the supplied fischer documents"
+  },
+  {
+   "item": "rod tension capacity",
+   "why": "not documented in the supplied fischer documents"
+  },
+  {
+   "item": "safe load of the FAW element",
+   "why": "not documented in the supplied fischer documents"
+  },
+  {
+   "item": "maximum distance between supports along the duct",
+   "why": "not documented in the supplied fischer documents"
+  },
+  {
+   "item": "structural fixing / anchor (out of scope)",
+   "why": "not documented in the supplied fischer documents"
+  }
+ ],
+ "unfixable_failures": [
+  {
+   "layout": "V1",
+   "check": "rod_path.clash",
+   "subject": "SUP-001:LEFT",
+   "message": "rod path blocked by SERVICE IfcFlowSegment Rectangular Duct:Mitered Elbows / Taps:570026",
+   "tried": "relocation within the registered window; insertion"
+  },
+  {
+   "layout": "V1",
+   "check": "rod_path.clash",
+   "subject": "SUP-002:LEFT",
+   "message": "rod path blocked by SERVICE IfcFlowSegment Rectangular Duct:Mitered Elbows / Taps:570026",
+   "tried": "relocation within the registered window; insertion"
+  },
+  {
+   "layout": "V1",
+   "check": "host.rod",
+   "subject": "SUP-003:LEFT",
+   "message": "no structural host candidate above this rod",
+   "tried": "relocation within the registered window; insertion"
+  },
+  {
+   "layout": "V1",
+   "check": "host.rod",
+   "subject": "SUP-004:LEFT",
+   "message": "no structural host candidate above this rod",
+   "tried": "relocation within the registered window; insertion"
+  },
+  {
+   "layout": "V1",
+   "check": "rod_path.clash",
+   "subject": "SUP-008:LEFT",
+   "message": "rod path blocked by SERVICE IfcFlowSegment Rectangular Duct:Mitered Elbows / Taps:569296",
+   "tried": "relocation within the registered window; insertion"
+  },
+  {
+   "layout": "V1",
+   "check": "rod_path.clash",
+   "subject": "SUP-009:LEFT",
+   "message": "rod path blocked by SERVICE IfcFlowSegment Round Duct:Taps / Short Radius:569243",
+   "tried": "relocation within the registered window; insertion"
+  }
+ ],
+ "no_feasible_layout": [
+  {
+   "from": 0.0,
+   "to": 7.55,
+   "length_m": 7.55,
+   "limit_m": 1.0,
+   "stations_tested": 66,
+   "main_causes": [
+    {
+     "cause": "LEFT rod blocked by SERVICE IfcFlowSegment Rectangular Duct:Mitered Elbows / Taps:570026",
+     "stations": 41
+    },
+    {
+     "cause": "LEFT rod: no host above",
+     "stations": 24
+    },
+    {
+     "cause": "RIGHT rod: no host above",
+     "stations": 24
+    },
+    {
+     "cause": "channel blocked by STRUCTURE IfcWallStandardCase Basic Wall:Interior - Partition (92mm Stu",
+     "stations": 4
+    }
+   ]
+  },
+  {
+   "from": 13.2,
+   "to": 16.995,
+   "length_m": 3.795,
+   "limit_m": 1.0,
+   "stations_tested": 70,
+   "main_causes": [
+    {
+     "cause": "LEFT rod blocked by SERVICE IfcFlowSegment Rectangular Duct:Mitered Elbows / Taps:569296",
+     "stations": 46
+    },
+    {
+     "cause": "RIGHT rod blocked by SERVICE IfcFlowSegment Round Duct:Taps / Short Radius:569244",
+     "stations": 14
+    },
+    {
+     "cause": "channel blocked by SERVICE IfcFlowSegment Round Duct:Taps / Short Radius:569244",
+     "stations": 14
+    },
+    {
+     "cause": "RIGHT rod blocked by SERVICE IfcFlowSegment Flex Duct Round:Flex Duct - Round:570255",
+     "stations": 12
+    }
+   ]
+  }
+ ]
+}

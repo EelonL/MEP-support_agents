@@ -1,0 +1,10 @@
+{
+  "brief_id": "BRIEF-RESEARCH-DEMO",
+  "version": "1.0",
+  "created": "2026-10-05",
+  "model": "NBU_MedicalClinic_Eng-HVAC",
+  "target_storey": "Second Floor",
+  "support_system_vendor": "fischer",
+  "seed": "SPRINT4_SELECTED_DUCT",
+  "text": "Design supports for the selected rectangular ventilation duct run on the Second Floor using the available Fischer support system and the provided evidence base.\n\nUse documented source data where available.\n\nUse only registered experimental assumptions where evidence is missing.\n\nDo not invent engineering values.\n\nFind feasible building host geometry, check complete rod paths for collisions, revise the layout when necessary, and produce the final support design, bill of materials and evidence trace.\n\nClearly identify unresolved engineering decisions."
+}

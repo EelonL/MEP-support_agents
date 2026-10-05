@@ -1,0 +1,777 @@
+{
+ "policy": "deterministic_manager_v1",
+ "decisions": [
+  {
+   "tool": "inspect_run",
+   "args": {
+    "selector": "SPRINT4_SELECTED_DUCT"
+   },
+   "rationale": "the brief names a duct run; reconstruct it from IFC connectivity first",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "get_run_topology",
+   "args": {},
+   "rationale": "inspect fittings, boundaries and branches before planning",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "get_applicable_evidence",
+   "args": {
+    "topic": "SPACING"
+   },
+   "rationale": "the brief asks for documented source data first: query SPACING",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "get_applicable_evidence",
+   "args": {
+    "topic": "DUCT_MASS"
+   },
+   "rationale": "the brief asks for documented source data first: query DUCT_MASS",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "get_applicable_evidence",
+   "args": {
+    "topic": "FITTING_SUPPORT_REQUIREMENTS"
+   },
+   "rationale": "the brief asks for documented source data first: query FITTING_SUPPORT_REQUIREMENTS",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "get_applicable_evidence",
+   "args": {
+    "topic": "LOAD_CASE"
+   },
+   "rationale": "the brief asks for documented source data first: query LOAD_CASE",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "get_applicable_evidence",
+   "args": {
+    "topic": "CHANNEL_CAPACITY"
+   },
+   "rationale": "the brief asks for documented source data first: query CHANNEL_CAPACITY",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "get_applicable_evidence",
+   "args": {
+    "topic": "ROD_CAPACITY"
+   },
+   "rationale": "the brief asks for documented source data first: query ROD_CAPACITY",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "get_applicable_evidence",
+   "args": {
+    "topic": "SUPPORT_ASSEMBLY"
+   },
+   "rationale": "the brief asks for documented source data first: query SUPPORT_ASSEMBLY",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "select_support_system",
+   "args": {
+    "option_id": "FISCHER_FUS_41_2_5_TWO_ROD_TRAPEZE"
+   },
+   "rationale": "the brief names the Fischer system; the only documented option is the FUS trapeze",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_MAX_SPACING"
+   },
+   "rationale": "evidence gap: only a registered assumption may fill it",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_END_OFFSET"
+   },
+   "rationale": "evidence gap: only a registered assumption may fill it",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_MAX_END_OVERHANG"
+   },
+   "rationale": "evidence gap: only a registered assumption may fill it",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_RODS_PER_SUPPORT"
+   },
+   "rationale": "evidence gap: only a registered assumption may fill it",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_ROD_OFFSET"
+   },
+   "rationale": "evidence gap: only a registered assumption may fill it",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_CHANNEL_OVERHANG"
+   },
+   "rationale": "evidence gap: only a registered assumption may fill it",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_LOAD_CASE_LC1"
+   },
+   "rationale": "evidence gap: only a registered assumption may fill it",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_DUCT_MASS"
+   },
+   "rationale": "evidence gap: only a registered assumption may fill it",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_CLEARANCE_WARNING"
+   },
+   "rationale": "evidence gap: only a registered assumption may fill it",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_RELOCATION_WINDOW"
+   },
+   "rationale": "evidence gap: only a registered assumption may fill it",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "args": {
+    "assumption_id": "A_STRAIGHT_HORIZONTAL_ALLOWED"
+   },
+   "rationale": "evidence gap: only a registered assumption may fill it",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "load_spatial_context",
+   "args": {},
+   "rationale": "all geometric checks need the nearby geometry of every model",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "generate_layout_candidates",
+   "args": {},
+   "rationale": "generate several candidate layouts instead of committing to the first",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "start_layout",
+   "args": {
+    "candidate_id": "C1"
+   },
+   "rationale": "C1 has the fewest supports without a feasible host/path (6) among spacing-satisfying candidates",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "find_hosts",
+   "args": {
+    "layout_id": "V1"
+   },
+   "rationale": "host candidates for both rods",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "check_rod_paths",
+   "args": {
+    "layout_id": "V1"
+   },
+   "rationale": "full rod-path collision check",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "check_support_geometry",
+   "args": {
+    "layout_id": "V1"
+   },
+   "rationale": "channel collision check",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "calculate_loads",
+   "args": {
+    "layout_id": "V1"
+   },
+   "rationale": "loads from the registered duct mass",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "check_capacity",
+   "args": {
+    "layout_id": "V1"
+   },
+   "rationale": "capacity checks the evidence allows",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "validate_layout",
+   "args": {
+    "layout_id": "V1"
+   },
+   "rationale": "whole-layout validation",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "revise_layout",
+   "args": {
+    "layout_id": "V1"
+   },
+   "rationale": "13 FAIL check(s): try a deterministic relocation/insertion for SUP-001:LEFT",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "revise_layout",
+   "args": {
+    "layout_id": "V1"
+   },
+   "rationale": "13 FAIL check(s): try a deterministic relocation/insertion for SUP-002:LEFT",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "revise_layout",
+   "args": {
+    "layout_id": "V1"
+   },
+   "rationale": "13 FAIL check(s): try a deterministic relocation/insertion for SUP-003:LEFT",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "revise_layout",
+   "args": {
+    "layout_id": "V1"
+   },
+   "rationale": "13 FAIL check(s): try a deterministic relocation/insertion for SUP-004:LEFT",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "revise_layout",
+   "args": {
+    "layout_id": "V1"
+   },
+   "rationale": "13 FAIL check(s): try a deterministic relocation/insertion for SUP-008:LEFT",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "revise_layout",
+   "args": {
+    "layout_id": "V1"
+   },
+   "rationale": "13 FAIL check(s): try a deterministic relocation/insertion for SUP-009:LEFT",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "replan_layout",
+   "args": {
+    "layout_id": "V1"
+   },
+   "rationale": "local repairs are exhausted: replan globally over every feasible station",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "find_hosts",
+   "args": {
+    "layout_id": "V2"
+   },
+   "rationale": "host candidates for both rods",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "check_rod_paths",
+   "args": {
+    "layout_id": "V2"
+   },
+   "rationale": "full rod-path collision check",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "check_support_geometry",
+   "args": {
+    "layout_id": "V2"
+   },
+   "rationale": "channel collision check",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "calculate_loads",
+   "args": {
+    "layout_id": "V2"
+   },
+   "rationale": "loads from the registered duct mass",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "check_capacity",
+   "args": {
+    "layout_id": "V2"
+   },
+   "rationale": "capacity checks the evidence allows",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "generate_bom",
+   "args": {
+    "layout_id": "V2"
+   },
+   "rationale": "no valid layout exists: report what the best-effort layout would need",
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "finalize_design",
+   "args": {
+    "layout_id": "V2"
+   },
+   "rationale": "accept only if no FAIL check remains; write outputs and the evidence trace",
+   "decider": "deterministic_manager_v1"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "inspect_run",
+   "specialist": "RUN_ANALYSIS",
+   "args": {
+    "selector": "SPRINT4_SELECTED_DUCT"
+   },
+   "ok": true,
+   "duration_s": 3.983,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "get_run_topology",
+   "specialist": "RUN_ANALYSIS",
+   "args": {},
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "get_applicable_evidence",
+   "specialist": "EVIDENCE",
+   "args": {
+    "topic": "SPACING"
+   },
+   "ok": true,
+   "duration_s": 0.001,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "get_applicable_evidence",
+   "specialist": "EVIDENCE",
+   "args": {
+    "topic": "DUCT_MASS"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "get_applicable_evidence",
+   "specialist": "EVIDENCE",
+   "args": {
+    "topic": "FITTING_SUPPORT_REQUIREMENTS"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "get_applicable_evidence",
+   "specialist": "EVIDENCE",
+   "args": {
+    "topic": "LOAD_CASE"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "get_applicable_evidence",
+   "specialist": "EVIDENCE",
+   "args": {
+    "topic": "CHANNEL_CAPACITY"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "get_applicable_evidence",
+   "specialist": "EVIDENCE",
+   "args": {
+    "topic": "ROD_CAPACITY"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "get_applicable_evidence",
+   "specialist": "EVIDENCE",
+   "args": {
+    "topic": "SUPPORT_ASSEMBLY"
+   },
+   "ok": true,
+   "duration_s": 0.001,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "select_support_system",
+   "specialist": "EVIDENCE",
+   "args": {
+    "option_id": "FISCHER_FUS_41_2_5_TWO_ROD_TRAPEZE"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_MAX_SPACING"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_END_OFFSET"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_MAX_END_OVERHANG"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_RODS_PER_SUPPORT"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_ROD_OFFSET"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_CHANNEL_OVERHANG"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_LOAD_CASE_LC1"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_DUCT_MASS"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_CLEARANCE_WARNING"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_RELOCATION_WINDOW"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "use_registered_assumption",
+   "specialist": "EVIDENCE",
+   "args": {
+    "assumption_id": "A_STRAIGHT_HORIZONTAL_ALLOWED"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "load_spatial_context",
+   "specialist": "SPATIAL_VALIDATION",
+   "args": {},
+   "ok": true,
+   "duration_s": 2.094,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "generate_layout_candidates",
+   "specialist": "SUPPORT_PLANNING",
+   "args": {},
+   "ok": true,
+   "duration_s": 2.002,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "start_layout",
+   "specialist": "SUPPORT_PLANNING",
+   "args": {
+    "candidate_id": "C1"
+   },
+   "ok": true,
+   "duration_s": 0.001,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "find_hosts",
+   "specialist": "SPATIAL_VALIDATION",
+   "args": {
+    "layout_id": "V1"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "check_rod_paths",
+   "specialist": "SPATIAL_VALIDATION",
+   "args": {
+    "layout_id": "V1"
+   },
+   "ok": true,
+   "duration_s": 0.001,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "check_support_geometry",
+   "specialist": "SPATIAL_VALIDATION",
+   "args": {
+    "layout_id": "V1"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "calculate_loads",
+   "specialist": "ENGINEERING_REVIEW",
+   "args": {
+    "layout_id": "V1"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "check_capacity",
+   "specialist": "ENGINEERING_REVIEW",
+   "args": {
+    "layout_id": "V1"
+   },
+   "ok": true,
+   "duration_s": 0.001,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "validate_layout",
+   "specialist": "ENGINEERING_REVIEW",
+   "args": {
+    "layout_id": "V1"
+   },
+   "ok": true,
+   "duration_s": 0.002,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "revise_layout",
+   "specialist": "SUPPORT_PLANNING",
+   "args": {
+    "layout_id": "V1"
+   },
+   "ok": true,
+   "duration_s": 1.838,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "revise_layout",
+   "specialist": "SUPPORT_PLANNING",
+   "args": {
+    "layout_id": "V1"
+   },
+   "ok": true,
+   "duration_s": 0.662,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "revise_layout",
+   "specialist": "SUPPORT_PLANNING",
+   "args": {
+    "layout_id": "V1"
+   },
+   "ok": true,
+   "duration_s": 0.036,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "revise_layout",
+   "specialist": "SUPPORT_PLANNING",
+   "args": {
+    "layout_id": "V1"
+   },
+   "ok": true,
+   "duration_s": 2.187,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "revise_layout",
+   "specialist": "SUPPORT_PLANNING",
+   "args": {
+    "layout_id": "V1"
+   },
+   "ok": true,
+   "duration_s": 9.789,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "revise_layout",
+   "specialist": "SUPPORT_PLANNING",
+   "args": {
+    "layout_id": "V1"
+   },
+   "ok": true,
+   "duration_s": 5.611,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "replan_layout",
+   "specialist": "SUPPORT_PLANNING",
+   "args": {
+    "layout_id": "V1"
+   },
+   "ok": true,
+   "duration_s": 29.006,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "find_hosts",
+   "specialist": "SPATIAL_VALIDATION",
+   "args": {
+    "layout_id": "V2"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "check_rod_paths",
+   "specialist": "SPATIAL_VALIDATION",
+   "args": {
+    "layout_id": "V2"
+   },
+   "ok": true,
+   "duration_s": 0.001,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "check_support_geometry",
+   "specialist": "SPATIAL_VALIDATION",
+   "args": {
+    "layout_id": "V2"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "calculate_loads",
+   "specialist": "ENGINEERING_REVIEW",
+   "args": {
+    "layout_id": "V2"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "check_capacity",
+   "specialist": "ENGINEERING_REVIEW",
+   "args": {
+    "layout_id": "V2"
+   },
+   "ok": true,
+   "duration_s": 0.001,
+   "decider": "deterministic_manager_v1"
+  },
+  {
+   "tool": "generate_bom",
+   "specialist": "SUPPORT_PLANNING",
+   "args": {
+    "layout_id": "V2"
+   },
+   "ok": true,
+   "duration_s": 0.0,
+   "decider": "deterministic_manager_v1"
+  }
+ ]
+}

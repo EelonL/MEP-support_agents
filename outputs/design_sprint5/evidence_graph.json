@@ -1,0 +1,859 @@
+{
+ "nodes": [
+  {
+   "id": "BRIEF",
+   "type": "BRIEF",
+   "label": "BRIEF-RESEARCH-DEMO"
+  },
+  {
+   "id": "RUN-d8ddbd2d",
+   "type": "DUCT_RUN",
+   "label": "RUN-d8ddbd2d 17.0 m"
+  },
+  {
+   "id": "IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv5m",
+   "type": "IFC_ELEMENT",
+   "label": "LINEAR_SEGMENT Rectangular Duct:Radius Elbows / Taps:715939",
+   "guid": "1z4liRdSDFZuSfLJIrBv5m"
+  },
+  {
+   "id": "IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv5b",
+   "type": "IFC_ELEMENT",
+   "label": "ELBOW M_Rectangular Elbow - Radius:1.5 W:1.5 W:715958",
+   "guid": "1z4liRdSDFZuSfLJIrBv5b"
+  },
+  {
+   "id": "IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6z",
+   "type": "IFC_ELEMENT",
+   "label": "LINEAR_SEGMENT Rectangular Duct:Radius Elbows / Taps:715886",
+   "guid": "1z4liRdSDFZuSfLJIrBv6z"
+  },
+  {
+   "id": "IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6g",
+   "type": "IFC_ELEMENT",
+   "label": "ELBOW M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897",
+   "guid": "1z4liRdSDFZuSfLJIrBv6g"
+  },
+  {
+   "id": "IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6x",
+   "type": "IFC_ELEMENT",
+   "label": "LINEAR_SEGMENT Rectangular Duct:Radius Elbows / Taps:715880",
+   "guid": "1z4liRdSDFZuSfLJIrBv6x"
+  },
+  {
+   "id": "ASSUMPTION:A_MAX_SPACING",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_MAX_SPACING",
+   "value": "2.0"
+  },
+  {
+   "id": "ASSUMPTION:A_END_OFFSET",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_END_OFFSET",
+   "value": "0.3"
+  },
+  {
+   "id": "ASSUMPTION:A_MAX_END_OVERHANG",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_MAX_END_OVERHANG",
+   "value": "1.0"
+  },
+  {
+   "id": "ASSUMPTION:A_RODS_PER_SUPPORT",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_RODS_PER_SUPPORT",
+   "value": "2"
+  },
+  {
+   "id": "ASSUMPTION:A_ROD_OFFSET",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_ROD_OFFSET",
+   "value": "0.05"
+  },
+  {
+   "id": "ASSUMPTION:A_CHANNEL_OVERHANG",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_CHANNEL_OVERHANG",
+   "value": "0.1"
+  },
+  {
+   "id": "ASSUMPTION:A_LOAD_CASE_LC1",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_LOAD_CASE_LC1",
+   "value": "LC1_CENTRAL_POINT"
+  },
+  {
+   "id": "ASSUMPTION:A_DUCT_MASS",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_DUCT_MASS",
+   "value": "9.891"
+  },
+  {
+   "id": "ASSUMPTION:A_CLEARANCE_WARNING",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_CLEARANCE_WARNING",
+   "value": "0.025"
+  },
+  {
+   "id": "ASSUMPTION:A_RELOCATION_WINDOW",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_RELOCATION_WINDOW",
+   "value": "1.5"
+  },
+  {
+   "id": "ASSUMPTION:A_STRAIGHT_HORIZONTAL_ALLOWED",
+   "type": "EXPERIMENTAL_ASSUMPTION",
+   "label": "A_STRAIGHT_HORIZONTAL_ALLOWED",
+   "value": "True"
+  },
+  {
+   "id": "DOC:fischer-vku-channel-fus-2025",
+   "type": "SOURCE_DOCUMENT",
+   "label": "fischer-vku-channel-fus-2025"
+  },
+  {
+   "id": "INPUT:channel_mass_per_length",
+   "type": "UNVERIFIED_SOURCE_DATA",
+   "label": "channel_mass_per_length",
+   "value": "2.45"
+  },
+  {
+   "id": "INPUT:channel_section_height",
+   "type": "UNVERIFIED_SOURCE_DATA",
+   "label": "channel_section_height",
+   "value": "0.041"
+  },
+  {
+   "id": "DOC:fischer-vku-fus-system-2025",
+   "type": "SOURCE_DOCUMENT",
+   "label": "fischer-vku-fus-system-2025"
+  },
+  {
+   "id": "INPUT:nut_recommended_tension_load",
+   "type": "UNVERIFIED_SOURCE_DATA",
+   "label": "nut_recommended_tension_load",
+   "value": "8000.0"
+  },
+  {
+   "id": "DOC:fischer-vku-threaded-rod-g",
+   "type": "SOURCE_DOCUMENT",
+   "label": "fischer-vku-threaded-rod-g"
+  },
+  {
+   "id": "INPUT:rod_thread",
+   "type": "UNVERIFIED_SOURCE_DATA",
+   "label": "rod_thread",
+   "value": "M10"
+  },
+  {
+   "id": "DOC:thesis-ahonen-2021",
+   "type": "SOURCE_DOCUMENT",
+   "label": "thesis-ahonen-2021"
+  },
+  {
+   "id": "INPUT:guidance_context_rectangular_duct_spacing_2.0-2.5m",
+   "type": "ENGINEERING_GUIDANCE",
+   "label": "guidance_context_rectangular_duct_spacing_2.0-2.5m",
+   "value": "[2.0, 2.5]"
+  },
+  {
+   "id": "DOC:etsnord-nordrect-rdt002",
+   "type": "SOURCE_DOCUMENT",
+   "label": "etsnord-nordrect-rdt002"
+  },
+  {
+   "id": "INPUT:context_nordrect_sheet_thickness",
+   "type": "UNVERIFIED_SOURCE_DATA",
+   "label": "context_nordrect_sheet_thickness",
+   "value": "0.9"
+  },
+  {
+   "id": "PRODUCT:77347",
+   "type": "MANUFACTURER_PRODUCT",
+   "label": "fischer Channel FUS 41/2,5 - 3 m"
+  },
+  {
+   "id": "DAHL:3219073",
+   "type": "DISTRIBUTOR_IDENTITY",
+   "label": "LVI 3219073"
+  },
+  {
+   "id": "PRODUCT:79744",
+   "type": "MANUFACTURER_PRODUCT",
+   "label": "fischer threaded rod G M10 x 1000"
+  },
+  {
+   "id": "PRODUCT:79745",
+   "type": "MANUFACTURER_PRODUCT",
+   "label": "fischer threaded rod G M10 x 2000"
+  },
+  {
+   "id": "PRODUCT:559763",
+   "type": "MANUFACTURER_PRODUCT",
+   "label": "fischer FCN Clix M10 (saddle nut, gvz)"
+  },
+  {
+   "id": "DAHL:3285162",
+   "type": "DISTRIBUTOR_IDENTITY",
+   "label": "LVI 3285162"
+  },
+  {
+   "id": "PRODUCT:576593",
+   "type": "MANUFACTURER_PRODUCT",
+   "label": "fischer Adjustment wheel FAW M10"
+  },
+  {
+   "id": "SUP-010",
+   "type": "SUPPORT",
+   "label": "SUP-010 @ 7.55 m",
+   "station": 7.55,
+   "origin": "REPLAN_BEST_EFFORT"
+  },
+  {
+   "id": "HOST:3uRYP$NkDA48HNMUX8KN$x",
+   "type": "GEOMETRIC_HOST_CANDIDATE",
+   "label": "IfcBeam M_W-Wide Flange:W460X60:W460X60:213506"
+  },
+  {
+   "id": "CHECK:zone.allowed:SUP-010",
+   "type": "VALIDATION",
+   "label": "zone.allowed PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:host.rod:SUP-010:LEFT",
+   "type": "VALIDATION",
+   "label": "host.rod PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:rod_path.clash:SUP-010:LEFT",
+   "type": "VALIDATION",
+   "label": "rod_path.clash PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:host.rod:SUP-010:RIGHT",
+   "type": "VALIDATION",
+   "label": "host.rod PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:rod_path.clash:SUP-010:RIGHT",
+   "type": "VALIDATION",
+   "label": "rod_path.clash PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:channel.clash:SUP-010",
+   "type": "VALIDATION",
+   "label": "channel.clash WARN",
+   "status": "WARN"
+  },
+  {
+   "id": "CHECK:capacity.channel:SUP-010",
+   "type": "VALIDATION",
+   "label": "capacity.channel PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:capacity.nut:SUP-010",
+   "type": "VALIDATION",
+   "label": "capacity.nut PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:capacity.rod:SUP-010",
+   "type": "VALIDATION",
+   "label": "capacity.rod UNRESOLVED",
+   "status": "UNRESOLVED"
+  },
+  {
+   "id": "SUP-011",
+   "type": "SUPPORT",
+   "label": "SUP-011 @ 9.55 m",
+   "station": 9.55,
+   "origin": "REPLAN_BEST_EFFORT"
+  },
+  {
+   "id": "HOST:2lH_RQeBDBG8rH6PWO_611",
+   "type": "GEOMETRIC_HOST_CANDIDATE",
+   "label": "IfcBeam M_K-Series Bar Joist-Rod Web:14K1:14K1:219"
+  },
+  {
+   "id": "HOST:22_kIllv127wWuzeSbBoPm",
+   "type": "GEOMETRIC_HOST_CANDIDATE",
+   "label": "IfcSlab Basic Roof:EPDM Membrane on Rigid Insul on"
+  },
+  {
+   "id": "CHECK:zone.allowed:SUP-011",
+   "type": "VALIDATION",
+   "label": "zone.allowed PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:host.rod:SUP-011:LEFT",
+   "type": "VALIDATION",
+   "label": "host.rod PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:rod_path.clash:SUP-011:LEFT",
+   "type": "VALIDATION",
+   "label": "rod_path.clash PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:host.rod:SUP-011:RIGHT",
+   "type": "VALIDATION",
+   "label": "host.rod PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:rod_path.clash:SUP-011:RIGHT",
+   "type": "VALIDATION",
+   "label": "rod_path.clash PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:channel.clash:SUP-011",
+   "type": "VALIDATION",
+   "label": "channel.clash WARN",
+   "status": "WARN"
+  },
+  {
+   "id": "CHECK:capacity.channel:SUP-011",
+   "type": "VALIDATION",
+   "label": "capacity.channel PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:capacity.nut:SUP-011",
+   "type": "VALIDATION",
+   "label": "capacity.nut PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:capacity.rod:SUP-011",
+   "type": "VALIDATION",
+   "label": "capacity.rod UNRESOLVED",
+   "status": "UNRESOLVED"
+  },
+  {
+   "id": "SUP-012",
+   "type": "SUPPORT",
+   "label": "SUP-012 @ 11.55 m",
+   "station": 11.55,
+   "origin": "REPLAN_BEST_EFFORT"
+  },
+  {
+   "id": "CHECK:zone.allowed:SUP-012",
+   "type": "VALIDATION",
+   "label": "zone.allowed PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:host.rod:SUP-012:LEFT",
+   "type": "VALIDATION",
+   "label": "host.rod PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:rod_path.clash:SUP-012:LEFT",
+   "type": "VALIDATION",
+   "label": "rod_path.clash PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:host.rod:SUP-012:RIGHT",
+   "type": "VALIDATION",
+   "label": "host.rod PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:rod_path.clash:SUP-012:RIGHT",
+   "type": "VALIDATION",
+   "label": "rod_path.clash PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:channel.clash:SUP-012",
+   "type": "VALIDATION",
+   "label": "channel.clash WARN",
+   "status": "WARN"
+  },
+  {
+   "id": "CHECK:capacity.channel:SUP-012",
+   "type": "VALIDATION",
+   "label": "capacity.channel PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:capacity.nut:SUP-012",
+   "type": "VALIDATION",
+   "label": "capacity.nut PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:capacity.rod:SUP-012",
+   "type": "VALIDATION",
+   "label": "capacity.rod UNRESOLVED",
+   "status": "UNRESOLVED"
+  },
+  {
+   "id": "SUP-013",
+   "type": "SUPPORT",
+   "label": "SUP-013 @ 13.20 m",
+   "station": 13.2,
+   "origin": "REPLAN_BEST_EFFORT"
+  },
+  {
+   "id": "CHECK:zone.allowed:SUP-013",
+   "type": "VALIDATION",
+   "label": "zone.allowed PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:host.rod:SUP-013:LEFT",
+   "type": "VALIDATION",
+   "label": "host.rod PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:rod_path.clash:SUP-013:LEFT",
+   "type": "VALIDATION",
+   "label": "rod_path.clash WARN",
+   "status": "WARN"
+  },
+  {
+   "id": "CHECK:host.rod:SUP-013:RIGHT",
+   "type": "VALIDATION",
+   "label": "host.rod PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:rod_path.clash:SUP-013:RIGHT",
+   "type": "VALIDATION",
+   "label": "rod_path.clash PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:channel.clash:SUP-013",
+   "type": "VALIDATION",
+   "label": "channel.clash WARN",
+   "status": "WARN"
+  },
+  {
+   "id": "CHECK:capacity.channel:SUP-013",
+   "type": "VALIDATION",
+   "label": "capacity.channel PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:capacity.nut:SUP-013",
+   "type": "VALIDATION",
+   "label": "capacity.nut PASS",
+   "status": "PASS"
+  },
+  {
+   "id": "CHECK:capacity.rod:SUP-013",
+   "type": "VALIDATION",
+   "label": "capacity.rod UNRESOLVED",
+   "status": "UNRESOLVED"
+  },
+  {
+   "id": "REV-1",
+   "type": "REVISION",
+   "label": "REV-1: REMOVE SUP-001, REMOVE SUP-002, REMOVE SUP-003, REMOVE SUP-004, REMOVE SUP-005, REMOVE SUP-006, REMOVE SUP-007, REMOVE SUP-008, REMOVE SUP-009, INSERT SUP-010, INSERT SUP-011, INSERT SUP-012, INSERT SUP-013"
+  }
+ ],
+ "edges": [
+  {
+   "source": "RUN-d8ddbd2d",
+   "target": "BRIEF",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "RUN-d8ddbd2d",
+   "target": "IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv5m",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "RUN-d8ddbd2d",
+   "target": "IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv5b",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "RUN-d8ddbd2d",
+   "target": "IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6z",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "RUN-d8ddbd2d",
+   "target": "IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6g",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "RUN-d8ddbd2d",
+   "target": "IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6x",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "INPUT:channel_mass_per_length",
+   "target": "DOC:fischer-vku-channel-fus-2025",
+   "relation": "SUPPORTED_BY"
+  },
+  {
+   "source": "INPUT:channel_section_height",
+   "target": "DOC:fischer-vku-channel-fus-2025",
+   "relation": "SUPPORTED_BY"
+  },
+  {
+   "source": "INPUT:nut_recommended_tension_load",
+   "target": "DOC:fischer-vku-fus-system-2025",
+   "relation": "SUPPORTED_BY"
+  },
+  {
+   "source": "INPUT:rod_thread",
+   "target": "DOC:fischer-vku-threaded-rod-g",
+   "relation": "SUPPORTED_BY"
+  },
+  {
+   "source": "INPUT:guidance_context_rectangular_duct_spacing_2.0-2.5m",
+   "target": "DOC:thesis-ahonen-2021",
+   "relation": "SUPPORTED_BY"
+  },
+  {
+   "source": "INPUT:context_nordrect_sheet_thickness",
+   "target": "DOC:etsnord-nordrect-rdt002",
+   "relation": "SUPPORTED_BY"
+  },
+  {
+   "source": "DAHL:3219073",
+   "target": "PRODUCT:77347",
+   "relation": "IDENTIFIES"
+  },
+  {
+   "source": "DAHL:3285162",
+   "target": "PRODUCT:559763",
+   "relation": "IDENTIFIES"
+  },
+  {
+   "source": "SUP-010",
+   "target": "IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6x",
+   "relation": "APPLIES_TO"
+  },
+  {
+   "source": "SUP-010",
+   "target": "PRODUCT:77347",
+   "relation": "USES_PRODUCT"
+  },
+  {
+   "source": "SUP-010",
+   "target": "PRODUCT:79744",
+   "relation": "USES_PRODUCT"
+  },
+  {
+   "source": "SUP-010",
+   "target": "HOST:3uRYP$NkDA48HNMUX8KN$x",
+   "relation": "HAS_GEOMETRY",
+   "rod": "RIGHT"
+  },
+  {
+   "source": "SUP-010",
+   "target": "CHECK:zone.allowed:SUP-010",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-010",
+   "target": "CHECK:host.rod:SUP-010:LEFT",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-010",
+   "target": "CHECK:rod_path.clash:SUP-010:LEFT",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-010",
+   "target": "CHECK:host.rod:SUP-010:RIGHT",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-010",
+   "target": "CHECK:rod_path.clash:SUP-010:RIGHT",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-010",
+   "target": "CHECK:channel.clash:SUP-010",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-010",
+   "target": "CHECK:capacity.channel:SUP-010",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-010",
+   "target": "CHECK:capacity.nut:SUP-010",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-010",
+   "target": "CHECK:capacity.rod:SUP-010",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-010",
+   "target": "REV-1",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "SUP-011",
+   "target": "IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6x",
+   "relation": "APPLIES_TO"
+  },
+  {
+   "source": "SUP-011",
+   "target": "PRODUCT:77347",
+   "relation": "USES_PRODUCT"
+  },
+  {
+   "source": "SUP-011",
+   "target": "PRODUCT:79744",
+   "relation": "USES_PRODUCT"
+  },
+  {
+   "source": "SUP-011",
+   "target": "HOST:2lH_RQeBDBG8rH6PWO_611",
+   "relation": "HAS_GEOMETRY",
+   "rod": "LEFT"
+  },
+  {
+   "source": "SUP-011",
+   "target": "PRODUCT:79745",
+   "relation": "USES_PRODUCT"
+  },
+  {
+   "source": "SUP-011",
+   "target": "HOST:22_kIllv127wWuzeSbBoPm",
+   "relation": "HAS_GEOMETRY",
+   "rod": "RIGHT"
+  },
+  {
+   "source": "SUP-011",
+   "target": "CHECK:zone.allowed:SUP-011",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-011",
+   "target": "CHECK:host.rod:SUP-011:LEFT",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-011",
+   "target": "CHECK:rod_path.clash:SUP-011:LEFT",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-011",
+   "target": "CHECK:host.rod:SUP-011:RIGHT",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-011",
+   "target": "CHECK:rod_path.clash:SUP-011:RIGHT",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-011",
+   "target": "CHECK:channel.clash:SUP-011",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-011",
+   "target": "CHECK:capacity.channel:SUP-011",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-011",
+   "target": "CHECK:capacity.nut:SUP-011",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-011",
+   "target": "CHECK:capacity.rod:SUP-011",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-011",
+   "target": "REV-1",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "SUP-012",
+   "target": "IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6x",
+   "relation": "APPLIES_TO"
+  },
+  {
+   "source": "SUP-012",
+   "target": "PRODUCT:77347",
+   "relation": "USES_PRODUCT"
+  },
+  {
+   "source": "SUP-012",
+   "target": "PRODUCT:79744",
+   "relation": "USES_PRODUCT"
+  },
+  {
+   "source": "SUP-012",
+   "target": "HOST:2lH_RQeBDBG8rH6PWO_611",
+   "relation": "HAS_GEOMETRY",
+   "rod": "LEFT"
+  },
+  {
+   "source": "SUP-012",
+   "target": "PRODUCT:79745",
+   "relation": "USES_PRODUCT"
+  },
+  {
+   "source": "SUP-012",
+   "target": "HOST:22_kIllv127wWuzeSbBoPm",
+   "relation": "HAS_GEOMETRY",
+   "rod": "RIGHT"
+  },
+  {
+   "source": "SUP-012",
+   "target": "CHECK:zone.allowed:SUP-012",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-012",
+   "target": "CHECK:host.rod:SUP-012:LEFT",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-012",
+   "target": "CHECK:rod_path.clash:SUP-012:LEFT",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-012",
+   "target": "CHECK:host.rod:SUP-012:RIGHT",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-012",
+   "target": "CHECK:rod_path.clash:SUP-012:RIGHT",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-012",
+   "target": "CHECK:channel.clash:SUP-012",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-012",
+   "target": "CHECK:capacity.channel:SUP-012",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-012",
+   "target": "CHECK:capacity.nut:SUP-012",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-012",
+   "target": "CHECK:capacity.rod:SUP-012",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-012",
+   "target": "REV-1",
+   "relation": "DERIVED_FROM"
+  },
+  {
+   "source": "SUP-013",
+   "target": "IFC:NBU_MedicalClinic_Eng-HVAC:1z4liRdSDFZuSfLJIrBv6x",
+   "relation": "APPLIES_TO"
+  },
+  {
+   "source": "SUP-013",
+   "target": "PRODUCT:77347",
+   "relation": "USES_PRODUCT"
+  },
+  {
+   "source": "SUP-013",
+   "target": "PRODUCT:79744",
+   "relation": "USES_PRODUCT"
+  },
+  {
+   "source": "SUP-013",
+   "target": "HOST:2lH_RQeBDBG8rH6PWO_611",
+   "relation": "HAS_GEOMETRY",
+   "rod": "LEFT"
+  },
+  {
+   "source": "SUP-013",
+   "target": "PRODUCT:79745",
+   "relation": "USES_PRODUCT"
+  },
+  {
+   "source": "SUP-013",
+   "target": "HOST:22_kIllv127wWuzeSbBoPm",
+   "relation": "HAS_GEOMETRY",
+   "rod": "RIGHT"
+  },
+  {
+   "source": "SUP-013",
+   "target": "CHECK:zone.allowed:SUP-013",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-013",
+   "target": "CHECK:host.rod:SUP-013:LEFT",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-013",
+   "target": "CHECK:rod_path.clash:SUP-013:LEFT",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-013",
+   "target": "CHECK:host.rod:SUP-013:RIGHT",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-013",
+   "target": "CHECK:rod_path.clash:SUP-013:RIGHT",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-013",
+   "target": "CHECK:channel.clash:SUP-013",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-013",
+   "target": "CHECK:capacity.channel:SUP-013",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-013",
+   "target": "CHECK:capacity.nut:SUP-013",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-013",
+   "target": "CHECK:capacity.rod:SUP-013",
+   "relation": "VALIDATED_BY"
+  },
+  {
+   "source": "SUP-013",
+   "target": "REV-1",
+   "relation": "DERIVED_FROM"
+  }
+ ]
+}

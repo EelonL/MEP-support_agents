@@ -1,0 +1,376 @@
+{
+ "candidates": [
+  {
+   "candidate_id": "C1",
+   "strategy": "GREEDY_FARTHEST",
+   "reason": "fewest supports: each next support as far as the registered maximum spacing allows, only inside ALLOWED zones",
+   "supports": [
+    {
+     "station": 2.5174,
+     "zone_id": "Z2",
+     "zone_status": "ALLOWED",
+     "host_feasible": false,
+     "host_note": "rod/channel path blocked or rod longer than documented stock: rod:LEFT vs IfcFlowSegment Rectangular Duct:Mitered Elbows / Taps:5700",
+     "gap_to_previous_m": null,
+     "nearest_fitting_face_m": 0.3,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715958"
+    },
+    {
+     "station": 4.5174,
+     "zone_id": "Z2",
+     "zone_status": "ALLOWED",
+     "host_feasible": false,
+     "host_note": "rod/channel path blocked or rod longer than documented stock: rod:LEFT vs IfcFlowSegment Rectangular Duct:Mitered Elbows / Taps:5700; channel vs IfcWallStandardCase Basic Wall:Interior - Partition (92mm S",
+     "gap_to_previous_m": 2.0,
+     "nearest_fitting_face_m": 0.75,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    },
+    {
+     "station": 4.9674,
+     "zone_id": "Z2",
+     "zone_status": "ALLOWED",
+     "host_feasible": false,
+     "host_note": "no host candidate above LEFT, RIGHT rod",
+     "gap_to_previous_m": 0.45,
+     "nearest_fitting_face_m": 0.3,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    },
+    {
+     "station": 6.9674,
+     "zone_id": "Z4",
+     "zone_status": "ALLOWED",
+     "host_feasible": false,
+     "host_note": "no host candidate above LEFT, RIGHT rod",
+     "gap_to_previous_m": 2.0,
+     "nearest_fitting_face_m": 0.522,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    },
+    {
+     "station": 8.9674,
+     "zone_id": "Z4",
+     "zone_status": "ALLOWED",
+     "host_feasible": true,
+     "host_note": "both rods reach a host candidate with a clear path",
+     "gap_to_previous_m": 2.0,
+     "nearest_fitting_face_m": 2.522,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    },
+    {
+     "station": 10.9674,
+     "zone_id": "Z4",
+     "zone_status": "ALLOWED",
+     "host_feasible": true,
+     "host_note": "both rods reach a host candidate with a clear path",
+     "gap_to_previous_m": 2.0,
+     "nearest_fitting_face_m": 4.522,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    },
+    {
+     "station": 12.9674,
+     "zone_id": "Z4",
+     "zone_status": "ALLOWED",
+     "host_feasible": true,
+     "host_note": "both rods reach a host candidate with a clear path",
+     "gap_to_previous_m": 2.0,
+     "nearest_fitting_face_m": 6.522,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    },
+    {
+     "station": 14.9674,
+     "zone_id": "Z4",
+     "zone_status": "ALLOWED",
+     "host_feasible": false,
+     "host_note": "rod/channel path blocked or rod longer than documented stock: rod:LEFT vs IfcFlowSegment Rectangular Duct:Mitered Elbows / Taps:5692; rod:RIGHT vs IfcFlowSegment Flex Duct Round:Flex Duct - Round:570255; channel vs IfcFlowSegment Flex Duct Round:Flex Duct - Round:570255",
+     "gap_to_previous_m": 2.0,
+     "nearest_fitting_face_m": 8.522,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    },
+    {
+     "station": 16.6955,
+     "zone_id": "Z4",
+     "zone_status": "ALLOWED",
+     "host_feasible": false,
+     "host_note": "rod/channel path blocked or rod longer than documented stock: rod:LEFT vs IfcFlowSegment Round Duct:Taps / Short Radius:569243; rod:RIGHT vs IfcFlowSegment Round Duct:Taps / Short Radius:569244; channel vs IfcFlowSegment Round Duct:Taps / Short Radius:569244",
+     "gap_to_previous_m": 1.728,
+     "nearest_fitting_face_m": 10.25,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    }
+   ],
+   "max_gap_m": 2.0,
+   "spacing_ok": true,
+   "start_gap_m": 2.5174,
+   "end_gap_m": 0.3,
+   "n_host_infeasible": 6,
+   "infeasible_reason": null
+  },
+  {
+   "candidate_id": "C2",
+   "strategy": "GREEDY_WITH_SLACK",
+   "reason": "as GREEDY_FARTHEST with spacing x0.9: leaves slack so a relocation does not immediately break the spacing",
+   "supports": [
+    {
+     "station": 2.5174,
+     "zone_id": "Z2",
+     "zone_status": "ALLOWED",
+     "host_feasible": false,
+     "host_note": "rod/channel path blocked or rod longer than documented stock: rod:LEFT vs IfcFlowSegment Rectangular Duct:Mitered Elbows / Taps:5700",
+     "gap_to_previous_m": null,
+     "nearest_fitting_face_m": 0.3,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715958"
+    },
+    {
+     "station": 4.3174,
+     "zone_id": "Z2",
+     "zone_status": "ALLOWED",
+     "host_feasible": false,
+     "host_note": "rod/channel path blocked or rod longer than documented stock: rod:LEFT vs IfcFlowSegment Rectangular Duct:Mitered Elbows / Taps:5700",
+     "gap_to_previous_m": 1.8,
+     "nearest_fitting_face_m": 0.95,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    },
+    {
+     "station": 4.9674,
+     "zone_id": "Z2",
+     "zone_status": "ALLOWED",
+     "host_feasible": false,
+     "host_note": "no host candidate above LEFT, RIGHT rod",
+     "gap_to_previous_m": 0.65,
+     "nearest_fitting_face_m": 0.3,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    },
+    {
+     "station": 6.7674,
+     "zone_id": "Z4",
+     "zone_status": "ALLOWED",
+     "host_feasible": false,
+     "host_note": "no host candidate above LEFT, RIGHT rod",
+     "gap_to_previous_m": 1.8,
+     "nearest_fitting_face_m": 0.322,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    },
+    {
+     "station": 8.5674,
+     "zone_id": "Z4",
+     "zone_status": "ALLOWED",
+     "host_feasible": true,
+     "host_note": "both rods reach a host candidate with a clear path",
+     "gap_to_previous_m": 1.8,
+     "nearest_fitting_face_m": 2.122,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    },
+    {
+     "station": 10.3674,
+     "zone_id": "Z4",
+     "zone_status": "ALLOWED",
+     "host_feasible": false,
+     "host_note": "rod/channel path blocked or rod longer than documented stock: rod:RIGHT vs IfcFlowSegment Flex Duct Round:Flex Duct - Round:570237; channel vs IfcFlowSegment Flex Duct Round:Flex Duct - Round:570237",
+     "gap_to_previous_m": 1.8,
+     "nearest_fitting_face_m": 3.922,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    },
+    {
+     "station": 12.1674,
+     "zone_id": "Z4",
+     "zone_status": "ALLOWED",
+     "host_feasible": false,
+     "host_note": "rod/channel path blocked or rod longer than documented stock: rod:LEFT vs IfcFlowSegment Rectangular Duct:Mitered Elbows / Taps:7270; rod:RIGHT vs IfcFlowSegment Rectangular Duct:Mitered Elbows / Taps:727",
+     "gap_to_previous_m": 1.8,
+     "nearest_fitting_face_m": 5.722,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    },
+    {
+     "station": 13.9674,
+     "zone_id": "Z4",
+     "zone_status": "ALLOWED",
+     "host_feasible": false,
+     "host_note": "rod/channel path blocked or rod longer than documented stock: rod:LEFT vs IfcFlowSegment Rectangular Duct:Mitered Elbows / Taps:5692",
+     "gap_to_previous_m": 1.8,
+     "nearest_fitting_face_m": 7.522,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    },
+    {
+     "station": 15.7674,
+     "zone_id": "Z4",
+     "zone_status": "ALLOWED",
+     "host_feasible": false,
+     "host_note": "rod/channel path blocked or rod longer than documented stock: rod:LEFT vs IfcFlowMovingDevice M_VAV Unit - Single Duct:250 mm:250 mm; channel vs IfcFlowMovingDevice M_VAV Unit - Single Duct:250 mm:250 mm:",
+     "gap_to_previous_m": 1.8,
+     "nearest_fitting_face_m": 9.322,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    },
+    {
+     "station": 16.6955,
+     "zone_id": "Z4",
+     "zone_status": "ALLOWED",
+     "host_feasible": false,
+     "host_note": "rod/channel path blocked or rod longer than documented stock: rod:LEFT vs IfcFlowSegment Round Duct:Taps / Short Radius:569243; rod:RIGHT vs IfcFlowSegment Round Duct:Taps / Short Radius:569244; channel vs IfcFlowSegment Round Duct:Taps / Short Radius:569244",
+     "gap_to_previous_m": 0.928,
+     "nearest_fitting_face_m": 10.25,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    }
+   ],
+   "max_gap_m": 1.8,
+   "spacing_ok": true,
+   "start_gap_m": 2.5174,
+   "end_gap_m": 0.3,
+   "n_host_infeasible": 9,
+   "infeasible_reason": null
+  },
+  {
+   "candidate_id": "C3",
+   "strategy": "EVEN_PITCH",
+   "reason": "same count as the minimal layout, spread evenly over the run and snapped into ALLOWED zones",
+   "supports": [
+    {
+     "station": 2.5174,
+     "zone_id": "Z2",
+     "zone_status": "ALLOWED",
+     "host_feasible": false,
+     "host_note": "rod/channel path blocked or rod longer than documented stock: rod:LEFT vs IfcFlowSegment Rectangular Duct:Mitered Elbows / Taps:5700",
+     "gap_to_previous_m": null,
+     "nearest_fitting_face_m": 0.3,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715958"
+    },
+    {
+     "station": 4.2897,
+     "zone_id": "Z2",
+     "zone_status": "ALLOWED",
+     "host_feasible": false,
+     "host_note": "rod/channel path blocked or rod longer than documented stock: rod:LEFT vs IfcFlowSegment Rectangular Duct:Mitered Elbows / Taps:5700",
+     "gap_to_previous_m": 1.7723,
+     "nearest_fitting_face_m": 0.9777,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    },
+    {
+     "station": 6.7455,
+     "zone_id": "Z4",
+     "zone_status": "ALLOWED",
+     "host_feasible": false,
+     "host_note": "no host candidate above LEFT, RIGHT rod",
+     "gap_to_previous_m": 2.4558,
+     "nearest_fitting_face_m": 0.3,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    },
+    {
+     "station": 7.8342,
+     "zone_id": "Z4",
+     "zone_status": "ALLOWED",
+     "host_feasible": true,
+     "host_note": "both rods reach a host candidate with a clear path",
+     "gap_to_previous_m": 1.0887,
+     "nearest_fitting_face_m": 1.3887,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    },
+    {
+     "station": 9.6065,
+     "zone_id": "Z4",
+     "zone_status": "ALLOWED",
+     "host_feasible": false,
+     "host_note": "rod/channel path blocked or rod longer than documented stock: rod:LEFT vs IfcFlowFitting M_Round Takeoff:Standard:Standard:715647",
+     "gap_to_previous_m": 1.7723,
+     "nearest_fitting_face_m": 3.161,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    },
+    {
+     "station": 11.3787,
+     "zone_id": "Z4",
+     "zone_status": "ALLOWED",
+     "host_feasible": true,
+     "host_note": "both rods reach a host candidate with a clear path",
+     "gap_to_previous_m": 1.7723,
+     "nearest_fitting_face_m": 4.9332,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    },
+    {
+     "station": 13.151,
+     "zone_id": "Z4",
+     "zone_status": "ALLOWED",
+     "host_feasible": true,
+     "host_note": "both rods reach a host candidate with a clear path",
+     "gap_to_previous_m": 1.7723,
+     "nearest_fitting_face_m": 6.7055,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    },
+    {
+     "station": 14.9232,
+     "zone_id": "Z4",
+     "zone_status": "ALLOWED",
+     "host_feasible": false,
+     "host_note": "rod/channel path blocked or rod longer than documented stock: rod:LEFT vs IfcFlowSegment Rectangular Duct:Mitered Elbows / Taps:5692; rod:RIGHT vs IfcFlowSegment Flex Duct Round:Flex Duct - Round:570255; channel vs IfcFlowSegment Flex Duct Round:Flex Duct - Round:570255",
+     "gap_to_previous_m": 1.7723,
+     "nearest_fitting_face_m": 8.4777,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    },
+    {
+     "station": 16.6955,
+     "zone_id": "Z4",
+     "zone_status": "ALLOWED",
+     "host_feasible": false,
+     "host_note": "rod/channel path blocked or rod longer than documented stock: rod:LEFT vs IfcFlowSegment Round Duct:Taps / Short Radius:569243; rod:RIGHT vs IfcFlowSegment Round Duct:Taps / Short Radius:569244; channel vs IfcFlowSegment Round Duct:Taps / Short Radius:569244",
+     "gap_to_previous_m": 1.7723,
+     "nearest_fitting_face_m": 10.25,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    }
+   ],
+   "max_gap_m": 2.4558,
+   "spacing_ok": false,
+   "start_gap_m": 2.5174,
+   "end_gap_m": 0.3,
+   "n_host_infeasible": 6,
+   "infeasible_reason": null
+  },
+  {
+   "candidate_id": "C4",
+   "strategy": "FITTING_BRACKET",
+   "reason": "a support on the near side of every fitting (registered edge offset), then filled to the spacing limit; heuristic, not an engineering rule",
+   "supports": [
+    {
+     "station": 2.5174,
+     "zone_id": "Z2",
+     "zone_status": "ALLOWED",
+     "host_feasible": false,
+     "host_note": "rod/channel path blocked or rod longer than documented stock: rod:LEFT vs IfcFlowSegment Rectangular Duct:Mitered Elbows / Taps:5700",
+     "gap_to_previous_m": null,
+     "nearest_fitting_face_m": 0.3,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715958"
+    },
+    {
+     "station": 4.9674,
+     "zone_id": "Z2",
+     "zone_status": "ALLOWED",
+     "host_feasible": false,
+     "host_note": "no host candidate above LEFT, RIGHT rod",
+     "gap_to_previous_m": 2.45,
+     "nearest_fitting_face_m": 0.3,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    },
+    {
+     "station": 6.7455,
+     "zone_id": "Z4",
+     "zone_status": "ALLOWED",
+     "host_feasible": false,
+     "host_note": "no host candidate above LEFT, RIGHT rod",
+     "gap_to_previous_m": 1.7781,
+     "nearest_fitting_face_m": 0.3,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    },
+    {
+     "station": 16.6955,
+     "zone_id": "Z4",
+     "zone_status": "ALLOWED",
+     "host_feasible": false,
+     "host_note": "rod/channel path blocked or rod longer than documented stock: rod:LEFT vs IfcFlowSegment Round Duct:Taps / Short Radius:569243; rod:RIGHT vs IfcFlowSegment Round Duct:Taps / Short Radius:569244; channel vs IfcFlowSegment Round Duct:Taps / Short Radius:569244",
+     "gap_to_previous_m": 9.95,
+     "nearest_fitting_face_m": 10.25,
+     "nearest_fitting": "M_Rectangular Elbow - Radius:1.5 W:1.5 W:715897"
+    }
+   ],
+   "max_gap_m": 9.95,
+   "spacing_ok": false,
+   "start_gap_m": 2.5174,
+   "end_gap_m": 0.3,
+   "n_host_infeasible": 4,
+   "infeasible_reason": null
+  }
+ ]
+}

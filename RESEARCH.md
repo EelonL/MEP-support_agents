@@ -55,6 +55,15 @@ VERIFIED_SOURCE_DATA, UNVERIFIED_SOURCE_DATA, ENGINEERING_GUIDANCE, EXPERIMENTAL
 tagged as source data. The Sprint 3.6 evidence gate stays NOT_READY: the demo replaces each blocker with an explicit experimental assumption
 (spacing, load case, rod count) and does not claim to have resolved it. **No code compliance is claimed.** See `outputs/design_sprint4/findings.md`.
 
+## Run-aware agentic design (Sprint 5)
+
+The design unit is now a continuous duct run reconstructed from IFC connectivity, not an isolated segment. A manager (a deterministic rule-based policy by default; an LLM
+manager through the OpenAI Agents SDK is implemented but was not run live) orders typed deterministic tools: run analysis, evidence retrieval, support planning, spatial validation and
+engineering review. The manager never supplies a number: tool arguments are identifiers and enums, and a value without evidence can only enter as a registered EXPERIMENTAL_ASSUMPTION or as an
+UNRESOLVED decision. Every step emits a real-time event, and every decision keeps its evidence chain (assumptions, source documents, relocation and revision records). On the real run
+the result is an infeasible layout reported with its causes; constraints are not weakened to obtain a design. **No claim is made that any result is a code-compliant design.**
+See `outputs/design_sprint5/findings.md` and `docs/CODEX_HANDOFF.md`.
+
 ## Reproducibility
 
 - Deterministic code paths; no randomness. Fixed canonical sign for axes.

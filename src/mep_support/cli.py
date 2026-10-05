@@ -401,3 +401,43 @@ def design_s4(
 
     ex = cached_extraction(hvac, cache, hvac.stem)
     console.print(run_design4(load_bundle(root), ex.elements, build_topology(ex), hvac, host, out))
+
+
+@app.command("design-s5")
+def design_s5(
+    out: Annotated[Path, typer.Option(help="Output directory.")] = Path("outputs/design_sprint5"),
+    llm: Annotated[bool, typer.Option(help="Use the OpenAI Agents SDK manager (needs OPENAI_API_KEY) instead of the deterministic policy.")] = False,
+    quiet: Annotated[bool, typer.Option(help="Do not print the live event stream.")] = False,
+) -> None:
+    """Sprint 5: run-aware agentic support design for one continuous duct run. Starts from the stored brief; no manual step."""
+    root = Path(__file__).resolve().parents[2]
+    from .agents.events import EventBus
+    from .agents.manager import run_with_policy
+    from .agents.policy import DeterministicManagerPolicy
+    from .agents.session import DesignSession
+
+    bus = EventBus(None, out / "agent_trace.jsonl")
+    if not quiet:
+        skip = {"TOOL_CALL_STARTED", "SCENE_UPDATE", "RELOCATION_TRY"}
+        bus.subscribe(lambda e: None if e.event_type in skip else console.print(f"[dim]{e.t_rel_s:7.1f}s[/dim] [cyan]{e.actor:20s}[/cyan] {e.message}", highlight=False))
+    s = DesignSession(root, bus, out_dir=out)
+    if llm:
+        from .agents.openai_manager import run_with_openai_manager
+
+        console.print(run_with_openai_manager(s))
+    else:
+        run_with_policy(s, DeterministicManagerPolicy())
+    console.print(s.metrics)
+
+
+@app.command("demo-s5")
+def demo_s5(
+    out: Annotated[Path, typer.Option(help="Output directory.")] = Path("outputs/design_sprint5"),
+    port: Annotated[int, typer.Option(help="Local port.")] = 8765,
+    no_browser: Annotated[bool, typer.Option(help="Do not open a browser window.")] = False,
+) -> None:
+    """Sprint 5 live demo: starts the design immediately and serves the real-time view (brief, agent activity, 3D model, status)."""
+    root = Path(__file__).resolve().parents[2]
+    from .agents.server import serve_live
+
+    serve_live(root, out, port, open_browser=not no_browser)
