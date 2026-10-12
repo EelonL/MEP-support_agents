@@ -33,6 +33,26 @@ Agents SDK are intentionally not dependencies yet.
 native binaries of ifcopenshell 0.9.0 and scipy 1.18.1, so the verified combination is **ifcopenshell 0.8.5 +
 scipy 1.17.1**. If you see `DLL load failed ... blocked`, pin those versions. Other platforms should not need this.
 
+### Get the data (optional)
+
+The repository ships no IFC model and `pip install` downloads nothing. To fetch the buildingSMART / NIST
+Medical Clinic dataset (an approximately 83 MB archive) into `data/ifc/medical_clinic/` (git-ignored):
+
+```bash
+python setup.py fetch                # download + extract the IFC files
+python setup.py fetch --no-download  # re-extract from an already-downloaded archive
+```
+
+This extracts the primary MEP model plus the HVAC, architecture and structure models listed in
+[data/ifc/medical_clinic/SOURCES.md](data/ifc/medical_clinic/SOURCES.md) (provenance and licence notes).
+The archive licence is unverified: do not commit or redistribute the extracted files.
+
+Then try it:
+
+```bash
+python -m mep_support inspect data/ifc/medical_clinic/NBU_MedicalClinic_Eng-MEP.ifc
+```
+
 ## Input IFC
 
 The intended open dataset is the buildingSMART / NIST **Medical Clinic** IFC dataset. Prefer an MEP-containing
