@@ -15,15 +15,22 @@ derived value keeps its provenance: `IFC | CATALOG | RULE | DERIVED | ASSUMPTION
 See [ARCHITECTURE.md](ARCHITECTURE.md), [RESEARCH.md](RESEARCH.md), [AGENTS.md](AGENTS.md) and
 [docs/ASSUMPTIONS.md](docs/ASSUMPTIONS.md).
 
-## Setup
+## Setup (Windows PowerShell)
 
-Python 3.12+.
+With Python 3.12 or newer installed, run these commands from the repository
+root in PowerShell:
 
-```bash
-python -m venv .venv
-.venv\Scripts\activate            # Windows   (source .venv/bin/activate on Linux/macOS)
-pip install -e .[dev]             # core deps + pytest + plotly
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[ui]"
 ```
+
+If `.venv` already exists, skip the first command. Do not run
+`Activate.ps1`; these instructions do not need it.
+
+This installs the core and browser UI. The commands below use the virtual
+environment's `python.exe` directly, so PowerShell script execution does not
+need to be enabled. You can use the same commands in a new terminal.
 
 Core dependencies: ifcopenshell, numpy, scipy, networkx, pydantic, rich, typer. `plotly` (extra `viz`) is needed
 only for `--html`. pandas and shapely are not used yet and are therefore not required; OR-Tools and the OpenAI
@@ -35,12 +42,18 @@ scipy 1.17.1**. If you see `DLL load failed ... blocked`, pin those versions. Ot
 
 ### Get the data (optional)
 
-The repository ships no IFC model and `pip install` downloads nothing. To fetch the buildingSMART / NIST
-Medical Clinic dataset (an approximately 83 MB archive) into `data/ifc/medical_clinic/` (git-ignored):
+Installing the package does not fetch IFC models. To explicitly download and
+extract the buildingSMART / NIST Medical Clinic dataset (an approximately 83 MB
+archive) into `data/ifc/medical_clinic/` (git-ignored), run:
 
-```bash
-python setup.py fetch                # download + extract the IFC files
-python setup.py fetch --no-download  # re-extract from an already-downloaded archive
+```powershell
+.\.venv\Scripts\python.exe .\fetch_ifc.py fetch
+```
+
+If you already downloaded the archive, extract it without downloading again:
+
+```powershell
+.\.venv\Scripts\python.exe .\fetch_ifc.py fetch --no-download
 ```
 
 This extracts the primary MEP model plus the HVAC, architecture and structure models listed in
@@ -49,8 +62,8 @@ The archive licence is unverified: do not commit or redistribute the extracted f
 
 Then try it:
 
-```bash
-python -m mep_support inspect data/ifc/medical_clinic/NBU_MedicalClinic_Eng-MEP.ifc
+```powershell
+.\.venv\Scripts\python.exe -m mep_support inspect .\data\ifc\medical_clinic\NBU_MedicalClinic_Eng-MEP.ifc
 ```
 
 ## Input IFC
@@ -58,20 +71,32 @@ python -m mep_support inspect data/ifc/medical_clinic/NBU_MedicalClinic_Eng-MEP.
 The intended open dataset is the buildingSMART / NIST **Medical Clinic** IFC dataset. Prefer an MEP-containing
 version such as `NBU_MedicalClinic_MEP.ifc`, `MedicalClinic_MECH.ifc` or `MedicalClinic_HVAC.ifc`.
 
-**This repository does not download anything and ships no IFC model.** Obtain the file yourself and place it in
-[`data/ifc/`](data/ifc/) (git-ignored), e.g. `data/ifc/model.ifc`. The CLI accepts any path, and several files
+**This repository ships no IFC model.** Obtain the file yourself and place it in
+[`data/ifc/`](data/ifc/) (git-ignored), e.g. `.\data\ifc\model.ifc`. The CLI accepts any path, and several files
 (architecture + structure + MEP) can be passed at once.
 
 ## Usage
 
-```bash
-python -m mep_support inspect data/ifc/model.ifc
-python -m mep_support inspect data/ifc/model.ifc --json outputs/report.json
+### Local browser interface
 
-python -m mep_support topology data/ifc/model.ifc \
-    --json outputs/topology.json \
-    --graphml outputs/topology.graphml \
-    --html outputs/topology.html
+The optional Python/Dash interface lets you select IFC files from your computer,
+explore model quality and topology, and review saved research runs. After the
+setup above, start it with:
+
+```powershell
+.\.venv\Scripts\python.exe -m ui
+```
+
+See [src/ui/README.md](src/ui/README.md). Files selected in the browser are
+saved under `data/ifc/uploads/` (git-ignored). Select IFC STEP files up to
+100 MB, then click **Analyse files**. The interface does not download models
+or perform engineering analysis outside the deterministic core.
+
+```powershell
+.\.venv\Scripts\python.exe -m mep_support inspect .\data\ifc\model.ifc
+.\.venv\Scripts\python.exe -m mep_support inspect .\data\ifc\model.ifc --json .\outputs\report.json
+
+.\.venv\Scripts\python.exe -m mep_support topology .\data\ifc\model.ifc --json .\outputs\topology.json --graphml .\outputs\topology.graphml --html .\outputs\topology.html
 ```
 
 `inspect` reports: IFC schema, length unit, element/class counts (MEP, structural, spatial), systems, storeys,
@@ -89,17 +114,20 @@ Outputs go wherever you point them; `outputs/` is git-ignored except small Sprin
 Sources and licence notes: [data/ifc/medical_clinic/SOURCES.md](data/ifc/medical_clinic/SOURCES.md). Results:
 `outputs/medical_clinic/` (`baseline/` is the frozen pre-fix run, `validated/` the rerun after fixes).
 
-```bash
-python -m mep_support probe  model.ifc --json probe.json            # raw IFC data-quality probes
-python -m mep_support align  mep.ifc arch.ifc str.ifc --json coordinate_alignment.json
-python -m mep_support hosts  --mep mep.ifc --host arch.ifc --host str.ifc --json host_feasibility.json --html hosts.html
-python experiments/medical_clinic/run_stage.py validated             # everything, reproducibly
+```powershell
+.\.venv\Scripts\python.exe -m mep_support probe .\data\ifc\model.ifc --json .\outputs\probe.json
+.\.venv\Scripts\python.exe -m mep_support align .\data\ifc\mep.ifc .\data\ifc\arch.ifc .\data\ifc\str.ifc --json .\outputs\coordinate_alignment.json
+.\.venv\Scripts\python.exe -m mep_support hosts --mep .\data\ifc\mep.ifc --host .\data\ifc\arch.ifc --host .\data\ifc\str.ifc --json .\outputs\host_feasibility.json --html .\outputs\hosts.html
+.\.venv\Scripts\python.exe .\experiments\medical_clinic\run_stage.py validated
 ```
 
 ## Tests
 
-```bash
-python -m pytest
+Install the optional test dependencies before running the suite:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e ".[dev,ui]"
+.\.venv\Scripts\python.exe -m pytest
 ```
 
 Unit tests use small synthetic IFC models generated in code (`tests/fixtures/builder.py`) - no large model is
@@ -124,16 +152,16 @@ tests/  docs/  experiments/
 
 Walraven only, one narrow family (rectangular-duct bracket + M10 rod). Documents are referenced by URL and SHA-256 in
 `data/manufacturers/walraven/manifest.json` and are **not** committed; fetch them from the manifest URLs into
-`data/manufacturers/walraven/documents/` to rerun `python -m mep_support catalog-build`.
+`data/manufacturers/walraven/documents/` to rerun `.\.venv\Scripts\python.exe -m mep_support catalog-build`.
 
-```bash
-python -m mep_support catalog-demo data/ifc/medical_clinic/NBU_MedicalClinic_Eng-HVAC.ifc   # writes outputs/manufacturer_sprint3/
+```powershell
+.\.venv\Scripts\python.exe -m mep_support catalog-demo .\data\ifc\medical_clinic\NBU_MedicalClinic_Eng-HVAC.ifc
 ```
 
 Results and the research log: `outputs/manufacturer_sprint3/` (start with `findings.md`). Design: `docs/MANUFACTURER_LAYER_DESIGN.md`.
-CadQuery (optional extra `cad`: `pip install cadquery "cadquery-ocp<8"`) is used for parametric geometry.
+CadQuery (optional extra `cad`: `.\.venv\Scripts\python.exe -m pip install -e ".[cad]"`) is used for parametric geometry.
 
-**Sprint 3.5 (evidence completion).** `python -m mep_support catalog-evidence data/ifc/medical_clinic/NBU_MedicalClinic_Eng-HVAC.ifc` writes
+**Sprint 3.5 (evidence completion).** `.\.venv\Scripts\python.exe -m mep_support catalog-evidence .\data\ifc\medical_clinic\NBU_MedicalClinic_Eng-HVAC.ifc` writes
 `outputs/manufacturer_sprint35/` (evidence matrix, family comparison, traced calculations, BOM, verification queue, spacing evidence, test cases, readiness).
 Result: Sprint 4 readiness **NOT_READY** - read `outputs/manufacturer_sprint35/findings.md`. Human verification of extracted values goes through
 `catalog/verification.py` (append-only log in `data/manufacturers/walraven/verification/`). The extra optional dependency group `catalog` / `cad` is listed in `pyproject.toml`.

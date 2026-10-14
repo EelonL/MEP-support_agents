@@ -20,6 +20,7 @@ dependencies = [
 
 [project.optional-dependencies]
 viz = ["plotly>=5.18"]
+ui = ["dash>=2.17", "plotly>=5.18"]
 cad = ["cadquery>=2.4", "cadquery-ocp<8"]
 catalog = ["pypdf>=4"]
 dev = ["pytest>=8", "plotly>=5.18", "pypdf>=4", "cadquery>=2.4", "cadquery-ocp<8"]

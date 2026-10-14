@@ -1,10 +1,9 @@
 """Explicit downloader for the buildingSMART / NIST Medical Clinic IFC dataset.
 
-This is NOT a packaging setup.py. Nothing runs on ``pip install`` and nothing is
-ever downloaded implicitly. The download only happens when you run this file
-yourself:
+Nothing runs on ``pip install`` and no IFC data is downloaded implicitly.
+The download only happens when you run this file yourself:
 
-    python setup.py fetch
+    python fetch_ifc.py fetch
 
 It fetches the TIB / DURAARK archive of the NBIMS-US "Medical Clinic" example
 files (see data/ifc/medical_clinic/SOURCES.md for provenance and licence notes)
