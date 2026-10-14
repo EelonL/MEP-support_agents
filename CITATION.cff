@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "MEP Support Agents: hybrid agentic workflow for MEP support design from IFC models"
+authors:
+  - family-names: Lappalainen
+    given-names: Eelon
+    orcid: "https://orcid.org/0000-0002-7573-344X"
+    affiliation: Aalto University
+  - family-names: Oraskari
+    given-names: Jyrki
+    orcid: "https://orcid.org/0000-0002-4723-3878"
+    affiliation: RWTH Aachen University
+repository-code: "https://github.com/EelonL/MEP-support_agents"
+abstract: "Research software investigating automated MEP support (hanger / bracket / trapeze) design from IFC models with a hybrid workflow: IFC semantic and geometric reasoning, deterministic engineering rules, product catalogue data, constraint optimisation, and LLM agents for planning, interpretation and QA. LLMs are never authoritative for geometry, coordinates, loads, product capacities, clash detection or constraint validation; those are computed by deterministic Python tools, and every important derived value keeps its provenance (IFC | CATALOG | RULE | DERIVED | ASSUMPTION). The system does not perform structural engineering or code-compliant support design."
+keywords:
+  - MEP
+  - BIM
+  - IFC
+  - building services
+  - support design
+  - hangers
+  - brackets
+  - trapeze
+  - network topology
+  - provenance
+  - LLM agents
+  - construction research
+version: 0.1.0
+date-released: "2026-10-14"

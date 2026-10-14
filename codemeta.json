@@ -1,0 +1,70 @@
+{
+  "@context": "https://w3id.org/codemeta/v3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "mep-support-agent",
+  "title": "MEP Support Agents: hybrid agentic workflow for MEP support design from IFC models",
+  "description": "Research software investigating automated MEP support (hanger / bracket / trapeze) design from IFC models with a hybrid workflow: IFC semantic and geometric reasoning, deterministic engineering rules, product catalogue data, constraint optimisation, and LLM agents for planning, interpretation and QA. LLMs are never authoritative for geometry, coordinates, loads, product capacities, clash detection or constraint validation; those are computed by deterministic Python tools, and every important derived value keeps its provenance (IFC | CATALOG | RULE | DERIVED | ASSUMPTION). The system does not perform structural engineering or code-compliant support design.",
+  "codeRepository": "https://github.com/EelonL/MEP-support_agents",
+  "issueTracker": "https://github.com/EelonL/MEP-support_agents/issues",
+  "version": "0.1.0",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0002-7573-344X",
+      "givenName": "Eelon",
+      "familyName": "Lappalainen",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Aalto University"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0002-4723-3878",
+      "givenName": "Jyrki",
+      "familyName": "Oraskari",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "RWTH Aachen University"
+      }
+    }
+  ],
+  "keywords": [
+    "MEP",
+    "BIM",
+    "IFC",
+    "building services",
+    "support design",
+    "hangers",
+    "brackets",
+    "trapeze",
+    "network topology",
+    "provenance",
+    "LLM agents",
+    "construction research"
+  ],
+  "programmingLanguage": [
+    "Python"
+  ],
+  "runtimePlatform": "Python 3.12+",
+  "softwareRequirements": [
+    "ifcopenshell>=0.8.4",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "networkx>=3.2",
+    "pydantic>=2.6",
+    "rich>=13",
+    "typer>=0.12"
+  ],
+  "developmentStatus": "active",
+  "dateModified": "2026-10-14",
+  "datePublished": "2026-10-14",
+  "downloadUrl": "https://github.com/EelonL/MEP-support_agents/archive/refs/heads/main.zip",
+  "readme": "https://github.com/EelonL/MEP-support_agents/blob/main/README.md",
+  "applicationCategory": "Engineering Research Software",
+  "operatingSystem": [
+    "Linux",
+    "Windows",
+    "macOS"
+  ]
+}
