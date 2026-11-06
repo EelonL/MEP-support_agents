@@ -26,6 +26,7 @@ from mep_support.pipes.report import build_pipe_graph, demo_readiness, generate_
 from mep_support.pipes.restraint import (BendForce, BraceParams, BraceStatus, SupportRestraintLoad, assign_bend_loads, bend_forces, brace_candidates, combined_reaction, screening_water_hammer, select_brace,
                                          wave_speed_korteweg)
 from mep_support.pipes.rules import Contents, Orientation, RuleBase, SpacingStatus, SupportMode, contents_from_system_type, lookup_horizontal_spacing
+from mep_support.pipes.scene import pipe_scene
 from mep_support.pipes.selection import MIN_HORIZONTAL_LENGTH_M, score_run
 from mep_support.provenance import Provenance, Sourced
 from mep_support.runs.model import RunElementKind, classify_fitting
@@ -70,7 +71,38 @@ def run_of(els=None, topo=None, seed="t:A", material="Carbon Steel"):
     return build_pipe_run(els, topo, seed, props_for(els, material))
 
 
+def test_pipe_run_reuses_element_lookup_without_changing_result():
+    els, topo = l_pipe()
+    props = props_for(els)
+    by = {e.uid: e for e in els}
+    ordinary = build_pipe_run(els, topo, "t:A", props)
+    shared = build_pipe_run(els, topo, "t:A", props, element_by_uid=by)
+    assert shared == ordinary
+
+
+def test_pipe_scene_uses_measured_diameter_only_for_solid_segments():
+    state = SimpleNamespace(pipe_run=run_of(), ctx=None, scene_extra={}, bends=[])
+    scene = pipe_scene(state, None)
+    segments = [e for e in scene["run"] if e["kind"] == "LINEAR_SEGMENT"]
+    fittings = [e for e in scene["run"] if e["kind"] != "LINEAR_SEGMENT"]
+    assert segments and all(e["radius_m"] == pytest.approx(OD / 2) and "Outer Diameter" in e["diameter_source"] for e in segments)
+    assert fittings and all(e["radius_m"] is None for e in fittings)
+
+
 ROOF = lambda: box((-5, -5, 3.9), (15, 15, 4.1), "ROOF")
+
+
+def test_host_probe_filters_meshes_and_keeps_nearest_valid_host():
+    meshes = [
+        box((-1, -1, 3.1), (1, 1, 3.2), "MULLION", "IfcMember", model="NBU_Arch"),
+        box((4, 4, 3.2), (5, 5, 3.3), "FAR", "IfcSlab"),
+        box((-1, -1, 3.4), (1, 1, 3.5), "NEAR", "IfcSlab"),
+        box((-1, -1, 3.8), (1, 1, 3.9), "HIGH", "IfcSlab"),
+    ]
+    scene = Scene(meshes, set())
+    hit = scene.first_hit_up(np.array([0.0, 0.0, 3.0]), max_up=1.0)
+    assert hit is not None and hit["mesh"].guid == "NEAR"
+    assert scene.first_hit_up(np.array([2.0, 2.0, 3.0]), max_up=1.0) is None
 
 
 def pctx(els=None, topo=None, meshes=None, params=None, lookup_ok=True):

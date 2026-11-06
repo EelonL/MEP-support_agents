@@ -148,10 +148,11 @@ def partition_regions(run: DuctRun, orient: dict[str, PipeOrientation]) -> list[
     return regions
 
 
-def build_pipe_run(elements: list[MepElement], topo, seed_uid: str, props: dict[str, PipeProps], include_inferred: bool = True, graph: nx.Graph | None = None) -> PipeRun:
+def build_pipe_run(elements: list[MepElement], topo, seed_uid: str, props: dict[str, PipeProps], include_inferred: bool = True, graph: nx.Graph | None = None,
+                   element_by_uid: dict[str, MepElement] | None = None) -> PipeRun:
     kg = graph if graph is not None else known_graph(topo, include_inferred)
-    base = reconstruct_run(elements, SimpleNamespace(graph=kg), seed_uid)
-    by = {e.uid: e for e in elements}
+    by = element_by_uid if element_by_uid is not None else {e.uid: e for e in elements}
+    base = reconstruct_run(elements, SimpleNamespace(graph=kg), seed_uid, element_by_uid=by)
     quality = {e.uid: (by[e.uid].derived.axis_quality or "LOW") for e in base.segments}
     orient = {e.uid: (element_orientation(base, e, quality) if e.kind == RunElementKind.LINEAR_SEGMENT else PipeOrientation.SLOPED) for e in base.elements}
     seed = by[seed_uid]

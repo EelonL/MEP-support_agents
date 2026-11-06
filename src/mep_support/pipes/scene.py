@@ -12,13 +12,15 @@ ORIENT_COLOR = {"HORIZONTAL": "#4c78a8", "VERTICAL": "#e45756", "SLOPED": "#f585
 
 def pipe_scene(s, layout_id: str | None, note: str = "") -> dict:
     run = s.pipe_run
-    out: dict = {"note": note, "layout": layout_id, "mode": "pipe", "run": [], "candidates": [], "supports": [], "collisions": [], "obstacles": [], "zones": [], "braces": [], "bends": [], "feasibility": []}
+    out: dict = {"note": note, "layout": layout_id, "mode": "pipe", "run": [], "candidates": [], "supports": [], "collisions": [], "obstacles": [], "host_meshes": [], "zones": [], "braces": [], "bends": [], "feasibility": []}
     if run is None:
         return out
     for e in run.base.elements:
         o = run.orientation_of_elements.get(e.uid, PipeOrientation.SLOPED)
         color = "#b279a2" if e.kind.value != "LINEAR_SEGMENT" else ORIENT_COLOR[o.value]
-        out["run"].append({"uid": e.uid, "kind": e.kind.value, "name": e.name, "path": e.path, "color": color, "confidence": e.confidence, "station": [round(e.station_start, 3), round(e.station_end, 3)], "orientation": o.value})
+        out["run"].append({"uid": e.uid, "kind": e.kind.value, "name": e.name, "path": e.path, "color": color, "confidence": e.confidence, "station": [round(e.station_start, 3), round(e.station_end, 3)], "orientation": o.value,
+                           "radius_m": run.outside_diameter_mm / 2000 if e.kind.value == "LINEAR_SEGMENT" and run.outside_diameter_mm is not None else None,
+                           "diameter_source": run.outside_diameter_source if e.kind.value == "LINEAR_SEGMENT" else None})
     if s.ctx is not None:
         for z in s.ctx.zones:
             out["zones"].append({"zone_id": z.zone_id, "status": z.status.value, "station": [round(z.station_start, 3), round(z.station_end, 3)]})
@@ -33,6 +35,7 @@ def pipe_scene(s, layout_id: str | None, note: str = "") -> dict:
         failing = {c.subject.split(":")[0] for c in val.checks if c.status == CheckStatus.FAIL} if val else set()
         warn = {c.subject.split(":")[0] for c in val.checks if c.status == CheckStatus.WARN} if val else set()
         guids = set()
+        host_guids = set()
         for sup in lay.ordered():
             g = build_pipe_support(s.ctx, sup.station)
             state = "PROPOSED" if val is None else "REJECTED" if sup.support_id in failing else "ACCEPTED_WITH_WARNINGS" if sup.support_id in warn else "ACCEPTED"
@@ -40,6 +43,8 @@ def pipe_scene(s, layout_id: str | None, note: str = "") -> dict:
             rs = "NO_HOST" if r.host is None else "BLOCKED" if any(c.classification == CollisionClass.BLOCKING for c in r.collisions) else "OK"
             rods = [{"side": "CENTRE", "bottom": [r.xy[0], r.xy[1], r.z_bottom], "top": [r.xy[0], r.xy[1], r.z_top] if r.z_top is not None else None, "state": rs,
                      "host": None if r.host is None else {"class": r.host["class"], "name": r.host["name"], "point": r.host["hit_point"]}, "length_m": r.length_m}]
+            if r.host is not None:
+                host_guids.add(r.host["guid"])
             for c in list(r.collisions) + list(g.clamp.collisions):
                 if c.classification == CollisionClass.BLOCKING:
                     out["collisions"].append({"support": sup.support_id, "subject": c.subject, "at": c.at, "element": f"{c.ifc_class} {c.name or ''}"[:70], "category": c.category})
@@ -64,4 +69,6 @@ def pipe_scene(s, layout_id: str | None, note: str = "") -> dict:
         for m in s.ctx.scene.meshes:
             if m.guid in guids and len(out["obstacles"]) < 30:
                 out["obstacles"].append({"guid": m.guid, "name": f"{m.ifc_class} {m.name or ''}"[:60], "bmin": [round(float(v), 3) for v in m.bbox_min], "bmax": [round(float(v), 3) for v in m.bbox_max]})
+            if m.guid in host_guids and len(out["host_meshes"]) < 4 and len(m.faces) <= 1500 and len(m.verts) <= 1500:
+                out["host_meshes"].append({"guid": m.guid, "name": f"{m.ifc_class} {m.name or ''}"[:60], "vertices": m.verts.round(3).tolist(), "faces": m.faces.tolist()})
     return out

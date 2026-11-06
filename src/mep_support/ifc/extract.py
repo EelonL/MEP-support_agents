@@ -51,11 +51,13 @@ def extract_model(
     *,
     compute_geometry: bool = True,
     progress: ProgressFn | None = None,
+    element_filter: Callable[[object], bool] | None = None,
 ) -> ExtractionResult:
     path = Path(path)
     ifc = ifcopenshell.open(str(path))
     return extract_from_file(
-        ifc, model_id or path.stem, str(path), compute_geometry=compute_geometry, progress=progress
+        ifc, model_id or path.stem, str(path), compute_geometry=compute_geometry, progress=progress,
+        element_filter=element_filter,
     )
 
 
@@ -66,6 +68,7 @@ def extract_from_file(
     *,
     compute_geometry: bool = True,
     progress: ProgressFn | None = None,
+    element_filter: Callable[[object], bool] | None = None,
 ) -> ExtractionResult:
     units = project_length_unit(ifc)
     scale = units.scale_to_metre
@@ -86,6 +89,8 @@ def extract_from_file(
 
     settings = shapes.make_settings() if compute_geometry else None
     entities = safe_by_type(ifc, FLOW_ELEMENT_ROOT)
+    if element_filter is not None:
+        entities = [entity for entity in entities if element_filter(entity)]
     meshes = shapes.bulk_vertices(ifc, settings, entities) if compute_geometry else {}
     for i, entity in enumerate(entities):
         element = _extract_element(ifc, entity, model_id, scale, settings, meshes)

@@ -92,6 +92,15 @@ saved under `data/ifc/uploads/` (git-ignored). Select IFC STEP files up to
 100 MB, then click **Analyse files**. The interface does not download models
 or perform engineering analysis outside the deterministic core.
 
+To open the BIM4LCA UC1 viewer on port 8040, run:
+
+```bash
+python -m ui_uc1 --port 8040
+```
+
+Then open <http://127.0.0.1:8040/>. The viewer loads its case automatically; see
+[src/ui_uc1/README.md](src/ui_uc1/README.md) for details.
+
 ```powershell
 .\.venv\Scripts\python.exe -m mep_support inspect .\data\ifc\model.ifc
 .\.venv\Scripts\python.exe -m mep_support inspect .\data\ifc\model.ifc --json .\outputs\report.json

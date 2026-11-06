@@ -1,0 +1,87 @@
+"""The UC1 study only calculates what the selected IFC geometry supports."""
+
+from ui_uc1.design_case import design_case_segment
+from mep_support.design.round_duct import design_round_duct_segment
+from mep_support.research.hostgeom import HostMesh
+from mep_support.provenance import Provenance, Sourced
+from types import SimpleNamespace
+import numpy as np
+
+
+def _analysis(element):
+    return {"extractions": [type("Extraction", (), {"elements": [element]})()],
+            "topology": {"nodes": [{"id": element.uid}]}}
+
+
+def test_cable_tray_cannot_enter_duct_calculator(make_model, extract):
+    model = make_model()
+    model.tray("tray", (0, 0, 0), (2, 0, 0))
+    element = extract(model).elements[0]
+    result = design_case_segment(_analysis(element), element.uid)
+    assert result["status"] == "BLOCKED"
+    assert "cable-tray" in result["reasons"][0]
+
+
+def test_unmeasured_duct_cannot_get_invented_supports(make_model, extract):
+    model = make_model()
+    model.duct("duct", (0, 0, 0), (2, 0, 0))
+    element = extract(model).elements[0]
+    element.derived.start = None
+    result = design_case_segment(_analysis(element), element.uid)
+    assert result["status"] == "BLOCKED"
+    assert "design" not in result
+    assert any("geometry" in reason for reason in result["reasons"])
+
+
+def test_round_duct_gets_candidate_stations_without_invented_loads(make_model, extract):
+    model = make_model()
+    model.duct("round duct", (0, 0, 0), (4, 0, 0))
+    element = extract(model).elements[0]
+    element.source.dimensions.width = None
+    element.source.dimensions.height = None
+    element.source.dimensions.diameter = Sourced(value=0.25, unit="m", provenance=Provenance.IFC,
+                                                 origin="synthetic round diameter")
+    bundle = SimpleNamespace(statements=[])
+    vertices = np.array([[0, -1, 2], [5, -1, 2], [5, 1, 2], [0, 1, 2]], dtype=float)
+    slab = HostMesh("synthetic", "slab", "IfcSlab", "IfcSlab", "slab above", "Level 03",
+                    vertices, np.array([[0, 1, 2], [0, 2, 3]]), vertices.min(0), vertices.max(0))
+    design = design_round_duct_segment(bundle, element, [slab])
+
+    assert design["design_status"] == "CANDIDATE_STATIONS_ONLY"
+    assert design["duct"]["diameter"]["provenance"] == "IFC"
+    assert design["n_supports"] == 3
+    assert all(s["host_candidate"]["classification"] == "GEOMETRIC_HOST_CANDIDATE"
+               and s["channel_check"]["status"] == "NOT_CHECKED"
+               for s in design["supports"])
+    assert design["bill_of_materials"] == []
+    start, end = design["duct"]["centreline"].values()
+    for support in design["supports"]:
+        fraction = support["station_m"] / design["duct"]["length_m"]
+        assert np.allclose(support["centre"], np.array(start) + fraction * (np.array(end) - start), atol=1e-3)
+        assert support["centre_source"]["provenance"] == "DERIVED"
+
+
+def test_named_round_duct_uses_bounds_without_inventing_diameter(make_model, extract):
+    model = make_model()
+    model.duct("Pyöreä kanava", (0, 0, 0), (2, 0, 0))
+    element = extract(model).elements[0]
+    element.source.dimensions.width = None
+    element.source.dimensions.height = None
+    element.source.dimensions.diameter = None
+    design = design_round_duct_segment(SimpleNamespace(statements=[]), element, [])
+    assert design["duct"]["diameter"] is None
+    assert design["duct"]["diameter_mm"] is None
+    assert design["supports"][0]["host_ray_start"][2] == round(element.derived.bbox_max.value[2], 4)
+    assert all(row["name"] != "duct_diameter" for row in design["tagged_inputs"])
+
+
+def test_unclassified_section_stays_blocked(make_model, extract):
+    model = make_model()
+    model.duct("unclassified", (0, 0, 0), (2, 0, 0))
+    element = extract(model).elements[0]
+    element.source.dimensions.width = None
+    element.source.dimensions.height = None
+    element.source.dimensions.diameter = None
+    result = design_case_segment(_analysis(element), element.uid)
+    assert result["status"] == "BLOCKED"
+    assert any("missing dimensions" in reason for reason in result["reasons"])

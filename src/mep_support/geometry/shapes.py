@@ -9,6 +9,7 @@ scaled here explicitly. No georeferencing (``IfcMapConversion``) is applied.
 
 from __future__ import annotations
 
+import logging
 import multiprocessing
 
 import ifcopenshell
@@ -23,6 +24,44 @@ COORDINATE_SYSTEM = (
     "metres, axes as authored (normally X east / Y north / Z up). "
     "IfcMapConversion / true-north are NOT applied."
 )
+FAST_GEOMETRY_LIBRARY = "hybrid-cgal-simple-opencascade"
+_log = logging.getLogger(__name__)
+_fallback_reported = False
+
+
+def _report_kernel_fallback(error: Exception) -> None:
+    global _fallback_reported
+    if not _fallback_reported:
+        _log.warning("Hybrid IFC geometry kernel unavailable or failed; using OpenCascade: %s", error)
+        _fallback_reported = True
+
+
+def iter_shapes(settings, ifc, entities, threads):
+    """Yield tessellated shapes, retrying with OpenCascade if the faster kernel fails."""
+    for library in (FAST_GEOMETRY_LIBRARY, "opencascade"):
+        try:
+            options = {"geometry_library": library} if library == FAST_GEOMETRY_LIBRARY else {}
+            iterator = ifcopenshell.geom.iterator(settings, ifc, threads, include=entities, **options)
+            if not iterator.initialize():
+                return
+            while True:
+                yield iterator.get(), library
+                if not iterator.next():
+                    return
+        except (TypeError, ValueError, RuntimeError, OSError) as exc:
+            if library == "opencascade":
+                raise
+            _report_kernel_fallback(exc)
+
+
+def create_shape(settings, entity):
+    """Create one shape with the same preferred kernel and explicit fallback."""
+    try:
+        shape = ifcopenshell.geom.create_shape(settings, entity, geometry_library=FAST_GEOMETRY_LIBRARY)
+        return shape, FAST_GEOMETRY_LIBRARY
+    except (TypeError, ValueError, RuntimeError, OSError) as exc:
+        _report_kernel_fallback(exc)
+        return ifcopenshell.geom.create_shape(settings, entity), "opencascade"
 
 
 def make_settings() -> ifcopenshell.geom.settings:
@@ -33,7 +72,7 @@ def make_settings() -> ifcopenshell.geom.settings:
 
 def element_vertices(settings, entity) -> np.ndarray:
     """World-space mesh vertices (N,3) in metres. Raises on failure or empty result."""
-    shape = ifcopenshell.geom.create_shape(settings, entity)
+    shape, _library = create_shape(settings, entity)
     verts = np.asarray(shape.geometry.verts, dtype=float).reshape(-1, 3)
     if verts.size == 0:
         raise ValueError("empty mesh")
@@ -61,13 +100,8 @@ def bulk_vertices(ifc: ifcopenshell.file, settings, entities) -> dict[int, np.nd
     out: dict[int, np.ndarray] = {}
     if not todo:
         return out
-    it = ifcopenshell.geom.iterator(settings, ifc, multiprocessing.cpu_count(), include=todo)
-    if it.initialize():
-        while True:
-            shape = it.get()
-            verts = np.asarray(shape.geometry.verts, dtype=float).reshape(-1, 3)
-            if verts.size:
-                out[shape.id] = verts
-            if not it.next():
-                break
+    for shape, _library in iter_shapes(settings, ifc, todo, multiprocessing.cpu_count()):
+        verts = np.asarray(shape.geometry.verts, dtype=float).reshape(-1, 3)
+        if verts.size:
+            out[shape.id] = verts
     return out

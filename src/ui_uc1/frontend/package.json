@@ -1,0 +1,14 @@
+{
+  "name": "ui-uc1-babylon-viewer",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "esbuild viewer.js --bundle --minify --format=iife --target=es2020 --outfile=../assets/babylon-viewer.js"
+  },
+  "dependencies": {
+    "@babylonjs/core": "8.56.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

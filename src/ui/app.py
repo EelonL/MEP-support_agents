@@ -46,8 +46,7 @@ def create_app() -> Dash:
     app = Dash(__name__, title="MEP model explorer", assets_folder=str(Path(__file__).parent / "assets"))
     app.layout = html.Div([
         dcc.Store(id="analysis-key"),
-        html.Header([html.Div([html.H1("MEP model explorer"), html.P("IFC inspection, topology, and saved research runs")]),
-                     html.Span("Local · files stay here", className="badge")]),
+        html.Header([html.Div([html.H1("MEP model explorer"), html.P("IFC inspection, topology, and saved research runs")])]),
         dcc.Tabs([
             dcc.Tab(label="Inspect & explore", children=[
                 html.Div([

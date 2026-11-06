@@ -56,6 +56,7 @@ class Scene:
         self._tri: dict[tuple[str, str], tuple] = {}
         self.bmin = np.array([m.bbox_min for m in meshes]) if meshes else np.zeros((0, 3))
         self.bmax = np.array([m.bbox_max for m in meshes]) if meshes else np.zeros((0, 3))
+        self._host_indices = np.array([i for i, m in enumerate(meshes) if m.ifc_class in host_classes_for_model(m.model_id)], dtype=int)
 
     def tris(self, m: ObstacleMesh):
         k = (m.model_id, m.guid)
@@ -70,11 +71,12 @@ class Scene:
     # ---- hosts ------------------------------------------------------------------------------------------
     def first_hit_up(self, p: np.ndarray, max_up: float = 12.0) -> dict | None:
         best = None
-        for m in self.meshes:
-            if m.ifc_class not in host_classes_for_model(m.model_id):
-                continue
-            if not (m.bbox_min[0] <= p[0] <= m.bbox_max[0] and m.bbox_min[1] <= p[1] <= m.bbox_max[1]) or m.bbox_max[2] <= p[2]:
-                continue
+        indices = self._host_indices
+        within = ((self.bmin[indices, 0] <= p[0]) & (p[0] <= self.bmax[indices, 0])
+                  & (self.bmin[indices, 1] <= p[1]) & (p[1] <= self.bmax[indices, 1])
+                  & (self.bmax[indices, 2] > p[2]))
+        for i in indices[within]:
+            m = self.meshes[i]
             A, B, C, *_ = self.tris(m)
             t = float(ray_up_hits(p, A, B, C).min())
             if np.isfinite(t) and t <= max_up and (best is None or t < best["up_m"]):

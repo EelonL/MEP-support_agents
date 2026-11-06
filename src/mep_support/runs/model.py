@@ -235,9 +235,10 @@ def _axis(e: MepElement) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     return s, t, u
 
 
-def reconstruct_run(elements: list[MepElement], topo, seed_uid: str, section_tol_m: float = 0.005, collinear_deg: float = 10.0, system: str | None = None) -> DuctRun:
+def reconstruct_run(elements: list[MepElement], topo, seed_uid: str, section_tol_m: float = 0.005, collinear_deg: float = 10.0, system: str | None = None,
+                    element_by_uid: dict[str, MepElement] | None = None) -> DuctRun:
     g: nx.MultiGraph | nx.Graph = topo.graph
-    by = {e.uid: e for e in elements}
+    by = element_by_uid if element_by_uid is not None else {e.uid: e for e in elements}
     seed = by[seed_uid]
     ref = _section(seed)
     cos_lim = math.cos(math.radians(collinear_deg))

@@ -16,18 +16,19 @@ h2{margin:0 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;c
 .ev.bad .m{color:var(--bad)}.ev.warn .m{color:var(--warn)}.ev.good .m{color:var(--ok)}.ev.key .m{font-weight:600}
 .stat{min-width:90px}.stat b{display:block;font-size:18px}.stat span{color:var(--mut);font-size:11px}
 .pill{padding:2px 9px;border-radius:10px;font-weight:600}.PASS,.ACCEPTED{background:#12301c;color:var(--ok)}.UNRESOLVED,.PASS_WITH_WARNINGS{background:#33290d;color:var(--warn)}.FAIL,.REJECTED{background:#3b1414;color:var(--bad)}.RUNNING{background:#122a44;color:var(--blue)}
-#legend{position:absolute;left:8px;bottom:8px;background:#0f1318cc;padding:6px 8px;border-radius:6px;font-size:11px;color:var(--mut)}#legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 8px;vertical-align:-1px}
+#legend{position:absolute;left:8px;bottom:8px;background:#0f1318dd;padding:6px 8px;border-radius:6px;font-size:11px;color:var(--mut);max-width:calc(100% - 16px)}#legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 8px;vertical-align:-1px}
+#viewtools{position:absolute;right:10px;top:10px;display:flex;gap:5px;background:#0f1318dd;padding:5px;border:1px solid var(--line);border-radius:6px;z-index:2}#viewtools button{cursor:pointer;padding:4px 9px}#viewtools button.active{background:#315b82;border-color:#6ba7db}
 .kv{display:grid;grid-template-columns:150px 1fr;gap:2px 8px}.kv div:nth-child(odd){color:var(--mut)}ul{margin:2px 0 6px 16px;padding:0}
 button,select{background:#243044;color:var(--fg);border:1px solid var(--line);border-radius:5px;padding:2px 8px}
 </style></head><body>
 <div class="panel" id="brief"><h2>Design brief</h2><div id="brieftext">waiting for the brief...</div></div>
 <div class="panel" id="status"><h2 style="margin:0;width:100%">Design status</h2></div>
 <div class="panel" id="activity"><h2>Agent activity <span id="mode" style="float:right"></span></h2><div id="log"></div></div>
-<div class="panel" id="model"><div id="plot"></div><div id="legend"></div></div>
+<div class="panel" id="model"><div id="plot"></div><div id="viewtools"><button id="solid-view" class="active" type="button">Solid</button><button id="line-view" type="button">Centerline</button><button id="fit-view" type="button">Fit view</button></div><div id="legend"></div></div>
 <div id="bottom"><div class="panel" id="products"><h2>Product selection</h2><div id="prod"></div></div><div class="panel" id="inspect"><h2>Design inspection - click a support in the 3D view when the design is complete</h2><div id="insp">The final design is inspectable after DESIGN_COMPLETED.</div></div></div>
 <script>
 const MODE="__MODE__"; const REPLAY=__DATA__;
-let events=[], scene=null, finalDesign=null, selected=null, S={braces:0,len:null,validation:'RUNNING',supports:0,reloc:0,coll:0,unres:0,tools:0,layout:'-',elapsed:0,done:false};
+let events=[], scene=null, finalDesign=null, selected=null, viewMode='solid', S={braces:0,len:null,validation:'RUNNING',supports:0,reloc:0,coll:0,unres:0,tools:0,layout:'-',elapsed:0,done:false};
 const $=id=>document.getElementById(id);
 const KEY=new Set(['RUN_RECONSTRUCTION_COMPLETED','SUPPORT_SYSTEM_SELECTED','FINAL_LAYOUT_ACCEPTED','NO_FEASIBLE_LAYOUT','DESIGN_COMPLETED','REPLAN_COMPLETED','BOM_GENERATED']);
 const BAD=new Set(['ROD_COLLISION_FOUND','CHANNEL_COLLISION_FOUND','HOST_NOT_FOUND','NO_FEASIBLE_LAYOUT','REVISION_FAILED','ERROR','TOOL_CALL_REJECTED']);
@@ -84,9 +85,31 @@ function status(){
 function st(a,b){return '<div class="stat"><span>'+a+'</span><b>'+b+'</b></div>'}
 const SC={ACCEPTED:'#3fb950',ACCEPTED_WITH_WARNINGS:'#d29922',REJECTED:'#f85149',PROPOSED:'#58a6ff'};
 function box(b){const [x0,y0,z0]=b.bmin,[x1,y1,z1]=b.bmax;const p=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],[x0,y0,z1],[null,null,null],[x1,y0,z0],[x1,y0,z1],[null,null,null],[x1,y1,z0],[x1,y1,z1],[null,null,null],[x0,y1,z0],[x0,y1,z1]];return {x:p.map(a=>a[0]),y:p.map(a=>a[1]),z:p.map(a=>a[2])}}
+function tube(path,radius,color,hover){
+  if(!radius||path.length<2)return null;
+  const x=[],y=[],z=[],i=[],j=[],k=[],sides=12;
+  const unit=v=>{const n=Math.hypot(...v);return n>1e-9?v.map(a=>a/n):null};
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  for(let q=0;q<path.length;q++){
+    const a=path[Math.max(0,q-1)],b=path[Math.min(path.length-1,q+1)];
+    const tangent=unit([b[0]-a[0],b[1]-a[1],b[2]-a[2]]);if(!tangent)return null;
+    const side=unit(cross(tangent,Math.abs(tangent[2])<0.9?[0,0,1]:[0,1,0]));
+    const up=cross(tangent,side);
+    for(let h=0;h<sides;h++){const angle=2*Math.PI*h/sides;const c=Math.cos(angle),sn=Math.sin(angle);x.push(path[q][0]+radius*(side[0]*c+up[0]*sn));y.push(path[q][1]+radius*(side[1]*c+up[1]*sn));z.push(path[q][2]+radius*(side[2]*c+up[2]*sn));}
+    if(q)for(let h=0;h<sides;h++){const a=(q-1)*sides+h,b=(q-1)*sides+(h+1)%sides,c=q*sides+h,d=q*sides+(h+1)%sides;i.push(a,b);j.push(b,d);k.push(c,c);}
+  }
+  return {type:'mesh3d',x,y,z,i,j,k,color,opacity:1,flatshading:true,lighting:{ambient:.75,diffuse:.8,specular:.18,roughness:.8},hovertext:hover,hoverinfo:'text',showlegend:false};
+}
+function setView(mode){viewMode=mode;$('solid-view').classList.toggle('active',mode==='solid');$('line-view').classList.toggle('active',mode==='line');render();}
+$('solid-view').onclick=()=>setView('solid');$('line-view').onclick=()=>setView('line');
+$('fit-view').onclick=()=>{const p=$('plot');if(p&&p.data)Plotly.relayout(p,{'scene.camera':{eye:{x:1.5,y:1.5,z:1.15},up:{x:0,y:0,z:1}}});};
 function render(){
   if(!scene||!window.Plotly)return; const T=[];
-  for(const e of scene.run){T.push({type:'scatter3d',mode:'lines',x:e.path.map(p=>p[0]),y:e.path.map(p=>p[1]),z:e.path.map(p=>p[2]),line:{width:e.kind==='LINEAR_SEGMENT'?9:6,color:e.color},name:e.kind,hovertext:e.kind+' '+(e.name||'')+'<br>station '+e.station[0]+'-'+e.station[1]+' m<br>confidence '+e.confidence,hoverinfo:'text',showlegend:false});}
+  $('solid-view').style.display=scene.mode==='pipe'?'':'none';$('line-view').style.display=scene.mode==='pipe'?'':'none';
+  if(viewMode==='solid')for(const m of (scene.host_meshes||[])){T.push({type:'mesh3d',x:m.vertices.map(v=>v[0]),y:m.vertices.map(v=>v[1]),z:m.vertices.map(v=>v[2]),i:m.faces.map(f=>f[0]),j:m.faces.map(f=>f[1]),k:m.faces.map(f=>f[2]),color:'#9b94b9',opacity:.28,flatshading:true,hovertext:'IFC host mesh: '+m.name+'<br>GUID '+m.guid,hoverinfo:'text',showlegend:false});}
+  for(const e of scene.run){const hover=e.kind+' '+(e.name||'')+'<br>station '+e.station[0]+'-'+e.station[1]+' m<br>confidence '+e.confidence+(e.radius_m?'<br>outside diameter '+(e.radius_m*2000).toFixed(1)+' mm; '+(e.diameter_source||'source unavailable'):'<br>constructed fitting centerline (visual proxy)');
+    const solid=viewMode==='solid'&&scene.mode==='pipe'?tube(e.path,e.radius_m,e.color,hover):null;
+    if(solid)T.push(solid);else T.push({type:'scatter3d',mode:'lines',x:e.path.map(p=>p[0]),y:e.path.map(p=>p[1]),z:e.path.map(p=>p[2]),line:{width:e.kind==='LINEAR_SEGMENT'?7:5,color:e.color,dash:e.kind==='LINEAR_SEGMENT'?'solid':'dash'},name:e.kind,hovertext:hover,hoverinfo:'text',showlegend:false});}
   if(scene.candidates.length&&!scene.supports.length){T.push({type:'scatter3d',mode:'markers',x:scene.candidates.map(c=>c.xyz[0]),y:scene.candidates.map(c=>c.xyz[1]),z:scene.candidates.map(c=>c.xyz[2]),marker:{size:3,symbol:'diamond',color:scene.candidates.map(c=>c.feasible===false?'#f85149':'#8b98a8')},hovertext:scene.candidates.map(c=>c.candidate+' @ '+c.station.toFixed(2)+' m '+(c.feasible===false?'(no feasible host/path)':'')),hoverinfo:'text',showlegend:false,name:'candidate stations'});}
   const sx=[],sy=[],sz=[],sc=[],sid=[],sh=[];
   for(const s of scene.supports){const col=SC[s.state]||'#999';
@@ -104,7 +127,7 @@ function render(){
   if((scene.bends||[]).length)T.push({type:'scatter3d',mode:'markers',x:scene.bends.map(b=>b.xyz[0]),y:scene.bends.map(b=>b.xyz[1]),z:scene.bends.map(b=>b.xyz[2]),marker:{size:4,color:'#b279a2',symbol:'diamond'},hovertext:scene.bends.map(b=>'bend: screening force '+b.force_n.map(v=>v.toFixed(0)).join(', ')+' N'),hoverinfo:'text',showlegend:false});
   const lay={margin:{l:0,r:0,t:0,b:0},paper_bgcolor:'#171d25',scene:{aspectmode:'data',bgcolor:'#0f1318',xaxis:{showgrid:false,visible:false},yaxis:{showgrid:false,visible:false},zaxis:{showgrid:false,visible:false}},uirevision:'keep'};
   Plotly.react('plot',T,lay,{responsive:true,displaylogo:false});
-  $('legend').innerHTML='run elements <i style="background:#4c78a8"></i>segment<i style="background:#f58518"></i>elbow<i style="background:#b279a2"></i>tee &nbsp;|&nbsp; supports <i style="background:#3fb950"></i>accepted<i style="background:#f85149"></i>rejected<i style="background:#58a6ff"></i>host candidate<i style="background:#ff4d4d"></i>blocking collision &nbsp;|&nbsp; '+esc(scene.note||'');
+  $('legend').innerHTML=(scene.mode==='pipe'?'pipe <i style="background:#4c78a8"></i>horizontal<i style="background:#e45756"></i>vertical<i style="background:#f58518"></i>sloped<i style="background:#b279a2"></i>constructed fitting path<i style="background:#9b94b9"></i>IFC host mesh &nbsp;|&nbsp; ':'run elements <i style="background:#4c78a8"></i>segment<i style="background:#f58518"></i>elbow<i style="background:#b279a2"></i>tee &nbsp;|&nbsp; ')+'supports <i style="background:#3fb950"></i>accepted<i style="background:#f85149"></i>rejected<i style="background:#58a6ff"></i>host candidate<i style="background:#ff4d4d"></i>blocking collision &nbsp;|&nbsp; '+esc(scene.note||'');
   const pl=$('plot'); if(!pl._bound){pl._bound=true;pl.on('plotly_click',d=>{const p=d.points[0];if(p&&p.customdata)inspect(p.customdata);});}
   status();
 }

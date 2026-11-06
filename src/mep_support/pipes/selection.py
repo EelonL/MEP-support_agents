@@ -90,6 +90,7 @@ def enumerate_runs(elements: list[MepElement], topo, props: dict[str, PipeProps]
     from .model import known_graph
 
     kg = known_graph(topo)  # built once: the graph has ~16k nodes
+    by = {e.uid: e for e in elements}
     runs: dict[frozenset, PipeRun] = {}
     covered: set[str] = set()  # seeds already inside a reconstructed run are skipped (the same run reached from its other end is the same set of elements)
     for e in elements:
@@ -101,7 +102,7 @@ def enumerate_runs(elements: list[MepElement], topo, props: dict[str, PipeProps]
         if e.source.guid in covered:
             continue
         try:
-            r = build_pipe_run(elements, topo, e.uid, props, graph=kg)
+            r = build_pipe_run(elements, topo, e.uid, props, graph=kg, element_by_uid=by)
         except Exception:
             continue
         key = frozenset(r.ifc_guids)
