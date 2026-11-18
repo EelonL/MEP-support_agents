@@ -11,7 +11,7 @@ from functools import lru_cache
 from pathlib import Path
 from time import perf_counter
 
-from mep_support.domain import ExtractionResult
+from mep_support.domain import ExtractionResult, MepElement
 from mep_support.ifc.extract import extract_model
 from mep_support.ifc.report import build_report
 from mep_support.topology.builder import build_topology
@@ -19,6 +19,7 @@ from mep_support.topology.config import TopologyConfig
 from mep_support.topology.io import to_dict
 
 from .cache import cache_path, read_cache, write_cache
+from .influence import scope_extractions
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -148,6 +149,22 @@ def analyse_case(names: list[str], progress) -> dict:
     from .entity_filter import is_uc1_entity
 
     started = perf_counter()
+    analysis_entry = cache_path("analysis", files, tolerance_m=tolerance_m)
+    snapshot = read_cache(analysis_entry)
+    if (snapshot is not None and snapshot.get("schema") == 1 and
+            all(isinstance(snapshot.get(key), expected) for key, expected in
+                (("reports", list), ("elements", dict), ("topology", dict)))):
+        progress("Completed UC1 analysis loaded from cache")
+        return {
+            "reports": snapshot["reports"], "elements": snapshot["elements"],
+            "topology": snapshot["topology"], "extractions": None,
+            "file_states": files,
+            "cache_stats": {"analysis_hit": True, "extraction_hits": len(paths),
+                            "extraction_total": len(paths), "topology_hit": True,
+                            "floor_elements": snapshot.get("floor_elements"),
+                            "influence_elements": len(snapshot["elements"]),
+                            "seconds": round(perf_counter() - started, 1)},
+        }
     results = []
     extraction_hits = 0
     for index, (path, state) in enumerate(zip(paths, files), 1):
@@ -179,6 +196,10 @@ def analyse_case(names: list[str], progress) -> dict:
         results.append(extraction)
         progress(f"IFC {index}/{len(paths)} {source}: {len(extraction.elements)} MEP elements in {perf_counter() - step:.1f} s")
 
+    config = TopologyConfig(tolerance_m=tolerance_m)
+    results, floor_element_count = scope_extractions(results, config.gap_search_radius_m)
+    progress(f"UC1 influence range: {sum(len(r.elements) for r in results)}/{floor_element_count} measured floor elements")
+
     topology_entry = cache_path("topology", files, tolerance_m=tolerance_m)
     topology_data = read_cache(topology_entry)
     topology_hit = bool(topology_data is not None and
@@ -189,7 +210,7 @@ def analyse_case(names: list[str], progress) -> dict:
     else:
         progress("Building topology for the extracted MEP elements")
         step = perf_counter()
-        topology_data = to_dict(build_topology(results, TopologyConfig(tolerance_m=tolerance_m)))
+        topology_data = to_dict(build_topology(results, config))
         try:
             write_cache(topology_entry, topology_data)
         except OSError as exc:
@@ -201,12 +222,36 @@ def analyse_case(names: list[str], progress) -> dict:
     reports = [build_report(r).model_dump(mode="json") for r in results]
     elements = {e.uid: e.model_dump(mode="json") for r in results for e in r.elements}
     progress(f"Analysis serialized in {perf_counter() - step:.1f} s; total {perf_counter() - started:.1f} s")
+    try:
+        write_cache(analysis_entry, {"schema": 1, "reports": reports, "elements": elements,
+                                     "floor_elements": floor_element_count,
+                                     "topology": topology_data})
+    except OSError as exc:
+        progress(f"Completed analysis cache write skipped: {exc}")
     return {
         "reports": reports,
         "elements": elements,
         "topology": topology_data,
         "extractions": results,
         "file_states": files,
-        "cache_stats": {"extraction_hits": extraction_hits, "extraction_total": len(paths),
+        "cache_stats": {"analysis_hit": False, "extraction_hits": extraction_hits, "extraction_total": len(paths),
+                        "floor_elements": floor_element_count, "influence_elements": sum(len(r.elements) for r in results),
                         "topology_hit": topology_hit, "seconds": round(perf_counter() - started, 1)},
     }
+
+
+def element_for_study(analysis: dict, uid: str) -> tuple[MepElement, Path | None, str] | None:
+    """Reconstruct only the chosen typed element when a support study starts."""
+    for extraction in analysis.get("extractions") or []:
+        for element in extraction.elements:
+            if element.uid == uid:
+                return element, Path(extraction.path) if hasattr(extraction, "path") else None, getattr(extraction, "model_id", element.model_id)
+    saved = analysis.get("elements", {}).get(uid)
+    if saved is None:
+        return None
+    model_id = saved["model_id"]
+    for path, mtime_ns, size in analysis.get("file_states") or ():
+        candidate = Path(path)
+        if candidate.stem == model_id and candidate.is_file() and (candidate.stat().st_mtime_ns, candidate.stat().st_size) == (mtime_ns, size):
+            return MepElement.model_validate(saved), candidate, model_id
+    return None

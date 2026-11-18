@@ -25,7 +25,7 @@ _BASE_CODE_FILES = (
     + [_CODE_ROOT / "mep_support" / "domain.py", _CODE_ROOT / "mep_support" / "provenance.py"]
     + [Path(__file__).with_name(name) for name in ("cache.py", "data.py", "entity_filter.py")]
 )
-_TOPOLOGY_CODE_FILES = list((_CODE_ROOT / "mep_support" / "topology").glob("*.py"))
+_TOPOLOGY_CODE_FILES = list((_CODE_ROOT / "mep_support" / "topology").glob("*.py")) + [Path(__file__).with_name("influence.py")]
 _MESH_CODE_FILES = [
     Path(__file__), _CODE_ROOT / "mep_support" / "geometry" / "shapes.py",
     Path(__file__).with_name("visual_mesh.py"),
@@ -33,6 +33,7 @@ _MESH_CODE_FILES = [
 _CODE_FILES_BY_KIND = {
     "extraction": tuple(sorted(_BASE_CODE_FILES)),
     "topology": tuple(sorted(_BASE_CODE_FILES + _TOPOLOGY_CODE_FILES)),
+    "analysis": tuple(sorted(_BASE_CODE_FILES + _TOPOLOGY_CODE_FILES)),
     "mesh": tuple(sorted(_MESH_CODE_FILES)),
     "scene": tuple(sorted(_BASE_CODE_FILES + _TOPOLOGY_CODE_FILES +
                           [Path(__file__).with_name(name) for name in ("focus.py", "figures.py", "scene_mesh.py", "visual_mesh.py")])),

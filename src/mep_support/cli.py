@@ -120,6 +120,26 @@ def topology(
         console.print(f"HTML view written to {html}")
 
 
+@app.command("check-duct-supports")
+def check_duct_supports_command(
+    path: Annotated[Path, typer.Argument(help="Local IFC containing duct supports or study candidates.")],
+    json_out: Annotated[Path | None, typer.Option("--json", help="Write the R01–R06 result as JSON.")] = None,
+    source_hvac: Annotated[Path | None, typer.Option("--source-hvac", help="Original HVAC IFC for source matching.")] = None,
+    structural: Annotated[Path | None, typer.Option("--structural", help="Structural IFC for potential host screening.")] = None,
+) -> None:
+    """Identify physical duct supports and run conservative constructability checks."""
+    _check_files([p for p in (path, source_hvac, structural) if p is not None])
+    from .supports.checker import check_duct_supports
+
+    payload = json.dumps(check_duct_supports(path, source_hvac=source_hvac, structural=structural),
+                         indent=2, ensure_ascii=False)
+    if json_out:
+        json_out.parent.mkdir(parents=True, exist_ok=True)
+        json_out.write_text(payload + "\n", encoding="utf-8")
+    else:
+        typer.echo(payload)
+
+
 # ---------------------------------------------------------------------------
 def _kv_table(title: str, data: dict, key_header: str = "Class") -> Table:
     t = Table(title=title, title_justify="left")

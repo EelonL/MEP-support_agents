@@ -13,6 +13,7 @@ from mep_support.catalog.s36_logic import (assess_gate, assess_spacing, classify
 from mep_support.design.outputs import EVIDENCE_TEXT
 from mep_support.design.workflow import design_duct_run
 from mep_support.design.round_duct import design_round_duct_segment, named_round_duct
+from .data import element_for_study
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -20,7 +21,8 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def design_case_segment(analysis: dict, uid: str, progress=lambda _message: None) -> dict:
     """Use the Sprint 4 calculator on one extracted UC1 duct; never borrow Medical Clinic geometry."""
-    selected = next((e for ex in analysis["extractions"] for e in ex.elements if e.uid == uid), None)
+    study_source = element_for_study(analysis, uid)
+    selected = study_source[0] if study_source is not None else None
     if selected is None or uid not in {n["id"] for n in analysis["topology"]["nodes"]}:
         return {"status": "BLOCKED", "reasons": ["Selected IFC element is unavailable in the BIM4LCA analysis."]}
     if selected.source.ifc_class != "IfcDuctSegment":
@@ -51,8 +53,8 @@ def design_case_segment(analysis: dict, uid: str, progress=lambda _message: None
         import ifcopenshell
         from mep_support.research.hostgeom import load_hosts
 
-        ex = next(ex for ex in analysis["extractions"] if any(e.uid == uid for e in ex.elements))
-        host_load = load_hosts(ifcopenshell.open(str(Path(ex.path))), ex.model_id, classes=("IfcSlab", "IfcBeam"))
+        _, path, model_id = study_source
+        host_load = load_hosts(ifcopenshell.open(str(path)), model_id, classes=("IfcSlab", "IfcBeam"))
         progress("Calculating round duct candidate stations and host geometry")
         try:
             design = design_round_duct_segment(load_bundle(ROOT), selected, host_load.meshes)
@@ -76,8 +78,7 @@ def design_case_segment(analysis: dict, uid: str, progress=lambda _message: None
                 "reasons": ["No exact duct mass entry exists for this IFC size in the available Walraven table; loads and capacity cannot be calculated."],
                 "duct_size_mm": [desc.width_mm.value, desc.height_mm.value], "mass_lookup_status": mass.status.value}
 
-    ex = next(ex for ex in analysis["extractions"] if any(e.uid == uid for e in ex.elements))
-    path = Path(ex.path)
+    _, path, model_id = study_source
     strings = read_system_strings(path, selected.source.guid)
     names = [s.name for s in selected.source.systems if s.name]
     names += [str(value) for key, value in strings.items() if key.endswith("System Name") or key.endswith("System Type")]
@@ -90,7 +91,7 @@ def design_case_segment(analysis: dict, uid: str, progress=lambda _message: None
     import ifcopenshell
     from mep_support.research.hostgeom import load_hosts
 
-    host_load = load_hosts(ifcopenshell.open(str(path)), ex.model_id, classes=("IfcSlab", "IfcBeam"))
+    host_load = load_hosts(ifcopenshell.open(str(path)), model_id, classes=("IfcSlab", "IfcBeam"))
     progress("Calculating support layout, loads, channel checks and host candidates")
     try:
         design = design_duct_run(bundle, selected, host_load.meshes, names)

@@ -94,7 +94,7 @@ def case_topology(result: dict, case: str) -> tuple[list[dict], list[dict]]:
 
 
 def duct_choices(result: dict) -> list[dict]:
-    """List all extracted third-floor duct segments, longest study-ready first."""
+    """List third-floor duct segments retained in the UC1 influence range."""
     rows = []
     for node in result["topology"]["nodes"]:
         element = result["elements"][node["id"]]

@@ -105,11 +105,13 @@ function drawIssueOverlay(v) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, width, height);
   for (const issue of v.issues) issue.screen = null;
-  if (!v.issuesVisible) return;
+  if (!v.issuesVisible && !v.selectedIssue) return;
   const viewport = v.camera.viewport.toGlobal(width, height);
   const transform = v.scene.getTransformMatrix();
   const forward = v.camera.target.subtract(v.camera.position);
-  for (const issue of v.issues) {
+  for (const issue of [...v.issues.filter(item => item.target !== v.selectedIssue),
+                       ...v.issues.filter(item => item.target === v.selectedIssue)]) {
+    if (!v.issuesVisible && issue.target !== v.selectedIssue) continue;
     if (Vector3.Dot(issue.position.subtract(v.camera.position), forward) <= 0) continue;
     const screen = Vector3.Project(issue.position, Matrix.IdentityReadOnly, transform, viewport);
     if (!Number.isFinite(screen.x) || !Number.isFinite(screen.y) || screen.z < 0 || screen.z > 1 ||
@@ -117,7 +119,19 @@ function drawIssueOverlay(v) {
     issue.screen = screen;
     const selected = issue.target === v.selectedIssue;
     ctx.beginPath();
-    ctx.arc(screen.x, screen.y, selected ? 7 : 5, 0, Math.PI * 2);
+    if (selected) {
+      ctx.beginPath();
+      ctx.arc(screen.x, screen.y, 18, 0, Math.PI * 2);
+      ctx.fillStyle = "#facc1540";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(screen.x, screen.y, 13, 0, Math.PI * 2);
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#facc15";
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.arc(screen.x, screen.y, selected ? 8 : 5, 0, Math.PI * 2);
     ctx.fillStyle = selected ? "#facc15" : "#f43f5e";
     ctx.fill();
     ctx.lineWidth = 2;
@@ -307,7 +321,7 @@ async function makeViewer(payload, current) {
   }
   for (const [index, item] of payload.issues.entries()) {
     if (current !== requestNumber) return null;
-    v.issues.push({ position: point(item.xyz, origin), target: item.target,
+    v.issues.push({ position: point(item.xyz, origin), target: item.target, element: item.element,
       label: `Review: ${item.kind} · ${item.element}`, screen: null });
     if (!await yieldForUI(index + 1, payload.issues.length, "issues")) return null;
   }
@@ -330,11 +344,12 @@ async function makeViewer(payload, current) {
     const y = event.clientY - bounds.top;
     let issueHit = null;
     let bestDistance = 100;
-    if (v.issuesVisible) {
+    if (v.issuesVisible || v.selectedIssue) {
       for (const issue of v.issues) {
+        if (!v.issuesVisible && issue.target !== v.selectedIssue) continue;
         if (!issue.screen) continue;
         const distance = (issue.screen.x - x) ** 2 + (issue.screen.y - y) ** 2;
-        if (distance < bestDistance) {
+        if (distance < (issue.target === v.selectedIssue ? 225 : bestDistance)) {
           bestDistance = distance;
           issueHit = issue;
         }
@@ -350,6 +365,11 @@ async function makeViewer(payload, current) {
   v.onIssueClick = onIssueClick;
   scene.onPointerObservable.add(event => {
     if (event.type !== PointerEventTypes.POINTERPICK) return;
+    const pointer = event.event;
+    if (pointer && v.issues.some(issue => issue.screen &&
+        (v.issuesVisible || issue.target === v.selectedIssue) &&
+        (issue.screen.x - (pointer.clientX - canvas.getBoundingClientRect().left)) ** 2 +
+        (issue.screen.y - (pointer.clientY - canvas.getBoundingClientRect().top)) ** 2 < 225)) return;
     const picked = event.pickInfo?.pickedMesh;
     const hover = document.getElementById("babylon-hover");
     if (hover) hover.textContent = picked?.metadata?.label || "Drag to rotate · wheel to zoom · right-drag to pan";
@@ -410,7 +430,16 @@ function selectTarget(token) {
   let mesh = null;
   if (target?.[0] === "node") mesh = v.meshes.get(target[1]);
   if (target?.[0] === "issue" && v.issues.some(item => item.target === token)) {
+    const issue = v.issues.find(item => item.target === token);
     v.selectedIssue = token;
+    mesh = v.meshes.get(issue.element);
+    v.camera.setTarget(issue.position);
+    v.camera.radius = Math.max(2, Math.min(8, mesh?.getBoundingInfo()?.boundingBox?.extendSizeWorld?.length() * 8 || 3));
+    v.lastIssueState = null;
+    if (!mesh) return;
+    v.selectedMesh = mesh;
+    v.selectedOriginal = mesh.material;
+    mesh.material = v.materials.selected;
     return;
   }
   if (!mesh) return;

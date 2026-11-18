@@ -13,11 +13,13 @@ from dash import Dash, Input, Output, State, dash_table, dcc, html, no_update
 
 from .bim4lca import ensure_case_files
 from .cache import cache_path, read_cache, write_cache
-from .data import analyse_case
-from .figures import issues, located_issues, make_figure, make_support_figure
+from .data import analyse_case, element_for_study
+from .figures import (ambiguous_review, element_type_label, issue_target_from_cell, issues,
+                      located_issues, make_figure, make_support_figure)
 from .focus import case_topology, duct_choices
 from .sprint4 import load_sprint4
 from .design_case import design_case_segment
+from .ifc_export import export_study_ifc
 from .scene_mesh import CASES, build_scene_payload
 
 
@@ -120,6 +122,8 @@ def _bim4lca_design_view(result: dict) -> html.Div:
                   style={"height": "min(65vh, 650px)", "minHeight": "420px"}),
         html.H3("Candidate layout"),
         dash_table.DataTable(
+            id="study-supports",
+            row_selectable="multi", selected_rows=[],
             columns=[{"name": "Support", "id": "support"}, {"name": "Station (m)", "id": "station_m"},
                      {"name": "Status", "id": "status"}, {"name": "Host candidates", "id": "hosts"},
                      {"name": "Channel check", "id": "channel"}, {"name": "Rod check", "id": "rod"}],
@@ -128,6 +132,8 @@ def _bim4lca_design_view(result: dict) -> html.Div:
                              if s["rods"] else int(s.get("host_candidate") is not None)),
                    "channel": s["channel_check"]["status"], "rod": s["rod_check"]["status"]}
                   for s in design["supports"]], style_table={"overflowX": "auto"}, style_cell={"textAlign": "left"}),
+        html.Button("Export selected to IFC", id="study-export", className="primary"),
+        html.P("Select support rows above. The IFC includes the selected duct geometry. Round stations with a verified circular section export schematic clamp assemblies (and a rod where an overhead host was found); stations without a verified section remain annotations. All hardware and fixing details remain unverified."),
         html.H3("Unresolved checks"),
         html.Ul([html.Li(note) for note in result["validation_notes"]]),
         html.H3("Tagged inputs"),
@@ -148,7 +154,8 @@ def _bim4lca_design_view(result: dict) -> html.Div:
 
 
 def create_app() -> Dash:
-    app = Dash(__name__, title="BIM4LCA · UC1", assets_folder=str(Path(__file__).parent / "assets"))
+    app = Dash(__name__, title="BIM4LCA · UC1", assets_folder=str(Path(__file__).parent / "assets"),
+               suppress_callback_exceptions=True)
     # Dash's asset URLs include a modification-time query parameter, so a long
     # cache lifetime is safe: editing an asset produces a new URL.
     app.server.config["SEND_FILE_MAX_AGE_DEFAULT"] = timedelta(days=365)
@@ -195,8 +202,12 @@ def create_app() -> Dash:
             duct, _ = case_topology(result, "duct")
             duct_segments = sum(n.get("ifc_class") == "IfcDuctSegment" for n in duct)
             duct_fittings = len(duct) - duct_segments
+            source = "completed analysis cache" if result["cache_stats"].get("analysis_hit") else "analysed IFC"
+            scoped = result["cache_stats"].get("influence_elements")
+            measured = result["cache_stats"].get("floor_elements")
+            scope = f" · {scoped}/{measured} floor elements in influence range" if measured is not None else ""
             return (f"Model ready · {duct_segments} target segments · {duct_fittings} related fittings · "
-                    f"{result['cache_stats']['seconds']:.1f} s")
+                    f"{source} in {result['cache_stats']['seconds']:.1f} s{scope}")
         except Exception as exc:
             return f"BIM4LCA processing failed: {exc}"
 
@@ -254,6 +265,7 @@ def create_app() -> Dash:
         dcc.Store(id="case-ready", data=False),
         dcc.Store(id="case", data="duct"),
         dcc.Store(id="selected-target"),
+        dcc.Download(id="study-ifc-download"),
         html.Div(id="babylon-selection-sync", style={"display": "none"}),
         html.Header([
             html.Div([html.H1("BIM4LCA · UC1"), html.P("Office model · Level 03")], className="brand"),
@@ -286,12 +298,13 @@ def create_app() -> Dash:
             dcc.Tab(label="Network & issues", children=[
                 html.Div([
                     html.Section([
-                        html.Div([html.H2("Review issues"), html.P("Only 302TK01 and related fittings are listed; the wider floor duct network provides endpoint context. An unmatched end means no partner was found in the extracted model, not a confirmed physical opening.", className="note")]),
+                        html.Div([html.H2("Review issues"), html.P("Only 302TK01 and related fittings are listed; the retained influence network provides endpoint context. An unmatched end means no partner was found in the extracted model, not a confirmed physical opening.", className="note")]),
                         dash_table.DataTable(id="issues", columns=[{"name": "Issue", "id": "kind"},
                                                                    {"name": "Element", "id": "element"},
+                                                                   {"name": "Element type", "id": "element_type"},
                                                                    {"name": "Note", "id": "description"},
                                                                    {"name": "Target", "id": "target"}],
-                                             hidden_columns=["target"], data=[], page_size=10, cell_selectable=True,
+                                             hidden_columns=["target"], data=[], page_size=10, page_current=0, cell_selectable=True,
                                              style_cell={"textAlign": "left", "whiteSpace": "normal", "height": "auto"},
                                              style_table={"overflowX": "auto"})
                     ], className="card"),
@@ -301,7 +314,7 @@ def create_app() -> Dash:
                     ], className="card detail"),
                 ], className="review-grid"),
                 html.Section([
-                    html.Details([
+                    html.Details(id="topology-details", children=[
                         html.Summary("Topology diagram", id="topology-summary", n_clicks=0),
                         dcc.Graph(id="topology", figure={"data": [], "layout": {}},
                                   config={"displaylogo": False, "scrollZoom": True, "responsive": True},
@@ -311,8 +324,8 @@ def create_app() -> Dash:
             ]),
             dcc.Tab(label="Support study", children=[
                 html.Section([
-                    html.Div([html.H2("Experimental support study · Level 03 ducts"),
-                              html.P("Choose a third-floor rectangular or round duct segment. A measured horizontal axis and IFC dimensions are required. Round duct stations are geometric candidates only; results are unverified and not code-compliant.", className="note")]),
+                    html.Div([html.H2("Experimental support study · 302TK01 area"),
+                              html.P("Choose a retained third-floor rectangular or round duct segment in the 302TK01 influence area. A measured horizontal axis and IFC dimensions are required. Round duct stations are geometric candidates only; results are unverified and not code-compliant.", className="note")]),
                     dcc.Dropdown(id="duct-segment", options=[], value=None, placeholder="Preparing duct segments…", clearable=False),
                     html.Button("Run study", id="design-click", n_clicks=0, className="primary"),
                     html.Div(id="bim4lca-design", children="Preparing the model; select a segment when loading finishes."),
@@ -326,9 +339,24 @@ def create_app() -> Dash:
         Output("babylon-status", "children"), Input("case", "data"), Input("case-ready", "data"),
     )
     app.clientside_callback(
-        "function(target) { if (window.uc1Babylon) window.uc1Babylon.selectTarget(target); return window.dash_clientside.no_update; }",
+        "function(target) { if (window.uc1Babylon) window.uc1Babylon.selectTarget(target); "
+        "if (target && target.startsWith('[\"issue\",')) { const details = document.getElementById('topology-details'); "
+        "if (details) details.open = true; } return window.dash_clientside.no_update; }",
         Output("babylon-selection-sync", "children"), Input("selected-target", "data"),
     )
+
+    @app.callback(Output("issues", "style_data_conditional"), Output("issues", "page_current"),
+                  Input("selected-target", "data"), Input("issues", "data"),
+                  State("issues", "page_size"), State("issues", "page_current"))
+    def sync_issue_row(token, rows, page_size, current_page):
+        if not token or not rows:
+            return [], no_update
+        row = next((index for index, item in enumerate(rows) if item.get("target") == token), None)
+        if row is None:
+            return [], no_update
+        page = row // (page_size or 10)
+        return ([{"if": {"row_index": row}, "backgroundColor": "#facc15", "color": "#111827",
+                  "fontWeight": "bold"}], no_update if page == current_page else page)
 
     @app.callback(Output("case-status", "children"), Output("case-poll", "disabled"), Output("case-ready", "data"),
                   Input("case-poll", "n_intervals"),
@@ -380,29 +408,56 @@ def create_app() -> Dash:
         except Exception as exc:
             return html.Div([html.H3("Support study failed"), html.P(str(exc))], className="result-banner failed"), False, True
 
+    @app.callback(Output("study-ifc-download", "data"), Input("study-export", "n_clicks"),
+                  State("study-supports", "selected_rows"), State("duct-segment", "value"),
+                  prevent_initial_call=True)
+    def export_selected(_clicks, rows, uid):
+        if not rows:
+            return no_update
+        future = design_state["future"]
+        if future is None or not future.done():
+            return no_update
+        result = future.result()
+        if result.get("element_uid") != uid or result.get("status") != "UNRESOLVED":
+            return no_update
+        source = element_for_study(_analysis(), uid)
+        if source is None or source[1] is None:
+            raise ValueError("Selected IFC duct source is unavailable for export")
+        content = export_study_ifc(result, rows, source_path=source[1], source_guid=source[0].source.guid)
+        return dcc.send_bytes(content, f"uc1_support_study_{uid.replace(':', '_')[:80]}.ifc")
+
     @app.callback(Output("issues", "data"), Input("case-ready", "data"), Input("case", "data"))
     def update_issues(_ready, case):
         result = _analysis()
         if result is None:
             return []
         nodes, _ = case_topology(result, case)
-        return issues(result["topology"], {n["id"] for n in nodes})
+        return [{**row, "id": row["target"],
+                 "element_type": element_type_label(result["elements"], row["element"])}
+                for row in issues(result["topology"], {n["id"] for n in nodes})]
 
     @app.callback(Output("selected-target", "data"), Input("case", "data"),
-                  Input("issues", "active_cell"), Input("topology", "clickData"), State("issues", "data"))
-    def select_target(_case, active, click, rows):
+                  Input("issues", "active_cell"), Input("topology", "clickData"),
+                  State("issues", "data"), State("selected-target", "data"))
+    def select_target(_case, active, click, rows, current):
         from dash import ctx
 
-        if ctx.triggered_id == "issues" and active and rows and active["row"] < len(rows):
-            return rows[active["row"]].get("target")
+        if ctx.triggered_id == "case":
+            return None
+        if ctx.triggered_id == "issues" and active and rows:
+            token = issue_target_from_cell(active, rows)
+            if token is None:
+                return no_update
+            return no_update if token == current else token
         if ctx.triggered_id == "topology" and click and click.get("points"):
-            return click["points"][0].get("customdata")
-        return None
+            token = click["points"][0].get("customdata")
+            return no_update if token == current else token
+        return no_update
 
     @app.callback(Output("topology", "figure"), Input("topology-summary", "n_clicks"),
                   Input("case-ready", "data"), Input("case", "data"), Input("selected-target", "data"))
     def update_scene(summary_clicks, _ready, case, selected_target):
-        if not summary_clicks or summary_clicks % 2 == 0:
+        if (not summary_clicks or summary_clicks % 2 == 0) and not (selected_target or "").startswith('["issue",'):
             return no_update
         result = _analysis()
         if result is None:
@@ -435,8 +490,22 @@ def create_app() -> Dash:
             if target[0] == "issue":
                 item = result["topology"]["diagnostics"][target[1]][target[2]]
                 if target[1] == "ambiguous_connections":
+                    review = ambiguous_review(item, result["topology"].get("config", {}).get("tolerance_m"),
+                                              result["elements"])
                     return [html.H3("Ambiguous connection"),
-                            html.P("Several nearby elements could connect at this point. Each candidate is a geometric inference; none is confirmed by IFC connectivity."),
+                            html.P("Several nearby elements could connect at this point. Each candidate remains a geometric inference; none is confirmed by IFC connectivity."),
+                            html.P(review["summary"]),
+                            dash_table.DataTable(columns=[{"name": "Rank", "id": "rank"},
+                                                          {"name": "Element", "id": "element"},
+                                                          {"name": "Element type", "id": "element_type"},
+                                                          {"name": "Candidate slot", "id": "slot"},
+                                                          {"name": "Match", "id": "match"},
+                                                          {"name": "Distance (mm)", "id": "distance_mm"},
+                                                          {"name": "Source", "id": "source"}],
+                                                 data=review["rows"],
+                                                 style_cell={"textAlign": "left", "whiteSpace": "normal", "height": "auto"},
+                                                 style_table={"overflowX": "auto"}),
+                            html.P(review["threshold_note"], className="note"),
                             _pretty(item)]
                 if target[1] == "dead_ends":
                     return [html.H3("Unmatched end"),

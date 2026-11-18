@@ -30,3 +30,13 @@ product selection or LLM agents unless the task explicitly says so.
 Agents will receive typed, read-only tool functions (e.g. `get_topology_summary`, `list_ambiguous_connections`)
 that return the pydantic models above, including provenance. Any value an agent writes back must be validated by
 the deterministic layer and tagged `ASSUMPTION` or `RULE` as appropriate - never `IFC`.
+
+## Duct support constructability R03
+
+Trace the documented load path from duct through clamp, hanger or bracket, and fixing to the intended structural
+substrate. `IfcRelAggregates` proves membership, not a physical connection; nearby geometry identifies only a
+potential substrate. Include design details for fixings without separate IFC geometry. Give R03 `PASS` only after
+the complete path, fixing suitability, and installation/tool access are verified; give `FAIL` for demonstrated
+conflicts and `REVIEW` for missing evidence. For `CLAMP_ONLY_NO_HOST`, state that only a schematic clamp is modeled,
+keep `measured_mm` null, and request the intended support detail plus the corresponding structural model or drawing.
+See `iv_kannakkeiden_rakennettavuustarkastus.md` for the full rule and output contract.

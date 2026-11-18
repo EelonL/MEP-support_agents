@@ -4,7 +4,16 @@ import json
 import sys
 from types import ModuleType, SimpleNamespace
 
-from ui_uc1.figures import issues, located_issues, make_figure
+from ui_uc1.figures import (ambiguous_review, element_type_label, issue_target_from_cell,
+                            issues, located_issues, make_figure)
+
+
+def test_issue_table_click_uses_row_id_across_pages():
+    rows = [{"target": f'[{index}]', "id": f'[{index}]'} for index in range(25)]
+    active = {"row": 0, "column": 0, "row_id": "[20]"}
+
+    assert issue_target_from_cell(active, rows) == "[20]"
+    assert issue_target_from_cell({"row": 0, "row_id": "[99]"}, rows) is None
 
 
 def test_located_issues_preserve_targets_and_skip_missing_geometry():
@@ -46,7 +55,45 @@ def test_ambiguous_issue_summarizes_candidate_count_and_distance():
     rows = issues(topology, {"duct"})
 
     assert rows[0]["kind"] == "Ambiguous connection"
-    assert rows[0]["description"] == "START · 2 plausible partners; closest 0.009 m"
+    assert rows[0]["description"] == "START · 2 candidates · nearest 9.000 mm, next 14.000 mm · unresolved"
+
+
+def test_ambiguous_review_compares_cutoff_without_resolving_connection():
+    item = {"uid": "duct", "candidates": [
+        {"uid": "far", "slot": "START", "kind": "POINT_TO_POINT", "distance_m": 0.014},
+        {"uid": "near", "slot": "END", "kind": "POINT_TO_POINT", "distance_m": 0.009},
+    ]}
+
+    review = ambiguous_review(item, 0.025)
+
+    assert [row["element"] for row in review["rows"]] == ["near", "far"]
+    assert all(row["source"] == "DERIVED" for row in review["rows"])
+    assert "25.000 mm" in review["threshold_note"]
+    assert "from 9.000 mm to below 14.000 mm" in review["threshold_note"]
+    assert "unresolved" in review["summary"]
+
+
+def test_ambiguous_review_lists_recorded_element_types():
+    item = {"candidates": [{"uid": "duct", "distance_m": 0.005}]}
+    elements = {"duct": {"source": {"ifc_class": "IfcDuctSegment", "type_name": "Supply duct type"}}}
+
+    review = ambiguous_review(item, 0.025, elements)
+
+    assert review["rows"][0]["element_type"] == "IfcDuctSegment · Supply duct type"
+    assert element_type_label(elements, "duct") == "IfcDuctSegment · Supply duct type"
+    assert element_type_label(elements, "missing") == "—"
+
+
+def test_equal_candidate_distances_cannot_be_separated_by_cutoff():
+    item = {"candidates": [
+        {"uid": "a", "distance_m": 0.005}, {"uid": "b", "distance_m": 0.005},
+    ]}
+
+    review = ambiguous_review(item, 0.025)
+
+    assert "tied" in review["threshold_note"]
+    assert "unresolved" in review["summary"]
+    assert [row["rank"] for row in review["rows"]] == [1, 1]
 
 
 def test_issue_markers_are_red_until_their_target_is_selected(monkeypatch):
@@ -86,7 +133,7 @@ def test_issue_markers_are_red_until_their_target_is_selected(monkeypatch):
     assert next(trace for trace in selected.data if trace.name == "Selected issue").customdata == [points[0]["target"]]
     selected_issue = next(trace for trace in selected.data if trace.name == "Selected issue")
     assert selected_issue.marker["color"] == "#facc15"
-    assert selected_issue.marker["size"] == 9
+    assert selected_issue.marker["size"] == 14
     assert next(trace for trace in selected.data if trace.name == "Selected issue").marker["symbol"] == "circle"
     assert next(trace for trace in selected.data if trace.name == "Issues to review").customdata == [points[1]["target"]]
 

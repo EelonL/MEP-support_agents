@@ -63,6 +63,23 @@ def test_babylon_reuses_element_triangles_when_scene_is_rebuilt(make_model, tmp_
     assert second == first
 
 
+def test_babylon_builds_from_completed_analysis_without_extraction_models(make_model, tmp_path):
+    model = make_model()
+    model.storey.Name = "Level 03"
+    duct = model.duct("302TK01 supply", (0, 0, 3), (2, 0, 3))
+    path = tmp_path / "office.ifc"
+    model.save(path)
+    uid = f"office:{duct.GlobalId}"
+    analysis = _analysis(path, duct.GlobalId, uid)
+    stat = path.stat()
+    analysis["file_states"] = ((str(path), stat.st_mtime_ns, stat.st_size),)
+    analysis["extractions"] = None
+
+    payload = build_scene_payload(analysis, "duct")
+
+    assert [mesh["uid"] for mesh in payload["meshes"]] == [uid]
+
+
 def test_babylon_payload_rejects_unknown_case(make_model, tmp_path):
     model = make_model()
     duct = model.duct("302TK01 supply", (0, 0, 3), (2, 0, 3))

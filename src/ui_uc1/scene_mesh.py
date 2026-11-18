@@ -36,10 +36,15 @@ def build_scene_payload(analysis: dict, case: str) -> dict:
     markers = located_issues(analysis["topology"], nodes, rows)
     all_meshes = []
     missing = []
-    for extraction in analysis["extractions"]:
-        wanted = {element.source.guid: element.uid for element in extraction.elements if element.uid in visible}
+    file_paths = [Path(state[0]) for state in analysis.get("file_states", ())]
+    if not file_paths:
+        file_paths = [Path(extraction.path) for extraction in analysis.get("extractions") or []]
+    for path in file_paths:
+        wanted = {source["guid"]: uid for uid in visible
+                  if (source := analysis["elements"].get(uid, {}).get("source", {})).get("guid")
+                  and (analysis["elements"][uid].get("model_id") or uid.split(":", 1)[0]) == path.stem}
         if wanted:
-            meshes, misses = _tessellate(Path(extraction.path), wanted)
+            meshes, misses = _tessellate(path, wanted)
             all_meshes.extend(meshes)
             missing.extend(misses)
 

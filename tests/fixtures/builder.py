@@ -28,6 +28,11 @@ def _frame(direction) -> np.ndarray:
 class SyntheticModel:
     def __init__(self, schema: str = "IFC4", unit: str | None = "MILLIMETRE", with_storey: bool = True):
         self.f = run("project.create_file", version=schema)
+        if schema == "IFC2X3":
+            person = run("owner.add_person", self.f)
+            organisation = run("owner.add_organisation", self.f)
+            run("owner.add_person_and_organisation", self.f, person=person, organisation=organisation)
+            run("owner.add_application", self.f)
         self.project = run("root.create_entity", self.f, ifc_class="IfcProject", name="Synthetic")
         if unit == "MILLIMETRE":
             run("unit.assign_unit", self.f, length={"is_metric": True, "raw": "MILLIMETRE"})

@@ -191,7 +191,7 @@ def make_figure(nodes: list[dict], edges: list[dict], issue_points: list[dict] |
                                            "line": {"color": "#111827", "width": 3}},
                                    customdata=[json.dumps(["node", selected_uid])], hoverinfo="name", showlegend=False))
     for selected, color, size, label in ((False, "#f43f5e", 6, "Issues to review"),
-                                          (True, "#facc15", 9, "Selected issue")):
+                                          (True, "#facc15", 14, "Selected issue")):
         points = [point for point in issue_points if (point["target"] == selected_target) == selected]
         if points:
             fig.add_trace(go.Scatter3d(
@@ -225,9 +225,7 @@ def issues(topology: dict, visible_ids: set[str]) -> list[dict]:
                 continue
             description = item.get("reason") or item.get("name") or item.get("ifc_class") or "Review in details"
             if field == "ambiguous_connections" and item.get("candidates"):
-                candidates = item["candidates"]
-                closest = min(candidate["distance_m"] for candidate in candidates)
-                description = f"{len(candidates)} plausible partners; closest {closest:.3f} m"
+                description = ambiguous_review(item, topology.get("config", {}).get("tolerance_m"))["summary"]
             if "distance_m" in item:
                 description = f"{item['distance_m']:.3f} m to {item.get('other_uid', 'another element')}"
             if "slot" in item:
@@ -239,3 +237,50 @@ def issues(topology: dict, visible_ids: set[str]) -> list[dict]:
             rows.append({"kind": "No geometry", "element": uid, "description": "Cannot locate in the 3D view",
                          "target": json.dumps(["node", uid])})
     return rows
+
+
+def issue_target_from_cell(active: dict | None, rows: list[dict] | None) -> str | None:
+    """Resolve a Dash table click by stable row ID, independent of pagination."""
+    if not active or not rows:
+        return None
+    token = active.get("row_id")
+    return token if token in {row.get("target") for row in rows} else None
+
+
+def element_type_label(elements: dict, uid: str) -> str:
+    """Show the recorded IFC class and assigned type name, when available."""
+    source = elements.get(uid, {}).get("source", {})
+    ifc_class, type_name = source.get("ifc_class"), source.get("type_name")
+    return " · ".join(value for value in (ifc_class, type_name) if value) or "—"
+
+
+def ambiguous_review(item: dict, tolerance_m: float | None = None, elements: dict | None = None) -> dict:
+    """Compare recorded geometric candidates without assigning a connection."""
+    candidates = sorted(item.get("candidates") or [],
+                        key=lambda row: (row["distance_m"], row["uid"], row.get("slot", "")))
+    if not candidates:
+        return {"summary": "No candidate distances recorded · unresolved", "rows": [],
+                "threshold_note": "No geometric candidate can be ranked from this record."}
+    distances = sorted({candidate["distance_m"] for candidate in candidates})
+    rank_by_distance = {distance: rank for rank, distance in enumerate(distances, 1)}
+    rows = [{"rank": rank_by_distance[candidate["distance_m"]], "element": candidate["uid"],
+             "element_type": element_type_label(elements or {}, candidate["uid"]), "slot": candidate.get("slot") or "—",
+             "match": candidate.get("kind") or "—", "distance_mm": round(candidate["distance_m"] * 1000, 6),
+             "source": "DERIVED"} for candidate in candidates]
+    nearest = candidates[0]["distance_m"]
+    if len(candidates) == 1:
+        summary = f"1 geometric candidate at {nearest * 1000:.3f} mm · unconfirmed"
+        note = "A single geometric candidate is still not an IFC-known connection."
+    else:
+        second = candidates[1]["distance_m"]
+        summary = (f"{len(candidates)} candidates · nearest {nearest * 1000:.3f} mm, "
+                   f"next {second * 1000:.3f} mm · unresolved")
+        if nearest < second:
+            note = (f"For this open point alone, a distance cutoff from {nearest * 1000:.3f} mm "
+                    f"to below {second * 1000:.3f} mm would retain only the nearest candidate. "
+                    "This does not confirm a connection; changing the global cutoff can affect other points.")
+        else:
+            note = "The nearest candidates are tied by recorded distance; a distance cutoff cannot separate them."
+    if tolerance_m is not None:
+        note = f"Current inference tolerance: {tolerance_m * 1000:.3f} mm. " + note
+    return {"summary": summary, "rows": rows, "threshold_note": note}
