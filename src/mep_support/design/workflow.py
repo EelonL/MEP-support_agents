@@ -42,9 +42,7 @@ class DesignParams:
 def first_hit_up(hosts: _Hosts, p: np.ndarray, classes=HOST_CLASSES, max_up: float = 12.0) -> dict | None:
     best = None
     for cls in classes:
-        for m in hosts.by_class.get(cls, []):
-            if not (m.bbox_min[0] <= p[0] <= m.bbox_max[0] and m.bbox_min[1] <= p[1] <= m.bbox_max[1]) or m.bbox_max[2] <= p[2]:
-                continue
+        for m in hosts.vertical_candidates(cls, p):
             A, B, C = hosts.tris(m)
             t = float(ray_up_hits(p, A, B, C).min())
             if np.isfinite(t) and t <= max_up and (best is None or t < best["up_m"]):
@@ -77,7 +75,8 @@ def _span_mm(horizontal_width_m: float, p: DesignParams) -> int:
 
 
 # ------------------------------------------------------------------------------------------------ the workflow
-def design_duct_run(b: S36Bundle, e: MepElement, host_meshes: list[HostMesh], hvac_system_names: list[str], params: DesignParams | None = None) -> dict:
+def design_duct_run(b: S36Bundle, e: MepElement, host_meshes: list[HostMesh], hvac_system_names: list[str],
+                    params: DesignParams | None = None, *, host_index: _Hosts | None = None) -> dict:
     p = params or DesignParams()
     d = e.derived
     desc = duct_from_element(e)
@@ -140,7 +139,7 @@ def design_duct_run(b: S36Bundle, e: MepElement, host_meshes: list[HostMesh], hv
     span_mm = _span_mm(wh_mm / 1000, p)
     tag(derived("channel_span_between_rods", span_mm, "mm", ["duct_horizontal_width", "rod_offset_from_duct_side"], "rounded UP to the 100 mm grid of the Fischer chart"))
     cut_len = (span_mm / 1000) + 2 * p.channel_overhang_m
-    hosts = _Hosts(host_meshes)
+    hosts = host_index if host_index is not None else _Hosts(host_meshes)
     nrm = np.cross(u, np.array([0.0, 0.0, 1.0]))
     nrm = nrm / np.linalg.norm(nrm)
     def rods_at(x: float) -> list[dict]:

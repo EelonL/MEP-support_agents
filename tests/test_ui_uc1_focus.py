@@ -75,12 +75,12 @@ def test_duct_selector_picks_longest_measured_horizontal_segment_first():
         "derived": {"length": {"value": 5.0}, "orientation": {"value": [1, 0, 0]}},
     }
     result["elements"]["round"] = {
-        "source": {"ifc_class": "IfcDuctSegment", "storey_name": "Level 03", "name": "Round ventilation",
+        "source": {"ifc_class": "IfcDuctSegment", "storey_name": "Level 03", "name": "302TK01 Round ventilation",
                    "dimensions": {"diameter": {"value": 0.25}}},
         "derived": {"length": {"value": 8.0}, "orientation": {"value": [1, 0, 0]}},
     }
     result["elements"]["round_missing_size"] = {
-        "source": {"ifc_class": "IfcDuctSegment", "storey_name": "Level 03", "name": "Pyöreä kanava FeZn",
+        "source": {"ifc_class": "IfcDuctSegment", "storey_name": "Level 03", "name": "302TK01 Pyöreä kanava FeZn",
                    "dimensions": {}},
         "derived": {"length": {"value": 7.0}, "orientation": {"value": [1, 0, 0]}},
     }
@@ -90,9 +90,9 @@ def test_duct_selector_picks_longest_measured_horizontal_segment_first():
         "derived": {"length": {"value": 9.0}, "orientation": {"value": [1, 0, 0]}},
     }
     choices = duct_choices(result)
-    assert [choice["value"] for choice in choices] == ["round", "round_missing_size", "other_system", "long", "short", "vertical"]
+    assert [choice["value"] for choice in choices] == ["round", "round_missing_size", "long", "short", "vertical"]
     assert "8.00 m" in choices[0]["label"]
     assert "Ø 250 mm · round duct" in choices[0]["label"]
     assert "diameter missing · round duct" in choices[1]["label"]
-    assert "600 × 300 mm" in choices[2]["label"]
+    assert "500 × 400 mm" in choices[2]["label"]
     assert "inputs incomplete" in choices[-1]["label"]

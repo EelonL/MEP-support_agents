@@ -37,6 +37,7 @@ _CODE_FILES_BY_KIND = {
     "mesh": tuple(sorted(_MESH_CODE_FILES)),
     "scene": tuple(sorted(_BASE_CODE_FILES + _TOPOLOGY_CODE_FILES +
                           [Path(__file__).with_name(name) for name in ("focus.py", "figures.py", "scene_mesh.py", "visual_mesh.py")])),
+    "study_probe": (Path(__file__), Path(__file__).with_name("ifc_probe.py")),
 }
 
 
@@ -56,7 +57,7 @@ def cache_path(kind: str, files: tuple, *, case: str = "", model_id: str = "", t
         "model_id": model_id,
         "tolerance_m": tolerance_m,
         "code": source.hexdigest(),
-        "ifcopenshell": ifcopenshell.version,
+        "ifcopenshell": ifcopenshell.version if kind != "study_probe" else None,
     }
     digest = hashlib.sha256(json.dumps(key, sort_keys=True).encode()).hexdigest()[:24]
     return CACHE_DIR / f"{kind}-{digest}.json.gz"

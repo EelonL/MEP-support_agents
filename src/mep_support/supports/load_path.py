@@ -36,13 +36,14 @@ def trace_r03(candidate: SupportCandidate, file, products: dict[str, object],
     """Return an R03 check and a transparent path of available design evidence."""
     root = file.by_guid(candidate.support_id)
     details = _detail_properties(root)
+    study_detail = _study_properties(root) or {}
     parts = [products[guid] for guid in candidate.component_ids if guid in products]
     by_role = {role: [part.GlobalId for part in parts if _role(part) == role]
                for role in ("clamp", "hanger_or_bracket", "fixing")}
     configuration = str(details.get("Configuration") or "UNSPECIFIED")
     design_reference = str(details.get("DesignReference") or "")
     fixing_method = str(details.get("FixingMethod") or "")
-    intended_substrate = str(details.get("IntendedSubstrateGUID") or "")
+    intended_substrate = str(details.get("IntendedSubstrateGUID") or study_detail.get("IntendedSubstrateGUID") or "")
     if candidate.study:
         for part in parts:
             study = _study_properties(part) or {}
@@ -87,6 +88,9 @@ def trace_r03(candidate: SupportCandidate, file, products: dict[str, object],
         "connection_checks": connection_checks,
         "connection_detail": details.get("ConnectionDetail"),
         "design_reference": design_reference or None,
+        "support_detail_source": study_detail.get("SupportDetailSource"),
+        "fixing_detail_source": study_detail.get("FixingDetailSource"),
+        "missing_input": study_detail.get("MissingInput"),
         "suitability_reference": details.get("SuitabilityReference"),
         "tool_access_reference": details.get("ToolAccessReference"),
     }
@@ -96,6 +100,7 @@ def trace_r03(candidate: SupportCandidate, file, products: dict[str, object],
     bare_clamp_only = (candidate.study and candidate.assembly_completeness == "CLAMP_ONLY_NO_HOST" and
                        not any(details.get(key) for key in ("HangerOrBracketDetail", "FixingMethod",
                                                               "IntendedSubstrateGUID", "ConnectionDetail")))
+    preview_no_host = candidate.study and candidate.assembly_completeness == "SCHEMATIC_PREVIEW_NO_HOST"
     if bare_clamp_only:
         missing.append("hanger or bracket")
         missing.append("fixing method")
@@ -122,8 +127,12 @@ def trace_r03(candidate: SupportCandidate, file, products: dict[str, object],
             missing.append("installation and tool access evidence")
         reason = ("Missing or unverified R03 evidence: " + ", ".join(missing) if missing else
                   "Documented load path, suitability, and tool access require independent verification")
+        if preview_no_host:
+            reason = "Unverified schematic preview rod has a free end and no structural host; " + reason
     if potential_hosts and not substrate:
         reason += "; nearby structural elements are potential substrates only"
+    if study_detail.get("MissingInput"):
+        reason += "; missing input: " + str(study_detail["MissingInput"])
     # An unsupported capacity or access claim in a property set is never a PASS.
     conflicting = (products.get(intended_substrate) if intended_substrate and design_reference else None)
     failed = conflicting is not None and conflicting.is_a("IfcDistributionElement")
@@ -134,6 +143,6 @@ def trace_r03(candidate: SupportCandidate, file, products: dict[str, object],
              "location": candidate.support_id, "reason": reason, "load_path": path}
     action = ("Correct the documented fixing substrate and support detail" if failed else
               "Provide the intended support detail and corresponding structural model or drawing"
-              if bare_clamp_only else
+              if bare_clamp_only or preview_no_host else
               "Provide the missing load-path, fixing, substrate, suitability, and access evidence")
     return check, {"missing": missing, "suggested_action": action}

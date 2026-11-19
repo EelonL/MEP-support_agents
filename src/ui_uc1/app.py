@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import io
 import traceback
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from pathlib import Path
@@ -13,14 +15,16 @@ from dash import Dash, Input, Output, State, dash_table, dcc, html, no_update
 
 from .bim4lca import ensure_case_files
 from .cache import cache_path, read_cache, write_cache
-from .data import analyse_case, element_for_study
+from .data import analyse_case, available_ifcs, element_for_study, resolve_ifcs
 from .figures import (ambiguous_review, element_type_label, issue_target_from_cell, issues,
                       located_issues, make_figure, make_support_figure)
 from .focus import case_topology, duct_choices
 from .sprint4 import load_sprint4
-from .design_case import design_case_segment
+from .design_case import design_case_area, design_case_segment
+from .area_export import export_area_study_zip
 from .ifc_export import export_study_ifc
 from .scene_mesh import CASES, build_scene_payload
+from .visual_mesh import tessellate
 
 
 def _box(title: str, value: object) -> html.Div:
@@ -123,17 +127,34 @@ def _bim4lca_design_view(result: dict) -> html.Div:
         html.H3("Candidate layout"),
         dash_table.DataTable(
             id="study-supports",
-            row_selectable="multi", selected_rows=[],
+            row_selectable="multi", selected_rows=list(range(len(design["supports"]))),
             columns=[{"name": "Support", "id": "support"}, {"name": "Station (m)", "id": "station_m"},
                      {"name": "Status", "id": "status"}, {"name": "Host candidates", "id": "hosts"},
+                     {"name": "Study host gap (m)", "id": "host_gap_m"},
                      {"name": "Channel check", "id": "channel"}, {"name": "Rod check", "id": "rod"}],
             data=[{"support": s["index"] + 1, "station_m": s["station_m"], "status": s["status"],
                    "hosts": (sum(r["host"] is not None for r in s["rods"])
                              if s["rods"] else int(s.get("host_candidate") is not None)),
+                   "host_gap_m": (round(s["host_candidate"]["hit_point"][2] - s["host_ray_start"][2], 4)
+                                  if s.get("host_candidate") and s.get("host_ray_start") else None),
                    "channel": s["channel_check"]["status"], "rod": s["rod_check"]["status"]}
                   for s in design["supports"]], style_table={"overflowX": "auto"}, style_cell={"textAlign": "left"}),
         html.Button("Export selected to IFC", id="study-export", className="primary"),
-        html.P("Select support rows above. The IFC includes the selected duct geometry. Round stations with a verified circular section export schematic clamp assemblies (and a rod where an overhead host was found); stations without a verified section remain annotations. All hardware and fixing details remain unverified."),
+        html.Div(id="study-export-status", role="alert"),
+        dcc.Dropdown(id="study-structural-file",
+                     options=[{"label": name, "value": name} for name in available_ifcs()],
+                     placeholder="Aligned structural IFC (optional)"),
+        dcc.Textarea(id="study-detail-json", placeholder='Selected details by support number, for example {"1": {...}}',
+                     style={"width": "100%", "minHeight": "90px"}),
+        dcc.Checklist(id="study-preview-mode", options=[{"label": "Schematic preview rods for round clamps (unverified)", "value": "enabled"}], value=["enabled"]),
+        html.Div([
+            html.Label("Schematic rod length (m; 1.0 m assumption, blank uses overhead slab/beam hit)", htmlFor="study-preview-rod-length"),
+            dcc.Input(id="study-preview-rod-length", type="number", min=0, step="any", value=1.0),
+            html.Label("Preview rod diameter (mm; M8-sized example)", htmlFor="study-preview-rod-diameter"),
+            dcc.Input(id="study-preview-rod-diameter", type="number", min=0, step="any", value=8),
+        ]),
+        html.P("8 mm is a prefilled visualization assumption. M8 and M10 are both offered for some round-duct clamps; select and check the actual hanger, rod and fixing separately.", className="note"),
+        html.P("Select support rows above. The IFC includes the selected duct geometry. Round stations with a verified circular section export schematic clamp assemblies. With a blank length override, preview rods extend from the clamp to each measured overhead slab or beam candidate, using the aligned structural IFC first when supplied. The table shows the study's same-IFC gap from the duct top; the exported rod starts above the clamp band and may use a different structural hit. If no overhead candidate exists, enter a length override. A geometric hit does not verify a fixing. Stations without a verified section remain annotations. Fixing geometry requires a selected detail and aligned structural model. R03 remains REVIEW until the full load path, fixing suitability, and access are verified."),
         html.H3("Unresolved checks"),
         html.Ul([html.Li(note) for note in result["validation_notes"]]),
         html.H3("Tagged inputs"),
@@ -153,6 +174,51 @@ def _bim4lca_design_view(result: dict) -> html.Div:
     ])
 
 
+def _bim4lca_area_view(area: dict) -> html.Div:
+    rows = area["results"]
+    return html.Div([
+        html.H3("Area support study"),
+        html.Div([_box("Duct segments", area["duct_count"]),
+                  _box("Studies completed", area["studied_count"]),
+                  _box("Blocked or failed", area["blocked_count"]),
+                  _box("Study time", f"{area.get('duration_seconds', 0):.1f} s"),
+                  _box("Candidate supports", sum(r.get("design", {}).get("n_supports", 0) for r in rows))],
+                 className="stats"),
+        html.P("Each segment is studied independently. Supports across fittings and neighbouring segments are not designed. Results remain unverified.",
+               className="result-banner failed"),
+        dash_table.DataTable(
+            columns=[{"name": "Element UID", "id": "uid"}, {"name": "Status", "id": "status"},
+                     {"name": "Supports", "id": "supports"}, {"name": "Time (s)", "id": "seconds"},
+                     {"name": "Reason", "id": "reason"}],
+            data=[{"uid": r.get("element_uid"), "status": r["status"],
+                   "supports": r.get("design", {}).get("n_supports", 0),
+                   "seconds": area.get("segment_durations", [{}] * len(rows))[i].get("seconds"),
+                   "reason": "; ".join(r.get("reasons", []))} for i, r in enumerate(rows)],
+            page_size=15, style_table={"overflowX": "auto"},
+            style_cell={"textAlign": "left", "whiteSpace": "normal", "height": "auto"}),
+        dash_table.DataTable(id="study-supports", data=[], selected_rows=[], style_table={"display": "none"}),
+        html.Button("Export all area supports", id="study-export", className="primary",
+                    disabled=area["studied_count"] == 0),
+        html.Div(id="study-export-status", role="alert"),
+        dcc.Dropdown(id="study-structural-file",
+                     options=[{"label": name, "value": name} for name in available_ifcs()],
+                     placeholder="Aligned structural IFC (optional)"),
+        dcc.Textarea(id="study-detail-json",
+                     placeholder='Optional details by element UID and support number: {"model:guid": {"1": {...}}}',
+                     style={"width": "100%", "minHeight": "90px"}),
+        dcc.Checklist(id="study-preview-mode", options=[{"label": "Schematic preview rods for round clamps (unverified)",
+                                                        "value": "enabled"}], value=["enabled"]),
+        html.Div([
+            html.Label("Schematic rod length (m; 1.0 m assumption, blank uses overhead slab/beam hit)",
+                       htmlFor="study-preview-rod-length"),
+            dcc.Input(id="study-preview-rod-length", type="number", min=0, step="any", value=1.0),
+            html.Label("Preview rod diameter (mm; M8-sized example)", htmlFor="study-preview-rod-diameter"),
+            dcc.Input(id="study-preview-rod-diameter", type="number", min=0, step="any", value=8),
+        ]),
+        html.P("The ZIP has one IFC per completed segment and a manifest for every segment. Each IFC includes its source duct and all support candidates. Schematic 1 m, 8 mm rods are on by default for round clamps; their free ends and dimensions are unverified assumptions, with no fixing implied.", className="note"),
+    ])
+
+
 def create_app() -> Dash:
     app = Dash(__name__, title="BIM4LCA · UC1", assets_folder=str(Path(__file__).parent / "assets"),
                suppress_callback_exceptions=True)
@@ -161,7 +227,10 @@ def create_app() -> Dash:
     app.server.config["SEND_FILE_MAX_AGE_DEFAULT"] = timedelta(days=365)
     progress_state = {"message": "Starting BIM4LCA case load…"}
     load_state = {"future": None}
-    design_state = {"future": None, "last_click": 0, "message": "Preparing the BIM4LCA case; select a duct segment when loading finishes."}
+    design_state = {"future": None, "last_click": 0, "last_area_click": 0,
+                    "message": "Preparing the BIM4LCA case; select a duct segment when loading finishes."}
+    design_caches = {"host_cache": {}, "host_index_cache": {}, "bundle_cache": {},
+                     "ifc_cache": {}, "probe_cache": {}}
 
     def report(message: str) -> None:
         progress_state["message"] = message
@@ -325,9 +394,10 @@ def create_app() -> Dash:
             dcc.Tab(label="Support study", children=[
                 html.Section([
                     html.Div([html.H2("Experimental support study · 302TK01 area"),
-                              html.P("Choose a retained third-floor rectangular or round duct segment in the 302TK01 influence area. A measured horizontal axis and IFC dimensions are required. Round duct stations are geometric candidates only; results are unverified and not code-compliant.", className="note")]),
+                              html.P("Choose a 302TK01 rectangular or round duct segment shown in the focused viewer. A measured horizontal axis and IFC dimensions are required. Round duct stations are geometric candidates only; results are unverified and not code-compliant.", className="note")]),
                     dcc.Dropdown(id="duct-segment", options=[], value=None, placeholder="Preparing duct segments…", clearable=False),
                     html.Button("Run study", id="design-click", n_clicks=0, className="primary"),
+                    html.Button("Run study for all in the area", id="design-area-click", n_clicks=0),
                     html.Div(id="bim4lca-design", children="Preparing the model; select a segment when loading finishes."),
                 ], className="card support-card"),
             ]),
@@ -379,52 +449,111 @@ def create_app() -> Dash:
         return choices, choices[0]["value"] if choices else None
 
     @app.callback(Output("bim4lca-design", "children"), Output("design-click", "disabled"),
-                  Output("design-poll", "disabled"),
+                  Output("design-area-click", "disabled"), Output("design-poll", "disabled"),
                   Input("design-poll", "n_intervals"), Input("design-click", "n_clicks"),
+                  Input("design-area-click", "n_clicks"),
                   State("duct-segment", "value"))
-    def update_design(_tick, clicks, uid):
+    def update_design(_tick, clicks, area_clicks, uid):
         from dash import ctx
 
-        if ctx.triggered_id == "design-click" and clicks > design_state["last_click"]:
-            design_state["last_click"] = clicks
+        if (ctx.triggered_id == "design-click" and clicks > design_state["last_click"] or
+                ctx.triggered_id == "design-area-click" and area_clicks > design_state["last_area_click"]):
+            area_requested = ctx.triggered_id == "design-area-click"
+            design_state["last_area_click" if area_requested else "last_click"] = area_clicks if area_requested else clicks
             design_state["future"] = None
             analysis = _analysis()
             if analysis is None:
                 design_state["message"] = "Load and analyse the BIM4LCA case first."
-            elif uid not in {option["value"] for option in duct_choices(analysis)}:
+            elif any(not Path(path).is_file() or
+                     (Path(path).stat().st_mtime_ns, Path(path).stat().st_size) != (mtime_ns, size)
+                     for path, mtime_ns, size in analysis["file_states"]):
+                design_state["message"] = "An IFC file changed after analysis; reload the BIM4LCA case."
+            elif not area_requested and uid not in {option["value"] for option in duct_choices(analysis)}:
                 design_state["message"] = "The selected third-floor duct segment is unavailable in the loaded IFC case."
             else:
-                design_state["message"] = "Checking BIM4LCA support-study inputs"
+                design_state["message"] = ("Studying all focused 302TK01 duct segments" if area_requested else
+                                           "Checking BIM4LCA support-study inputs")
 
                 def design_progress(message):
                     design_state["message"] = message
 
-                design_state["future"] = executor.submit(design_case_segment, analysis, uid, design_progress)
+                if area_requested:
+                    design_state["future"] = executor.submit(design_case_area, analysis, design_progress,
+                                                               **design_caches)
+                else:
+                    design_state["future"] = executor.submit(design_case_segment, analysis, uid, design_progress,
+                                                               **design_caches)
         future = design_state["future"]
         if future is None or not future.done():
-            return design_state["message"], future is not None, future is None
+            return design_state["message"], future is not None, future is not None, future is None
         try:
-            return _bim4lca_design_view(future.result()), False, True
+            result = future.result()
+            view = _bim4lca_area_view(result) if result.get("scope") == "AREA" else _bim4lca_design_view(result)
+            return view, False, False, True
         except Exception as exc:
-            return html.Div([html.H3("Support study failed"), html.P(str(exc))], className="result-banner failed"), False, True
+            return html.Div([html.H3("Support study failed"), html.P(str(exc))], className="result-banner failed"), False, False, True
 
-    @app.callback(Output("study-ifc-download", "data"), Input("study-export", "n_clicks"),
+    @app.callback(Output("study-ifc-download", "data"), Output("study-export-status", "children"),
+                  Input("study-export", "n_clicks"),
                   State("study-supports", "selected_rows"), State("duct-segment", "value"),
+                  State("study-structural-file", "value"), State("study-detail-json", "value"),
+                  State("study-preview-mode", "value"), State("study-preview-rod-length", "value"),
+                  State("study-preview-rod-diameter", "value"),
                   prevent_initial_call=True)
-    def export_selected(_clicks, rows, uid):
-        if not rows:
-            return no_update
+    def export_selected(_clicks, rows, uid, structural_name, detail_json,
+                        preview_selection, preview_length, preview_diameter):
         future = design_state["future"]
         if future is None or not future.done():
-            return no_update
+            return no_update, "Run the support study before exporting."
         result = future.result()
+        if result.get("scope") == "AREA":
+            try:
+                selected_details = json.loads(detail_json) if detail_json and detail_json.strip() else {}
+                structural_path = resolve_ifcs([structural_name])[0] if structural_name else None
+                preview_diameter_m = (preview_diameter / 1000 if isinstance(preview_diameter, (int, float))
+                                      and not isinstance(preview_diameter, bool) else preview_diameter)
+                content = export_area_study_zip(
+                    result, _analysis(), structural_path=structural_path,
+                    selected_details=selected_details, preview_mode="enabled" in (preview_selection or []),
+                    preview_rod_length_m=preview_length, preview_rod_diameter_m=preview_diameter_m)
+            except (ValueError, RuntimeError) as exc:
+                return no_update, str(exc)
+            with zipfile.ZipFile(io.BytesIO(content)) as archive:
+                manifest = json.loads(archive.read("manifest.json"))
+            message = (f"Exported {manifest['exported_segments']}/{manifest['requested_segments']} duct segments. "
+                       "The manifest lists blocked or failed segments.")
+            return dcc.send_bytes(content, "uc1_area_support_study.zip"), message
+        if not rows:
+            return no_update, "Select at least one support row to export."
         if result.get("element_uid") != uid or result.get("status") != "UNRESOLVED":
-            return no_update
-        source = element_for_study(_analysis(), uid)
-        if source is None or source[1] is None:
-            raise ValueError("Selected IFC duct source is unavailable for export")
-        content = export_study_ifc(result, rows, source_path=source[1], source_guid=source[0].source.guid)
-        return dcc.send_bytes(content, f"uc1_support_study_{uid.replace(':', '_')[:80]}.ifc")
+            return no_update, "The selected duct has no completed support study to export."
+        try:
+            source = element_for_study(_analysis(), uid)
+            if source is None or source[1] is None:
+                raise ValueError("Selected IFC duct source is unavailable for export")
+            selected_details = json.loads(detail_json) if detail_json and detail_json.strip() else {}
+            if not isinstance(selected_details, dict):
+                raise ValueError("Support details must be a JSON object keyed by support number")
+            result = {**result, "design": {**result["design"], "supports": [
+                {**support, **({"selected_support_detail": selected_details[str(support["index"] + 1)]}
+                             if str(support["index"] + 1) in selected_details else {})}
+                for support in result["design"]["supports"]]}}
+            structural_path = resolve_ifcs([structural_name])[0] if structural_name else None
+            source_meshes, missing_meshes = tessellate(source[1], {source[0].source.guid: uid})
+            if missing_meshes or not source_meshes:
+                raise ValueError("Selected IFC duct mesh is unavailable for export")
+            # The form asks for millimetres; the exporter and IFC use metres.
+            preview_diameter_m = (preview_diameter / 1000 if isinstance(preview_diameter, (int, float))
+                                  and not isinstance(preview_diameter, bool) else preview_diameter)
+            content = export_study_ifc(result, rows, source_path=source[1], source_guid=source[0].source.guid,
+                                       structural_path=structural_path,
+                                       preview_mode="enabled" in (preview_selection or []),
+                                       preview_rod_length_m=preview_length,
+                                       preview_rod_diameter_m=preview_diameter_m,
+                                       source_mesh=source_meshes[0])
+        except ValueError as exc:
+            return no_update, str(exc)
+        return dcc.send_bytes(content, f"uc1_support_study_{uid.replace(':', '_')[:80]}.ifc"), ""
 
     @app.callback(Output("issues", "data"), Input("case-ready", "data"), Input("case", "data"))
     def update_issues(_ready, case):

@@ -28,7 +28,8 @@ def named_round_duct(element: MepElement) -> bool:
 
 
 def design_round_duct_segment(bundle, element: MepElement, host_meshes: list[HostMesh],
-                              *, assumed_spacing_m: float = 2.0, end_offset_m: float = 0.30) -> dict:
+                              *, assumed_spacing_m: float = 2.0, end_offset_m: float = 0.30,
+                              host_index: _Hosts | None = None) -> dict:
     """Return geometry candidates, with loads, hardware and capacity unresolved."""
     desc = duct_from_element(element)
     if not (desc.shape == DuctShape.ROUND or (desc.shape == DuctShape.UNKNOWN and named_round_duct(element))):
@@ -64,7 +65,7 @@ def design_round_duct_segment(bundle, element: MepElement, host_meshes: list[Hos
         tags.append(from_source(statement.statement_id, statement.value, statement.original_unit, statement.source,
                                 note="NORDduct product identity is unconfirmed in this IFC; context only, not used as the spacing rule."))
 
-    hosts = _Hosts(host_meshes)
+    hosts = host_index if host_index is not None else _Hosts(host_meshes)
     positions = layout_positions(length, assumed_spacing_m, end_offset_m)
     supports = []
     for index, station in enumerate(positions):

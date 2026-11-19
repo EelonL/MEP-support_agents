@@ -94,9 +94,9 @@ def case_topology(result: dict, case: str) -> tuple[list[dict], list[dict]]:
 
 
 def duct_choices(result: dict) -> list[dict]:
-    """List third-floor duct segments retained in the UC1 influence range."""
+    """List the third-floor 302TK01 duct segments shown in the focused viewer."""
     rows = []
-    for node in result["topology"]["nodes"]:
+    for node in case_nodes(result, "duct"):
         element = result["elements"][node["id"]]
         source, derived = element["source"], element["derived"]
         if source.get("ifc_class") != "IfcDuctSegment" or not THIRD_FLOOR.search(source.get("storey_name") or ""):

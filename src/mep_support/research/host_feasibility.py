@@ -90,7 +90,20 @@ class _Hosts:
         self.by_class: dict[str, list[HostMesh]] = defaultdict(list)
         for m in meshes:
             self.by_class[m.host_class].append(m)
+        self._bounds = {cls: (np.stack([m.bbox_min for m in rows]),
+                              np.stack([m.bbox_max for m in rows]))
+                        for cls, rows in self.by_class.items()}
         self._tris: dict[tuple[str, str], tuple] = {}
+
+    def vertical_candidates(self, host_class: str, p: np.ndarray) -> list[HostMesh]:
+        bounds = self._bounds.get(host_class)
+        if bounds is None:
+            return []
+        lower, upper = bounds
+        mask = ((lower[:, 0] <= p[0]) & (p[0] <= upper[:, 0]) &
+                (lower[:, 1] <= p[1]) & (p[1] <= upper[:, 1]) &
+                (upper[:, 2] > p[2]))
+        return [self.by_class[host_class][i] for i in np.flatnonzero(mask)]
 
     def tris(self, m: HostMesh):
         key = (m.model_id, m.guid)

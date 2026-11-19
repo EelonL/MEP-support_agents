@@ -74,11 +74,11 @@ def pick_design_duct(elements: list[MepElement], topo, target=TARGET_SIZE_MM, to
     return best[1], {"candidates": len(cands), "size_match_500x400": best[2], "ifc_degree": best[3], "n_with_size_match": sum(1 for c in cands if c[2])}
 
 
-def read_system_strings(ifc_path: Path, guid: str) -> dict:
+def read_system_strings(ifc_path: Path, guid: str, *, ifc_model=None) -> dict:
     import ifcopenshell
     import ifcopenshell.util.element as E
 
-    m = ifcopenshell.open(str(ifc_path))
+    m = ifc_model if ifc_model is not None else ifcopenshell.open(str(ifc_path))
     el = m.by_guid(guid)
     out = {}
     ps = E.get_psets(el)

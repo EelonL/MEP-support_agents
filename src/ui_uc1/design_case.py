@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 from pathlib import Path
+from time import perf_counter
 
 from mep_support.catalog.applicability import DuctShape, duct_from_element, lookup_duct_mass
 from mep_support.catalog.models import RuleType
@@ -14,16 +15,25 @@ from mep_support.design.outputs import EVIDENCE_TEXT
 from mep_support.design.workflow import design_duct_run
 from mep_support.design.round_duct import design_round_duct_segment, named_round_duct
 from .data import element_for_study
+from .focus import duct_choices
+from .ifc_probe import has_overhead_host_entities, has_study_system_properties
+from .cache import cache_path, read_cache, write_cache
 
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def design_case_segment(analysis: dict, uid: str, progress=lambda _message: None) -> dict:
+def design_case_segment(analysis: dict, uid: str, progress=lambda _message: None,
+                        host_cache: dict | None = None, bundle_cache: dict | None = None,
+                        ifc_cache: dict | None = None, study_source=None,
+                        topology_ids: set[str] | None = None,
+                        host_index_cache: dict | None = None,
+                        probe_cache: dict | None = None) -> dict:
     """Use the Sprint 4 calculator on one extracted UC1 duct; never borrow Medical Clinic geometry."""
-    study_source = element_for_study(analysis, uid)
+    study_source = study_source if study_source is not None else element_for_study(analysis, uid)
     selected = study_source[0] if study_source is not None else None
-    if selected is None or uid not in {n["id"] for n in analysis["topology"]["nodes"]}:
+    if selected is None or uid not in (topology_ids if topology_ids is not None else
+                                       {n["id"] for n in analysis["topology"]["nodes"]}):
         return {"status": "BLOCKED", "reasons": ["Selected IFC element is unavailable in the BIM4LCA analysis."]}
     if selected.source.ifc_class != "IfcDuctSegment":
         return {"status": "BLOCKED", "reasons": ["Select a duct segment; this calculator does not design cable-tray supports."], "element_uid": uid}
@@ -48,16 +58,80 @@ def design_case_segment(analysis: dict, uid: str, progress=lambda _message: None
     if reasons:
         return {"status": "BLOCKED", "reasons": reasons, "element_uid": uid}
 
-    if round_study:
-        progress("Loading slab and beam geometry from the selected IFC")
+    ifc_cache = {} if ifc_cache is None else ifc_cache
+    probe_cache = {} if probe_cache is None else probe_cache
+
+    def probe(kind: str, path: Path) -> bool:
+        key = (str(path), kind)
+        if key not in probe_cache:
+            state = path.stat()
+            entry = cache_path("study_probe", ((str(path), state.st_mtime_ns, state.st_size),), case=kind)
+            saved = read_cache(entry)
+            if saved is not None and isinstance(saved.get("found"), bool):
+                probe_cache[key] = saved["found"]
+            else:
+                probe_cache[key] = (has_overhead_host_entities(path) if kind == "host" else
+                                    has_study_system_properties(path))
+                try:
+                    write_cache(entry, {"found": probe_cache[key]})
+                except OSError:
+                    pass
+        return probe_cache[key]
+
+    def selected_ifc():
         import ifcopenshell
-        from mep_support.research.hostgeom import load_hosts
+
+        _, path, _ = study_source
+        key = str(path)
+        if key in ifc_cache:
+            return ifc_cache[key]
+        model = ifcopenshell.open(key)
+        ifc_cache[key] = model
+        return model
+
+    def hosts_for_selected_ifc():
+        from mep_support.research.hostgeom import HostLoadResult, load_hosts
 
         _, path, model_id = study_source
-        host_load = load_hosts(ifcopenshell.open(str(path)), model_id, classes=("IfcSlab", "IfcBeam"))
+        key = str(path)
+        if host_cache is not None and key in host_cache:
+            return host_cache[key]
+        if probe("host", path):
+            loaded = load_hosts(selected_ifc(), model_id, classes=("IfcSlab", "IfcBeam"))
+        else:
+            loaded = HostLoadResult(meshes=[], counts={"IfcSlab": 0, "IfcBeam": 0},
+                                    loaded={"IfcSlab": 0, "IfcBeam": 0},
+                                    failed={"IfcSlab": [], "IfcBeam": []})
+        if host_cache is not None:
+            host_cache[key] = loaded
+        return loaded
+
+    def bundle_for_case():
+        if bundle_cache is not None and "bundle" in bundle_cache:
+            return bundle_cache["bundle"]
+        bundle = load_bundle(ROOT)
+        if bundle_cache is not None:
+            bundle_cache["bundle"] = bundle
+        return bundle
+
+    def host_index_for_selected_ifc(host_load):
+        from mep_support.research.host_feasibility import _Hosts
+
+        key = str(study_source[1])
+        if host_index_cache is not None and key in host_index_cache:
+            return host_index_cache[key]
+        index = _Hosts(host_load.meshes)
+        if host_index_cache is not None:
+            host_index_cache[key] = index
+        return index
+
+    if round_study:
+        progress("Loading slab and beam geometry from the selected IFC")
+        host_load = hosts_for_selected_ifc()
         progress("Calculating round duct candidate stations and host geometry")
         try:
-            design = design_round_duct_segment(load_bundle(ROOT), selected, host_load.meshes)
+            design = design_round_duct_segment(bundle_for_case(), selected, host_load.meshes,
+                                               host_index=host_index_for_selected_ifc(host_load))
         except (RuntimeError, ValueError, KeyError) as exc:
             return {"status": "BLOCKED", "element_uid": uid,
                     "reasons": [f"Round duct study could not complete: {exc}"]}
@@ -70,7 +144,7 @@ def design_case_segment(analysis: dict, uid: str, progress=lambda _message: None
                                      "No claim is made that the output is a code-compliant design."]}
 
     progress("Checking documented product and duct-mass evidence")
-    bundle = load_bundle(ROOT)
+    bundle = bundle_for_case()
     mass = lookup_duct_mass(bundle.walraven.rules_for(RuleType.DUCT_MASS_PER_LENGTH),
                             desc.width_mm.value, desc.height_mm.value)
     if mass.status.value != "EXACT":
@@ -79,7 +153,8 @@ def design_case_segment(analysis: dict, uid: str, progress=lambda _message: None
                 "duct_size_mm": [desc.width_mm.value, desc.height_mm.value], "mass_lookup_status": mass.status.value}
 
     _, path, model_id = study_source
-    strings = read_system_strings(path, selected.source.guid)
+    strings = (read_system_strings(path, selected.source.guid, ifc_model=selected_ifc())
+               if probe("system", path) else {})
     names = [s.name for s in selected.source.systems if s.name]
     names += [str(value) for key, value in strings.items() if key.endswith("System Name") or key.endswith("System Type")]
     duct_system = classify_duct_system(desc.shape, names)
@@ -88,13 +163,11 @@ def design_case_segment(analysis: dict, uid: str, progress=lambda _message: None
                 "reasons": [f"The IFC system is {duct_system.value}; the available experimental assumptions are for normal ventilation ducts only."]}
 
     progress("Loading slab and beam geometry from the selected IFC")
-    import ifcopenshell
-    from mep_support.research.hostgeom import load_hosts
-
-    host_load = load_hosts(ifcopenshell.open(str(path)), model_id, classes=("IfcSlab", "IfcBeam"))
+    host_load = hosts_for_selected_ifc()
     progress("Calculating support layout, loads, channel checks and host candidates")
     try:
-        design = design_duct_run(bundle, selected, host_load.meshes, names)
+        design = design_duct_run(bundle, selected, host_load.meshes, names,
+                                 host_index=host_index_for_selected_ifc(host_load))
     except (RuntimeError, ValueError, StopIteration, KeyError) as exc:
         return {"status": "BLOCKED", "element_uid": uid, "reasons": [f"Deterministic design could not complete: {exc}"],
                 "host_counts": host_load.counts, "hosts_with_geometry": host_load.loaded}
@@ -111,3 +184,43 @@ def design_case_segment(analysis: dict, uid: str, progress=lambda _message: None
                                  "Rod tension capacity and rod-path clashes with other services are not checked.",
                                  "Spacing, load case, rod count and duct insulation are experimental assumptions.",
                                  "No claim is made that the output is a code-compliant design."]}
+
+
+def design_case_area(analysis: dict, progress=lambda _message: None, *,
+                     host_cache: dict | None = None, bundle_cache: dict | None = None,
+                     ifc_cache: dict | None = None, host_index_cache: dict | None = None,
+                     probe_cache: dict | None = None) -> dict:
+    """Study every 302TK01 segment shown in the focused duct viewer."""
+    choices = duct_choices(analysis)
+    host_cache = {} if host_cache is None else host_cache
+    host_index_cache = {} if host_index_cache is None else host_index_cache
+    bundle_cache = {} if bundle_cache is None else bundle_cache
+    ifc_cache = {} if ifc_cache is None else ifc_cache
+    probe_cache = {} if probe_cache is None else probe_cache
+    topology_ids = {node["id"] for node in analysis["topology"]["nodes"]}
+    source_index = {}
+    for extraction in analysis.get("extractions") or []:
+        path = Path(extraction.path) if hasattr(extraction, "path") else None
+        for element in extraction.elements:
+            source_index[element.uid] = (element, path, getattr(extraction, "model_id", element.model_id))
+    results = []
+    durations = []
+    started = perf_counter()
+    for index, choice in enumerate(choices, 1):
+        uid = choice["value"]
+        progress(f"Studying area duct {index}/{len(choices)}: {uid}")
+        step = perf_counter()
+        try:
+            result = design_case_segment(analysis, uid, host_cache=host_cache, bundle_cache=bundle_cache,
+                                         ifc_cache=ifc_cache, study_source=source_index.get(uid),
+                                         topology_ids=topology_ids, host_index_cache=host_index_cache,
+                                         probe_cache=probe_cache)
+        except Exception as exc:
+            result = {"status": "ERROR", "element_uid": uid, "reasons": [f"Study failed: {exc}"]}
+        results.append(result)
+        durations.append({"element_uid": uid, "seconds": round(perf_counter() - step, 3)})
+    return {"scope": "AREA", "status": "UNRESOLVED" if any(r["status"] == "UNRESOLVED" for r in results) else "BLOCKED",
+            "results": results, "duct_count": len(choices),
+            "studied_count": sum(r["status"] == "UNRESOLVED" for r in results),
+            "blocked_count": sum(r["status"] != "UNRESOLVED" for r in results),
+            "duration_seconds": round(perf_counter() - started, 3), "segment_durations": durations}

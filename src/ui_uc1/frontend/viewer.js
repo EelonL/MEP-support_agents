@@ -41,6 +41,9 @@ function clearViewer() {
   }
   viewer.resizeObserver.disconnect();
   viewer.canvas.removeEventListener("wheel", viewer.onWheel, true);
+  for (const eventName of ["pointerdown", "pointermove", "pointerup"]) {
+    viewer.canvas.removeEventListener(eventName, viewer.requestRender);
+  }
   viewer.canvas.removeEventListener("click", viewer.onIssueClick, true);
   viewer.engine.stopRenderLoop();
   viewer.scene.dispose();
@@ -166,6 +169,8 @@ async function makeViewer(payload, current) {
   camera.attachControl(canvas, false);
   camera.panningSensibility = 85;
   camera.minZ = 0.01;
+  let renderUntil = 0;
+  const requestRender = () => { renderUntil = performance.now() + 750; };
   const onWheel = event => {
     event.preventDefault();
     event.stopPropagation();
@@ -174,16 +179,20 @@ async function makeViewer(payload, current) {
     camera.radius = Math.max(0.0001, camera.radius * Math.exp(pixels * 0.0015));
     camera.minZ = Math.max(0.000001, Math.min(0.01, camera.radius * 0.01));
     camera.maxZ = Math.max(1, camera.radius * 50);
+    requestRender();
   };
   canvas.addEventListener("wheel", onWheel, { passive: false, capture: true });
+  for (const eventName of ["pointerdown", "pointermove", "pointerup"]) {
+    canvas.addEventListener(eventName, requestRender);
+  }
   const hemi = new HemisphericLight("Soft fill", new Vector3(0, 1, 0), scene);
   hemi.intensity = 0.95;
   const sun = new DirectionalLight("Model light", new Vector3(-0.45, -1, 0.3), scene);
   sun.intensity = 0.75;
-  const resizeObserver = new ResizeObserver(() => engine.resize());
+  const resizeObserver = new ResizeObserver(() => { engine.resize(); requestRender(); });
   resizeObserver.observe(host);
   const v = { engine, scene, camera, canvas, issueCanvas, issueContext: issueCanvas.getContext("2d"), loadingMessage,
-    resizeObserver, onWheel, min: new Vector3(Infinity, Infinity, Infinity),
+    resizeObserver, onWheel, requestRender, min: new Vector3(Infinity, Infinity, Infinity),
     max: new Vector3(-Infinity, -Infinity, -Infinity), focusMin: new Vector3(Infinity, Infinity, Infinity),
     focusMax: new Vector3(-Infinity, -Infinity, -Infinity), meshes: new Map(), connections: [], issues: [],
     materials: {}, xray: false, connectionsVisible: false, selectedMesh: null, selectedOriginal: null, selectedIssue: null,
@@ -405,13 +414,18 @@ async function makeViewer(payload, current) {
   ]) {
     const button = document.getElementById(buttonId);
     if (button) {
-      button.onclick = action;
+      button.onclick = () => { action(); requestRender(); };
       if (buttonId !== "babylon-fit") button.setAttribute("aria-pressed", String(buttonId === "babylon-issues"));
     }
   }
   selectTarget(pendingSelection);
   if (current !== requestNumber) return null;
-  engine.runRenderLoop(() => { scene.render(); drawIssueOverlay(v); });
+  requestRender();
+  engine.runRenderLoop(() => {
+    if (performance.now() >= renderUntil) return;
+    scene.render();
+    drawIssueOverlay(v);
+  });
   loadingMessage.remove();
   v.loadingMessage = null;
   return `3D model: ${payload.meshes.length} IFC meshes, ${payload.missing_meshes.length} without a mesh, ${v.connections.length}/${payload.edges.length} connection lines available. Coordinates are in metres.`;
@@ -420,6 +434,7 @@ function selectTarget(token) {
   pendingSelection = token;
   if (!viewer) return;
   const v = viewer;
+  v.requestRender();
   if (v.selectedMesh) v.selectedMesh.material = v.selectedOriginal;
   v.selectedMesh = null;
   v.selectedOriginal = null;
