@@ -27,9 +27,11 @@ Jos kokoonpanolla on `Pset_UC1SupportStudy`, sen `DesignStatus`,
 `AssemblyCompleteness` ja geometrian alkuperätieto ohittavat nimipohjaisen
 valmiustulkinnan. `CANDIDATE_STATIONS_ONLY` sekä `CLAMP_ONLY_NO_HOST` merkitsevät
 suunnitteluehdokasta. Kokoonpanon `GlobalId` on raportin `support_id`; osiksi
-aggregoidut puristimet eivät muodosta omia rivejään. `SourceDuctGUID` vastaa
-kopioidun kanavan `SourceGUID`-kenttää vain saman `SourceElementUID`-arvon
-puitteissa. Ehdotettu kannakeväli johdetaan saman kanavan peräkkäisistä
+aggregoidut puristimet eivät muodosta omia rivejään. Nykyinen UC1-vienti sisältää
+vain tuotetut kannake-elementit; `SourceDuctGUID` ja `SourceElementUID` viittaavat
+alkuperäiseen kanavaan mutta eivät todista IFC-kytkentää tai kopioitua geometriaa.
+Vanhoissa vientitiedostoissa kopioidun kanavan `SourceGUID` yhdistetään vain saman
+`SourceElementUID`-arvon puitteissa. Ehdotettu kannakeväli johdetaan saman kanavan peräkkäisistä
 `Station_m`-arvoista ja merkitään oletukseen perustuvaksi; R04 pysyy `REVIEW`-
 tilassa ilman soveltuvaa ohjetta.
 
@@ -91,6 +93,43 @@ talotekniseen jakeluelementtiin, kyseessä on todennettu `FAIL`-ristiriita.
 mallinnettu. Ripustin tai kannake, kiinnitystapa ja tarkoitettu rakenteellinen
 alusta ovat avoimia. `suggested_action` pyytää tarkoitetun kannakedetaljin sekä
 vastaavan rakennemallin tai piirustuksen.
+
+### R04: Liitososat ja yleinen kannatusväli
+
+Tarkasta liitososan paikallinen kannatus erikseen yleisestä kannatusvälistä.
+Hankkeessa hyväksytty 90° käyrän sääntö voi vaatia kaksi **kannatuskohtaa**:
+yksi käyrään tulevalla ja toinen käyrästä lähtevällä kanavaosuudella. Yhden
+kierretangon mallissa nämä ovat kaksi erillistä rengas–tanko-kokoonpanoa.
+Liitostasosta mitattu etäisyys kulkee kyseisen suoran kanavaosuuden keskilinjaa
+pitkin kannatuskohdalle. Vastakkaisen puolen kannake ei täytä puuttuvaa puolta.
+
+Hankkeen on kirjattava kullekin sovellettavalle liitososatyypille omat sallitut
+etäisyydet, vaaditut kanavapuolet (`BEFORE`, `AFTER`; suoran liitoksen lähin
+kannake `NEAREST`) ja sääntölähde. 45° käyrä, T-kappale, supistus ja suora
+liitos eivät peri 90° käyrän molemminpuolista sääntöä. T-kappaleen haaran
+(`BRANCH`) tarkastus jää `REVIEW`-tilaan, kun haaran kytkentää ja liitostasoa ei
+ole mallinnettu samaan tarkastettavaan reittiin. Sääntö tai vahvistettu
+liitostaso puuttuu → `REVIEW`; tiedossa olevan säännön ja liitostason vastainen
+puuttuva/liian kaukainen kannake → `FAIL`.
+
+Reittitarkastimen `mep_support.runs.fitting_support` käyttää hankkeessa
+aktivoituja `FittingSupportRule`-sääntöjä ja erikseen vahvistettuja
+`FittingFace`-liitostasoja. Kytkennän lähde säilyy (`IFC_PORT`, `IFC_ELEMENTS`
+tai erikseen todennettu `PROJECT_VERIFIED`); `GEOMETRIC_INFERENCE` jää
+`REVIEW`-tilaan. Se hyödyntää olemassa olevat kannakkeet, lisää
+tarvittavat liitososien viereiset kannatuskohdat ja täydentää vasta sen jälkeen
+suorien osuuksien liian pitkät välit. Pelkkä rekonstruoitu käyräpolku tai
+geometrisesti päätelty verkko ei vahvista IFC-liitostasoa. Erillinen
+`check-duct-supports`-IFC-tarkastin jättää R04:n `REVIEW`-tilaan, jos
+liitostasot tai soveltuva hankesääntö puuttuvat.
+
+RT 103447 *Putkistojen ja kanavien kannatus* käsittelee kanavien kannatusvälejä,
+mutta [kortin julkinen sivu](https://kortistot.rakennustieto.fi/kortit/RT%20103447)
+ei näytä taulukon eikä kuvan numeroarvoja ilman kirjautumista. Kuvasta esitettyjä
+300/600 mm:n paikallisia rajoja ja 2 000/3 000 mm:n yleisvälejä ei aktivoida
+ohjelmassa oletuksena. Ø200-kanavan 250 mm:n aukkovarausta ei käsitellä
+kannatusvälinä. Vähintään 400 mm:n kuvarajaa ei tarkasteta ennen mittapisteen
+ja soveltamisalan vahvistamista.
 
 ## Päätöslogiikka
 Anna jokaiselle säännölle tila: `PASS` (ehdon täyttyminen todennettu), `FAIL` (todettu poikkeama) tai `REVIEW` (lähtötieto ei riitä). Käytä mallille määriteltyä geometriatoleranssia; jos toleranssia ei ole annettu, älä oleta sellaista. Kannakkeen kokonaistila on `FAIL`, jos yksikin sääntö epäonnistuu; muutoin `REVIEW`, jos yksikin jää avoimeksi; muuten `PASS`. Ehdota vaihtoehtoista sijoitusta vain, jos sen geometria voidaan tarkastaa samoilla säännöillä.

@@ -1,2 +1,0 @@
-inspect exit=0 secs=653
-topology exit=0 secs=945

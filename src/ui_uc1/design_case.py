@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import math
+import json
 from pathlib import Path
 from time import perf_counter
+from types import SimpleNamespace
 
 from mep_support.catalog.applicability import DuctShape, duct_from_element, lookup_duct_mass
 from mep_support.catalog.models import RuleType
 from mep_support.catalog.outputs36 import read_system_strings
+from mep_support.catalog.s36_models import InstallationStatement
 from mep_support.catalog.s36_logic import (assess_gate, assess_spacing, classify_duct_system,
                                            default_mapping, geometry_evidence, load_bundle)
 from mep_support.design.outputs import EVIDENCE_TEXT
@@ -114,6 +117,22 @@ def design_case_segment(analysis: dict, uid: str, progress=lambda _message: None
             bundle_cache["bundle"] = bundle
         return bundle
 
+    def round_context_for_case():
+        """Round geometry needs no Fischer/Walraven catalog to place study stations."""
+        if bundle_cache is not None and "round_context" in bundle_cache:
+            return bundle_cache["round_context"]
+        path = ROOT / "data/manufacturers/etsnord/normalized/statements.json"
+        try:
+            statements = [InstallationStatement.model_validate(row)
+                          for row in json.loads(path.read_text(encoding="utf-8"))]
+            context = (SimpleNamespace(statements=statements), None)
+        except (OSError, ValueError) as exc:
+            context = (SimpleNamespace(statements=[]),
+                       f"Optional ETS NORD statement context unavailable: {exc}")
+        if bundle_cache is not None:
+            bundle_cache["round_context"] = context
+        return context
+
     def host_index_for_selected_ifc(host_load):
         from mep_support.research.host_feasibility import _Hosts
 
@@ -129,8 +148,9 @@ def design_case_segment(analysis: dict, uid: str, progress=lambda _message: None
         progress("Loading slab and beam geometry from the selected IFC")
         host_load = hosts_for_selected_ifc()
         progress("Calculating round duct candidate stations and host geometry")
+        round_context, context_note = round_context_for_case()
         try:
-            design = design_round_duct_segment(bundle_for_case(), selected, host_load.meshes,
+            design = design_round_duct_segment(round_context, selected, host_load.meshes,
                                                host_index=host_index_for_selected_ifc(host_load))
         except (RuntimeError, ValueError, KeyError) as exc:
             return {"status": "BLOCKED", "element_uid": uid,
@@ -139,12 +159,17 @@ def design_case_segment(analysis: dict, uid: str, progress=lambda _message: None
         return {"status": "UNRESOLVED", "element_uid": uid, "design": design,
                 "host_counts": host_load.counts, "hosts_with_geometry": host_load.loaded,
                 "validation_notes": ["Candidate stations use an experimental spacing assumption; ETS NORD NORDduct product identity is unconfirmed.",
+                                     *([context_note] if context_note else []),
                                      "Only one segment is studied; ends are not confirmed to be joints and adjacent fittings are not designed.",
                                      "The host ray is geometric only; no hanger, anchor, duct mass, load or capacity has been selected or checked.",
                                      "No claim is made that the output is a code-compliant design."]}
 
     progress("Checking documented product and duct-mass evidence")
-    bundle = bundle_for_case()
+    try:
+        bundle = bundle_for_case()
+    except OSError as exc:
+        return {"status": "BLOCKED", "element_uid": uid,
+                "reasons": [f"Local manufacturer evidence required for rectangular duct design is unavailable: {exc}"]}
     mass = lookup_duct_mass(bundle.walraven.rules_for(RuleType.DUCT_MASS_PER_LENGTH),
                             desc.width_mm.value, desc.height_mm.value)
     if mass.status.value != "EXACT":

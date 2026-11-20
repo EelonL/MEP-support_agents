@@ -402,7 +402,8 @@ class DesignSession:
     def t_generate_candidates(self, a: NoArgs) -> ToolResult:
         ctx = self.need_ctx()
         probe = lambda x: probe_station(ctx, x)
-        self.candidates = generate_candidates(self.run, ctx.zones, ctx.params.plan(), probe)
+        self.candidates = generate_candidates(self.run, ctx.zones, ctx.params.plan(), probe,
+                                              fitting_rules=ctx.fitting_rules, fitting_faces=ctx.fitting_faces)
         for c in self.candidates:
             self.emit("LAYOUT_CANDIDATE_GENERATED", "SUPPORT_PLANNING",
                       f"Candidate {c.candidate_id} ({c.strategy}): {len(c.supports)} supports, max gap {c.max_gap_m} m, spacing {'OK' if c.spacing_ok else 'not satisfied'}, {c.n_host_infeasible} support(s) without a feasible host/path",

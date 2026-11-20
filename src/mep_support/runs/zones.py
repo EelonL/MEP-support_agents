@@ -1,8 +1,9 @@
 """Support zones and layout candidates along a DuctRun.
 
-No engineering rule about supports near elbows/tees/transitions is invented. A fitting body, and a segment the documented assembly cannot serve
-(not horizontal), is UNRESOLVED. The statuses REQUIRED / PREFERRED / DISCOURAGED / FORBIDDEN exist in the vocabulary but are only assigned when
-an authoritative source supplies them; none does today.
+No fitting rule is active by default. A fitting body, and a segment the documented assembly cannot serve
+(not horizontal), is UNRESOLVED. Project-supplied fitting rules can add local
+stations before spacing completion; they do not turn the fitting body into a
+supportable zone.
 """
 
 from __future__ import annotations
@@ -15,6 +16,7 @@ from typing import Callable
 from pydantic import BaseModel, Field
 
 from .model import DuctRun, RunElement, RunElementKind
+from .fitting_support import FittingFace, FittingSupportRule, place_fitting_first
 
 HORIZONTAL_MAX_SLOPE = math.sin(math.radians(5.0))
 
@@ -175,7 +177,9 @@ def _greedy(run: DuctRun, ivs, s_eff: float, p: PlanParams) -> list[float] | Non
     return xs
 
 
-def generate_candidates(run: DuctRun, zones: list[SupportZone], p: PlanParams, probe: Callable[[float], dict] | None = None) -> list[LayoutCandidate]:
+def generate_candidates(run: DuctRun, zones: list[SupportZone], p: PlanParams, probe: Callable[[float], dict] | None = None,
+                        *, fitting_rules: dict[str, FittingSupportRule] | None = None,
+                        fitting_faces: dict[tuple[str, str], FittingFace] | None = None) -> list[LayoutCandidate]:
     ivs = usable_intervals(zones, p)
     out: list[LayoutCandidate] = []
     seen: set[tuple] = set()
@@ -190,6 +194,10 @@ def generate_candidates(run: DuctRun, zones: list[SupportZone], p: PlanParams, p
         out.append(_build_candidate(f"C{len(out) + 1}", strategy, reason, xs, run, zones, p, probe))
 
     g1 = _greedy(run, ivs, p.max_spacing_m, p)
+    if fitting_rules:
+        local = place_fitting_first(run, [], fitting_rules, fitting_faces or {}, ivs, p.max_spacing_m)
+        if local:
+            add("FITTING_FIRST", "project fitting-side supports placed before straight-duct spacing completion", local)
     add("GREEDY_FARTHEST", "fewest supports: each next support as far as the registered maximum spacing allows, only inside ALLOWED zones", g1)
     g2 = _greedy(run, ivs, p.max_spacing_m * p.planning_slack, p)
     add("GREEDY_WITH_SLACK", f"as GREEDY_FARTHEST with spacing x{p.planning_slack}: leaves slack so a relocation does not immediately break the spacing", g2)

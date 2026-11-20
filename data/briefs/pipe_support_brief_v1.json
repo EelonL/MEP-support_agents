@@ -1,8 +1,0 @@
-{
-  "brief_id": "BRIEF-PIPE-REFERENCE",
-  "version": "1.0",
-  "created": "2026-10-06",
-  "model": "NBU_MedicalClinic_Eng-MEP",
-  "support_system_vendor": "fischer/dahl",
-  "text": "Design supports for the selected pipe run using the available engineering evidence and Fischer/Dahl support catalogue.\n\nSelect products deterministically from documented compatibility.\n\nDo not invent missing engineering values.\n\nValidate attachment geometry and clearly identify unresolved engineering decisions.\n\nFirst determine the load cases and the support functions the service requires (gravity support, and any restraint), then select assemblies for those functions. For this demonstration, missing operating data for the water-hammer screening may be supplied only through registered experimental assumptions; derived forces must stay derived values."
-}

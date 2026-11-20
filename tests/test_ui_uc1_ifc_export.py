@@ -1,5 +1,7 @@
 """Selected study rows produce IFC candidates at the measured world coordinates."""
 
+import copy
+
 import ifcopenshell
 import ifcopenshell.geom
 import ifcopenshell.util.placement
@@ -7,8 +9,9 @@ import numpy as np
 import pytest
 
 from ui_uc1.ifc_export import _round_radius, export_study_ifc
+from ui_uc1.collision_bcf import check_collisions
 from mep_support.supports.checker import check_duct_supports
-from tests.fixtures.builder import SyntheticModel
+from tests.fixtures.builder import SyntheticModel, run
 
 
 def _source(tmp_path, *, round_duct=False):
@@ -44,20 +47,45 @@ def test_rectangular_export_selection_and_orientation(tmp_path):
     assert matrix[:3, 3] == pytest.approx([3, 0.3, 1.859])
     assert matrix[:3, 2] == pytest.approx([0, -1, 0])
     assert channel.Representation.Representations[0].Items[0].Depth == pytest.approx(0.6)
-    ducts = file.by_type("IfcDuctSegment")
-    assert len(ducts) == 1
-    surface = ducts[0].Representation.Representations[0].Items[0]
-    assert surface.is_a("IfcTriangulatedFaceSet")
-    xyz = surface.Coordinates.CoordList
-    assert min(point[0] for point in xyz) == pytest.approx(0)
-    assert max(point[0] for point in xyz) == pytest.approx(4)
-    assert min(point[2] for point in xyz) == pytest.approx(1.85)
-    assert all(1 <= index <= len(xyz) for face in surface.CoordIndex for index in face)
+    assert not file.by_type("IfcFlowSegment")
     assert {p.Name for p in file.by_type("IfcPropertySet")} == {"Pset_UC1SupportStudy"}
-    source_pset = next(rel.RelatingPropertyDefinition for rel in ducts[0].IsDefinedBy)
+    source_pset = next(rel.RelatingPropertyDefinition for rel in channel.IsDefinedBy)
     properties = {prop.Name: prop.NominalValue.wrappedValue for prop in source_pset.HasProperties}
-    assert properties["SourceGUID"] == source["source_guid"]
-    assert properties["GeometryProvenance"] == "DERIVED from IFC tessellation"
+    assert properties["SourceDuctGUID"] == source["source_guid"]
+    assert properties["SourceGeometryProvenance"] == "DERIVED from IFC"
+
+
+def test_append_segment_to_combined_ifc_keeps_one_project_and_only_generated_supports(tmp_path):
+    model = SyntheticModel(unit="MILLIMETRE")
+    first = model.duct("First", [0, 0, 2], [4, 0, 2], width=0.3, height=0.2)
+    second = model.duct("Second", [0, 1, 2], [4, 1, 2], width=0.3, height=0.2)
+    path = tmp_path / "ducts.ifc"
+    model.save(path)
+    first_result = _rect_result()
+    first_result["element_uid"] = f"model:{first.GlobalId}"
+    combined = ifcopenshell.file.from_string(export_study_ifc(
+        first_result, [0], source_path=path, source_guid=first.GlobalId).decode())
+    second_result = copy.deepcopy(_rect_result())
+    second_result["element_uid"] = f"model:{second.GlobalId}"
+    second_result["design"]["duct"]["centreline"]["start"][1] = 1
+    second_result["design"]["duct"]["centreline"]["end"][1] = 1
+    for support in second_result["design"]["supports"]:
+        support["centre"][1] = 1
+        for rod in support["rods"]:
+            rod["rod_xy"][1] += 1
+            rod["host"]["hit_point"][1] += 1
+    export_study_ifc(second_result, [0], source_path=path, source_guid=second.GlobalId,
+                     target_ifc=combined)
+    reopened = ifcopenshell.file.from_string(combined.to_string())
+    assert len(reopened.by_type("IfcProject")) == 1
+    assert len(reopened.by_type("IfcBuildingStorey")) == 1
+    assert not reopened.by_type("IfcFlowSegment")
+    assert len(reopened.by_type("IfcElementAssembly")) == 2
+    assert len(reopened.by_type("IfcMember")) == 6
+    source_ids = {prop.NominalValue.wrappedValue for assembly in reopened.by_type("IfcElementAssembly")
+                  for rel in assembly.IsDefinedBy for prop in rel.RelatingPropertyDefinition.HasProperties
+                  if prop.Name == "SourceDuctGUID"}
+    assert source_ids == {first.GlobalId, second.GlobalId}
 
 
 def test_export_reuses_verified_cached_source_mesh_without_reopening_ifc(tmp_path):
@@ -68,10 +96,11 @@ def test_export_reuses_verified_cached_source_mesh_without_reopening_ifc(tmp_pat
     exported = ifcopenshell.file.from_string(export_study_ifc(
         _rect_result(), [0], source_path=tmp_path / "not-opened.ifc",
         source_guid="source-guid", source_mesh=mesh).decode())
-    duct = exported.by_type("IfcDuctSegment")[0]
+    assert not exported.by_type("IfcFlowSegment")
+    assembly = exported.by_type("IfcElementAssembly")[0]
     props = {p.Name: p.NominalValue.wrappedValue
-             for p in duct.IsDefinedBy[0].RelatingPropertyDefinition.HasProperties}
-    assert props["MeshOrigin"] == mesh["origin"]
+             for p in assembly.IsDefinedBy[0].RelatingPropertyDefinition.HasProperties}
+    assert props["SourceMeshOrigin"] == mesh["origin"]
     assert len(exported.by_type("IfcMember")) == 3
 
 
@@ -83,7 +112,7 @@ def test_round_export_without_detail_is_incomplete_clamp(tmp_path):
     result["design"]["supports"][0]["host_candidate"] = {"guid": "host", "hit_point": [1, 0, 3]}
     file = ifcopenshell.file.from_string(export_study_ifc(result, [0], **source).decode())
     assert not file.by_type("IfcAnnotation")
-    assert len(file.by_type("IfcDuctSegment")) == 1
+    assert not file.by_type("IfcFlowSegment")
     assert len(file.by_type("IfcElementAssembly")) == 1
     bracket = file.by_type("IfcDiscreteAccessory")[0]
     assert bracket.PredefinedType == "BRACKET"
@@ -196,7 +225,7 @@ def test_selected_detail_without_structure_names_missing_input(tmp_path):
     assert next(check for check in check_duct_supports(file)["supports"][0]["checks"] if check["rule_id"] == "R03")["status"] == "REVIEW"
 
 
-def test_four_candidate_study_resolves_copied_duct_and_proposed_spacing(tmp_path):
+def test_four_candidate_study_keeps_source_reference_and_proposed_spacing(tmp_path):
     model = SyntheticModel(unit="MILLIMETRE")
     duct = model.pipe("Round duct", [0, 0, 2], [7, 0, 2], diameter=0.125,
                       cls="IfcDuctSegment")
@@ -214,11 +243,12 @@ def test_four_candidate_study_resolves_copied_duct_and_proposed_spacing(tmp_path
         result, [0, 1, 2, 3], source_path=source_path, source_guid=duct.GlobalId).decode())
     report = check_duct_supports(exported, source_hvac=source_path)
     rows = report["supports"]
-    copied = exported.by_type("IfcDuctSegment")[0]
+    assert not exported.by_type("IfcFlowSegment")
     assert len(rows) == 4
     assert {row["support_id"] for row in rows} == {
         assembly.GlobalId for assembly in exported.by_type("IfcElementAssembly")}
-    assert {row["duct_id"] for row in rows} == {copied.GlobalId}
+    assert {row["duct_id"] for row in rows} == {None}
+    assert {row["source_duct_guid"] for row in rows} == {duct.GlobalId}
     assert all(len(row["component_ids"]) == 1 for row in rows)
     assert all(row["overall_status"] == "REVIEW" for row in rows)
     assert all(row["proposed_spacing_mm"]["value"] == pytest.approx(1591.9) for row in rows)
@@ -234,7 +264,7 @@ def test_four_candidate_study_resolves_copied_duct_and_proposed_spacing(tmp_path
         assert r03["load_path"]["substrate"]["documented_ids"] == []
         assert "intended support detail" in row["suggested_action"]
         assert "structural model or drawing" in row["suggested_action"]
-    assert report["alignment"]["source_hvac"]["status"] == "ALIGNED"
+    assert report["alignment"]["source_hvac"]["status"] == "UNVERIFIED"
 
 
 def test_four_clamps_export_four_free_ended_preview_rods(tmp_path):
@@ -325,14 +355,30 @@ def test_preview_rod_uses_measured_overhead_host_candidate(tmp_path, host_class)
     assert r03["status"] == "REVIEW"
 
 
-def test_preview_without_host_requires_length_override(tmp_path):
+def test_preview_without_host_uses_assumed_one_metre_free_ended_rod(tmp_path):
     source, model = _source(tmp_path, round_duct=True)
     model.save(source["source_path"])
     result = _rect_result()
     result["design"]["assembly"] = None
     result["design"]["supports"][0]["host_candidate"] = None
-    with pytest.raises(ValueError, match="no usable overhead slab or beam hit"):
-        export_study_ifc(result, [0], **source, preview_mode=True, preview_rod_diameter_m=0.008)
+    exported = ifcopenshell.file.from_string(export_study_ifc(
+        result, [0], **source, preview_mode=True, preview_rod_diameter_m=0.008).decode())
+    rods = exported.by_type("IfcMember")
+    assert len(rods) == 1
+    rod_props = {p.Name: p.NominalValue.wrappedValue
+                 for p in rods[0].IsDefinedBy[0].RelatingPropertyDefinition.HasProperties}
+    assert rod_props["RodLength_m"] == pytest.approx(1.0)
+    assert rod_props["RodLengthProvenance"] == "ASSUMPTION"
+    assert "User-specified 1 m" in rod_props["RodLengthOrigin"]
+    assert "FREE_END" in rod_props["PreviewStatus"]
+    assert len(exported.by_type("IfcDiscreteAccessory")) == 1
+    assembly = exported.by_type("IfcElementAssembly")[0]
+    props = {p.Name: p.NominalValue.wrappedValue
+             for p in assembly.IsDefinedBy[0].RelatingPropertyDefinition.HasProperties}
+    assert props["AssemblyCompleteness"] == "SCHEMATIC_PREVIEW_NO_HOST"
+    assert props["PreviewRodLength_m"] == pytest.approx(1.0)
+    assert props["PreviewRodLengthProvenance"] == "ASSUMPTION"
+    assert "User-specified 1 m" in props["PreviewRodLengthOrigin"]
 
 
 def test_preview_rod_uses_aligned_structural_slab(tmp_path):
@@ -364,6 +410,141 @@ def test_preview_rod_uses_aligned_structural_slab(tmp_path):
     assert assembly_props["HostRelation"] == "GEOMETRIC_HOST_CANDIDATE"
     assert "IntendedSubstrateGUID" not in assembly_props
     assert slab.GlobalId in assembly_props["HostCandidate"]
+
+
+def test_documented_uc1_alignment_allows_measured_structural_hit(tmp_path, monkeypatch):
+    import ui_uc1.ifc_export as exporter
+
+    source, model = _source(tmp_path, round_duct=True)
+    structure = SyntheticModel(unit="MILLIMETRE")
+    slab = structure.host_box("IfcSlab", "Slab", [0, -1, 2.5], [2, 1, 2.7])
+    model.save(source["source_path"])
+    structural_path = tmp_path / "structure.ifc"
+    structure.save(structural_path)
+    monkeypatch.setattr(exporter, "_structural_alignment",
+                        lambda *_args: {"status": "UNVERIFIED", "reason": "Sparse IFC placements"})
+    monkeypatch.setattr(exporter, "documented_structural_alignment",
+                        lambda *_args: {"status": "LIKELY_ALIGNED", "provenance": "DERIVED",
+                                        "reason": "Matching published coordinate specification"})
+    result = _rect_result()
+    result["design"]["assembly"] = None
+    result["design"]["supports"][0]["host_candidate"] = None
+
+    exported = ifcopenshell.file.from_string(export_study_ifc(
+        result, [0], **source, structural_path=structural_path,
+        preview_mode=True, preview_rod_diameter_m=0.008).decode())
+
+    rod = exported.by_type("IfcMember")[0]
+    rod_props = {p.Name: p.NominalValue.wrappedValue
+                 for p in rod.IsDefinedBy[0].RelatingPropertyDefinition.HasProperties}
+    assert rod_props["HostCandidateGUID"] == slab.GlobalId
+    assert rod_props["RodLengthProvenance"] == "DERIVED"
+    assembly = exported.by_type("IfcElementAssembly")[0]
+    props = {p.Name: p.NominalValue.wrappedValue
+             for p in assembly.IsDefinedBy[0].RelatingPropertyDefinition.HasProperties}
+    assert props["StructuralAlignment"] == "LIKELY_ALIGNED"
+    assert props["StructuralAlignmentProvenance"] == "DERIVED"
+    assert props["StructuralAlignmentReason"] == "Matching published coordinate specification"
+
+
+def test_preview_rod_finds_same_ifc_slab_and_derives_length(tmp_path):
+    source, model = _source(tmp_path, round_duct=True)
+    slab = model.host_box("IfcSlab", "Overhead slab", [0, -1, 2.5], [2, 1, 2.7])
+    model.save(source["source_path"])
+    result = _rect_result()
+    result["design"]["assembly"] = None
+    result["design"]["supports"][0]["host_candidate"] = None
+    exported = ifcopenshell.file.from_string(export_study_ifc(
+        result, [0], **source, preview_mode=True, preview_rod_diameter_m=0.008).decode())
+
+    rod = exported.by_type("IfcMember")[0]
+    props = {p.Name: p.NominalValue.wrappedValue
+             for p in rod.IsDefinedBy[0].RelatingPropertyDefinition.HasProperties}
+    assert props["HostCandidateGUID"] == slab.GlobalId
+    assert props["RodLength_m"] == pytest.approx(2.5 - 2.152)
+    assert props["RodLengthProvenance"] == "DERIVED"
+    frame = ifcopenshell.util.placement.get_local_placement(rod.ObjectPlacement)
+    solid = rod.Representation.Representations[0].Items[0]
+    assert frame[:3, 3] + frame[:3, 2] * solid.Depth == pytest.approx([1, 0, 2.5])
+
+
+def test_preview_rod_uses_nearest_hit_across_aligned_models(tmp_path):
+    source, model = _source(tmp_path, round_duct=True)
+    near_slab = model.host_box("IfcSlab", "Near source slab", [0, -1, 2.4], [2, 1, 2.6])
+    structure = SyntheticModel(unit="MILLIMETRE")
+    structure.host_box("IfcSlab", "Far structural slab", [0, -1, 2.8], [2, 1, 3.0])
+    for item in (model, structure):
+        building = item.storey.Decomposes[0].RelatingObject
+        site = building.Decomposes[0].RelatingObject
+        item._place(site, [0, 0, 0])
+        item._place(building, [0, 0, 0])
+    model.save(source["source_path"])
+    structural_path = tmp_path / "structure.ifc"
+    structure.save(structural_path)
+    result = _rect_result()
+    result["design"]["assembly"] = None
+    result["design"]["supports"][0]["host_candidate"] = None
+    exported = ifcopenshell.file.from_string(export_study_ifc(
+        result, [0], **source, structural_path=structural_path,
+        preview_mode=True, preview_rod_diameter_m=0.008).decode())
+
+    rod = exported.by_type("IfcMember")[0]
+    props = {p.Name: p.NominalValue.wrappedValue
+             for p in rod.IsDefinedBy[0].RelatingPropertyDefinition.HasProperties}
+    assert props["HostCandidateGUID"] == near_slab.GlobalId
+    assert props["RodLength_m"] == pytest.approx(2.4 - 2.152)
+
+
+def test_round_clamp_clears_linked_insulation_and_rod_reaches_slab(tmp_path):
+    source, model = _source(tmp_path, round_duct=True)
+    duct = model.f.by_guid(source["source_guid"])
+    covering = run("root.create_entity", model.f, ifc_class="IfcCovering", name="20 mm duct insulation")
+    covering.PredefinedType = "INSULATION"
+    profile = model.f.create_entity("IfcCircleHollowProfileDef", ProfileType="AREA",
+                                    Radius=model._u(0.17), WallThickness=model._u(0.02))
+    model._place(covering, [0, 0, 2], direction=(1, 0, 0))
+    model._extrude(covering, profile, 4.0)
+    model._finish(covering, None)
+    model.f.create_entity("IfcRelCoversBldgElements", GlobalId=ifcopenshell.guid.new(),
+                          RelatingBuildingElement=duct, RelatedCoverings=[covering])
+    slab = model.host_box("IfcSlab", "Overhead slab", [0, -1, 2.6], [2, 1, 2.8])
+    model.save(source["source_path"])
+    result = _rect_result()
+    result["design"]["assembly"] = None
+    result["design"]["supports"][0]["host_candidate"] = None
+    exported = ifcopenshell.file.from_string(export_study_ifc(
+        result, [0], **source, preview_mode=True, preview_rod_diameter_m=0.008).decode())
+
+    clamp = exported.by_type("IfcDiscreteAccessory")[0]
+    clamp_props = {p.Name: p.NominalValue.wrappedValue
+                   for p in clamp.IsDefinedBy[0].RelatingPropertyDefinition.HasProperties}
+    assert clamp_props["SourceDuctRadius_m"] == pytest.approx(0.15)
+    assert clamp_props["ClampRadius_m"] == pytest.approx(0.17)
+    assert clamp_props["CoveringGUID"] == covering.GlobalId
+    assert clamp_props["ClampCenter_m"] == "[1.0, 0.0, 2.0]"
+    settings = ifcopenshell.geom.settings()
+    settings.set("use-world-coords", True)
+    shape = ifcopenshell.geom.create_shape(settings, clamp)
+    clamp_vertices = np.array(shape.geometry.verts, dtype=float).reshape(-1, 3)
+    assert clamp_vertices.mean(axis=0) == pytest.approx([1, 0, 2], abs=1e-6)
+    rod = exported.by_type("IfcMember")[0]
+    rod_props = {p.Name: p.NominalValue.wrappedValue
+                 for p in rod.IsDefinedBy[0].RelatingPropertyDefinition.HasProperties}
+    assert rod_props["HostCandidateGUID"] == slab.GlobalId
+    assert rod_props["RodLength_m"] == pytest.approx(2.6 - 2.172)
+    assert rod_props["RodLengthProvenance"] == "DERIVED"
+    clashes = check_collisions(exported.to_string().encode(), [source["source_path"]])
+    assert not any(issue["source_guid"] == covering.GlobalId for issue in clashes["issues"])
+
+
+def test_round_clamp_rejects_centre_off_measured_axis(tmp_path):
+    source, model = _source(tmp_path, round_duct=True)
+    model.save(source["source_path"])
+    result = _rect_result()
+    result["design"]["assembly"] = None
+    result["design"]["supports"][0]["centre"] = [1, 0.01, 2]
+    with pytest.raises(ValueError, match="Round clamp centre"):
+        export_study_ifc(result, [0], **source)
 
 
 @pytest.mark.parametrize("length,diameter", [(0.4, None), (0, 0.01),

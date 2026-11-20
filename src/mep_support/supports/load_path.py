@@ -73,7 +73,9 @@ def trace_r03(candidate: SupportCandidate, file, products: dict[str, object],
     }
     path = {
         "configuration": configuration,
-        "duct": {"id": candidate.duct_id, "evidence": "Source GUID/UID association" if candidate.study else
+        "duct": {"id": candidate.duct_id, "source_guid": candidate.source_duct_guid,
+                 "evidence": "Source GUID/UID reference; duct geometry is not exported" if candidate.study and not candidate.duct_id else
+                 "Source GUID/UID association" if candidate.study else
                  "IfcRelConnectsElements" if candidate.duct_id else "missing"},
         "clamp": {"ids": by_role["clamp"], "evidence": "IfcRelAggregates membership" if by_role["clamp"] else "missing"},
         "hanger_or_bracket": {"ids": by_role["hanger_or_bracket"],

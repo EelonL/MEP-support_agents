@@ -96,6 +96,7 @@ def inspect_optional_models(study_file, candidates: list[SupportCandidate], *,
                              "input": str(source_hvac),
                              "matched_ducts": sum(source_checks.values()), "checked_ducts": len(source_checks),
                              "reason": "Source GUID, source UID, and copied world mesh agree" if verified else
+                             "Support-only IFC has no copied duct mesh for alignment verification" if not source_checks else
                              "Source identity or copied world mesh could not be verified"}
     if verified:
         source_ids = {candidate.source_duct_guid for candidate in candidates if candidate.source_duct_guid}

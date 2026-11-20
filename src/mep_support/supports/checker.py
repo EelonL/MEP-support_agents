@@ -199,10 +199,10 @@ def _r02(candidate: SupportCandidate, file, occupied: set[str], external_hits: l
 
 
 def _proposed_spacing(candidates: list[SupportCandidate]) -> dict[str, Sourced[float]]:
-    groups: dict[tuple[str, str | None], list[SupportCandidate]] = {}
+    groups: dict[tuple[str, str], list[SupportCandidate]] = {}
     for candidate in candidates:
-        if candidate.study and candidate.duct_id and candidate.station:
-            groups.setdefault((candidate.duct_id, candidate.source_element_uid), []).append(candidate)
+        if candidate.study and candidate.source_duct_guid and candidate.source_element_uid and candidate.station:
+            groups.setdefault((candidate.source_duct_guid, candidate.source_element_uid), []).append(candidate)
     spacing = {}
     for group in groups.values():
         group.sort(key=lambda candidate: candidate.station.value)
@@ -287,6 +287,10 @@ def check_duct_supports(source: str | Path | ifcopenshell.file, *, source_hvac: 
                      "geometry_observations": {key: value.model_dump(mode="json")
                                                for key, value in candidate.geometry_observations.items()},
                      "source_duct_guid": candidate.source_duct_guid,
+                     "source_duct_reference_source": Sourced(
+                         value=candidate.source_duct_guid, provenance=Provenance.DERIVED,
+                         origin="Pset_UC1SupportStudy.SourceDuctGUID references the original HVAC IFC"
+                     ).model_dump(mode="json") if candidate.study and candidate.source_duct_guid else None,
                      "source_element_uid": candidate.source_element_uid,
                      "duct_association_source": Sourced(
                          value=candidate.duct_id, provenance=Provenance.DERIVED,

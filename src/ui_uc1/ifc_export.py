@@ -17,12 +17,16 @@ from mep_support.design.workflow import first_hit_up
 from mep_support.research.host_feasibility import _Hosts
 from mep_support.research.hostgeom import load_hosts
 from mep_support.supports.context import _structural_alignment
+from .bim4lca import documented_structural_alignment
 
 
 ROUND_BAND_WIDTH = Sourced(value=0.020, provenance=Provenance.ASSUMPTION,
                            origin="Schematic clamp band width; not manufacturer CAD", unit="m")
 ROUND_BAND_THICKNESS = Sourced(value=0.002, provenance=Provenance.ASSUMPTION,
                                origin="Schematic clamp band thickness; not manufacturer CAD", unit="m")
+NO_HOST_PREVIEW_ROD_LENGTH = Sourced(value=1.0, provenance=Provenance.ASSUMPTION,
+                                     origin="User-specified 1 m schematic rod when no overhead slab or beam is found",
+                                     unit="m")
 
 
 def _property(file, name: str, value: object):
@@ -154,9 +158,9 @@ def _selected_detail_parts(file, context, storey, detail: dict, host, metadata: 
     return parts
 
 
-def _source_duct(file, context, storey, path: Path, guid: str, uid: str, name: str,
-                 mesh: dict | None = None) -> np.ndarray:
-    """Include the source duct's measured IFC triangles in world metres."""
+def _source_duct_vertices(path: Path, guid: str, uid: str,
+                          mesh: dict | None = None) -> tuple[np.ndarray, str]:
+    """Read measured source geometry without adding the duct to the study IFC."""
     if mesh is None:
         source_file = ifcopenshell.open(str(path))
         try:
@@ -184,22 +188,7 @@ def _source_duct(file, context, storey, path: Path, guid: str, uid: str, name: s
         raise ValueError("Selected duct geometry is unavailable: empty triangle mesh")
     if not np.all(np.isfinite(vertices)) or np.any(faces < 0) or np.any(faces >= len(vertices)):
         raise ValueError("Selected duct mesh has invalid coordinates or triangle indices")
-    points = file.create_entity("IfcCartesianPointList3D", CoordList=vertices.tolist())
-    surface = file.create_entity("IfcTriangulatedFaceSet", Coordinates=points, Closed=False,
-                                 CoordIndex=(faces + 1).tolist())
-    representation = file.create_entity("IfcShapeRepresentation", ContextOfItems=context,
-                                         RepresentationIdentifier="Body", RepresentationType="Tessellation",
-                                         Items=[surface])
-    product = ifcopenshell.api.run("root.create_entity", file, ifc_class="IfcDuctSegment",
-                                   name=name or "Source duct segment")
-    product.Representation = file.create_entity("IfcProductDefinitionShape", Representations=[representation])
-    ifcopenshell.api.run("spatial.assign_container", file, products=[product], relating_structure=storey)
-    _tag(file, product, {"SourceElementUID": uid, "SourceGUID": guid,
-                         "GeometryProvenance": "DERIVED from IFC tessellation",
-                         "MeshOrigin": mesh_origin,
-                         "CoordinateSystem": "Source IFC world coordinates, metres",
-                         "Representation": "Source duct triangle mesh"})
-    return vertices
+    return vertices, mesh_origin
 
 
 def _round_radius(vertices: np.ndarray, start, end, stated_diameter_mm: float | None) -> Sourced[float] | None:
@@ -240,6 +229,39 @@ def _round_radius(vertices: np.ndarray, start, end, stated_diameter_mm: float | 
                        origin="IFC diameter verified against circular IFC mesh", unit="m")
     return Sourced(value=radius, provenance=Provenance.DERIVED,
                    origin="Measured circular IFC mesh; IFC diameter remains missing", unit="m")
+
+
+def _insulation_sections(source_ifc, source_guid: str, start_axis, end_axis) -> tuple[list[dict], bool]:
+    """Measure coverings explicitly attached to this duct, in source world metres."""
+    duct = source_ifc.by_guid(source_guid)
+    direction = np.asarray(end_axis, dtype=float) - np.asarray(start_axis, dtype=float)
+    direction /= np.linalg.norm(direction)
+    settings = ifcopenshell.geom.settings()
+    settings.set("use-world-coords", True)
+    sections = []
+    unknown_covering = False
+    for relation in getattr(duct, "HasCoverings", ()) or ():
+        if not relation.is_a("IfcRelCoversBldgElements"):
+            continue
+        for covering in relation.RelatedCoverings:
+            if not covering.is_a("IfcCovering") or covering.PredefinedType != "INSULATION":
+                continue
+            if covering.Representation is None:
+                unknown_covering = True
+                continue
+            try:
+                shape = ifcopenshell.geom.create_shape(settings, covering)
+                vertices = np.asarray(shape.geometry.verts, dtype=float).reshape(-1, 3)
+                outer = _round_radius(vertices, start_axis, end_axis, None)
+            except (RuntimeError, ValueError, TypeError):
+                outer = None
+            if outer is None or not len(vertices):
+                unknown_covering = True
+                continue
+            stations = (vertices - np.asarray(start_axis, dtype=float)) @ direction
+            sections.append({"guid": covering.GlobalId, "radius": outer,
+                             "start_m": float(stations.min()), "end_m": float(stations.max())})
+    return sections, unknown_covering
 
 
 def _round_bracket(file, context, storey, centre: np.ndarray, axis: np.ndarray,
@@ -316,10 +338,14 @@ def export_study_ifc(result: dict, selected_indices: list[int], *,
                      preview_rod_diameter_m: float | None = None,
                      source_mesh: dict | None = None,
                      source_ifc=None, structural_ifc=None,
-                     structural_host_index: _Hosts | None = None) -> bytes:
+                     structural_host_index: _Hosts | None = None,
+                     source_host_index: _Hosts | None = None,
+                     covering_cache: dict | None = None,
+                     target_ifc=None) -> bytes:
     """Return a metre-unit IFC4 containing only selected study candidates.
 
     The file is a separate study artifact, not a modified copy of the source IFC.
+    A target IFC appends another segment to an existing study project.
     """
     if result.get("status") != "UNRESOLVED" or not isinstance(result.get("design"), dict):
         raise ValueError("Only a completed, unresolved support study can be exported")
@@ -342,36 +368,72 @@ def export_study_ifc(result: dict, selected_indices: list[int], *,
     if any(supports[i]["index"] != i for i in indices):
         raise ValueError("Support rows no longer match the study")
     round_study = design["assembly"] is None
+    source_model = (source_ifc if source_ifc is not None else
+                    ifcopenshell.open(str(source_path))) if round_study else source_ifc
     structural = (structural_ifc if structural_ifc is not None else
                   ifcopenshell.open(str(structural_path)) if structural_path is not None else None)
-    alignment = _structural_alignment(source_ifc if source_ifc is not None else
+    alignment = _structural_alignment(source_model if source_model is not None else
                                       ifcopenshell.open(str(source_path)), structural) if structural else None
+    if alignment is not None and alignment["status"] == "UNVERIFIED" and structural_path is not None:
+        alignment = (documented_structural_alignment(source_model if source_model is not None else
+                                                     ifcopenshell.open(str(source_path)),
+                                                     structural, Path(structural_path)) or alignment)
     structural_ready = alignment is not None and alignment["status"] in ("ALIGNED", "LIKELY_ALIGNED")
     structural_hosts = None
     if round_study and preview_mode and preview_rod_length_m is None and structural_ready:
         structural_hosts = (structural_host_index if structural_host_index is not None else
                             _Hosts(load_hosts(structural, str(structural_path),
                                               classes=("IfcSlab", "IfcBeam")).meshes))
-    file = ifcopenshell.api.run("project.create_file", version="IFC4")
-    project = ifcopenshell.api.run("root.create_entity", file, ifc_class="IfcProject", name="UC1 support study")
-    ifcopenshell.api.run("unit.assign_unit", file, length={"is_metric": True, "raw": "METRE"})
-    model = ifcopenshell.api.run("context.add_context", file, context_type="Model")
-    body = ifcopenshell.api.run("context.add_context", file, context_type="Model",
-                                context_identifier="Body", target_view="MODEL_VIEW", parent=model)
-    site = ifcopenshell.api.run("root.create_entity", file, ifc_class="IfcSite", name="Study site")
-    building = ifcopenshell.api.run("root.create_entity", file, ifc_class="IfcBuilding", name="Study building")
-    storey = ifcopenshell.api.run("root.create_entity", file, ifc_class="IfcBuildingStorey",
-                                  name=design["duct"].get("storey") or "Source storey unknown")
-    for parent, child in ((project, site), (site, building), (building, storey)):
-        ifcopenshell.api.run("aggregate.assign_object", file, products=[child], relating_object=parent)
+    source_hosts = None
+    if round_study and preview_mode and preview_rod_length_m is None:
+        source_hosts = (source_host_index if source_host_index is not None else
+                        _Hosts(load_hosts(source_model, str(source_path),
+                                          classes=("IfcSlab", "IfcBeam")).meshes))
+    if target_ifc is None:
+        file = ifcopenshell.api.run("project.create_file", version="IFC4")
+        project = ifcopenshell.api.run("root.create_entity", file, ifc_class="IfcProject", name="UC1 support study")
+        ifcopenshell.api.run("unit.assign_unit", file, length={"is_metric": True, "raw": "METRE"})
+        model = ifcopenshell.api.run("context.add_context", file, context_type="Model")
+        body = ifcopenshell.api.run("context.add_context", file, context_type="Model",
+                                    context_identifier="Body", target_view="MODEL_VIEW", parent=model)
+        site = ifcopenshell.api.run("root.create_entity", file, ifc_class="IfcSite", name="Study site")
+        building = ifcopenshell.api.run("root.create_entity", file, ifc_class="IfcBuilding", name="Study building")
+        for parent, child in ((project, site), (site, building)):
+            ifcopenshell.api.run("aggregate.assign_object", file, products=[child], relating_object=parent)
+    else:
+        file = target_ifc
+        body = next((context for context in file.by_type("IfcGeometricRepresentationSubContext")
+                     if context.ContextIdentifier == "Body"), None)
+        buildings = file.by_type("IfcBuilding")
+        if len(file.by_type("IfcProject")) != 1 or len(buildings) != 1 or body is None:
+            raise ValueError("Combined study IFC has no usable project, building, or Body context")
+        building = buildings[0]
+    storey_name = design["duct"].get("storey") or "Source storey unknown"
+    storey = next((candidate for candidate in file.by_type("IfcBuildingStorey")
+                   if candidate.Name == storey_name), None)
+    if storey is None:
+        storey = ifcopenshell.api.run("root.create_entity", file, ifc_class="IfcBuildingStorey",
+                                      name=storey_name)
+        ifcopenshell.api.run("aggregate.assign_object", file, products=[storey], relating_object=building)
     duct = design["duct"]
-    source_vertices = _source_duct(file, body, storey, Path(source_path), source_guid, result["element_uid"],
-                                   duct.get("name") or "", mesh=source_mesh)
+    source_vertices, mesh_origin = _source_duct_vertices(Path(source_path), source_guid,
+                                                         result["element_uid"], mesh=source_mesh)
     round_section = (_round_radius(source_vertices, duct["centreline"]["start"], duct["centreline"]["end"],
                                    duct.get("diameter_mm")) if round_study else None)
+    insulation_sections, unknown_insulation = [], False
+    if round_study:
+        cache_key = (str(source_path), source_guid)
+        if covering_cache is not None and cache_key in covering_cache:
+            insulation_sections, unknown_insulation = covering_cache[cache_key]
+        else:
+            insulation_sections, unknown_insulation = _insulation_sections(
+                source_model, source_guid, duct["centreline"]["start"], duct["centreline"]["end"])
+            if covering_cache is not None:
+                covering_cache[cache_key] = (insulation_sections, unknown_insulation)
     if preview_mode and round_section is not None and preview_diameter.value >= 2 * round_section.value:
         raise ValueError("Preview rod diameter must be smaller than the measured duct outer diameter")
-    common = {"SourceElementUID": result["element_uid"], "StudyStatus": result["status"],
+    common = {"SourceElementUID": result["element_uid"], "SourceDuctGUID": source_guid,
+              "SourceMeshOrigin": mesh_origin, "StudyStatus": result["status"],
               "DesignStatus": design["design_status"], "SourceGeometryProvenance": "DERIVED from IFC",
               "LayoutProvenance": "DERIVED from IFC geometry and ASSUMPTION spacing/offset",
               "EngineeringApproval": "UNRESOLVED", "CoordinateSystem": "Source IFC world coordinates, metres"}
@@ -384,15 +446,37 @@ def export_study_ifc(result: dict, selected_indices: list[int], *,
         if not np.all(np.isfinite(centre)):
             raise ValueError("Support centre has non-finite coordinates")
         if round_study:
-            if round_section is None:
+            if round_section is None or unknown_insulation:
                 _station_annotation(file, body, storey, centre, i, metadata,
-                                    support.get("host_candidate"), "Circular duct section could not be verified")
+                                    support.get("host_candidate"),
+                                    "Insulation covering geometry could not be verified" if unknown_insulation else
+                                    "Circular duct section could not be verified")
                 continue
             radius = round_section.value
             start_axis = np.asarray(duct["centreline"]["start"], dtype=float)
             end_axis = np.asarray(duct["centreline"]["end"], dtype=float)
             axis = end_axis - start_axis
-            axis /= np.linalg.norm(axis)
+            axis_length = float(np.linalg.norm(axis))
+            axis /= axis_length
+            station_on_axis = float((centre - start_axis) @ axis)
+            closest_axis_point = start_axis + station_on_axis * axis
+            if (not -0.002 <= station_on_axis <= axis_length + 0.002 or
+                    abs(station_on_axis - float(station)) > 0.002 or
+                    float(np.linalg.norm(centre - closest_axis_point)) > 0.002):
+                raise ValueError("Round clamp centre is not at its measured duct-axis station")
+            covering_at_station = [row for row in insulation_sections
+                                   if row["start_m"] - ROUND_BAND_WIDTH.value / 2 <= station_on_axis <=
+                                   row["end_m"] + ROUND_BAND_WIDTH.value / 2]
+            covering = max(covering_at_station, key=lambda row: row["radius"].value) if covering_at_station else None
+            if covering is not None:
+                if covering["radius"].value < radius - 0.002:
+                    raise ValueError("Linked insulation outer radius is smaller than the source duct radius")
+                radius = max(radius, covering["radius"].value)
+            clamp_metadata = {**metadata, "SourceDuctRadius_m": round_section.value,
+                              "ClampRadius_m": radius, "ClampRadiusProvenance": "DERIVED",
+                              "ClampCenter_m": json.dumps(centre.tolist()),
+                              "ClampCenterProvenance": "DERIVED: measured duct axis and station",
+                              "CoveringGUID": covering["guid"] if covering else None}
             assembly = ifcopenshell.api.run("root.create_entity", file, ifc_class="IfcElementAssembly",
                                             name=f"Unverified round duct support candidate {i + 1}")
             assembly.PredefinedType = "USERDEFINED"
@@ -409,9 +493,10 @@ def export_study_ifc(result: dict, selected_indices: list[int], *,
                             any(part["role"] == "Fixing" for part in detail["components"]) and
                             bool(detail.get("fixing_source")))
             parts = [_round_bracket(file, body, storey, centre, axis, radius,
-                                    {**metadata, "Radius_m": radius,
-                                     "RadiusProvenance": round_section.provenance.value,
-                                     "RadiusOrigin": round_section.origin})]
+                                    {**clamp_metadata, "Radius_m": radius,
+                                     "RadiusProvenance": "DERIVED",
+                                     "RadiusOrigin": ("Measured linked IFC insulation outer surface" if covering else
+                                                      round_section.origin)})]
             clamp_connection = centre + np.array([0., 0., radius + ROUND_BAND_THICKNESS.value])
             completeness = "CLAMP_ONLY_NO_HOST"
             intended_host = None
@@ -443,16 +528,20 @@ def export_study_ifc(result: dict, selected_indices: list[int], *,
             if preview_mode and completeness == "CLAMP_ONLY_NO_HOST":
                 start = clamp_connection
                 proposed_host = None
+                end = None
+                preview_length = None
+                preview_status = None
                 if preview_rod_length_m is None:
-                    if structural_hosts is not None:
-                        structural_hit = first_hit_up(structural_hosts, start, classes=("IfcSlab", "IfcBeam"))
-                        if structural_hit is not None:
-                            mesh = structural_hit["mesh"]
-                            proposed_host = {"guid": mesh.guid, "model": mesh.model_id,
-                                             "class": mesh.host_class, "name": mesh.name,
-                                             "hit_point": structural_hit["point"].tolist(),
-                                             "classification": "GEOMETRIC_HOST_CANDIDATE",
-                                             "anchor_design": "NOT_PERFORMED"}
+                    hits = [hit for hosts in (structural_hosts, source_hosts) if hosts is not None
+                            if (hit := first_hit_up(hosts, start, classes=("IfcSlab", "IfcBeam"))) is not None]
+                    if hits:
+                        nearest = min(hits, key=lambda hit: hit["up_m"])
+                        mesh = nearest["mesh"]
+                        proposed_host = {"guid": mesh.guid, "model": mesh.model_id,
+                                         "class": mesh.host_class, "name": mesh.name,
+                                         "hit_point": nearest["point"].tolist(),
+                                         "classification": "GEOMETRIC_HOST_CANDIDATE",
+                                         "anchor_design": "NOT_PERFORMED"}
                     if (proposed_host is None and isinstance(host, dict) and
                             host.get("class") in ("IfcSlab", "IfcBeam") and
                             host.get("classification") == "GEOMETRIC_HOST_CANDIDATE"):
@@ -460,44 +549,51 @@ def export_study_ifc(result: dict, selected_indices: list[int], *,
                         if (hit.shape == (3,) and np.all(np.isfinite(hit)) and
                                 np.linalg.norm(hit[:2] - start[:2]) <= 0.002 and hit[2] > start[2]):
                             proposed_host = host
-                    if proposed_host is None:
-                        raise ValueError(f"Support {i + 1} has no usable overhead slab or beam hit; enter a preview rod length")
-                    preview_host = proposed_host
-                    end = np.asarray(proposed_host["hit_point"], dtype=float)
-                    preview_length = Sourced(value=float(end[2] - start[2]), provenance=Provenance.DERIVED,
-                                             origin="IFC geometric host hit minus IFC duct section and assumed clamp band thickness", unit="m")
+                    if proposed_host is not None:
+                        preview_host = proposed_host
+                        end = np.asarray(proposed_host["hit_point"], dtype=float)
+                        preview_length = Sourced(value=float(end[2] - start[2]), provenance=Provenance.DERIVED,
+                                                 origin="IFC overhead host hit minus IFC duct section and assumed clamp band thickness", unit="m")
+                    else:
+                        preview_length = NO_HOST_PREVIEW_ROD_LENGTH
+                        end = start + np.array([0., 0., preview_length.value])
                 else:
                     preview_length = Sourced(value=float(preview_rod_length_m), provenance=Provenance.ASSUMPTION,
                                              origin="Explicit schematic preview parameter", unit="m")
                     end = start + np.array([0., 0., preview_length.value])
-                preview_status = ("UNVERIFIED; GEOMETRIC_HOST_CANDIDATE; NO_FIXING" if proposed_host else
-                                  "UNVERIFIED; FREE_END; NO_STRUCTURAL_HOST")
-                parts.append(_member(file, body, storey, f"Unverified preview hanger rod {i + 1}",
-                                     start, end, "round", preview_diameter.value,
-                                     {**metadata, "PartRole": "Preview hanger rod",
-                                      "PreviewStatus": preview_status,
-                                      "GeometryProvenance": "DERIVED host endpoint; ASSUMPTION clamp band and rod diameter" if proposed_host else "ASSUMPTION: explicit schematic preview parameters",
-                                      "RodLength_m": preview_length.value,
-                                      "RodLengthProvenance": preview_length.provenance.value,
-                                      "RodLengthOrigin": preview_length.origin,
-                                      "RodDiameter_m": preview_diameter.value,
-                                      "RodDiameterProvenance": preview_diameter.provenance.value,
-                                      "RodDiameterOrigin": preview_diameter.origin,
-                                      "Start_m": json.dumps(start.tolist()),
-                                      "End_m": json.dumps(end.tolist()),
-                                      "EndpointProvenance": "DERIVED from IFC host hit and duct section; ASSUMPTION clamp band" if proposed_host else "DERIVED from IFC duct section and ASSUMPTION rod length",
-                                      "HostRelation": "GEOMETRIC_HOST_CANDIDATE; NO_FIXING" if proposed_host else "NONE; FREE_END",
-                                      "HostCandidateGUID": proposed_host["guid"] if proposed_host else None,
-                                      "FixingDesign": "NOT_PROVIDED"}))
-                completeness = "SCHEMATIC_PREVIEW_HOST_CANDIDATE" if proposed_host else "SCHEMATIC_PREVIEW_NO_HOST"
+                if end is not None:
+                    preview_status = ("UNVERIFIED; GEOMETRIC_HOST_CANDIDATE; NO_FIXING" if proposed_host else
+                                      "UNVERIFIED; FREE_END; NO_STRUCTURAL_HOST")
+                    parts.append(_member(file, body, storey, f"Unverified preview hanger rod {i + 1}",
+                                         start, end, "round", preview_diameter.value,
+                                     {**clamp_metadata, "PartRole": "Preview hanger rod",
+                                          "PreviewStatus": preview_status,
+                                          "GeometryProvenance": "DERIVED host endpoint; ASSUMPTION clamp band and rod diameter" if proposed_host else "DERIVED clamp start; ASSUMPTION rod length and diameter",
+                                          "RodLength_m": preview_length.value,
+                                          "RodLengthProvenance": preview_length.provenance.value,
+                                          "RodLengthOrigin": preview_length.origin,
+                                          "RodDiameter_m": preview_diameter.value,
+                                          "RodDiameterProvenance": preview_diameter.provenance.value,
+                                          "RodDiameterOrigin": preview_diameter.origin,
+                                          "Start_m": json.dumps(start.tolist()),
+                                          "End_m": json.dumps(end.tolist()),
+                                          "EndpointProvenance": "DERIVED from IFC host hit and duct section; ASSUMPTION clamp band" if proposed_host else "DERIVED from IFC duct section and ASSUMPTION rod length",
+                                          "HostRelation": "GEOMETRIC_HOST_CANDIDATE; NO_FIXING" if proposed_host else "NONE; FREE_END",
+                                          "HostCandidateGUID": proposed_host["guid"] if proposed_host else None,
+                                          "FixingDesign": "NOT_PROVIDED"}))
+                    completeness = "SCHEMATIC_PREVIEW_HOST_CANDIDATE" if proposed_host else "SCHEMATIC_PREVIEW_NO_HOST"
             ifcopenshell.api.run("aggregate.assign_object", file, products=parts, relating_object=assembly)
-            _tag(file, assembly, {**metadata, "Radius_m": radius,
-                                  "RadiusProvenance": round_section.provenance.value,
-                                  "RadiusOrigin": round_section.origin,
+            _tag(file, assembly, {**clamp_metadata, "Radius_m": radius,
+                                  "RadiusProvenance": "DERIVED",
+                                  "RadiusOrigin": ("Measured linked IFC insulation outer surface" if covering else
+                                                   round_section.origin),
                                   "AssemblyCompleteness": completeness, "ProductSelection": "NONE",
                                   "PreviewStatus": preview_status if completeness.startswith("SCHEMATIC_PREVIEW_") else None,
+                                  "RodOmissionReason": "No usable overhead slab or beam hit" if preview_mode and
+                                                       completeness == "CLAMP_ONLY_NO_HOST" else None,
                                   "PreviewRodLength_m": preview_length.value if completeness.startswith("SCHEMATIC_PREVIEW_") else None,
                                   "PreviewRodLengthProvenance": preview_length.provenance.value if completeness.startswith("SCHEMATIC_PREVIEW_") else None,
+                                  "PreviewRodLengthOrigin": preview_length.origin if completeness.startswith("SCHEMATIC_PREVIEW_") else None,
                                   "PreviewRodDiameter_m": preview_diameter.value if completeness.startswith("SCHEMATIC_PREVIEW_") else None,
                                   "PreviewRodDiameterProvenance": preview_diameter.provenance.value if completeness.startswith("SCHEMATIC_PREVIEW_") else None,
                                   "LoadAndCapacityCheck": "NOT_PERFORMED", "FixingDesign": "NOT_PERFORMED",
@@ -508,6 +604,8 @@ def export_study_ifc(result: dict, selected_indices: list[int], *,
                                   "IntendedSubstrateProvenance": "RULE: selected detail GUID verified in aligned structural IFC" if intended_host else None,
                                   "StructuralModel": str(structural_path) if structural_path else None,
                                   "StructuralAlignment": alignment["status"] if alignment else "NOT_PROVIDED",
+                                  "StructuralAlignmentReason": alignment["reason"] if alignment else None,
+                                  "StructuralAlignmentProvenance": alignment.get("provenance", "DERIVED") if alignment else None,
                                   "SupportDetailSource": detail.get("source") if detail_ready else None,
                                   "SupportDetailProvenance": "RULE: selected support detail" if detail_ready else None,
                                   "FixingDetailSource": detail.get("fixing_source") if detail_ready else None,

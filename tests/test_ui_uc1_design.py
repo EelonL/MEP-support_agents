@@ -1,5 +1,6 @@
 """The UC1 study only calculates what the selected IFC geometry supports."""
 
+from ui_uc1 import design_case
 from ui_uc1.design_case import design_case_segment
 from mep_support.design.round_duct import design_round_duct_segment
 from mep_support.research.hostgeom import HostMesh
@@ -85,3 +86,32 @@ def test_unclassified_section_stays_blocked(make_model, extract):
     result = design_case_segment(_analysis(element), element.uid)
     assert result["status"] == "BLOCKED"
     assert any("missing dimensions" in reason for reason in result["reasons"])
+
+
+def test_round_area_study_works_without_unrelated_fischer_catalog(make_model, extract, monkeypatch, tmp_path):
+    model = make_model()
+    model.pipe("Round duct", (0, 0, 2), (4, 0, 2), diameter=0.25, cls="IfcDuctSegment")
+    path = tmp_path / "round.ifc"
+    model.save(path)
+    element = extract(model).elements[0]
+    monkeypatch.setattr(design_case, "ROOT", tmp_path)  # no manufacturer files
+    monkeypatch.setattr(design_case, "cache_path", lambda *_args, **_kwargs: tmp_path / "probe.json.gz")
+    monkeypatch.setattr(design_case, "load_bundle", lambda _root: (_ for _ in ()).throw(
+        AssertionError("round geometry must not load the complete catalog bundle")))
+    result = design_case_segment(_analysis(element), element.uid,
+                                 study_source=(element, path, "synthetic"))
+    assert result["status"] == "UNRESOLVED"
+    assert result["design"]["n_supports"] > 0
+    assert any("Optional ETS NORD statement context unavailable" in note
+               for note in result["validation_notes"])
+
+
+def test_rectangular_study_reports_missing_required_catalog(make_model, extract, monkeypatch):
+    model = make_model()
+    model.duct("Rectangular duct", (0, 0, 2), (4, 0, 2), width=0.4, height=0.3)
+    element = extract(model).elements[0]
+    monkeypatch.setattr(design_case, "load_bundle", lambda _root: (_ for _ in ()).throw(
+        FileNotFoundError("manufacturer.json")))
+    result = design_case_segment(_analysis(element), element.uid)
+    assert result["status"] == "BLOCKED"
+    assert "manufacturer.json" in result["reasons"][0]

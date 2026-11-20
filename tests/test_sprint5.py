@@ -20,6 +20,7 @@ from mep_support.domain import DerivedGeometry, ElementCategory, ElementSource, 
 from mep_support.provenance import Provenance, Sourced
 from mep_support.runs.context import duct_mass_investigation, thickness_mm_from_statement
 from mep_support.runs.model import RunElementKind, classify_fitting, reconstruct_run
+from mep_support.runs.fitting_support import FittingFace, FittingSupportRule, fitting_checks, place_fitting_first
 from mep_support.runs.obstacles import ObstacleMesh
 from mep_support.runs.report import generate_bom, why_support
 from mep_support.runs.spatial import CollisionClass, Scene
@@ -34,6 +35,7 @@ from mep_support.runs.support_design import (
     find_relocation,
     initial_layout,
     replan_global,
+    revision_step,
     revise_until_stable,
     validate_layout,
 )
@@ -172,6 +174,88 @@ def test_support_zones_do_not_invent_fitting_rules(bundle):
     assert z["Z0"].status == ZoneStatus.ALLOWED and z["Z2"].status == ZoneStatus.ALLOWED
     assert z["Z1"].status == ZoneStatus.UNRESOLVED and z["Z1"].unresolved_decision and "elbow" in z["Z1"].unresolved_decision
     assert not any(x.status in (ZoneStatus.REQUIRED, ZoneStatus.PREFERRED, ZoneStatus.DISCOURAGED, ZoneStatus.FORBIDDEN) for x in z.values())  # no authoritative source supplies these
+
+
+def test_r04_elbow_checks_each_side_even_when_general_spacing_passes():
+    els, topo = l_run()
+    run = run_of(els, topo)
+    bend = run.fittings[0]
+    rule = FittingSupportRule("ELBOW_90", ("BEFORE", "AFTER"),
+                              Sourced(value=0.3, provenance=Provenance.RULE,
+                                      origin="project-approved fitting detail", unit="m"),
+                              "project-approved Fira 90-degree elbow practice")
+    faces = {(bend.uid, "BEFORE"): FittingFace(bend.uid, "BEFORE", run.segments[0].uid,
+                                                S(bend.station_start, "verified upstream connection plane"), "IFC_PORT"),
+             (bend.uid, "AFTER"): FittingFace(bend.uid, "AFTER", run.segments[1].uid,
+                                               S(bend.station_end, "verified downstream connection plane"), "IFC_PORT")}
+    stations = [bend.station_start - 0.1, bend.station_end + 0.6]
+    assert stations[1] - stations[0] < 3.0  # general spacing is satisfied
+    rows = [row for row in fitting_checks(run, stations, {"ELBOW_90": rule}, faces)
+            if row["fitting_uid"] == bend.uid]
+    assert [(row["side"], row["status"]) for row in rows] == [("BEFORE", "PASS"), ("AFTER", "FAIL")]
+    assert rows[1]["measured_mm"] == pytest.approx(600)
+    assert rows[1]["required_mm"] == pytest.approx(300)
+    assert rows[1]["measured_source"]["provenance"] == "DERIVED"
+    assert rows[1]["required_source"]["provenance"] == "RULE"
+    assert fitting_checks(run, stations, {}, faces)[0]["status"] == "REVIEW"
+    assert fitting_checks(run, stations, {"ELBOW_90": rule}, {})[0]["status"] == "REVIEW"
+    inferred = {**faces, (bend.uid, "AFTER"): FittingFace(bend.uid, "AFTER", run.segments[1].uid,
+                                                           S(bend.station_end, "geometric inference"), "GEOMETRIC_INFERENCE")}
+    assert fitting_checks(run, stations, {"ELBOW_90": rule}, inferred)[1]["status"] == "REVIEW"
+    planned = place_fitting_first(run, stations[:1], {"ELBOW_90": rule}, faces,
+                                  [(0.1, bend.station_start - 0.1),
+                                   (bend.station_end + 0.1, run.total_length_m - 0.1)], 3.0)
+    planned_rows = [row for row in fitting_checks(run, planned, {"ELBOW_90": rule}, faces)
+                    if row["fitting_uid"] == bend.uid]
+    assert all(row["status"] == "PASS" for row in planned_rows)
+    assert stations[0] in planned  # reuse the pre-existing near-side support
+
+
+def test_r04_straight_joint_uses_nearest_side_and_tee_branch_stays_review():
+    els, topo = l_run()
+    run = run_of(els, topo)
+    fitting = run.elements[1]
+    faces = {(fitting.uid, "BEFORE"): FittingFace(fitting.uid, "BEFORE", run.segments[0].uid,
+                                                  S(fitting.station_start, "joint plane before"), "IFC_PORT"),
+             (fitting.uid, "AFTER"): FittingFace(fitting.uid, "AFTER", run.segments[1].uid,
+                                                 S(fitting.station_end, "joint plane after"), "IFC_PORT")}
+    limit = Sourced(value=0.6, provenance=Provenance.RULE, origin="project joint rule", unit="m")
+    joint_run = run.model_copy(update={"elements": [run.elements[0], fitting.model_copy(
+        update={"kind": RunElementKind.OTHER_FITTING, "subtype": "COUPLING"}), run.elements[2]]})
+    rows = [row for row in fitting_checks(joint_run, [fitting.station_start - 0.5],
+                          {"STRAIGHT_JOINT": FittingSupportRule("STRAIGHT_JOINT", ("NEAREST",), limit,
+                                                                 "project joint rule")}, faces)
+            if row["fitting_uid"] == fitting.uid]
+    assert len(rows) == 1 and rows[0]["status"] == "PASS"
+    tee_run = run.model_copy(update={"elements": [run.elements[0], fitting.model_copy(
+        update={"kind": RunElementKind.TEE}), run.elements[2]]})
+    tee_rule = FittingSupportRule("TEE", ("BEFORE", "AFTER", "BRANCH"), limit,
+                                  "project tee rule")
+    tee_rows = [row for row in fitting_checks(tee_run, [fitting.station_start - 0.5, fitting.station_end + 0.5],
+                                             {"TEE": tee_rule}, faces) if row["fitting_uid"] == fitting.uid]
+    assert [row["status"] for row in tee_rows] == ["PASS", "PASS", "REVIEW"]
+
+
+def test_r04_revision_inserts_missing_elbow_side_before_spacing_repair(bundle):
+    els, topo = l_run()
+    ctx = ctx_for(bundle, els, topo, [ROOF()], params=Params5(max_spacing_m=3.0, end_offset_m=0.1))
+    bend = ctx.run.fittings[0]
+    ctx.fitting_rules = {"ELBOW_90": FittingSupportRule(
+        "ELBOW_90", ("BEFORE", "AFTER"),
+        Sourced(value=0.3, provenance=Provenance.RULE, origin="project elbow rule", unit="m"),
+        "project elbow rule")}
+    ctx.fitting_faces = {
+        (bend.uid, "BEFORE"): FittingFace(bend.uid, "BEFORE", ctx.run.segments[0].uid,
+                                          S(bend.station_start, "verified connection plane"), "IFC_PORT"),
+        (bend.uid, "AFTER"): FittingFace(bend.uid, "AFTER", ctx.run.segments[1].uid,
+                                         S(bend.station_end, "verified connection plane"), "IFC_PORT")}
+    layout = initial_layout("C", [bend.station_start - 0.1, bend.station_end + 0.6])
+    before = validate_layout(ctx, layout)
+    assert next(row for row in before.checks if row.subject == f"{bend.uid}:AFTER").status == CheckStatus.FAIL
+    repaired, after, revision, unfixable = revision_step(ctx, layout, before, set(), None, 1)
+    assert revision is not None and unfixable is None
+    assert len(repaired.supports) == 3
+    assert next(row for row in after.checks if row.subject == f"{bend.uid}:AFTER").status == CheckStatus.PASS
 
 
 def test_vertical_segment_zone_is_unresolved():

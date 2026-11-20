@@ -288,6 +288,7 @@ def identify_duct_supports(source: str | Path | ifcopenshell.file) -> list[Suppo
         ids = {root_id, *members}
         connected = {other for guid in ids for other in links.get(guid, ())}
         ducts = sorted(g for g in connected if g in products and _is_duct(products[g]))
+        source_guid = source_uid = None
         if study is not None:
             source_guid = study.get("SourceDuctGUID")
             source_uid = study.get("SourceElementUID")
@@ -300,7 +301,9 @@ def identify_duct_supports(source: str | Path | ifcopenshell.file) -> list[Suppo
         substrates = sorted(g for g in connected if g in products and _is_substrate(products[g]))
         reasons = []
         if len(ducts) != 1:
-            reasons.append("Supported duct connection is missing or ambiguous")
+            reasons.append("Source duct is referenced but not modeled in this support-only IFC"
+                           if study is not None and source_guid and source_uid and not ducts else
+                           "Supported duct connection is missing or ambiguous")
         if not substrates:
             reasons.append("Fixing substrate connection is missing")
         if unresolved:

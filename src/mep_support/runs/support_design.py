@@ -17,6 +17,7 @@ from ..catalog.s36_logic import CHANNEL_CODE, S36Bundle, STANDARD_GRAVITY, check
 from ..design.tagged import Tagged
 from ..design.workflow import CHANNEL_HEIGHT_M, CHANNEL_STOCK_M, ROD_STOCK, DesignParams, _span_mm
 from .model import DuctRun, RunElementKind
+from .fitting_support import FittingFace, FittingSupportRule, fitting_checks, place_fitting_first
 from .spatial import Collision, CollisionClass, Scene
 from .zones import PlanParams, SupportZone, ZoneStatus, usable_intervals
 
@@ -61,6 +62,8 @@ class RunContext:
     assumptions: dict[str, Tagged] = field(default_factory=dict)
     cache: dict = field(default_factory=dict)
     adapter: object | None = None  # optional: an object with build(x) / validate(layout) / feasibility_row(x) so the same relocation and revision engine serves other assemblies (Sprint 5.5 pipes)
+    fitting_rules: dict[str, FittingSupportRule] = field(default_factory=dict)
+    fitting_faces: dict[tuple[str, str], FittingFace] = field(default_factory=dict)
 
 
 # ------------------------------------------------------------------------------------------------ models
@@ -301,6 +304,12 @@ def validate_layout(ctx: RunContext, layout: Layout) -> LayoutValidationResult:
         checks.append(Check(check_id=cid, subject=subject, status=status, message=msg, evidence=ev, data=data))
 
     spacing_ev = "max_support_spacing: EXPERIMENTAL_ASSUMPTION"
+    for row in fitting_checks(run, xs, ctx.fitting_rules, ctx.fitting_faces):
+        status = {"PASS": CheckStatus.PASS, "FAIL": CheckStatus.FAIL,
+                  "REVIEW": CheckStatus.UNRESOLVED}[row["status"]]
+        data = {key: value for key, value in row.items() if key not in ("status", "reason")}
+        add("R04.fitting", f"{row['fitting_uid']}:{row['side'] or 'RULE'}", status,
+            row["reason"], row.get("rule_source", "NO_EVIDENCE"), **data)
     for i in range(len(xs) - 1):
         gap = xs[i + 1] - xs[i]
         ok = gap <= p.max_spacing_m + 1e-9
@@ -508,7 +517,24 @@ def revision_step(ctx: RunContext, layout: Layout, val: LayoutValidationResult, 
     if emit:
         emit("LAYOUT_REVISION_STARTED", "support_planning", {"layout": layout.layout_id, "issue": issue.check_id, "subject": issue.subject,
                                                              "message": f"{layout.layout_id}: {issue.check_id} failed for {issue.subject}: {issue.message[:110]}"})
-    if sid and issue.check_id in ("host.rod", "rod_path.clash", "channel.clash", "assembly.rod_stock", "zone.allowed", "attachment.clash", "clamp.clash", "brace.feasible"):
+    if issue.check_id == "R04.fitting":
+        current = layout.stations()
+        proposed = place_fitting_first(ctx.run, current, ctx.fitting_rules, ctx.fitting_faces,
+                                       usable_intervals(ctx.zones, ctx.params.plan()), ctx.params.max_spacing_m)
+        additions = [x for x in proposed if all(abs(x - old) > 1e-6 for old in current)]
+        face = ctx.fitting_faces.get((issue.data.get("fitting_uid"), issue.data.get("side")))
+        additions.sort(key=lambda x: abs(x - face.station_m.value) if face else x)
+        station = next((x for x in additions if all(abs(x - old) >= ctx.params.min_support_separation_m
+                                                    for old in current) and _build(ctx, x).support_ok and
+                        any(row["fitting_uid"] == issue.data.get("fitting_uid") and
+                            row["side"] == issue.data.get("side") and row["status"] == "PASS"
+                            for row in fitting_checks(ctx.run, current + [x], ctx.fitting_rules,
+                                                      ctx.fitting_faces))), None)
+        plan = ({"changes": [Change(action="INSERT", support_id="", from_station=None, to_station=station,
+                                    distance_moved_m=None, reason=f"{issue.check_id}: {issue.message[:140]}",
+                                    constraints_affected=["R04 fitting-side support"], assumptions_affected=[])]}
+                if station is not None else None)
+    elif sid and issue.check_id in ("host.rod", "rod_path.clash", "channel.clash", "assembly.rod_stock", "zone.allowed", "attachment.clash", "clamp.clash", "brace.feasible"):
         plan = find_relocation(ctx, layout, sid, f"{issue.check_id}: {issue.message[:140]}", emit)
     else:  # spacing failure: insert a support
         ch = _find_insertion(ctx, layout.stations(), emit, reason=f"{issue.check_id}: {issue.message[:140]}")
