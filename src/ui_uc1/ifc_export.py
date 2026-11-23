@@ -446,10 +446,9 @@ def export_study_ifc(result: dict, selected_indices: list[int], *,
         if not np.all(np.isfinite(centre)):
             raise ValueError("Support centre has non-finite coordinates")
         if round_study:
-            if round_section is None or unknown_insulation:
+            if round_section is None:
                 _station_annotation(file, body, storey, centre, i, metadata,
                                     support.get("host_candidate"),
-                                    "Insulation covering geometry could not be verified" if unknown_insulation else
                                     "Circular duct section could not be verified")
                 continue
             radius = round_section.value
@@ -471,12 +470,15 @@ def export_study_ifc(result: dict, selected_indices: list[int], *,
             if covering is not None:
                 if covering["radius"].value < radius - 0.002:
                     raise ValueError("Linked insulation outer radius is smaller than the source duct radius")
-                radius = max(radius, covering["radius"].value)
             clamp_metadata = {**metadata, "SourceDuctRadius_m": round_section.value,
                               "ClampRadius_m": radius, "ClampRadiusProvenance": "DERIVED",
                               "ClampCenter_m": json.dumps(centre.tolist()),
                               "ClampCenterProvenance": "DERIVED: measured duct axis and station",
-                              "CoveringGUID": covering["guid"] if covering else None}
+                              "CoveringGUID": covering["guid"] if covering else None,
+                              "CoveringOuterRadius_m": covering["radius"].value if covering else None,
+                              "CoveringOuterRadiusProvenance": covering["radius"].provenance.value if covering else None,
+                              "InsulationGeometryStatus": "UNVERIFIED" if unknown_insulation else
+                                                          "MEASURED_AT_STATION" if covering else "NO_LINKED_COVERING_AT_STATION"}
             assembly = ifcopenshell.api.run("root.create_entity", file, ifc_class="IfcElementAssembly",
                                             name=f"Unverified round duct support candidate {i + 1}")
             assembly.PredefinedType = "USERDEFINED"
@@ -495,8 +497,7 @@ def export_study_ifc(result: dict, selected_indices: list[int], *,
             parts = [_round_bracket(file, body, storey, centre, axis, radius,
                                     {**clamp_metadata, "Radius_m": radius,
                                      "RadiusProvenance": "DERIVED",
-                                     "RadiusOrigin": ("Measured linked IFC insulation outer surface" if covering else
-                                                      round_section.origin)})]
+                                     "RadiusOrigin": round_section.origin})]
             clamp_connection = centre + np.array([0., 0., radius + ROUND_BAND_THICKNESS.value])
             completeness = "CLAMP_ONLY_NO_HOST"
             intended_host = None
@@ -585,8 +586,7 @@ def export_study_ifc(result: dict, selected_indices: list[int], *,
             ifcopenshell.api.run("aggregate.assign_object", file, products=parts, relating_object=assembly)
             _tag(file, assembly, {**clamp_metadata, "Radius_m": radius,
                                   "RadiusProvenance": "DERIVED",
-                                  "RadiusOrigin": ("Measured linked IFC insulation outer surface" if covering else
-                                                   round_section.origin),
+                                  "RadiusOrigin": round_section.origin,
                                   "AssemblyCompleteness": completeness, "ProductSelection": "NONE",
                                   "PreviewStatus": preview_status if completeness.startswith("SCHEMATIC_PREVIEW_") else None,
                                   "RodOmissionReason": "No usable overhead slab or beam hit" if preview_mode and

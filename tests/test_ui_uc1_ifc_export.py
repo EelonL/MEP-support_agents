@@ -495,7 +495,7 @@ def test_preview_rod_uses_nearest_hit_across_aligned_models(tmp_path):
     assert props["RodLength_m"] == pytest.approx(2.4 - 2.152)
 
 
-def test_round_clamp_clears_linked_insulation_and_rod_reaches_slab(tmp_path):
+def test_round_clamp_sits_on_duct_under_linked_insulation_and_rod_reaches_slab(tmp_path):
     source, model = _source(tmp_path, round_duct=True)
     duct = model.f.by_guid(source["source_guid"])
     covering = run("root.create_entity", model.f, ifc_class="IfcCovering", name="20 mm duct insulation")
@@ -519,22 +519,45 @@ def test_round_clamp_clears_linked_insulation_and_rod_reaches_slab(tmp_path):
     clamp_props = {p.Name: p.NominalValue.wrappedValue
                    for p in clamp.IsDefinedBy[0].RelatingPropertyDefinition.HasProperties}
     assert clamp_props["SourceDuctRadius_m"] == pytest.approx(0.15)
-    assert clamp_props["ClampRadius_m"] == pytest.approx(0.17)
+    assert clamp_props["ClampRadius_m"] == pytest.approx(0.15)
     assert clamp_props["CoveringGUID"] == covering.GlobalId
+    assert clamp_props["CoveringOuterRadius_m"] == pytest.approx(0.17)
+    assert clamp_props["InsulationGeometryStatus"] == "MEASURED_AT_STATION"
     assert clamp_props["ClampCenter_m"] == "[1.0, 0.0, 2.0]"
     settings = ifcopenshell.geom.settings()
     settings.set("use-world-coords", True)
     shape = ifcopenshell.geom.create_shape(settings, clamp)
     clamp_vertices = np.array(shape.geometry.verts, dtype=float).reshape(-1, 3)
     assert clamp_vertices.mean(axis=0) == pytest.approx([1, 0, 2], abs=1e-6)
+    assert clamp_vertices[:, 2].min() == pytest.approx(2 - 0.152)
+    assert clamp_vertices[:, 2].max() == pytest.approx(2 + 0.152)
     rod = exported.by_type("IfcMember")[0]
     rod_props = {p.Name: p.NominalValue.wrappedValue
                  for p in rod.IsDefinedBy[0].RelatingPropertyDefinition.HasProperties}
     assert rod_props["HostCandidateGUID"] == slab.GlobalId
-    assert rod_props["RodLength_m"] == pytest.approx(2.6 - 2.172)
+    assert rod_props["RodLength_m"] == pytest.approx(2.6 - 2.152)
     assert rod_props["RodLengthProvenance"] == "DERIVED"
     clashes = check_collisions(exported.to_string().encode(), [source["source_path"]])
     assert not any(issue["source_guid"] == covering.GlobalId for issue in clashes["issues"])
+
+
+def test_round_clamp_uses_duct_surface_when_linked_insulation_geometry_is_missing(tmp_path):
+    source, model = _source(tmp_path, round_duct=True)
+    duct = model.f.by_guid(source["source_guid"])
+    covering = run("root.create_entity", model.f, ifc_class="IfcCovering", name="Insulation without shape")
+    covering.PredefinedType = "INSULATION"
+    model.f.create_entity("IfcRelCoversBldgElements", GlobalId=ifcopenshell.guid.new(),
+                          RelatingBuildingElement=duct, RelatedCoverings=[covering])
+    model.save(source["source_path"])
+    result = _rect_result()
+    result["design"]["assembly"] = None
+    exported = ifcopenshell.file.from_string(export_study_ifc(result, [0], **source).decode())
+    assert len(exported.by_type("IfcDiscreteAccessory")) == 1
+    props = {p.Name: p.NominalValue.wrappedValue
+             for p in exported.by_type("IfcElementAssembly")[0].IsDefinedBy[0].RelatingPropertyDefinition.HasProperties}
+    assert props["ClampRadius_m"] == pytest.approx(0.15)
+    assert props["InsulationGeometryStatus"] == "UNVERIFIED"
+    assert "CoveringOuterRadius_m" not in props
 
 
 def test_round_clamp_rejects_centre_off_measured_axis(tmp_path):

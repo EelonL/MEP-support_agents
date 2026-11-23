@@ -1,0 +1,111 @@
+IV-KANAVAKANNAKKEIDEN SUUNNITTELU- JA TARKASTUSSÄÄNNÖT
+
+Soveltamisala: UI_UC1:n IV-kanavat ja niiden kannake-ehdokkaat. Tämä luettelo
+kokoaa tämän hankkeen dokumentoidut tarkastussäännöt, nykyisen laskennan
+oletukset sekä käyttäjän antamat lisävaatimukset. Se ei ole yleispätevä
+mitoitusohje eikä osoita rakenteellista tai määräystenmukaista hyväksyntää.
+
+1. Todennus ja lähtötiedot
+   - Käytä kanavan, eristeen, liitososan, kannakkeen ja rakenteen mitattua IFC-
+     geometriaa. Säilytä jokaisen merkittävän arvon alkuperä (IFC, CATALOG,
+     RULE, DERIVED tai ASSUMPTION); puuttuva arvo pysyy puuttuvana.
+   - Geometrisesti päätelty yhteys pysyy GEOMETRIC_INFERENCE-yhteytenä. Se ei
+     muutu IFC:n vahvistamaksi liitokseksi.
+   - Tarkasta kannake ja jokainen vaadittu puoli erikseen. PASS edellyttää
+     todennettua ehtoa, FAIL osoitettua ristiriitaa ja REVIEW puuttuvaa näyttöä.
+
+2. Kannakkeen sijainti suhteessa kanavaan ja eristeeseen
+   - Pyöreän kanavan sankapuristin sijoitetaan kanavan mitatulle ulkopinnalle
+     eristeen alle. Eristeen ulkosäde kirjataan erikseen, eikä sitä käytetä
+     puristimen säteenä. Jos kanavan pyöreää poikkileikkausta ei voida
+     todentaa, tuotetaan vain kannatusaseman merkintä.
+   - Suorakaidekanavan poikittainen kannatuskisko sijoitetaan kanavan alle.
+     Kanavakontakti on todennettava erikseen viedystä kaaviogeometriasta.
+   - Eristeen paksuutta, kannakkeen sopivuutta eristeen alle tai hyväksyttyä
+     läpivientidetaljia ei päätellä pelkästä kaaviomaisesta geometriasta.
+   Lähde: käyttäjän UI_UC1-korjaus; src/ui_uc1/ifc_export.py.
+
+3. Paikalliset lisäkannakkeet liitososien ja laitteiden vieressä (R04)
+   - 90 asteen käyrän molemmille puolille vaaditaan erillinen kannatuskohta:
+     yksi tulevalle ja yksi lähtevälle suoralle kanavaosuudelle. Vastakkaisen
+     puolen kannake ei täytä puuttuvaa puolta.
+   - T-haaran rungon kummallekin puolelle vaaditaan kannatuskohta. Haaran
+     kannatustarve tarkastetaan erikseen, kun haaran yhteys ja liitostaso
+     tunnetaan; niitä ei arvata.
+   - Suodinlaatikon tai muun boksin jälkeen vaaditaan kannake lähelle boksia,
+     mutta ei kiinni siihen. Suunta, enimmäisetäisyys ja vähimmäisvälys
+     tarvitsevat hankekohtaisen määrittelyn.
+   - Mittaa liitososan viereinen etäisyys vahvistetusta liitostasosta kyseisen
+     suoran kanavaosuuden keskilinjaa pitkin. Kullekin liitososatyypille
+     tarvitaan sovellettava sääntö, vaaditut puolet, etäisyysraja ja lähde.
+     Päätelty yhteys tai puuttuva liitostaso jättää tarkastuksen REVIEW-tilaan.
+   - 45 asteen käyrä, supistus ja suora liitos eivät automaattisesti peri
+     90 asteen käyrän sääntöä. Niiden vaatimukset määritellään erikseen.
+   - Käytä ensin olemassa olevia kelvollisia kannakkeita. Lisää puuttuvat
+     liitososien vieruskannakkeet ennen pitkien suorien välien täydentämistä.
+   Lähde: käyttäjän lisävaatimukset; iv_kannakkeiden_rakennettavuustarkastus.md
+   R04; src/mep_support/runs/fitting_support.py.
+
+4. Kannaketyyppi kanavakoon mukaan
+   - Suurelle kanavalle käytetään molemminpuolista kaksoissankajärjestelmää,
+     ei yksittäistä junior-sankaa.
+   - Siirtymäkoon raja, soveltuvat kanavamuodot, tuotetiedot ja kapasiteetit
+     ovat vielä määrittämättä. Näitä ei päätellä koosta ilman vahvistettua
+     sääntölähdettä; tyyppivalinta jää REVIEW-tilaan.
+   Lähde: käyttäjän lisävaatimus (viimeinen kokorajaa koskeva lause jäi kesken).
+
+5. R01: Yläpuolinen vapaa tila
+   - Kanavan yläpinnan, eristetyllä kanavalla eristeen ulkopinnan, ja
+     yläpuolisen rakenteen välin hankekohtainen lähtöarvo on vähintään 50 mm.
+     Mittaa soveltuva lyhin vapaa etäisyys. Tämä ei ole yleinen normimitta.
+
+6. R02: Törmäykset
+   - Tarkasta kannakkeen kaikki osat, myös tangot ja kiinnitysosat, muita
+     rakenteita ja talotekniikkaa vasten. Tunnista tarkoitettu kanavakontakti,
+     eristeen alle tuleva kannake sekä dokumentoitu kiinnityskontakti erikseen.
+     Pelkkä rajauslaatikoiden päällekkäisyys vaatii REVIEW-tarkastuksen.
+
+7. R03: Kiinnityksen toteutettavuus
+   - Jäljitä koko kuormituspolku kanavasta puristimen, ripustimen tai konsolin
+     ja kiinnikkeen kautta tarkoitettuun kantavaan alustaan.
+   - IfcRelAggregates osoittaa kokoonpanon jäsenyyden, ei fyysistä liitosta.
+     Lähellä oleva laatta, palkki tai seinä on vain mahdollinen alusta.
+   - PASS edellyttää koko polun, kiinnityksen soveltuvuuden ja asennus- sekä
+     työkalutilan todentamista. Todettu ristiriita on FAIL, puuttuva tieto
+     REVIEW. Pelkkä kaaviomainen puristin ilman isäntärakennetta on REVIEW;
+     pyydä tarkoitettu kannakedetalji ja vastaava rakennemalli tai piirustus.
+
+8. R04: Yleinen kannakeväli
+   - Varmista kannakeväli kyseisen kanavan ja kannakejärjestelmän soveltuvasta
+     ohjeesta. Liitososan paikalliset lisätuet tarkastetaan erikseen kohdan 3
+     mukaan. Ilman soveltuvaa ohjetta tulos on REVIEW.
+   - UI_UC1:n 2,0 m enimmäisväli ja 0,30 m päätyetäisyys ovat kokeellisia
+     laskentaoletuksia, eivät hyväksyttyjä suunnittelurajoja. Suorakaidekanavan
+     sekundaarinen 2,0–2,5 m ohjetieto ja ETS NORD NORDductin ehdollinen 3 m
+     tieto eivät yksin vahvista niiden soveltuvuutta tähän IFC-kanavaan.
+   - Suorakaidekanavan 50 mm tangon sivusiirtymä, 100 mm kiskon ylitys tangon
+     ulkopuolelle ja kaksi tankoa kannatusta kohti ovat myös kokeellisia
+     laskentaoletuksia. Pyöreän kanavan puristimen 20 mm leveys ja 2 mm paksuus
+     ovat vain kaaviogeometrian oletuksia.
+
+9. R05: Huollettavuus ja asennettavuus
+   - Kannake ei saa estää huoltoluukkujen, säätölaitteiden tai liitosten
+     käyttöä eikä asennusjärjestystä. Puuttuva työ- tai huoltotilan tieto
+     johtaa REVIEW-tilaan.
+
+10. R06: Erityisvaatimukset
+    - Kuormitus-, palo-, ääni- ja tärinävaatimukset tarkastetaan vain, kun
+      kohdekohtaiset vaatimukset ja riittävät tekniset tiedot ovat saatavilla.
+      Muuten tulos on REVIEW.
+
+AVOIMET HANKETIEDOT
+   - 90 asteen käyrän, T-haaran ja boksin vieruskannakkeiden enimmäisetäisyydet
+     sekä boksin vähimmäisvälys ja sääntölähteet.
+   - Kaksoissankaan siirtymisen kanavakokoraja ja hyväksytty tuotedetalji.
+   - Kunkin kannakkeen kuormitus, kapasiteetti, kiinnitystapa, tarkoitettu
+     rakenteellinen alusta sekä huolto- ja asennustila.
+
+Pääasiallinen sääntölähde: iv_kannakkeiden_rakennettavuustarkastus.md.
+Nykyinen toteutus: src/mep_support/supports/checker.py,
+src/mep_support/runs/fitting_support.py, src/mep_support/design/workflow.py,
+src/mep_support/design/round_duct.py ja src/ui_uc1/ifc_export.py.
