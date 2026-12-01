@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import base64
 from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 
 from pydantic import BaseModel
@@ -25,17 +26,36 @@ def create_study_server(analysis: dict, progress: Callable[[str], None], caches:
     from .focus import duct_choices
 
     server = MCPServer("UC1 support study")
+    focused_uids = [choice["value"] for choice in duct_choices(analysis)]
+    focused_set = set(focused_uids)
+    topology = analysis.get("topology")
+    topology_ids = {node["id"] for node in topology["nodes"]} if topology else None
+    source_index = {}
+    for extraction in analysis.get("extractions") or []:
+        path = Path(extraction.path) if hasattr(extraction, "path") else None
+        for element in extraction.elements:
+            source_index[element.uid] = (element, path, getattr(extraction, "model_id", element.model_id))
+
+    @server.tool()
+    async def list_study_segments() -> StudyEnvelope:
+        """List the focused 302TK01 duct identifiers eligible for a segment study."""
+        return StudyEnvelope(payload={"element_uids": focused_uids})
 
     @server.tool()
     async def run_segment_study(element_uid: str) -> StudyEnvelope:
         """Study one visible 302TK01 duct segment; return evidence and unresolved checks."""
-        if element_uid not in {choice["value"] for choice in duct_choices(analysis)}:
+        if element_uid not in focused_set:
             raise ValueError("The requested duct is outside the focused UC1 study area")
-        return StudyEnvelope(payload=design_case_segment(analysis, element_uid, progress, **caches))
+        context = {}
+        if topology_ids is not None:
+            context["topology_ids"] = topology_ids
+        if element_uid in source_index:
+            context["study_source"] = source_index[element_uid]
+        return StudyEnvelope(payload=design_case_segment(analysis, element_uid, progress, **caches, **context))
 
     @server.tool()
     async def run_area_study() -> StudyEnvelope:
-        """Study every visible 302TK01 duct segment, retaining blocked rows."""
+        """Study all focused 302TK01 duct segments, retaining blocked and failed rows."""
         return StudyEnvelope(payload=design_case_area(analysis, progress, **caches))
 
     @server.tool()
@@ -74,7 +94,11 @@ async def _call(server: Any, tool_name: str, arguments: dict) -> dict:
     from mcp import Client
 
     async with Client(server) as client:
-        result = await client.call_tool(tool_name, arguments)
+        return await _call_client(client, tool_name, arguments)
+
+
+async def _call_client(client: Any, tool_name: str, arguments: dict) -> dict:
+    result = await client.call_tool(tool_name, arguments)
     if result.is_error:
         message = "; ".join(getattr(block, "text", "") for block in result.content)
         raise RuntimeError(message or f"MCP tool {tool_name} failed")
@@ -85,11 +109,11 @@ async def _call(server: Any, tool_name: str, arguments: dict) -> dict:
 
 def call_study(analysis: dict, progress: Callable[[str], None], caches: dict,
                *, element_uid: str | None = None) -> dict:
-    """Call the local MCP tool from a synchronous Dash worker thread."""
+    """Call the direct area or selected-segment MCP tool from a Dash worker."""
     server = create_study_server(analysis, progress, caches)
-    tool_name = "run_area_study" if element_uid is None else "run_segment_study"
-    arguments = {} if element_uid is None else {"element_uid": element_uid}
-    return asyncio.run(_call(server, tool_name, arguments))
+    if element_uid is not None:
+        return asyncio.run(_call(server, "run_segment_study", {"element_uid": element_uid}))
+    return asyncio.run(_call(server, "run_area_study", {}))
 
 
 def call_collision_check(analysis: dict, progress: Callable[[str], None], caches: dict,

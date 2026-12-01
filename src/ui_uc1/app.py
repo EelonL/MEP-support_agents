@@ -110,16 +110,20 @@ def _bim4lca_area_view(area: dict, structural_name: str | None = None) -> html.D
                   _box("Studies completed", area["studied_count"]),
                   _box("Blocked or failed", area["blocked_count"]),
                   _box("Study time", f"{area.get('duration_seconds', 0):.1f} s"),
-                  _box("Candidate supports", sum(r.get("design", {}).get("n_supports", 0) for r in rows))],
+                  _box("Candidate supports", sum(r.get("design", {}).get("n_supports", 0) for r in rows)),
+                  _box("90° elbow sides", sum(len(r.get("design", {}).get("fitting_support_candidates", []))
+                                               for r in rows))],
                  className="stats"),
-        html.P("Each segment is studied independently. Supports across fittings and neighbouring segments are not designed. Results remain unverified.",
+        html.P("90° elbows have a review-only candidate on each identified straight side. The 300 mm segment-end offset is an assumption; fitting connection planes and approved distance limits are unverified. Results remain unverified.",
                className="result-banner failed"),
         dash_table.DataTable(
             columns=[{"name": "Element UID", "id": "uid"}, {"name": "Status", "id": "status"},
-                     {"name": "Supports", "id": "supports"}, {"name": "Time (s)", "id": "seconds"},
+                     {"name": "Supports", "id": "supports"}, {"name": "90° elbow sides", "id": "elbow_sides"},
+                     {"name": "Time (s)", "id": "seconds"},
                      {"name": "Reason", "id": "reason"}],
             data=[{"uid": r.get("element_uid"), "status": r["status"],
                    "supports": r.get("design", {}).get("n_supports", 0),
+                   "elbow_sides": len(r.get("design", {}).get("fitting_support_candidates", [])),
                    "seconds": area.get("segment_durations", [{}] * len(rows))[i].get("seconds"),
                    "reason": "; ".join(r.get("reasons", []))} for i, r in enumerate(rows)],
             page_size=15, style_table={"overflowX": "auto"},
@@ -143,6 +147,48 @@ def _bim4lca_area_view(area: dict, structural_name: str | None = None) -> html.D
     ])
 
 
+def _assistant_result_view(response: dict, retained: dict) -> html.Div:
+    actions = response.get("actions", [])
+    if not actions:
+        source = response.get("prior_study")
+        prior = ("Answered from retained area study" if source and source["scope"] == "AREA" else
+                 f"Answered from retained segment study · {source['element_uid']}"
+                 if source and source["scope"] == "SEGMENT" else "No study invoked")
+        return html.Div([html.P(prior, className="note")])
+    blocks = []
+    for action in actions:
+        result = action["result"]
+        label = f"MCP {action['tool']}" + (f" · {action['element_uid']}" if action["element_uid"] else " · focused area")
+        if result.get("scope") == "AREA":
+            blocks.append(html.Div([
+                html.H4(label),
+                html.Div([_box("Duct segments", result["duct_count"]),
+                          _box("Completed candidates", result["studied_count"]),
+                          _box("Blocked or failed", result["blocked_count"]),
+                          _box("Study time", f"{result.get('duration_seconds', 0):.1f} s")], className="stats"),
+                dash_table.DataTable(columns=[{"name": "Element UID", "id": "uid"},
+                                              {"name": "Status", "id": "status"},
+                                              {"name": "Candidates", "id": "supports"},
+                                              {"name": "Time (s)", "id": "seconds"},
+                                              {"name": "Reason", "id": "reason"}],
+                                     data=[{"uid": row.get("element_uid"), "status": row.get("status"),
+                                            "supports": (row.get("design") or {}).get("n_supports"),
+                                            "seconds": result.get("segment_durations", [{}] * len(result["results"]))[index].get("seconds"),
+                                            "reason": "; ".join(row.get("reasons", []))}
+                                           for index, row in enumerate(result["results"])],
+                                     page_size=10, style_table={"overflowX": "auto"}),
+            ]))
+        else:
+            blocks.append(html.Div([
+                html.H4(label), html.P(f"Status: {result.get('status', 'ERROR')} · "
+                                       f"Candidate supports: {(result.get('design') or {}).get('n_supports', 'unknown')}"),
+                html.P("; ".join(result.get("reasons", [])) or "No blocking reason recorded."),
+                html.Ul([html.Li(note) for note in result.get("validation_notes", [])]),
+                html.Details([html.Summary("Full deterministic segment result"), _pretty(result)]),
+            ]))
+    return html.Div(blocks)
+
+
 def create_app() -> Dash:
     app = Dash(__name__, title="BIM4LCA · UC1", assets_folder=str(Path(__file__).parent / "assets"),
                suppress_callback_exceptions=True)
@@ -151,12 +197,32 @@ def create_app() -> Dash:
     app.server.config["SEND_FILE_MAX_AGE_DEFAULT"] = timedelta(days=365)
     progress_state = {"message": "Starting BIM4LCA case load…"}
     load_state = {"future": None}
-    design_state = {"future": None, "last_area_click": 0,
+    design_state = {"future": None, "displayed": None, "last_area_click": 0,
                     "message": "Preparing the BIM4LCA case for the area study."}
     design_caches = {"host_cache": {}, "host_index_cache": {}, "bundle_cache": {},
                      "ifc_cache": {}, "probe_cache": {}}
     task_lock = Lock()
     task_progress = {"message": ""}
+    assistant_states: dict[str, dict] = {}
+
+    def case_key(analysis: dict | None, case: str) -> tuple | None:
+        return (id(analysis), tuple(tuple(row) for row in analysis.get("file_states", [])), case) if analysis else None
+
+    def files_current(analysis: dict) -> bool:
+        try:
+            return all(Path(path).is_file() and
+                       (Path(path).stat().st_mtime_ns, Path(path).stat().st_size) == (mtime_ns, size)
+                       for path, mtime_ns, size in analysis.get("file_states", []))
+        except OSError:
+            return False
+
+    def session_state(session: str, key: tuple) -> dict:
+        state = assistant_states.get(session)
+        if state is None or state["key"] != key:
+            state = {"key": key, "area": None, "segments": {}, "future": None,
+                     "message": "", "response": None}
+            assistant_states[session] = state
+        return state
 
     def report_task_progress(message: str) -> None:
         task_progress["message"] = message
@@ -271,8 +337,11 @@ def create_app() -> Dash:
     app.layout = html.Div([
         dcc.Interval(id="case-poll", interval=2000, n_intervals=0),
         dcc.Interval(id="design-poll", interval=2000, n_intervals=0, disabled=True),
+        dcc.Interval(id="assistant-poll", interval=1000, n_intervals=0, disabled=True),
+        dcc.Interval(id="assistant-validity-poll", interval=10000, n_intervals=0),
         dcc.Store(id="case-ready", data=False),
         dcc.Store(id="case", data="duct"),
+        dcc.Store(id="study-session", storage_type="session"),
         dcc.Store(id="selected-target"),
         dcc.Download(id="study-ifc-download"),
         html.Div(id="babylon-selection-sync", style={"display": "none"}),
@@ -345,15 +414,35 @@ def create_app() -> Dash:
                 ], className="study-actions"),
                 html.P("Run a study first. BCF issues show measured penetration of a generated rod along its length "
                        "by an existing BIM element. Rod endpoint contacts, other support parts and mere touches are excluded. "
-                       "Set optional structural details in the results below.", className="note"),
+                       "Set optional structural details in the results below. To view BCF objects, extract the download, "
+                       "load all.ifc and the original source IFCs in the BIM viewer, then import collisions.bcf. "
+                       "The download includes OPEN_BCF.txt with the model names.", className="note"),
                 html.Div(id="study-export-status", role="alert"),
                 html.Div(id="study-task-progress", role="status", className="note"),
                 dcc.Interval(id="study-task-poll", interval=1000, disabled=True),
                 html.Div(id="bim4lca-design", children="Preparing the model for the area study."),
+                html.Div(id="assistant-controls", children=[
+                    html.H3("Ask about supports"),
+                    html.P("Optional model-directed study. Select a duct in the viewer for questions about this duct.", className="note"),
+                    dcc.Dropdown(id="assistant-duct", options=[], value=None,
+                                 placeholder="Choose a focused duct for 'this duct' questions"),
+                    dcc.Textarea(id="assistant-question", placeholder="Study all ducts in the focused area, or why was this duct blocked?",
+                                 style={"width": "100%", "minHeight": "80px"}),
+                    html.Button("Ask about supports", id="assistant-submit", n_clicks=0, className="primary",
+                                disabled=not bool(os.environ.get("OPENAI_API_KEY"))),
+                    html.P("Set OPENAI_API_KEY on the server to enable questions. Run area study remains available."
+                           if not os.environ.get("OPENAI_API_KEY") else "", className="note"),
+                    html.Div(id="assistant-progress", role="status", className="note"),
+                    html.Div(id="assistant-answer", role="status"),
+                ]),
             ], className="card support-card"),
         ]),
     ], className="app-shell")
 
+    app.clientside_callback(
+        "function(n, current) { return current || crypto.randomUUID(); }",
+        Output("study-session", "data"), Input("case-poll", "n_intervals"), State("study-session", "data"),
+    )
     app.clientside_callback(
         "function(tab) { return [tab === 'support' ? {display: 'none'} : {}, "
         "tab === 'support' ? {} : {display: 'none'}]; }",
@@ -363,6 +452,13 @@ def create_app() -> Dash:
         "function(caseName, ready) { return window.uc1Babylon ? window.uc1Babylon.loadCase(caseName, ready) : 'Babylon viewer asset unavailable; use the topology diagram below.'; }",
         Output("babylon-status", "children"), Input("case", "data"), Input("case-ready", "data"),
     )
+
+    @app.callback(Output("assistant-duct", "options"), Input("case-ready", "data"), Input("case", "data"))
+    def assistant_duct_options(_ready, _case):
+        from .focus import duct_choices
+
+        analysis = _analysis()
+        return duct_choices(analysis) if analysis is not None else []
     app.clientside_callback(
         "function(target) { if (window.uc1Babylon) window.uc1Babylon.selectTarget(target); "
         "if (target && target.startsWith('[\"issue\",')) { const details = document.getElementById('topology-details'); "
@@ -400,28 +496,34 @@ def create_app() -> Dash:
     @app.callback(Output("bim4lca-design", "children"),
                   Output("design-area-click", "disabled"), Output("design-poll", "disabled"),
                   Output("study-check", "disabled"),
-                  Input("design-poll", "n_intervals"), Input("design-area-click", "n_clicks"))
-    def update_design(_tick, area_clicks):
+                  Input("design-poll", "n_intervals"), Input("design-area-click", "n_clicks"),
+                  Input("case", "data"), Input("assistant-validity-poll", "n_intervals"),
+                  State("study-session", "data"))
+    def update_design(_tick, area_clicks, case, _validity_tick, session):
         from dash import ctx
 
+        analysis = _analysis()
+        key = case_key(analysis, case)
+        if session and key:
+            session_state(session, key)
         if ctx.triggered_id == "design-area-click" and area_clicks > design_state["last_area_click"]:
             active = design_state["future"]
             if active is not None and not active.done():
                 return design_state["message"], True, False, True
             design_state["last_area_click"] = area_clicks
-            analysis = _analysis()
             if analysis is None:
                 design_state["future"] = None
                 design_state["message"] = "Load and analyse the BIM4LCA case first."
-            elif any(not Path(path).is_file() or
-                     (Path(path).stat().st_mtime_ns, Path(path).stat().st_size) != (mtime_ns, size)
-                     for path, mtime_ns, size in analysis["file_states"]):
+            elif not files_current(analysis):
                 design_state["future"] = None
                 design_state["message"] = "An IFC file changed after analysis; reload the BIM4LCA case."
             elif not task_lock.acquire(blocking=False):
-                return no_update, True, True, True
+                return "Another support study or export is running. Try again when it finishes.", False, True, True
             else:
                 design_state["message"] = "Studying all focused 302TK01 duct segments"
+                design_state["displayed"] = None
+                design_state["owner"] = session
+                design_state["key"] = key
 
                 def design_progress(message):
                     design_state["message"] = message
@@ -435,22 +537,104 @@ def create_app() -> Dash:
                     raise
                 design_state["future"].add_done_callback(lambda _done: task_lock.release())
         future = design_state["future"]
+        if future is not None and (design_state.get("owner") != session or design_state.get("key") != key or
+                                   analysis is None or not files_current(analysis)):
+            return "The case changed; run the area study for the current case.", False, True, True
         if future is None or not future.done():
             return design_state["message"], future is not None, future is None, True
+        if ctx.triggered_id == "assistant-validity-poll" and design_state["displayed"] is future:
+            return no_update, False, True, no_update
         try:
             result = future.result()
             if result.get("scope") != "AREA":
                 raise ValueError("The area study returned an unexpected result scope")
+            if session and key:
+                session_state(session, key)["area"] = result
+            design_state["displayed"] = future
             return _bim4lca_area_view(result, load_state["future"].result()[2]), False, True, result.get("studied_count", 0) <= 0
         except Exception as exc:
             return (html.Div([html.H3("Support study failed"), html.P(str(exc))], className="result-banner failed"),
                     False, True, True)
+
+    @app.callback(Output("assistant-answer", "children"), Output("assistant-progress", "children"),
+                  Output("assistant-poll", "disabled"), Output("assistant-submit", "disabled"),
+                  Input("assistant-submit", "n_clicks"), Input("assistant-poll", "n_intervals"),
+                  Input("case", "data"), Input("assistant-validity-poll", "n_intervals"),
+                  State("study-session", "data"),
+                  State("assistant-question", "value"), State("selected-target", "data"),
+                  State("assistant-duct", "value"))
+    def update_assistant(clicks, _tick, case, _validity_tick, session, question, selected_target, chosen_duct):
+        from dash import ctx
+
+        from .focus import duct_choices
+        from .support_assistant import (OpenAIResponsesModel, ask_supports, configured,
+                                        selected_duct_uid)
+
+        analysis = _analysis()
+        if analysis is None or not session:
+            return "Load the case before asking about supports.", "", True, not configured()
+        key = case_key(analysis, case)
+        state = session_state(session, key)
+        if not files_current(analysis):
+            assistant_states.pop(session, None)
+            return "An IFC file changed after analysis; reload the case.", "", True, not configured()
+        if ctx.triggered_id == "assistant-submit" and clicks:
+            if not configured():
+                return "The assistant is unavailable. Run area study directly or configure OPENAI_API_KEY.", "", True, True
+            if not isinstance(question, str) or not question.strip():
+                return "Enter a support-study question.", "", True, False
+            if state["future"] is not None and not state["future"].done():
+                return no_update, state["message"], False, True
+            if not task_lock.acquire(blocking=False):
+                return "Another support study or export is running. Try again when it finishes.", "", True, False
+            state["message"] = "Discovering UC1 study tools…"
+            state["response"] = None
+            focused_uids = [row["value"] for row in duct_choices(analysis)]
+            selected_uid = (chosen_duct if chosen_duct in focused_uids else
+                            selected_duct_uid(selected_target, focused_uids))
+            retained = {"area": state["area"], "segments": dict(state["segments"])}
+
+            def progress(message):
+                state["message"] = message
+
+            def is_current():
+                return _analysis() is analysis and files_current(analysis)
+
+            try:
+                model = OpenAIResponsesModel()
+                state["future"] = executor.submit(ask_supports, analysis, question.strip(), selected_uid,
+                                                  retained, progress, design_caches, model, is_current)
+            except Exception as exc:
+                task_lock.release()
+                return f"Assistant could not start: {exc}", "", True, False
+            state["future"].add_done_callback(lambda _done: task_lock.release())
+        future = state["future"]
+        if ctx.triggered_id == "assistant-validity-poll" and state["response"] is not None:
+            return no_update, "", True, not configured()
+        if future is None:
+            return ("" if ctx.triggered_id == "case" else no_update), "", True, not configured()
+        if not future.done():
+            return no_update, state["message"], False, True
+        if state["key"] != key or assistant_states.get(session) is not state:
+            return "The case changed; the prior response was discarded.", "", True, not configured()
+        try:
+            response = future.result()
+        except Exception as exc:
+            state["future"] = None
+            return html.P(str(exc), className="result-banner failed"), "", True, not configured()
+        if state["response"] is not response:
+            state["response"] = response
+            if response.get("area") is not None:
+                state["area"] = response["area"]
+            state["segments"].update(response.get("segments", {}))
+        return html.Div([html.P(response["answer"]), _assistant_result_view(response, state)]), "", True, not configured()
 
     @app.callback(Output("study-ifc-download", "data"), Output("study-export-status", "children"),
                   Input("study-export", "n_clicks"), Input("study-check", "n_clicks"),
                   State("study-structural-file", "value"), State("study-detail-json", "value"),
                   State("study-preview-mode", "value"),
                   State("study-preview-rod-diameter", "value"),
+                  State("study-session", "data"), State("case", "data"),
                   running=[(Output("study-export", "disabled"), True, False),
                            (Output("study-check", "disabled", allow_duplicate=True), True, False),
                            (Output("study-check", "children"), "Working…", "Check collisions · download BCF"),
@@ -458,7 +642,7 @@ def create_app() -> Dash:
                            (Output("study-task-poll", "disabled"), False, True)],
                   prevent_initial_call=True)
     def export_selected(_clicks, _check_clicks, structural_name, detail_json,
-                        preview_selection, preview_diameter):
+                        preview_selection, preview_diameter, session, case):
         from dash import ctx
 
         # Dash may invoke this callback when the result view inserts study-export.
@@ -477,7 +661,7 @@ def create_app() -> Dash:
             task_progress["message"] = ("Generating support IFC, then screening nearby BIM elements…" if
                                         ctx.triggered_id == "study-check" else "Generating support IFC…")
             return _export_selected_unlocked(structural_name, detail_json,
-                                             preview_selection, preview_diameter)
+                                             preview_selection, preview_diameter, session, case)
         finally:
             task_progress["message"] = ""
             task_lock.release()
@@ -487,14 +671,17 @@ def create_app() -> Dash:
         return task_progress["message"]
 
     def _export_selected_unlocked(structural_name, detail_json,
-                                  preview_selection, preview_diameter):
+                                  preview_selection, preview_diameter, session, case):
         from dash import ctx
 
         checking = ctx.triggered_id == "study-check"
-        future = design_state["future"]
-        if future is None or not future.done():
+        analysis = _analysis()
+        if analysis is None or not files_current(analysis) or not session:
             return no_update, "Run the area study before exporting."
-        result = future.result()
+        state = session_state(session, case_key(analysis, case))
+        result = state["area"]
+        if result is None:
+            return no_update, "Run the area study before exporting."
         if result.get("scope") != "AREA":
             return no_update, "Run the area study before exporting."
         try:
@@ -530,6 +717,20 @@ def create_app() -> Dash:
             with zipfile.ZipFile(output, "a", compression=zipfile.ZIP_DEFLATED) as archive:
                 archive.writestr("collisions.bcf", base64.b64decode(report.pop("bcf_base64")))
                 archive.writestr("collision_report.json", json.dumps(report, indent=2))
+                source_models = sorted({issue["source_model"] for issue in report["issues"]})
+                archive.writestr("OPEN_BCF.txt", "\n".join([
+                    "BCF 2.1 collision review",
+                    "",
+                    "Extract this ZIP. Load all.ifc and the original source IFC model(s) listed below",
+                    "in the same BIM viewer project, then import collisions.bcf.",
+                    "BCF viewpoints reference IFC GUIDs; the BCF file does not contain model geometry.",
+                    "Each topic also contains a rendered snapshot.png for visual review.",
+                    "",
+                    "Required source IFC model(s):",
+                    *(f"- {name}" for name in source_models),
+                    "",
+                    "The original IFC models are not copied into this ZIP.",
+                ]) + "\n")
             content = output.getvalue()
             message = (f"Checked {report['rod_count']} generated rods ({report['generated_count']} support elements) against "
                        f"{report['source_count']} BIM elements: {len(report['issues'])} rod penetrations away from end caps. "

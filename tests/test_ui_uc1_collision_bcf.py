@@ -46,6 +46,8 @@ def test_penetration_generates_bcf_issue_with_both_real_ifc_guids(tmp_path):
         assert "bcf.version" in archive.namelist()
         markup_name = next(name for name in archive.namelist() if name.endswith("markup.bcf"))
         markup = ET.fromstring(archive.read(markup_name))
+        assert [node.text for node in markup.findall("Header/File/Filename")] == ["all.ifc", "pipes.ifc"]
+        assert all(node.attrib["isExternal"] == "true" for node in markup.findall("Header/File"))
         assert markup.find("Topic/Title") is not None
         comment = markup.find("Comment")
         assert comment is not None

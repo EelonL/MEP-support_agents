@@ -19,6 +19,7 @@ from mep_support.design.workflow import design_duct_run
 from mep_support.design.round_duct import design_round_duct_segment, named_round_duct
 from .data import element_for_study
 from .focus import duct_choices
+from .fitting_layout import round_elbow_candidates
 from .ifc_probe import has_overhead_host_entities, has_study_system_properties
 from .cache import cache_path, read_cache, write_cache
 
@@ -150,8 +151,10 @@ def design_case_segment(analysis: dict, uid: str, progress=lambda _message: None
         progress("Calculating round duct candidate stations and host geometry")
         round_context, context_note = round_context_for_case()
         try:
+            fitting_candidates = round_elbow_candidates(analysis, uid, 0.30)
             design = design_round_duct_segment(round_context, selected, host_load.meshes,
-                                               host_index=host_index_for_selected_ifc(host_load))
+                                               host_index=host_index_for_selected_ifc(host_load),
+                                               fitting_candidates=fitting_candidates)
         except (RuntimeError, ValueError, KeyError) as exc:
             return {"status": "BLOCKED", "element_uid": uid,
                     "reasons": [f"Round duct study could not complete: {exc}"]}
@@ -160,7 +163,8 @@ def design_case_segment(analysis: dict, uid: str, progress=lambda _message: None
                 "host_counts": host_load.counts, "hosts_with_geometry": host_load.loaded,
                 "validation_notes": ["Candidate stations use an experimental spacing assumption; ETS NORD NORDduct product identity is unconfirmed.",
                                      *([context_note] if context_note else []),
-                                     "Only one segment is studied; ends are not confirmed to be joints and adjacent fittings are not designed.",
+                                     "90-degree elbow candidates use both adjacent straight segments when their measured axes and topology are available. The 0.30 m segment-end offset is an assumption, not a verified fitting-face distance; inferred links stay inferred and R04 remains REVIEW.",
+                                     "Other fittings and cross-segment support adequacy are not designed.",
                                      "The host ray is geometric only; no hanger, anchor, duct mass, load or capacity has been selected or checked.",
                                      "No claim is made that the output is a code-compliant design."]}
 
@@ -244,8 +248,9 @@ def design_case_area(analysis: dict, progress=lambda _message: None, *,
             result = {"status": "ERROR", "element_uid": uid, "reasons": [f"Study failed: {exc}"]}
         results.append(result)
         durations.append({"element_uid": uid, "seconds": round(perf_counter() - step, 3)})
+    elapsed_seconds = perf_counter() - started
     return {"scope": "AREA", "status": "UNRESOLVED" if any(r["status"] == "UNRESOLVED" for r in results) else "BLOCKED",
             "results": results, "duct_count": len(choices),
             "studied_count": sum(r["status"] == "UNRESOLVED" for r in results),
             "blocked_count": sum(r["status"] != "UNRESOLVED" for r in results),
-            "duration_seconds": round(perf_counter() - started, 3), "segment_durations": durations}
+            "duration_seconds": round(elapsed_seconds, 3), "segment_durations": durations}

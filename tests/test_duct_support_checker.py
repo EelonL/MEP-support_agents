@@ -259,13 +259,15 @@ def test_r03_reads_documented_fixing_without_separate_fixing_geometry(tmp_path):
     assert "suitability" in r03["reason"] and "tool access" in r03["reason"]
 
 
-def test_r03_fails_documented_fixing_to_distribution_element(tmp_path):
+@pytest.mark.parametrize("with_reference", [False, True])
+def test_r03_fails_documented_fixing_to_distribution_element(tmp_path, with_reference):
     model = SyntheticModel(unit="METRE")
     duct = model.duct("Supply duct", [0, 0, 2], [4, 0, 2])
     assembly = run("root.create_entity", model.f, ifc_class="IfcElementAssembly", name="duct hanger")
     _connect(model, assembly, duct)
-    values = {"DesignReference": "Detail D-02", "FixingMethod": "Anchor",
-              "IntendedSubstrateGUID": duct.GlobalId}
+    values = {"FixingMethod": "Anchor", "IntendedSubstrateGUID": duct.GlobalId}
+    if with_reference:
+        values["DesignReference"] = "Detail D-02"
     pset = model.f.create_entity("IfcPropertySet", GlobalId=ifcopenshell.guid.new(),
                                  Name="Pset_DuctSupportDetail", HasProperties=[
                                      model.f.create_entity("IfcPropertySingleValue", Name=key,

@@ -442,6 +442,9 @@ def export_study_ifc(result: dict, selected_indices: list[int], *,
         station = support["station_m"]
         metadata = {**common, "SupportIndex": i + 1, "Station_m": station,
                     "StationProvenance": "DERIVED", "CandidateStatus": support["status"]}
+        if support.get("fitting_context"):
+            metadata["FittingCandidatesJSON"] = json.dumps(support["fitting_context"], ensure_ascii=False)
+            metadata["FittingReviewStatus"] = "REVIEW"
         centre = np.asarray(support["centre"], dtype=float)
         if not np.all(np.isfinite(centre)):
             raise ValueError("Support centre has non-finite coordinates")

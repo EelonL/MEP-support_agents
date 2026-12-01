@@ -512,6 +512,9 @@ def test_round_clamp_sits_on_duct_under_linked_insulation_and_rod_reaches_slab(t
     result = _rect_result()
     result["design"]["assembly"] = None
     result["design"]["supports"][0]["host_candidate"] = None
+    result["design"]["supports"][0]["fitting_context"] = [{
+        "fitting_uid": "synthetic:elbow", "connection_source": "GEOMETRIC_INFERENCE",
+        "station_m": 1.0, "status": "REVIEW", "required_distance_m": None}]
     exported = ifcopenshell.file.from_string(export_study_ifc(
         result, [0], **source, preview_mode=True, preview_rod_diameter_m=0.008).decode())
 
@@ -523,6 +526,8 @@ def test_round_clamp_sits_on_duct_under_linked_insulation_and_rod_reaches_slab(t
     assert clamp_props["CoveringGUID"] == covering.GlobalId
     assert clamp_props["CoveringOuterRadius_m"] == pytest.approx(0.17)
     assert clamp_props["InsulationGeometryStatus"] == "MEASURED_AT_STATION"
+    assert clamp_props["FittingReviewStatus"] == "REVIEW"
+    assert json.loads(clamp_props["FittingCandidatesJSON"])[0]["connection_source"] == "GEOMETRIC_INFERENCE"
     assert clamp_props["ClampCenter_m"] == "[1.0, 0.0, 2.0]"
     settings = ifcopenshell.geom.settings()
     settings.set("use-world-coords", True)

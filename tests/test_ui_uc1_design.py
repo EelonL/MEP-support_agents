@@ -62,6 +62,22 @@ def test_round_duct_gets_candidate_stations_without_invented_loads(make_model, e
         assert support["centre_source"]["provenance"] == "DERIVED"
 
 
+def test_round_layout_adds_missing_elbow_station_and_keeps_context(make_model, extract):
+    model = make_model()
+    model.duct("round duct", (0, 0, 2), (4, 0, 2))
+    duct = extract(model).elements[0]
+    duct.source.dimensions.width = None
+    duct.source.dimensions.height = None
+    duct.source.dimensions.diameter = Sourced(value=0.25, unit="m", provenance=Provenance.IFC,
+                                              origin="synthetic round diameter")
+    fitting = {"station_m": 1.25, "fitting_uid": "model:bend", "connection_source": "GEOMETRIC_INFERENCE",
+               "status": "REVIEW", "required_distance_m": None}
+    design = design_round_duct_segment(SimpleNamespace(statements=[]), duct, [], fitting_candidates=[fitting])
+    assert design["n_supports"] == 4
+    assert [row["station_m"] for row in design["supports"]] == [0.3, 1.25, 2.0, 3.7]
+    assert design["supports"][1]["fitting_context"] == [fitting]
+
+
 def test_named_round_duct_uses_bounds_without_inventing_diameter(make_model, extract):
     model = make_model()
     model.duct("Pyöreä kanava", (0, 0, 0), (2, 0, 0))

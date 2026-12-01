@@ -646,6 +646,10 @@ def bcf_bytes(report: dict) -> bytes:
         for issue in report["issues"]:
             topic_id = str(uuid.uuid4())
             root = ET.Element("Markup")
+            header = ET.SubElement(root, "Header")
+            for filename in ("all.ifc", issue["source_model"]):
+                model_file = ET.SubElement(header, "File", isExternal="true")
+                ET.SubElement(model_file, "Filename").text = filename
             topic = ET.SubElement(root, "Topic", Guid=topic_id, TopicType="Issue", TopicStatus="Open")
             ET.SubElement(topic, "Title").text = (f"Review {issue['generated_class']} / {issue['source_class']} "
                                                    f"{issue['classification'].lower().replace('_', ' ')}")

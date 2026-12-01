@@ -29,7 +29,8 @@ def named_round_duct(element: MepElement) -> bool:
 
 def design_round_duct_segment(bundle, element: MepElement, host_meshes: list[HostMesh],
                               *, assumed_spacing_m: float = 2.0, end_offset_m: float = 0.30,
-                              host_index: _Hosts | None = None) -> dict:
+                              host_index: _Hosts | None = None,
+                              fitting_candidates: list[dict] | None = None) -> dict:
     """Return geometry candidates, with loads, hardware and capacity unresolved."""
     desc = duct_from_element(element)
     if not (desc.shape == DuctShape.ROUND or (desc.shape == DuctShape.UNKNOWN and named_round_duct(element))):
@@ -66,7 +67,15 @@ def design_round_duct_segment(bundle, element: MepElement, host_meshes: list[Hos
                                 note="NORDduct product identity is unconfirmed in this IFC; context only, not used as the spacing rule."))
 
     hosts = host_index if host_index is not None else _Hosts(host_meshes)
-    positions = layout_positions(length, assumed_spacing_m, end_offset_m)
+    fitting_candidates = fitting_candidates or []
+    fitting_by_station: dict[float, list[dict]] = {}
+    for candidate in fitting_candidates:
+        station = float(candidate["station_m"])
+        if not math.isfinite(station) or not 0 <= station <= length:
+            raise ValueError("Elbow support candidate lies outside the measured duct segment")
+        fitting_by_station.setdefault(round(station, 4), []).append(candidate)
+    positions = sorted({round(station, 4) for station in layout_positions(length, assumed_spacing_m, end_offset_m)} |
+                       set(fitting_by_station))
     supports = []
     for index, station in enumerate(positions):
         centre = start + (end - start) * (station / length)
@@ -81,6 +90,7 @@ def design_round_duct_segment(bundle, element: MepElement, host_meshes: list[Hos
                     "classification": "GEOMETRIC_HOST_CANDIDATE", "anchor_design": "NOT_PERFORMED"}
         supports.append({
             "index": index, "station_m": round(station, 4),
+            "fitting_context": fitting_by_station.get(round(station, 4), []),
             "centre": [round(float(v), 4) for v in centre],
             "centre_source": Sourced(value=tuple(float(v) for v in centre), provenance=Provenance.DERIVED,
                                       origin="linear interpolation of measured centreline start/end", unit="m").model_dump(mode="json"),
@@ -97,7 +107,7 @@ def design_round_duct_segment(bundle, element: MepElement, host_meshes: list[Hos
             "status": "GEOMETRIC_CANDIDATE_UNVERIFIED" if host else "NO_HOST_CANDIDATE_ABOVE",
         })
     return {
-        "scope": "one horizontal round duct segment; neighbouring segments and fittings are not designed",
+        "scope": "one horizontal round duct segment; adjacent 90-degree elbows provide review-only station candidates",
         "duct": {"element_uid": element.uid, "ifc_class": element.source.ifc_class,
                  "name": element.source.name, "system": "ROUND_VENTILATION_PRODUCT_UNKNOWN",
                  "diameter_mm": diameter_mm,
@@ -110,6 +120,7 @@ def design_round_duct_segment(bundle, element: MepElement, host_meshes: list[Hos
         "tagged_inputs": [tag.model_dump(mode="json") for tag in tags],
         "missing_inputs": ["IFC round diameter"] if diameter_mm is None else [],
         "supports": supports, "n_supports": len(supports),
+        "fitting_support_candidates": fitting_candidates,
         "design_status": "CANDIDATE_STATIONS_ONLY", "bill_of_materials": [],
         "sprint36_evidence_gate": {"classification": "UNRESOLVED",
                                    "blockers": ["round duct product identity", "round duct mass per length",

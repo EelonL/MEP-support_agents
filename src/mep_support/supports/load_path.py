@@ -136,11 +136,13 @@ def trace_r03(candidate: SupportCandidate, file, products: dict[str, object],
     if study_detail.get("MissingInput"):
         reason += "; missing input: " + str(study_detail["MissingInput"])
     # An unsupported capacity or access claim in a property set is never a PASS.
-    conflicting = (products.get(intended_substrate) if intended_substrate and design_reference else None)
+    conflicting = products.get(intended_substrate) if intended_substrate else None
     failed = conflicting is not None and conflicting.is_a("IfcDistributionElement")
     if failed:
         reason = (f"Documented intended structural substrate {intended_substrate} is a distribution element "
-                  f"({conflicting.is_a()}), not a structural host; design reference {design_reference}")
+                  f"({conflicting.is_a()}), not a structural host")
+        if design_reference:
+            reason += f"; design reference {design_reference}"
     check = {"rule_id": "R03", "status": "FAIL" if failed else "REVIEW", "measured_mm": None, "required_mm": None,
              "location": candidate.support_id, "reason": reason, "load_path": path}
     action = ("Correct the documented fixing substrate and support detail" if failed else
