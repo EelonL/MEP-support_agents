@@ -55,7 +55,7 @@ def create_study_server(analysis: dict, progress: Callable[[str], None], caches:
 
     @server.tool()
     async def run_area_study() -> StudyEnvelope:
-        """Study all focused 302TK01 duct segments, retaining blocked and failed rows."""
+        """Study all focused 302TK01 duct segments, retaining rows needing review or reporting errors."""
         return StudyEnvelope(payload=design_case_area(analysis, progress, **caches))
 
     @server.tool()

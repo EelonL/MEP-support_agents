@@ -11,7 +11,7 @@ import ifcopenshell
 
 from mep_support.geometry import shapes
 
-from .cache import cache_path, read_cache, write_cache
+from .cache import cache_path, code_digest, read_cache, write_cache
 
 
 _log = logging.getLogger(__name__)
@@ -35,11 +35,12 @@ def tessellate(path: Path, wanted: dict[str, str]) -> tuple[list[dict], list[dic
     """Reuse exact IFC triangles by file state and element UID; report real misses."""
     state = path.stat()
     file_key = ((str(path), state.st_mtime_ns, state.st_size),)
+    mesh_code_digest = code_digest("mesh")
     meshes: list[dict] = []
     pending: dict[str, tuple[str, Path]] = {}
     missing: list[dict] = []
     for guid, uid in wanted.items():
-        entry = cache_path("mesh", file_key, model_id=uid)
+        entry = cache_path("mesh", file_key, model_id=uid, stage_code_digest=mesh_code_digest)
         cached = read_cache(entry)
         if _valid_mesh(cached, uid):
             meshes.append(cached)

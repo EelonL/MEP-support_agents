@@ -67,6 +67,11 @@ button:focus-visible, a:focus-visible { outline: 3px solid #56b7bd88; outline-of
 .review-grid .card { margin: 0; }
 .review-grid .card > div:first-child { margin-bottom: 10px; }
 .note { margin: 4px 0 10px; color: var(--muted); font-size: 11px; }
+#study-task-progress:not(:empty) {
+  position: sticky; top: 8px; z-index: 3; padding: 8px 10px;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff;
+  box-shadow: 0 3px 12px #12263b20;
+}
 .detail { max-height: 540px; overflow: auto; }
 .detail-json { overflow-wrap: anywhere; padding: 10px; border-radius: 8px; background: #f3f6f9; font-size: 11px; white-space: pre-wrap; }
 .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; font-size: 11px; }

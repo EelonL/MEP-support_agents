@@ -35,11 +35,11 @@ def case(monkeypatch):
     uids = ["model:first", "model:second"]
     monkeypatch.setattr("ui_uc1.focus.duct_choices", lambda _analysis: [{"value": uid} for uid in uids])
     seen = []
-    blocked = {"status": "BLOCKED", "element_uid": uids[1], "reasons": ["Missing geometry"]}
+    review = {"status": "REVIEW", "element_uid": uids[1], "reasons": ["Missing geometry"]}
     completed = {"status": "UNRESOLVED", "element_uid": uids[0],
                  "design": {"n_supports": 2}, "validation_notes": ["Anchor capacity is unknown."]}
     area = {"scope": "AREA", "status": "UNRESOLVED", "duct_count": 2, "studied_count": 1,
-            "blocked_count": 1, "duration_seconds": 1.2, "results": [completed, blocked],
+            "review_count": 1, "duration_seconds": 1.2, "results": [completed, review],
             "segment_durations": [{"element_uid": uid, "seconds": 0.6} for uid in uids]}
 
     def study_area(_analysis, _progress, **_kwargs):
@@ -48,7 +48,7 @@ def case(monkeypatch):
 
     def study_segment(_analysis, uid, _progress, **_kwargs):
         seen.append(("segment", uid))
-        return completed if uid == uids[0] else blocked
+        return completed if uid == uids[0] else review
 
     monkeypatch.setattr(design_case, "design_case_area", study_area)
     monkeypatch.setattr(design_case, "design_case_segment", study_segment)
@@ -62,7 +62,7 @@ def run(question, model, *, selected=None, retained=None, current=lambda: True):
 
 def test_area_request_uses_one_mcp_area_call_and_preserves_rows(case):
     _uids, seen, area, _completed = case
-    model = ScriptedModel(call("run_area_study", {}), answer("One candidate row; one blocked row."))
+    model = ScriptedModel(call("run_area_study", {}), answer("One candidate row; one review row."))
     result = run("Study all ducts in the focused area", model)
     assert seen == [("area", {})]
     assert result["area"] == area
@@ -102,10 +102,10 @@ def test_ambiguous_this_duct_clarifies_without_model_or_tool(case):
     assert not seen and not model.requests
 
 
-def test_blocked_followup_uses_retained_reason_without_new_tool(case):
+def test_review_followup_uses_retained_reason_without_new_tool(case):
     _uids, seen, area, _completed = case
-    model = ScriptedModel(answer("model:second was blocked because geometry is missing."))
-    result = run("Why was model:second blocked?", model, retained={"area": area, "segments": {}})
+    model = ScriptedModel(answer("model:second needs review because geometry is missing."))
+    result = run("What evidence is missing for model:second?", model, retained={"area": area, "segments": {}})
     assert not seen and not result["actions"]
     assert result["prior_study"] == {"scope": "AREA"}
     initial_context = json.loads(model.requests[0][0][0]["content"])

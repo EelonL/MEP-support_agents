@@ -107,7 +107,7 @@ def design_round_duct_segment(bundle, element: MepElement, host_meshes: list[Hos
             "status": "GEOMETRIC_CANDIDATE_UNVERIFIED" if host else "NO_HOST_CANDIDATE_ABOVE",
         })
     return {
-        "scope": "one horizontal round duct segment; adjacent 90-degree elbows provide review-only station candidates",
+        "scope": "support plan for one horizontal round duct segment; detected 90-degree elbows add planned support stations when adjacent measured axes and topology are available",
         "duct": {"element_uid": element.uid, "ifc_class": element.source.ifc_class,
                  "name": element.source.name, "system": "ROUND_VENTILATION_PRODUCT_UNKNOWN",
                  "diameter_mm": diameter_mm,

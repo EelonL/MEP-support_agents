@@ -24,6 +24,7 @@ from .figures import (ambiguous_review, element_type_label, issue_target_from_ce
 from .focus import case_topology
 from .sprint4 import load_sprint4
 from .area_export import export_area_study_zip
+from .export_download import clear_exports, latest_export, save_export
 from .scene_mesh import CASES, build_scene_payload
 
 
@@ -58,7 +59,7 @@ def _sprint4_view() -> html.Div:
             html.Div([
                 _box("Design status", design["design_status"]),
                 _box("Evidence gate", gate["classification"]),
-                _box("Candidate supports", len(supports)),
+                _box("Support locations", len(supports)),
             ], className="stats"),
             html.P("No claim is made that the output is a code-compliant design. This is a generated, unverified research result; no structural fixing or anchor capacity is established.", className="result-banner failed"),
             html.P(gate["statement"]),
@@ -104,31 +105,36 @@ def _sprint4_view() -> html.Div:
 
 def _bim4lca_area_view(area: dict, structural_name: str | None = None) -> html.Div:
     rows = area["results"]
+    step_rows = area.get("step_durations", [])
     return html.Div([
-        html.H3("Area support study"),
+        html.H3("Area support plan"),
         html.Div([_box("Duct segments", area["duct_count"]),
                   _box("Studies completed", area["studied_count"]),
-                  _box("Blocked or failed", area["blocked_count"]),
+                  _box("Needs review", area["review_count"]),
                   _box("Study time", f"{area.get('duration_seconds', 0):.1f} s"),
-                  _box("Candidate supports", sum(r.get("design", {}).get("n_supports", 0) for r in rows)),
+                  _box("Support locations", sum(r.get("design", {}).get("n_supports", 0) for r in rows)),
                   _box("90° elbow sides", sum(len(r.get("design", {}).get("fitting_support_candidates", []))
                                                for r in rows))],
                  className="stats"),
-        html.P("90° elbows have a review-only candidate on each identified straight side. The 300 mm segment-end offset is an assumption; fitting connection planes and approved distance limits are unverified. Results remain unverified.",
-               className="result-banner failed"),
+        html.P("The support plan places a support location on each adjacent straight duct segment of a detected horizontal 90° elbow when both measured axes and topology links are available and the segment calculation completes. The exported IFC contains these planned locations. The assumed offset is 300 mm from the measured segment end, or the midpoint if the segment is shorter than 600 mm. The segment end is not a verified fitting connection plane; the R04 compliance check remains REVIEW until the connection planes and an applicable project rule are verified.",
+               className="note"),
         dash_table.DataTable(
             columns=[{"name": "Element UID", "id": "uid"}, {"name": "Status", "id": "status"},
                      {"name": "Supports", "id": "supports"}, {"name": "90° elbow sides", "id": "elbow_sides"},
-                     {"name": "Time (s)", "id": "seconds"},
                      {"name": "Reason", "id": "reason"}],
             data=[{"uid": r.get("element_uid"), "status": r["status"],
                    "supports": r.get("design", {}).get("n_supports", 0),
                    "elbow_sides": len(r.get("design", {}).get("fitting_support_candidates", [])),
-                   "seconds": area.get("segment_durations", [{}] * len(rows))[i].get("seconds"),
-                   "reason": "; ".join(r.get("reasons", []))} for i, r in enumerate(rows)],
+                   "reason": "; ".join(r.get("reasons", []))} for r in rows],
             page_size=15, style_table={"overflowX": "auto"},
             style_cell={"textAlign": "left", "whiteSpace": "normal", "height": "auto"}),
-        html.Button("Export all area supports", id="study-export", n_clicks=0, className="primary",
+        html.H4("Area calculation time by step"),
+        dash_table.DataTable(
+            columns=[{"name": "Step", "id": "step"}, {"name": "Time (s)", "id": "seconds"},
+                     {"name": "Elements reached", "id": "elements"}],
+            data=step_rows, page_size=20, style_table={"overflowX": "auto"},
+            style_cell={"textAlign": "left", "whiteSpace": "normal", "height": "auto"}),
+        html.Button("Export all area IFCs", id="study-export", n_clicks=0, className="primary",
                     disabled=area["studied_count"] == 0),
         dcc.Dropdown(id="study-structural-file",
                      options=[{"label": name, "value": name} for name in available_ifcs()],
@@ -139,11 +145,13 @@ def _bim4lca_area_view(area: dict, structural_name: str | None = None) -> html.D
                      style={"width": "100%", "minHeight": "90px"}),
         dcc.Checklist(id="study-preview-mode", options=[{"label": "Schematic preview rods for round clamps (unverified)",
                                                         "value": "enabled"}], value=["enabled"]),
+        dcc.Checklist(id="study-include-pipes", options=[{"label": "Also export all_with_pipes.ifc with focused-area source geometry",
+                                                          "value": "enabled"}], value=[]),
         html.Div([
             html.Label("Preview rod diameter (mm; M8-sized example)", htmlFor="study-preview-rod-diameter"),
             dcc.Input(id="study-preview-rod-diameter", type="number", min=0, step="any", value=8),
         ]),
-        html.P("The ZIP has one support-only IFC per completed segment, all.ifc with every generated support candidate together, and a manifest for every segment. Source ducts are referenced by GUID but not copied. Preview rods end at a measured overhead slab or beam hit when available; otherwise they are 1 m free-ended assumptions. Rod diameter is an unverified 8 mm visualization assumption and no fixing is implied.", className="note"),
+        html.P("The ZIP contains one IFC for every focused duct with usable source geometry, including ducts needing review. all.ifc combines those source ducts, nearby source fittings, and generated duct support candidates; constructability_report.json contains R01–R06 checks. Select the pipe option to add all_with_pipes.ifc with whole source duct and pipe pieces intersecting the focused area, including adjacent bend pieces and matched terminals. The UC1 90° pipe and duct bend preview rules place two visible schematic candidates around measured straight sides; a bend without two usable sides is marked NOT_FIT and gets no off-pipe geometry. A pipe end near a terminal gets a priority candidate close to that end. Each candidate has a clamp around the straight pipe or duct and a free-ended 1 m rod pointing upward; the preview tests the local upward path and shares stations less than 0.30 m apart on one pipe segment; pipe_bend_support_review.json records the inferred connections and any fitting that could not fit. Their dimensions and free-ended rods are assumptions; no fixing, structural host suitability, load or spacing has been verified. Preview duct rods end at a measured overhead slab or beam hit when available; otherwise they are 1 m free-ended assumptions. Rod diameter is an unverified 8 mm visualization assumption and no fixing is implied.", className="note"),
     ])
 
 
@@ -160,28 +168,33 @@ def _assistant_result_view(response: dict, retained: dict) -> html.Div:
         result = action["result"]
         label = f"MCP {action['tool']}" + (f" · {action['element_uid']}" if action["element_uid"] else " · focused area")
         if result.get("scope") == "AREA":
+            step_rows = result.get("step_durations", [])
             blocks.append(html.Div([
                 html.H4(label),
                 html.Div([_box("Duct segments", result["duct_count"]),
                           _box("Completed candidates", result["studied_count"]),
-                          _box("Blocked or failed", result["blocked_count"]),
+                          _box("Needs review", result["review_count"]),
                           _box("Study time", f"{result.get('duration_seconds', 0):.1f} s")], className="stats"),
                 dash_table.DataTable(columns=[{"name": "Element UID", "id": "uid"},
                                               {"name": "Status", "id": "status"},
                                               {"name": "Candidates", "id": "supports"},
-                                              {"name": "Time (s)", "id": "seconds"},
                                               {"name": "Reason", "id": "reason"}],
                                      data=[{"uid": row.get("element_uid"), "status": row.get("status"),
                                             "supports": (row.get("design") or {}).get("n_supports"),
-                                            "seconds": result.get("segment_durations", [{}] * len(result["results"]))[index].get("seconds"),
                                             "reason": "; ".join(row.get("reasons", []))}
-                                           for index, row in enumerate(result["results"])],
+                                           for row in result["results"]],
                                      page_size=10, style_table={"overflowX": "auto"}),
+                html.H4("Area calculation time by step"),
+                dash_table.DataTable(columns=[{"name": "Step", "id": "step"},
+                                              {"name": "Time (s)", "id": "seconds"},
+                                              {"name": "Elements reached", "id": "elements"}],
+                                     data=step_rows, page_size=20,
+                                     style_table={"overflowX": "auto"}),
             ]))
         else:
             blocks.append(html.Div([
                 html.H4(label), html.P(f"Status: {result.get('status', 'ERROR')} · "
-                                       f"Candidate supports: {(result.get('design') or {}).get('n_supports', 'unknown')}"),
+                                       f"Support locations: {(result.get('design') or {}).get('n_supports', 'unknown')}"),
                 html.P("; ".join(result.get("reasons", [])) or "No blocking reason recorded."),
                 html.Ul([html.Li(note) for note in result.get("validation_notes", [])]),
                 html.Details([html.Summary("Full deterministic segment result"), _pretty(result)]),
@@ -198,11 +211,13 @@ def create_app() -> Dash:
     progress_state = {"message": "Starting BIM4LCA case load…"}
     load_state = {"future": None}
     design_state = {"future": None, "displayed": None, "last_area_click": 0,
-                    "message": "Preparing the BIM4LCA case for the area study."}
+                    "message": "Preparing the BIM4LCA case for the area study.",
+                    "completed_steps": {}}
     design_caches = {"host_cache": {}, "host_index_cache": {}, "bundle_cache": {},
                      "ifc_cache": {}, "probe_cache": {}}
     task_lock = Lock()
     task_progress = {"message": ""}
+    export_state = {"future": None, "owner": None, "key": None, "started": None}
     assistant_states: dict[str, dict] = {}
 
     def case_key(analysis: dict | None, case: str) -> tuple | None:
@@ -226,6 +241,32 @@ def create_app() -> Dash:
 
     def report_task_progress(message: str) -> None:
         task_progress["message"] = message
+        print(f"[BIM4LCA UC1] Export: {message}", flush=True)
+
+    def finish_export(done) -> None:
+        try:
+            error = done.exception()
+            if error is not None:
+                print("[BIM4LCA UC1] Export failed in background:", flush=True)
+                traceback.print_exception(error)
+            else:
+                content, message = done.result()
+                outcome = "stopped" if content is no_update else "ready for download"
+                print(f"[BIM4LCA UC1] Export {outcome}: {message}", flush=True)
+        finally:
+            task_lock.release()
+
+    def live_design_progress():
+        completed = design_state["completed_steps"]
+        if not completed:
+            return design_state["message"]
+        return html.Div([html.P(design_state["message"]),
+                         html.H4("Area calculation time by step so far"),
+                         dash_table.DataTable(
+                             columns=[{"name": "Step", "id": "step"},
+                                      {"name": "Time (s)", "id": "seconds"},
+                                      {"name": "Elements reached", "id": "elements"}],
+                             data=list(completed.values()), style_table={"overflowX": "auto"})])
 
     def report(message: str) -> None:
         progress_state["message"] = message
@@ -235,10 +276,10 @@ def create_app() -> Dash:
 
     def load_case():
         variant = os.environ.get("BIM4LCA_UC1_VARIANT", "Concrete")
-        files = ensure_case_files(report, variant=variant)
+        files = ensure_case_files(report, variant=variant, allow_download=False)
         result = analyse_case(files, report)
         try:
-            structural_name = ensure_structural_file(report, variant=variant)
+            structural_name = ensure_structural_file(report, variant=variant, allow_download=False)
             structural_error = None
         except (OSError, ValueError, zipfile.BadZipFile) as exc:
             structural_name = None
@@ -334,6 +375,26 @@ def create_app() -> Dash:
         response.headers["X-UC1-Bytes"] = str(response.calculate_content_length() or 0)
         return response
 
+    @app.server.get("/uc1/exports/<session>")
+    def serve_completed_export(session: str):
+        from flask import Response, send_file
+
+        try:
+            future = export_state["future"]
+            if export_state["owner"] == session and future is not None and not future.done():
+                return Response("Export is still running. This page will retry in two seconds.",
+                                status=202, mimetype="text/plain", headers={"Refresh": "2"})
+            path = latest_export(session)
+        except (ValueError, TypeError):
+            return Response("Invalid export link", status=400, mimetype="text/plain")
+        if path is None:
+            return Response("No completed ZIP exists for this browser session. Run the export again.",
+                            status=404, mimetype="text/plain")
+        response = send_file(path, mimetype="application/zip", as_attachment=True,
+                             download_name=path.name.removeprefix(f"{session}-"), conditional=False)
+        response.headers["Cache-Control"] = "no-store"
+        return response
+
     app.layout = html.Div([
         dcc.Interval(id="case-poll", interval=2000, n_intervals=0),
         dcc.Interval(id="design-poll", interval=2000, n_intervals=0, disabled=True),
@@ -405,8 +466,8 @@ def create_app() -> Dash:
         ]),
         html.Div(id="support-panel", style={"display": "none"}, children=[
             html.Section([
-                html.Div([html.H2("Experimental support study · 302TK01 area"),
-                          html.P("Study all focused 302TK01 duct segments in the area. Segments with missing inputs remain visible as blocked; completed candidate layouts are unverified and not code-compliant.", className="note")]),
+                html.Div([html.H2("Support plan · 302TK01 area"),
+                          html.P("Calculate support locations for all focused 302TK01 duct segments. Segments with missing inputs remain visible and are marked for review; the plan records unresolved engineering checks and does not claim code compliance.", className="note")]),
                 html.Div([
                     html.Button("Run area study", id="design-area-click", n_clicks=0, className="primary"),
                     html.Button("Check collisions · download BCF", id="study-check", n_clicks=0,
@@ -418,6 +479,9 @@ def create_app() -> Dash:
                        "load all.ifc and the original source IFCs in the BIM viewer, then import collisions.bcf. "
                        "The download includes OPEN_BCF.txt with the model names.", className="note"),
                 html.Div(id="study-export-status", role="alert"),
+                html.P(["If the browser does not download the ZIP automatically after export, use ",
+                        html.A("Download completed ZIP", id="study-export-link", href="#"),
+                        ". If the export is still running, the download page retries automatically."], className="note"),
                 html.Div(id="study-task-progress", role="status", className="note"),
                 dcc.Interval(id="study-task-poll", interval=1000, disabled=True),
                 html.Div(id="bim4lca-design", children="Preparing the model for the area study."),
@@ -426,7 +490,7 @@ def create_app() -> Dash:
                     html.P("Optional model-directed study. Select a duct in the viewer for questions about this duct.", className="note"),
                     dcc.Dropdown(id="assistant-duct", options=[], value=None,
                                  placeholder="Choose a focused duct for 'this duct' questions"),
-                    dcc.Textarea(id="assistant-question", placeholder="Study all ducts in the focused area, or why was this duct blocked?",
+                    dcc.Textarea(id="assistant-question", placeholder="Study all ducts in the focused area, or what evidence is missing for this duct?",
                                  style={"width": "100%", "minHeight": "80px"}),
                     html.Button("Ask about supports", id="assistant-submit", n_clicks=0, className="primary",
                                 disabled=not bool(os.environ.get("OPENAI_API_KEY"))),
@@ -442,6 +506,10 @@ def create_app() -> Dash:
     app.clientside_callback(
         "function(n, current) { return current || crypto.randomUUID(); }",
         Output("study-session", "data"), Input("case-poll", "n_intervals"), State("study-session", "data"),
+    )
+    app.clientside_callback(
+        "function(session) { return session ? '/uc1/exports/' + encodeURIComponent(session) : '#'; }",
+        Output("study-export-link", "href"), Input("study-session", "data"),
     )
     app.clientside_callback(
         "function(tab) { return [tab === 'support' ? {display: 'none'} : {}, "
@@ -497,9 +565,9 @@ def create_app() -> Dash:
                   Output("design-area-click", "disabled"), Output("design-poll", "disabled"),
                   Output("study-check", "disabled"),
                   Input("design-poll", "n_intervals"), Input("design-area-click", "n_clicks"),
-                  Input("case", "data"), Input("assistant-validity-poll", "n_intervals"),
+                  Input("case", "data"),
                   State("study-session", "data"))
-    def update_design(_tick, area_clicks, case, _validity_tick, session):
+    def update_design(_tick, area_clicks, case, session):
         from dash import ctx
 
         analysis = _analysis()
@@ -509,7 +577,7 @@ def create_app() -> Dash:
         if ctx.triggered_id == "design-area-click" and area_clicks > design_state["last_area_click"]:
             active = design_state["future"]
             if active is not None and not active.done():
-                return design_state["message"], True, False, True
+                return live_design_progress(), True, False, True
             design_state["last_area_click"] = area_clicks
             if analysis is None:
                 design_state["future"] = None
@@ -518,15 +586,26 @@ def create_app() -> Dash:
                 design_state["future"] = None
                 design_state["message"] = "An IFC file changed after analysis; reload the BIM4LCA case."
             elif not task_lock.acquire(blocking=False):
-                return "Another support study or export is running. Try again when it finishes.", False, True, True
+                return "Another support study or export is running. Try again when it finishes.", True, False, True
             else:
                 design_state["message"] = "Studying all focused 302TK01 duct segments"
+                design_state["completed_steps"] = {}
                 design_state["displayed"] = None
                 design_state["owner"] = session
                 design_state["key"] = key
 
                 def design_progress(message):
-                    design_state["message"] = message
+                    if "Completed step: " in message:
+                        completion = message.split("Completed step: ", 1)[1]
+                        phase, elapsed = completion.rsplit(" — ", 1)
+                        seconds = float(elapsed.removesuffix(" s"))
+                        row = design_state["completed_steps"].setdefault(
+                            phase, {"step": phase, "seconds": 0.0, "elements": 0})
+                        row["seconds"] = round(row["seconds"] + seconds, 3)
+                        row["elements"] += 1
+                        design_state["message"] = f"Calculating support plan: {phase} completed"
+                    else:
+                        design_state["message"] = message
 
                 from .mcp_study import call_study
 
@@ -539,10 +618,16 @@ def create_app() -> Dash:
         future = design_state["future"]
         if future is not None and (design_state.get("owner") != session or design_state.get("key") != key or
                                    analysis is None or not files_current(analysis)):
-            return "The case changed; run the area study for the current case.", False, True, True
+            return "The case changed; run the area study for the current case.", True, True, True
         if future is None or not future.done():
-            return design_state["message"], future is not None, future is None, True
-        if ctx.triggered_id == "assistant-validity-poll" and design_state["displayed"] is future:
+            locked = task_lock.locked()
+            button_disabled = future is not None or locked or analysis is None
+            return live_design_progress(), button_disabled, future is None and not locked, True
+        if design_state["displayed"] is future:
+            if ctx.triggered_id != "design-poll":
+                return (no_update,) * 4
+            if task_lock.locked():
+                return no_update, True, False, no_update
             return no_update, False, True, no_update
         try:
             result = future.result()
@@ -551,7 +636,7 @@ def create_app() -> Dash:
             if session and key:
                 session_state(session, key)["area"] = result
             design_state["displayed"] = future
-            return _bim4lca_area_view(result, load_state["future"].result()[2]), False, True, result.get("studied_count", 0) <= 0
+            return _bim4lca_area_view(result, load_state["future"].result()[2]), True, False, result.get("studied_count", 0) <= 0
         except Exception as exc:
             return (html.Div([html.H3("Support study failed"), html.P(str(exc))], className="result-banner failed"),
                     False, True, True)
@@ -630,51 +715,83 @@ def create_app() -> Dash:
         return html.Div([html.P(response["answer"]), _assistant_result_view(response, state)]), "", True, not configured()
 
     @app.callback(Output("study-ifc-download", "data"), Output("study-export-status", "children"),
+                  Output("study-task-progress", "children"), Output("study-task-poll", "disabled"),
+                  Output("study-export", "disabled"),
+                  Output("study-check", "disabled", allow_duplicate=True),
+                  Output("design-area-click", "disabled", allow_duplicate=True),
+                  Output("study-check", "children"),
                   Input("study-export", "n_clicks"), Input("study-check", "n_clicks"),
+                  Input("study-task-poll", "n_intervals"),
                   State("study-structural-file", "value"), State("study-detail-json", "value"),
                   State("study-preview-mode", "value"),
                   State("study-preview-rod-diameter", "value"),
+                  State("study-include-pipes", "value"),
                   State("study-session", "data"), State("case", "data"),
-                  running=[(Output("study-export", "disabled"), True, False),
-                           (Output("study-check", "disabled", allow_duplicate=True), True, False),
-                           (Output("study-check", "children"), "Working…", "Check collisions · download BCF"),
-                           (Output("design-area-click", "disabled", allow_duplicate=True), True, False),
-                           (Output("study-task-poll", "disabled"), False, True)],
                   prevent_initial_call=True)
-    def export_selected(_clicks, _check_clicks, structural_name, detail_json,
-                        preview_selection, preview_diameter, session, case):
+    def export_selected(_clicks, _check_clicks, _poll, structural_name, detail_json,
+                        preview_selection, preview_diameter, pipe_selection, session, case):
         from dash import ctx
 
-        # Dash may invoke this callback when the result view inserts study-export.
-        # A button appearing in the layout is not an explicit export request.
-        if ctx.triggered_id == "study-export":
-            if not isinstance(_clicks, int) or _clicks < 1:
-                return no_update, no_update
-        elif ctx.triggered_id == "study-check":
-            if not isinstance(_check_clicks, int) or _check_clicks < 1:
-                return no_update, no_update
+        future = export_state["future"]
+        triggered = ctx.triggered_id
+        if triggered in ("study-export", "study-check"):
+            clicks = _clicks if triggered == "study-export" else _check_clicks
+            if not isinstance(clicks, int) or clicks < 1:
+                return (no_update,) * 8
+            if future is not None:
+                return (no_update, "The current export is still being collected.", no_update, False,
+                        True, True, True, no_update)
+            if not task_lock.acquire(blocking=False):
+                return (no_update, "A study, export, or collision check is already running.",
+                        no_update, True, no_update, no_update, no_update, no_update)
+            try:
+                clear_exports(session)
+            except (ValueError, TypeError) as exc:
+                task_lock.release()
+                return (no_update, f"Export could not start: {exc}", no_update, True,
+                        no_update, no_update, no_update, no_update)
+            checking = triggered == "study-check"
+            task_progress["message"] = ("Preparing support IFC for collision checking" if checking else
+                                        "Preparing support IFC export")
+            export_state.update(owner=session, key=case_key(_analysis(), case),
+                                started=perf_counter())
+            try:
+                future = executor.submit(_export_selected_unlocked, structural_name, detail_json,
+                                         preview_selection, preview_diameter, pipe_selection,
+                                         session, case, checking)
+            except Exception:
+                task_lock.release()
+                raise
+            export_state["future"] = future
+            future.add_done_callback(finish_export)
+            return (no_update, no_update, task_progress["message"], False, True, True, True,
+                    "Checking collisions…" if checking else no_update)
+        if triggered != "study-task-poll" or future is None:
+            return (no_update,) * 8
+        elapsed = perf_counter() - export_state["started"]
+        if not future.done():
+            phase = task_progress["message"] or "Preparing export"
+            return (no_update, no_update, f"{phase} · {elapsed:.1f} s elapsed", False,
+                    True, True, True, no_update)
+        export_state["future"] = None
+        task_progress["message"] = ""
+        if export_state["owner"] != session or export_state["key"] != case_key(_analysis(), case):
+            content, message = no_update, "The case changed during export; run it again for the current case."
         else:
-            return no_update, no_update
-        if not task_lock.acquire(blocking=False):
-            return no_update, "A study, export, or collision check is already running."
-        try:
-            task_progress["message"] = ("Generating support IFC, then screening nearby BIM elements…" if
-                                        ctx.triggered_id == "study-check" else "Generating support IFC…")
-            return _export_selected_unlocked(structural_name, detail_json,
-                                             preview_selection, preview_diameter, session, case)
-        finally:
-            task_progress["message"] = ""
-            task_lock.release()
-
-    @app.callback(Output("study-task-progress", "children"), Input("study-task-poll", "n_intervals"))
-    def show_study_task_progress(_tick):
-        return task_progress["message"]
+            try:
+                content, message = future.result()
+            except Exception as exc:
+                content, message = no_update, f"Export failed: {exc}"
+        outcome = "Finished" if content is not no_update else "Stopped"
+        progress_message = f"{outcome} after {elapsed:.1f} s"
+        if content is no_update and isinstance(message, str):
+            progress_message += f" · {message}"
+        return (content, message, progress_message, True,
+                False, False, False, "Check collisions · download BCF")
 
     def _export_selected_unlocked(structural_name, detail_json,
-                                  preview_selection, preview_diameter, session, case):
-        from dash import ctx
-
-        checking = ctx.triggered_id == "study-check"
+                                  preview_selection, preview_diameter, pipe_selection, session, case,
+                                  checking):
         analysis = _analysis()
         if analysis is None or not files_current(analysis) or not session:
             return no_update, "Run the area study before exporting."
@@ -693,6 +810,7 @@ def create_app() -> Dash:
                 result, _analysis(), structural_path=structural_path,
                 selected_details=selected_details, preview_mode="enabled" in (preview_selection or []),
                 preview_rod_diameter_m=preview_diameter_m,
+                include_source_pipes="enabled" in (pipe_selection or []),
                 progress=report_task_progress)
         except (ValueError, RuntimeError) as exc:
             return no_update, str(exc)
@@ -743,10 +861,33 @@ def create_app() -> Dash:
                        f"{report.get('unconfirmed_surface_intersections', 0)} surface-only contacts excluded. "
                        f"{report['contacts_without_proven_penetration']} nearby contacts excluded. "
                        f"{len(report['missing_geometry'])} elements lacked usable geometry.")
-            return dcc.send_bytes(content, "uc1_area_collision_review.zip"), message
-        message = (f"Exported {manifest['exported_segments']}/{manifest['requested_segments']} duct segments. "
-                   "The ZIP includes all.ifc; the manifest lists blocked or failed segments.")
-        return dcc.send_bytes(content, "uc1_area_support_study.zip"), message
+            filename = "uc1_area_collision_review.zip"
+            save_export(session, content, filename)
+            return dcc.send_bytes(content, filename), message
+        pipe_note = (f" and all_with_pipes.ifc ({manifest['duct_elements']} source duct segments, "
+                     f"{manifest['duct_fittings']} duct fittings, "
+                     f"{manifest['pipe_elements']} source pipe elements including "
+                     f"{manifest['pipe_fittings']} pipe fittings, and the generated supports; "
+                     f"{manifest['pipe_bend_preview_clamps']} schematic pipe bend clamp candidates, "
+                     f"{manifest['duct_bend_preview_clamps']} schematic duct bend clamp candidates, "
+                     f"{manifest['terminal_end_preview_clamps']} pipe terminal-end support candidates, "
+                     f"{sum(row['status'] == 'REVIEW' for row in manifest['pipe_bend_support_reviews'])} source bends need support review; "
+                     f"{sum(row['status'] == 'NOT_FIT' for row in manifest['pipe_bend_support_reviews'] + manifest['duct_bend_support_reviews'])} bends did not fit the two-side rule; "
+                     f"{len(manifest['missing_duct_geometry'])} focused pieces lacked usable geometry)"
+                     if manifest["all_with_pipes_file"] else "")
+        message = (f"Exported {manifest['exported_segments']}/{manifest['requested_segments']} source duct segments "
+                   f"with support candidates on {manifest['supported_segments']}. "
+                   f"The ZIP includes combined all.ifc{pipe_note} and constructability_report.json "
+                   f"({manifest['checked_supports']} supports checked against R01–R06: "
+                   f"{manifest['constructability_status_counts']['PASS']} PASS, "
+                   f"{manifest['constructability_status_counts']['FAIL']} FAIL, "
+                   f"{manifest['constructability_status_counts']['REVIEW']} REVIEW); "
+                   "the manifest lists segments needing review or with study errors.")
+        filename = "uc1_area_support_study.zip"
+        save_export(session, content, filename)
+        if "enabled" in (pipe_selection or []):
+            return None, message + " The large ZIP is ready through the Download link."
+        return dcc.send_bytes(content, filename), message
 
     @app.callback(Output("issues", "data"), Input("case-ready", "data"), Input("case", "data"))
     def update_issues(_ready, case):

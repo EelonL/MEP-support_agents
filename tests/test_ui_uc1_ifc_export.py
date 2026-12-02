@@ -74,8 +74,8 @@ def test_append_segment_to_combined_ifc_keeps_one_project_and_only_generated_sup
         for rod in support["rods"]:
             rod["rod_xy"][1] += 1
             rod["host"]["hit_point"][1] += 1
-    export_study_ifc(second_result, [0], source_path=path, source_guid=second.GlobalId,
-                     target_ifc=combined)
+    assert export_study_ifc(second_result, [0], source_path=path, source_guid=second.GlobalId,
+                            target_ifc=combined, serialize=False) is None
     reopened = ifcopenshell.file.from_string(combined.to_string())
     assert len(reopened.by_type("IfcProject")) == 1
     assert len(reopened.by_type("IfcBuildingStorey")) == 1

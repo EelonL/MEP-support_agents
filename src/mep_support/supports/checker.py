@@ -7,6 +7,7 @@ evidence stays REVIEW; mesh bounding boxes only prove separation, never clash.
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from fractions import Fraction
 from pathlib import Path
 
@@ -37,12 +38,6 @@ def _check(rule: str, status: str, reason: str, *, measured_mm=None, required_mm
 def _bounds(mesh) -> tuple[tuple[float, ...], tuple[float, ...]]:
     xyz = mesh.value["vertices_m"]
     return tuple(min(xyz[i::3]) for i in range(3)), tuple(max(xyz[i::3]) for i in range(3))
-
-
-def _overlap(a, b) -> bool:
-    alo, ahi = _bounds(a)
-    blo, bhi = _bounds(b)
-    return all(alo[i] <= bhi[i] and blo[i] <= ahi[i] for i in range(3))
 
 
 def _rectangular_bounds(mesh):
@@ -93,13 +88,21 @@ def _insulation(duct):
     return covers
 
 
-def _r01(candidate: SupportCandidate, products: dict[str, object], settings) -> dict:
+def _r01(candidate: SupportCandidate, products: dict[str, object], settings,
+         rectangular_cache: dict[str, tuple | None] | None = None) -> dict:
     required = 50
+    if rectangular_cache is None:
+        rectangular_cache = {}
+    def rectangular(product):
+        guid = product.GlobalId
+        if guid not in rectangular_cache:
+            mesh = _mesh(product, settings)
+            rectangular_cache[guid] = _rectangular_bounds(mesh) if mesh else None
+        return rectangular_cache[guid]
     duct = products.get(candidate.duct_id)
     if duct is None:
         return _check("R01", "REVIEW", "Supported duct connection is unresolved", required_mm=required)
-    duct_mesh = _mesh(duct, settings)
-    duct_box = _rectangular_bounds(duct_mesh) if duct_mesh else None
+    duct_box = rectangular(duct)
     if duct_box is None:
         return _check("R01", "REVIEW", "Duct top surface cannot be measured with the certified rectangular geometry method",
                       required_mm=required, location=candidate.duct_id)
@@ -108,8 +111,7 @@ def _r01(candidate: SupportCandidate, products: dict[str, object], settings) -> 
     if covers:
         # Multiple or partial coverings need a separate surface/coverage calculation.
         if len(covers) == 1:
-            cover_mesh = _mesh(covers[0], settings)
-            covering_box = _rectangular_bounds(cover_mesh) if cover_mesh else None
+            covering_box = rectangular(covers[0])
         if covering_box is None:
             return _check("R01", "REVIEW", "Insulation geometry or coverage cannot be verified",
                           required_mm=required, location=candidate.duct_id)
@@ -126,8 +128,7 @@ def _r01(candidate: SupportCandidate, products: dict[str, object], settings) -> 
     for guid, product in products.items():
         if guid in {candidate.duct_id, *(c.GlobalId for c in covers)} or not any(product.is_a(cls) for cls in _SUBSTRATE_CLASSES):
             continue
-        host_mesh = _mesh(product, settings)
-        host = _rectangular_bounds(host_mesh) if host_mesh else None
+        host = rectangular(product)
         if host is None:
             unverified_hosts.append(guid)
             continue
@@ -154,7 +155,8 @@ def _r01(candidate: SupportCandidate, products: dict[str, object], settings) -> 
                   measured_mm=gap_mm, required_mm=required, location=location)
 
 
-def _r02(candidate: SupportCandidate, file, occupied: set[str], external_hits: list[str]) -> dict:
+def _r02(candidate: SupportCandidate, elements: list, occupied: set[str], external_hits: list[str],
+         bounds_cache: dict[str, tuple | None], settings) -> dict:
     location = ", ".join(candidate.geometry_ids) or None
     if not candidate.geometry_ids:
         return _check("R02", "REVIEW", "Support geometry is missing", location=location)
@@ -162,23 +164,22 @@ def _r02(candidate: SupportCandidate, file, occupied: set[str], external_hits: l
         return _check("R02", "REVIEW", "Unresolved component grouping: " + ", ".join(candidate.candidate_component_ids), location=location)
     if any(reason.startswith("Component geometry missing") for reason in candidate.review_reasons):
         return _check("R02", "REVIEW", "Not all support parts have geometry", location=location)
-    settings = ifcopenshell.geom.settings()
-    settings.set("use-world-coords", True)
     obstacles = []
     missing = []
-    for product in file.by_type("IfcProduct"):
+    component_bounds = [_bounds(mesh) for mesh in candidate.geometry.values()]
+    for product in elements:
         guid = getattr(product, "GlobalId", None)
-        if not guid or guid in occupied or guid == candidate.duct_id or not product.is_a("IfcElement"):
+        if not guid or guid in occupied or guid == candidate.duct_id:
             continue
-        if getattr(product, "Representation", None) is None:
-            if product.is_a("IfcElement"):
-                missing.append(guid)
-            continue
-        mesh = _mesh(product, settings)
-        if mesh is None:
+        if guid not in bounds_cache:
+            mesh = _mesh(product, settings)
+            bounds_cache[guid] = _bounds(mesh) if mesh is not None else None
+        box = bounds_cache[guid]
+        if box is None:
             missing.append(guid)
             continue
-        if any(_overlap(component, mesh) for component in candidate.geometry.values()):
+        if any(all(lo[i] <= box[1][i] and box[0][i] <= hi[i] for i in range(3))
+               for lo, hi in component_bounds):
             obstacles.append(guid)
     obstacles.extend(external_hits)
     if obstacles:
@@ -226,10 +227,15 @@ def _r04(candidate: SupportCandidate, spacing: Sourced[float] | None) -> dict:
 
 
 def check_duct_supports(source: str | Path | ifcopenshell.file, *, source_hvac: str | Path | None = None,
-                        structural: str | Path | None = None) -> dict:
+                        structural: str | Path | None = None,
+                        progress: Callable[[str], None] | None = None) -> dict:
     """Inspect one IFC and return the stable supports/checks JSON structure."""
     file = source if isinstance(source, ifcopenshell.file) else ifcopenshell.open(str(source))
+    if progress is not None:
+        progress("Identifying exported supports for R01–R06 checks")
     candidates = identify_duct_supports(file)
+    if progress is not None:
+        progress(f"Checking source and structural evidence for {len(candidates)} supports")
     alignment, potential_hosts, external_clashes, external_hosts = inspect_optional_models(
         file, candidates, source_hvac=source_hvac, structural=structural)
     proposed_spacing = _proposed_spacing(candidates)
@@ -239,13 +245,26 @@ def check_duct_supports(source: str | Path | ifcopenshell.file, *, source_hvac: 
         products.update({product.GlobalId: product for product in external_hosts})
     settings = ifcopenshell.geom.settings()
     settings.set("use-world-coords", True)
+    rectangular_cache: dict[str, tuple | None] = {}
+    connections = {frozenset((rel.RelatingElement.GlobalId, rel.RelatedElement.GlobalId))
+                   for rel in file.by_type("IfcRelConnectsElements")}
+    elements = [product for product in file.by_type("IfcProduct") if product.is_a("IfcElement")]
+    # Identification has already tessellated represented support parts. Reuse
+    # those world-coordinate meshes when R02 screens other support assemblies.
+    r02_bounds: dict[str, tuple | None] = {
+        guid: _bounds(mesh)
+        for candidate in candidates for guid, mesh in candidate.geometry.items()
+    }
     rows = []
-    for candidate in candidates:
+    for index, candidate in enumerate(candidates, 1):
+        if progress is not None:
+            progress(f"Checking R01–R06: support {index}/{len(candidates)}")
         occupied = {candidate.support_id, *candidate.component_ids}
-        r03, r03_detail = trace_r03(candidate, file, products, potential_hosts[candidate.support_id])
+        r03, r03_detail = trace_r03(candidate, file, products, potential_hosts[candidate.support_id], connections)
         checks = [
-            _r01(candidate, products, settings),
-            _r02(candidate, file, occupied, external_clashes[candidate.support_id]),
+            _r01(candidate, products, settings, rectangular_cache),
+            _r02(candidate, elements, occupied, external_clashes[candidate.support_id],
+                 r02_bounds, settings),
             r03,
             _r04(candidate, proposed_spacing.get(candidate.support_id)),
             _check("R05", "REVIEW", "Service access and installation sequence are not verified"),

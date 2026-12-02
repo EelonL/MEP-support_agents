@@ -32,7 +32,7 @@ def _role(product) -> str | None:
 
 
 def trace_r03(candidate: SupportCandidate, file, products: dict[str, object],
-              potential_hosts: list[str]) -> tuple[dict, dict]:
+              potential_hosts: list[str], connections: set[frozenset[str]] | None = None) -> tuple[dict, dict]:
     """Return an R03 check and a transparent path of available design evidence."""
     root = file.by_guid(candidate.support_id)
     details = _detail_properties(root)
@@ -51,10 +51,9 @@ def trace_r03(candidate: SupportCandidate, file, products: dict[str, object],
                 # This is only a geometric host candidate in the UC1 export.
                 potential_hosts = sorted(set([*potential_hosts, str(study["HostGUID"])]))
     substrate = sorted(set(candidate.substrate_ids) | ({intended_substrate} if intended_substrate else set()))
-    connections = set()
-    for rel in file.by_type("IfcRelConnectsElements"):
-        a, b = rel.RelatingElement.GlobalId, rel.RelatedElement.GlobalId
-        connections.add(frozenset((a, b)))
+    if connections is None:
+        connections = {frozenset((rel.RelatingElement.GlobalId, rel.RelatedElement.GlobalId))
+                       for rel in file.by_type("IfcRelConnectsElements")}
     part_ids = {candidate.support_id, *candidate.component_ids}
     connected_pairs = sorted(tuple(sorted(edge)) for edge in connections
                              if len(edge) == 2 and edge & part_ids)

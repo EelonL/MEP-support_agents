@@ -19,8 +19,31 @@ def test_cable_tray_cannot_enter_duct_calculator(make_model, extract):
     model.tray("tray", (0, 0, 0), (2, 0, 0))
     element = extract(model).elements[0]
     result = design_case_segment(_analysis(element), element.uid)
-    assert result["status"] == "BLOCKED"
+    assert result["status"] == "REVIEW"
     assert "cable-tray" in result["reasons"][0]
+    assert [step["step"] for step in result["step_durations"]] == ["Checking IFC inputs and geometry"]
+    assert result["step_durations"][0]["seconds"] >= 0
+
+
+def test_segment_timing_records_each_completed_phase(monkeypatch):
+    clock = iter((0.0, 0.2, 0.7, 1.0, 1.0))
+    monkeypatch.setattr(design_case, "perf_counter", lambda: next(clock))
+
+    def calculate(_analysis, _uid, progress, **_kwargs):
+        progress("Loading hosts")
+        progress("Calculating layout")
+        return {"status": "UNRESOLVED", "element_uid": "duct"}
+
+    monkeypatch.setattr(design_case, "_design_case_segment", calculate)
+    messages = []
+    result = design_case.design_case_segment({}, "duct", progress=messages.append)
+    assert result["step_durations"] == [
+        {"step": "Checking IFC inputs and geometry", "seconds": 0.2},
+        {"step": "Loading hosts", "seconds": 0.5},
+        {"step": "Calculating layout", "seconds": 0.3},
+    ]
+    assert result["duration_seconds"] == 1.0
+    assert sum("Completed step:" in message for message in messages) == 3
 
 
 def test_unmeasured_duct_cannot_get_invented_supports(make_model, extract):
@@ -29,7 +52,7 @@ def test_unmeasured_duct_cannot_get_invented_supports(make_model, extract):
     element = extract(model).elements[0]
     element.derived.start = None
     result = design_case_segment(_analysis(element), element.uid)
-    assert result["status"] == "BLOCKED"
+    assert result["status"] == "REVIEW"
     assert "design" not in result
     assert any("geometry" in reason for reason in result["reasons"])
 
@@ -92,7 +115,7 @@ def test_named_round_duct_uses_bounds_without_inventing_diameter(make_model, ext
     assert all(row["name"] != "duct_diameter" for row in design["tagged_inputs"])
 
 
-def test_unclassified_section_stays_blocked(make_model, extract):
+def test_unclassified_section_needs_review(make_model, extract):
     model = make_model()
     model.duct("unclassified", (0, 0, 0), (2, 0, 0))
     element = extract(model).elements[0]
@@ -100,7 +123,7 @@ def test_unclassified_section_stays_blocked(make_model, extract):
     element.source.dimensions.height = None
     element.source.dimensions.diameter = None
     result = design_case_segment(_analysis(element), element.uid)
-    assert result["status"] == "BLOCKED"
+    assert result["status"] == "REVIEW"
     assert any("missing dimensions" in reason for reason in result["reasons"])
 
 
@@ -129,5 +152,5 @@ def test_rectangular_study_reports_missing_required_catalog(make_model, extract,
     monkeypatch.setattr(design_case, "load_bundle", lambda _root: (_ for _ in ()).throw(
         FileNotFoundError("manufacturer.json")))
     result = design_case_segment(_analysis(element), element.uid)
-    assert result["status"] == "BLOCKED"
+    assert result["status"] == "REVIEW"
     assert "manufacturer.json" in result["reasons"][0]

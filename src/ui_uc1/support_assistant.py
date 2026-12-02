@@ -17,7 +17,7 @@ INSTRUCTIONS = (
     "when a new calculation is needed. A whole-area request needs one run_area_study call. "
     "Use retained evidence for follow-ups without repeating a study. Ask for a duct UID or selection "
     "if 'this duct' is ambiguous. Never calculate or invent geometry, loads, capacities, hosts or statuses. "
-    "UNRESOLVED means an unverified candidate, BLOCKED means missing study inputs, and ERROR means execution failed. "
+    "UNRESOLVED means an unverified candidate, REVIEW means missing study inputs, and ERROR means execution failed. "
     "Cite the relevant duct UID and recorded reason or uncertainty. Do not claim code compliance."
 )
 
@@ -76,7 +76,7 @@ def _row_evidence(row: dict) -> dict:
 def compact_evidence(result: dict) -> dict:
     if result.get("scope") == "AREA":
         return {"scope": "AREA", "status": result.get("status"), "duct_count": result.get("duct_count"),
-                "studied_count": result.get("studied_count"), "blocked_count": result.get("blocked_count"),
+                "studied_count": result.get("studied_count"), "review_count": result.get("review_count"),
                 "duration_seconds": result.get("duration_seconds"),
                 "rows": [_row_evidence(row) for row in result.get("results", [])]}
     return {"scope": "SEGMENT", **_row_evidence(result)}
@@ -194,7 +194,7 @@ async def _ask(analysis: dict, question: str, selected_uid: str | None, retained
                 if name == "run_area_study":
                     valid = result.get("scope") == "AREA" and isinstance(result.get("results"), list)
                 else:
-                    valid = result.get("element_uid") == args["element_uid"] and result.get("status") in {"UNRESOLVED", "BLOCKED", "ERROR"}
+                    valid = result.get("element_uid") == args["element_uid"] and result.get("status") in {"UNRESOLVED", "REVIEW", "ERROR"}
                 if not valid:
                     raise StudyAssistantError(f"MCP {name} returned an invalid study result.")
                 if not is_current():

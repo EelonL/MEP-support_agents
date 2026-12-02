@@ -41,14 +41,22 @@ _CODE_FILES_BY_KIND = {
 }
 
 
-def cache_path(kind: str, files: tuple, *, case: str = "", model_id: str = "", tolerance_m: float = 0.025) -> Path:
-    """Key cache entries to exact input file states and implementation code."""
+def code_digest(kind: str) -> str:
+    """Hash the code used by one cache stage once per batch of elements."""
     if kind not in _CODE_FILES_BY_KIND:
         raise ValueError("Unknown UC1 cache kind")
     source = hashlib.sha256()
     for path in _CODE_FILES_BY_KIND[kind]:
         source.update(str(path.relative_to(ROOT)).encode())
         source.update(path.read_bytes())
+    return source.hexdigest()
+
+
+def cache_path(kind: str, files: tuple, *, case: str = "", model_id: str = "", tolerance_m: float = 0.025,
+               stage_code_digest: str | None = None) -> Path:
+    """Key cache entries to exact input file states and implementation code."""
+    if kind not in _CODE_FILES_BY_KIND:
+        raise ValueError("Unknown UC1 cache kind")
     key = {
         "version": 2,
         "kind": kind,
@@ -56,7 +64,7 @@ def cache_path(kind: str, files: tuple, *, case: str = "", model_id: str = "", t
         "case": case,
         "model_id": model_id,
         "tolerance_m": tolerance_m,
-        "code": source.hexdigest(),
+        "code": stage_code_digest if stage_code_digest is not None else code_digest(kind),
         "ifcopenshell": ifcopenshell.version if kind != "study_probe" else None,
     }
     digest = hashlib.sha256(json.dumps(key, sort_keys=True).encode()).hexdigest()[:24]

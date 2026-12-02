@@ -309,7 +309,7 @@ def _round_bracket(file, context, storey, centre: np.ndarray, axis: np.ndarray,
 def _station_annotation(file, context, storey, centre: np.ndarray, index: int,
                         metadata: dict[str, object], host_candidate, reason: str) -> None:
     annotation = ifcopenshell.api.run("root.create_entity", file, ifc_class="IfcAnnotation",
-                                       name=f"Candidate station {index + 1}")
+                                       name=f"Planned support station {index + 1}")
     strokes = []
     for endpoints in (((-0.05, 0., 0.), (0.05, 0., 0.)),
                       ((0., -0.05, 0.), (0., 0.05, 0.))):
@@ -341,11 +341,13 @@ def export_study_ifc(result: dict, selected_indices: list[int], *,
                      structural_host_index: _Hosts | None = None,
                      source_host_index: _Hosts | None = None,
                      covering_cache: dict | None = None,
-                     target_ifc=None) -> bytes:
+                     target_ifc=None, serialize: bool = True) -> bytes | None:
     """Return a metre-unit IFC4 containing only selected study candidates.
 
     The file is a separate study artifact, not a modified copy of the source IFC.
-    A target IFC appends another segment to an existing study project.
+    A target IFC appends another segment to an existing study project. The area
+    exporter skips serialization for appends because it writes the combined
+    project once after all segments have been added.
     """
     if result.get("status") != "UNRESOLVED" or not isinstance(result.get("design"), dict):
         raise ValueError("Only a completed, unresolved support study can be exported")
@@ -483,9 +485,9 @@ def export_study_ifc(result: dict, selected_indices: list[int], *,
                               "InsulationGeometryStatus": "UNVERIFIED" if unknown_insulation else
                                                           "MEASURED_AT_STATION" if covering else "NO_LINKED_COVERING_AT_STATION"}
             assembly = ifcopenshell.api.run("root.create_entity", file, ifc_class="IfcElementAssembly",
-                                            name=f"Unverified round duct support candidate {i + 1}")
+                                            name=f"Round duct support {i + 1}")
             assembly.PredefinedType = "USERDEFINED"
-            assembly.ObjectType = "Schematic round duct clamp and optional rod candidate"
+            assembly.ObjectType = "Schematic round duct clamp and optional rod"
             ifcopenshell.api.run("spatial.assign_container", file, products=[assembly], relating_structure=storey)
             host = support.get("host_candidate")
             detail = support.get("selected_support_detail")
@@ -644,9 +646,9 @@ def export_study_ifc(result: dict, selected_indices: list[int], *,
         channel_start = np.array([*rod_xy[0], bottom]) - normal * overhang
         channel_end = np.array([*rod_xy[1], bottom]) + normal * overhang
         assembly = ifcopenshell.api.run("root.create_entity", file, ifc_class="IfcElementAssembly",
-                                        name=f"Unverified duct support {i + 1}")
+                                        name=f"Duct support {i + 1}")
         assembly.PredefinedType = "USERDEFINED"
-        assembly.ObjectType = "UC1 experimental suspended channel candidate"
+        assembly.ObjectType = "UC1 experimental suspended channel support"
         ifcopenshell.api.run("spatial.assign_container", file, products=[assembly], relating_structure=storey)
         _tag(file, assembly, {**metadata, "ChannelOverhang_m": overhang,
                               "ChannelOverhangProvenance": "ASSUMPTION",
@@ -677,4 +679,4 @@ def export_study_ifc(result: dict, selected_indices: list[int], *,
                                   "RodDiameterProvenance": "CATALOG designation",
                                   "AnchorDesign": "NOT_PERFORMED"}))
         ifcopenshell.api.run("aggregate.assign_object", file, products=parts, relating_object=assembly)
-    return file.to_string().encode("utf-8")
+    return file.to_string().encode("utf-8") if serialize else None

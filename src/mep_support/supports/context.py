@@ -72,6 +72,19 @@ def inspect_optional_models(study_file, candidates: list[SupportCandidate], *,
         if structural is not None:
             report["structural"] = {"status": "UNVERIFIED", "reason": "Source HVAC model is required for alignment"}
         return report, potential, clashes, []
+    # A support-only study has no copied duct to compare with the source IFC.
+    # Opening a large source model cannot change that result.
+    source_keys = {(candidate.source_duct_guid, candidate.duct_id)
+                   for candidate in candidates if candidate.study and candidate.duct_id}
+    if not source_keys:
+        report["source_hvac"] = {
+            "status": "UNVERIFIED", "input": str(source_hvac), "matched_ducts": 0,
+            "checked_ducts": 0,
+            "reason": "Support-only IFC has no copied duct mesh for alignment verification",
+        }
+        if structural is not None:
+            report["structural"] = {"status": "UNVERIFIED", "reason": "Source HVAC match is required first"}
+        return report, potential, clashes, []
     hvac = ifcopenshell.open(str(source_hvac))
     settings = ifcopenshell.geom.settings()
     settings.set("use-world-coords", True)

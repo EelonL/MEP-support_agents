@@ -22,6 +22,21 @@ ARCHIVE = CASE_DIR / "HVAC.zip"
 STRUCTURAL_ARCHIVE = CASE_DIR / "STRUCTURAL.zip"
 
 
+def _local_ifc(path: Path) -> bool:
+    if not path.is_file() or path.stat().st_size == 0:
+        return False
+    with path.open("rb") as stream:
+        return stream.read(256).lstrip(b"\xef\xbb\xbf \t\r\n").startswith(b"ISO-10303-21;")
+
+
+def _local_office_ifcs(variant: str) -> list[Path]:
+    if variant not in ("Concrete", "Timber"):
+        raise ValueError("BIM4LCA office variant must be Concrete or Timber")
+    paths = [CASE_DIR / f"HVAC_IFC_{discipline}_NordicLCA_Office_{variant}_BuildingPermit.ifc"
+             for discipline in ("HVAC", "ELE")]
+    return paths if all(_local_ifc(path) for path in paths) else []
+
+
 def _office_ifcs(archive: zipfile.ZipFile, variant: str = "Concrete") -> list[zipfile.ZipInfo]:
     if variant not in ("Concrete", "Timber"):
         raise ValueError("BIM4LCA office variant must be Concrete or Timber")
@@ -47,12 +62,33 @@ def _office_structural_ifc(archive: zipfile.ZipFile, variant: str) -> zipfile.Zi
     return matches[0]
 
 
+def _extract_member(archive: zipfile.ZipFile, item: zipfile.ZipInfo, destination: Path) -> None:
+    """Publish an extracted IFC only after the ZIP and temporary file handles close."""
+    with tempfile.NamedTemporaryFile(dir=CASE_DIR, suffix=".part", delete=False) as output:
+        temporary = Path(output.name)
+    try:
+        with archive.open(item) as source, temporary.open("wb") as output:
+            shutil.copyfileobj(source, output)
+        os.replace(temporary, destination)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
 def ensure_structural_file(progress: Callable[[str], None] | None = None,
-                           *, variant: str = "Concrete") -> str:
+                           *, variant: str = "Concrete", allow_download: bool = False) -> str:
     """Cache the matching office structural IFC separately from the HVAC analysis inputs."""
     report = progress or (lambda _message: None)
     CASE_DIR.mkdir(parents=True, exist_ok=True)
+    if variant not in ("Concrete", "Timber"):
+        raise ValueError("BIM4LCA office variant must be Concrete or Timber")
+    local = CASE_DIR / f"STRUCTURAL_STRUC_NordicLCA_Office_{variant}_BuildingPermit.ifc"
+    if _local_ifc(local):
+        report(f"Using local structural IFC: {local.name}")
+        return str(local.relative_to(IFC_DIR))
     if not STRUCTURAL_ARCHIVE.is_file():
+        if not allow_download:
+            raise FileNotFoundError(f"Matching local structural IFC and {STRUCTURAL_ARCHIVE.name} are unavailable; "
+                                    "place the files locally to use this case")
         report("Downloading BIM4LCA STRUCTURAL.zip from the source site")
         with tempfile.NamedTemporaryFile(dir=CASE_DIR, suffix=".part", delete=False) as stream:
             temporary = Path(stream.name)
@@ -74,14 +110,7 @@ def ensure_structural_file(progress: Callable[[str], None] | None = None,
         destination = CASE_DIR / name
         report(f"Preparing {Path(item.filename).name} ({item.file_size / 1_000_000:.1f} MB)")
         if not destination.is_file() or destination.stat().st_size != item.file_size:
-            with archive.open(item) as source, tempfile.NamedTemporaryFile(
-                    dir=CASE_DIR, suffix=".part", delete=False) as output:
-                temporary = Path(output.name)
-                try:
-                    shutil.copyfileobj(source, output)
-                    os.replace(temporary, destination)
-                finally:
-                    temporary.unlink(missing_ok=True)
+            _extract_member(archive, item, destination)
     return str(destination.relative_to(IFC_DIR))
 
 
@@ -137,11 +166,19 @@ def documented_structural_alignment(hvac, structural, structural_path: Path) -> 
             "source_spec": spec_name}
 
 
-def ensure_case_files(progress: Callable[[str], None] | None = None, *, variant: str = "Concrete") -> list[str]:
+def ensure_case_files(progress: Callable[[str], None] | None = None, *, variant: str = "Concrete",
+                      allow_download: bool = False) -> list[str]:
     """Use one office alternative; their shared GUIDs have different placements."""
     report = progress or (lambda _message: None)
     CASE_DIR.mkdir(parents=True, exist_ok=True)
+    local = _local_office_ifcs(variant)
+    if local:
+        report(f"Using {variant} office alternative from {len(local)} local extracted IFCs")
+        return [str(path.relative_to(IFC_DIR)) for path in local]
     if not ARCHIVE.is_file():
+        if not allow_download:
+            raise FileNotFoundError(f"Local {variant} office IFCs and {ARCHIVE.name} are unavailable; "
+                                    "place the files locally to use this case")
         report("Downloading BIM4LCA HVAC.zip from the source site")
         with tempfile.NamedTemporaryFile(dir=CASE_DIR, suffix=".part", delete=False) as stream:
             temporary = Path(stream.name)
@@ -169,9 +206,6 @@ def ensure_case_files(progress: Callable[[str], None] | None = None, *, variant:
             safe = re.sub(r"[^A-Za-z0-9._-]", "_", item.filename)[:180]
             destination = CASE_DIR / safe
             if not destination.is_file() or destination.stat().st_size != item.file_size:
-                with archive.open(item) as source, tempfile.NamedTemporaryFile(dir=CASE_DIR, suffix=".part", delete=False) as output:
-                    temporary = Path(output.name)
-                    shutil.copyfileobj(source, output)
-                os.replace(temporary, destination)
+                _extract_member(archive, item, destination)
             names.append(str(destination.relative_to(IFC_DIR)))
     return names

@@ -556,6 +556,23 @@ def test_candidates_are_generated_per_design_chain_within_the_spacing():
         assert min(xs) <= ctx.params.max_end_overhang_m + 0.2 and ctx.run.total_length_m - max(xs) <= ctx.params.max_end_overhang_m + 0.7
 
 
+def test_90_degree_elbow_candidate_brackets_both_straight_pipe_connections():
+    ctx = pctx()
+    bend = next(e for e in ctx.run.elements if e.kind == RunElementKind.ELBOW)
+    before = ctx.run.elements[bend.index - 1]
+    after = ctx.run.elements[bend.index + 1]
+    candidate = next(c for c in generate_pipe_candidates(ctx) if c.strategy == "ELBOW_BRACKET")
+    stations = [s.station for s in candidate.supports]
+    for station, segment in ((before.station_end - ctx.params.end_offset_m, before),
+                             (after.station_start + ctx.params.end_offset_m, after)):
+        assert any(abs(s - station) < 1e-4 for s in stations)
+        geom = build_pipe_support(ctx, station)
+        assert geom.element_uid == segment.uid
+        assert np.allclose(geom.centre, ctx.run.station_to_xyz(station), atol=1e-4)
+    assert all(not bend.station_start <= s <= bend.station_end for s in stations)
+    assert candidate.spacing_ok
+
+
 def test_support_relocation_reuses_the_engine_and_never_breaks_the_spacing():
     hole = [box((-5, -5, 3.9), (2.4, 15, 4.1), "R1"), box((3.2, -5, 3.9), (15, 15, 4.1), "R2")]  # no host above x in [2.4, 3.2]
     ctx = pctx(meshes=hole)

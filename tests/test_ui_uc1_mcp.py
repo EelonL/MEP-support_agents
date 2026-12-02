@@ -55,15 +55,15 @@ def test_direct_area_uses_one_area_tool_call(monkeypatch):
     def area(_analysis, _progress, **_kwargs):
         seen.append("area")
         return {"scope": "AREA", "status": "UNRESOLVED", "duct_count": 2,
-                "studied_count": 1, "blocked_count": 1,
+                "studied_count": 1, "review_count": 1,
                 "results": [{"status": "UNRESOLVED", "element_uid": "model:first"},
-                            {"status": "BLOCKED", "element_uid": "model:second", "reasons": ["Missing geometry"]}],
+                            {"status": "REVIEW", "element_uid": "model:second", "reasons": ["Missing geometry"]}],
                 "segment_durations": [{"element_uid": "model:first", "seconds": 0},
                                       {"element_uid": "model:second", "seconds": 0}]}
     monkeypatch.setattr(design_case, "design_case_area", area)
     result = call_study({}, lambda _message: None, {})
     assert seen == ["area"]
-    assert (result["duct_count"], result["studied_count"], result["blocked_count"]) == (2, 1, 1)
+    assert (result["duct_count"], result["studied_count"], result["review_count"]) == (2, 1, 1)
     assert result["results"][1]["reasons"] == ["Missing geometry"]
     assert [row["element_uid"] for row in result["segment_durations"]] == ["model:first", "model:second"]
 

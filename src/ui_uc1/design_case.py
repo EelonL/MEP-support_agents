@@ -27,7 +27,7 @@ from .cache import cache_path, read_cache, write_cache
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def design_case_segment(analysis: dict, uid: str, progress=lambda _message: None,
+def _design_case_segment(analysis: dict, uid: str, progress=lambda _message: None,
                         host_cache: dict | None = None, bundle_cache: dict | None = None,
                         ifc_cache: dict | None = None, study_source=None,
                         topology_ids: set[str] | None = None,
@@ -38,9 +38,9 @@ def design_case_segment(analysis: dict, uid: str, progress=lambda _message: None
     selected = study_source[0] if study_source is not None else None
     if selected is None or uid not in (topology_ids if topology_ids is not None else
                                        {n["id"] for n in analysis["topology"]["nodes"]}):
-        return {"status": "BLOCKED", "reasons": ["Selected IFC element is unavailable in the BIM4LCA analysis."]}
+        return {"status": "REVIEW", "reasons": ["Selected IFC element is unavailable in the BIM4LCA analysis."]}
     if selected.source.ifc_class != "IfcDuctSegment":
-        return {"status": "BLOCKED", "reasons": ["Select a duct segment; this calculator does not design cable-tray supports."], "element_uid": uid}
+        return {"status": "REVIEW", "reasons": ["Select a duct segment; this calculator does not design cable-tray supports."], "element_uid": uid}
 
     desc = duct_from_element(selected)
     reasons = []
@@ -60,7 +60,7 @@ def design_case_segment(analysis: dict, uid: str, progress=lambda _message: None
     elif math.dist(selected.derived.start.value, selected.derived.end.value) <= 0:
         reasons.append("The measured duct axis has zero length; no support positions can be calculated.")
     if reasons:
-        return {"status": "BLOCKED", "reasons": reasons, "element_uid": uid}
+        return {"status": "REVIEW", "reasons": reasons, "element_uid": uid}
 
     ifc_cache = {} if ifc_cache is None else ifc_cache
     probe_cache = {} if probe_cache is None else probe_cache
@@ -156,14 +156,15 @@ def design_case_segment(analysis: dict, uid: str, progress=lambda _message: None
                                                host_index=host_index_for_selected_ifc(host_load),
                                                fitting_candidates=fitting_candidates)
         except (RuntimeError, ValueError, KeyError) as exc:
-            return {"status": "BLOCKED", "element_uid": uid,
+            return {"status": "REVIEW", "element_uid": uid,
                     "reasons": [f"Round duct study could not complete: {exc}"]}
+        progress("Preparing round duct result")
         design["evidence_class_definitions"] = EVIDENCE_TEXT
         return {"status": "UNRESOLVED", "element_uid": uid, "design": design,
                 "host_counts": host_load.counts, "hosts_with_geometry": host_load.loaded,
-                "validation_notes": ["Candidate stations use an experimental spacing assumption; ETS NORD NORDduct product identity is unconfirmed.",
+                "validation_notes": ["Planned support stations use an experimental spacing assumption; ETS NORD NORDduct product identity is unconfirmed.",
                                      *([context_note] if context_note else []),
-                                     "90-degree elbow candidates use both adjacent straight segments when their measured axes and topology are available. The 0.30 m segment-end offset is an assumption, not a verified fitting-face distance; inferred links stay inferred and R04 remains REVIEW.",
+                                     "The support plan places a support location on each adjacent straight segment of a detected horizontal 90-degree elbow when both measured axes and topology links are available and the segment calculation completes. The exported IFC contains these planned locations. The assumed offset is 0.30 m from a segment end (the midpoint on a segment shorter than 0.60 m), not a verified fitting-face distance. Inferred links stay inferred; R04 compliance remains REVIEW.",
                                      "Other fittings and cross-segment support adequacy are not designed.",
                                      "The host ray is geometric only; no hanger, anchor, duct mass, load or capacity has been selected or checked.",
                                      "No claim is made that the output is a code-compliant design."]}
@@ -172,12 +173,12 @@ def design_case_segment(analysis: dict, uid: str, progress=lambda _message: None
     try:
         bundle = bundle_for_case()
     except OSError as exc:
-        return {"status": "BLOCKED", "element_uid": uid,
+        return {"status": "REVIEW", "element_uid": uid,
                 "reasons": [f"Local manufacturer evidence required for rectangular duct design is unavailable: {exc}"]}
     mass = lookup_duct_mass(bundle.walraven.rules_for(RuleType.DUCT_MASS_PER_LENGTH),
                             desc.width_mm.value, desc.height_mm.value)
     if mass.status.value != "EXACT":
-        return {"status": "BLOCKED", "element_uid": uid,
+        return {"status": "REVIEW", "element_uid": uid,
                 "reasons": ["No exact duct mass entry exists for this IFC size in the available Walraven table; loads and capacity cannot be calculated."],
                 "duct_size_mm": [desc.width_mm.value, desc.height_mm.value], "mass_lookup_status": mass.status.value}
 
@@ -188,7 +189,7 @@ def design_case_segment(analysis: dict, uid: str, progress=lambda _message: None
     names += [str(value) for key, value in strings.items() if key.endswith("System Name") or key.endswith("System Type")]
     duct_system = classify_duct_system(desc.shape, names)
     if duct_system.value != "NORMAL_VENTILATION_RECTANGULAR":
-        return {"status": "BLOCKED", "element_uid": uid,
+        return {"status": "REVIEW", "element_uid": uid,
                 "reasons": [f"The IFC system is {duct_system.value}; the available experimental assumptions are for normal ventilation ducts only."]}
 
     progress("Loading slab and beam geometry from the selected IFC")
@@ -198,9 +199,10 @@ def design_case_segment(analysis: dict, uid: str, progress=lambda _message: None
         design = design_duct_run(bundle, selected, host_load.meshes, names,
                                  host_index=host_index_for_selected_ifc(host_load))
     except (RuntimeError, ValueError, StopIteration, KeyError) as exc:
-        return {"status": "BLOCKED", "element_uid": uid, "reasons": [f"Deterministic design could not complete: {exc}"],
+        return {"status": "REVIEW", "element_uid": uid, "reasons": [f"Deterministic design could not complete: {exc}"],
                 "host_counts": host_load.counts, "hosts_with_geometry": host_load.loaded}
 
+    progress("Assessing evidence gate and preparing result")
     spacing = assess_spacing(bundle, duct_system)
     gate = assess_gate(bundle, spacing, default_mapping(bundle), geometry_evidence(bundle))
     design["sprint36_evidence_gate"] = {"classification": gate.classification.value, "blockers": gate.blockers}
@@ -213,6 +215,32 @@ def design_case_segment(analysis: dict, uid: str, progress=lambda _message: None
                                  "Rod tension capacity and rod-path clashes with other services are not checked.",
                                  "Spacing, load case, rod count and duct insulation are experimental assumptions.",
                                  "No claim is made that the output is a code-compliant design."]}
+
+
+def design_case_segment(analysis: dict, uid: str, progress=lambda _message: None, **kwargs) -> dict:
+    """Measure actual wall time spent in each deterministic study phase."""
+    started = perf_counter()
+    phase_started = started
+    phase = "Checking IFC inputs and geometry"
+    steps = []
+
+    def report(message: str) -> None:
+        nonlocal phase, phase_started
+        now = perf_counter()
+        seconds = round(now - phase_started, 3)
+        steps.append({"step": phase, "seconds": seconds})
+        progress(f"Completed step: {phase} — {seconds:.3f} s")
+        phase = message
+        phase_started = now
+        progress(message)
+
+    result = _design_case_segment(analysis, uid, progress=report, **kwargs)
+    final_seconds = round(perf_counter() - phase_started, 3)
+    steps.append({"step": phase, "seconds": final_seconds})
+    progress(f"Completed step: {phase} — {final_seconds:.3f} s")
+    result["step_durations"] = steps
+    result["duration_seconds"] = round(perf_counter() - started, 3)
+    return result
 
 
 def design_case_area(analysis: dict, progress=lambda _message: None, *,
@@ -240,7 +268,10 @@ def design_case_area(analysis: dict, progress=lambda _message: None, *,
         progress(f"Studying area duct {index}/{len(choices)}: {uid}")
         step = perf_counter()
         try:
-            result = design_case_segment(analysis, uid, host_cache=host_cache, bundle_cache=bundle_cache,
+            result = design_case_segment(analysis, uid,
+                                         progress=lambda message, index=index, uid=uid: progress(
+                                             f"Area duct {index}/{len(choices)} {uid}: {message}"),
+                                         host_cache=host_cache, bundle_cache=bundle_cache,
                                          ifc_cache=ifc_cache, study_source=source_index.get(uid),
                                          topology_ids=topology_ids, host_index_cache=host_index_cache,
                                          probe_cache=probe_cache)
@@ -248,9 +279,18 @@ def design_case_area(analysis: dict, progress=lambda _message: None, *,
             result = {"status": "ERROR", "element_uid": uid, "reasons": [f"Study failed: {exc}"]}
         results.append(result)
         durations.append({"element_uid": uid, "seconds": round(perf_counter() - step, 3)})
+    phases: dict[str, dict] = {}
+    for result in results:
+        for timing in result.get("step_durations", []):
+            name = timing["step"]
+            row = phases.setdefault(name, {"step": name, "seconds": 0.0, "elements": 0})
+            row["seconds"] += timing["seconds"]
+            row["elements"] += 1
+    step_durations = [{**row, "seconds": round(row["seconds"], 3)} for row in phases.values()]
     elapsed_seconds = perf_counter() - started
-    return {"scope": "AREA", "status": "UNRESOLVED" if any(r["status"] == "UNRESOLVED" for r in results) else "BLOCKED",
+    return {"scope": "AREA", "status": "UNRESOLVED" if any(r["status"] == "UNRESOLVED" for r in results) else "REVIEW",
             "results": results, "duct_count": len(choices),
             "studied_count": sum(r["status"] == "UNRESOLVED" for r in results),
-            "blocked_count": sum(r["status"] != "UNRESOLVED" for r in results),
-            "duration_seconds": round(elapsed_seconds, 3), "segment_durations": durations}
+            "review_count": sum(r["status"] != "UNRESOLVED" for r in results),
+            "duration_seconds": round(elapsed_seconds, 3), "segment_durations": durations,
+            "step_durations": step_durations}

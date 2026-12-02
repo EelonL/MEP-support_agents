@@ -16,6 +16,7 @@ from ..catalog.pipe_catalog import CatalogueRow
 from ..design.tagged import Tagged
 from ..design.workflow import ROD_STOCK
 from ..runs.model import RunElementKind
+from ..runs.fitting_support import fitting_type
 from ..runs.spatial import Collision, CollisionClass, Scene
 from ..runs.support_design import Check, CheckStatus, Layout, LayoutValidationResult, Overall, Params5, Rod, RunContext, _in_unresolved
 from ..runs.zones import CandidateSupport, LayoutCandidate, PlanParams, SupportZone, ZoneStatus, _build_candidate, usable_intervals
@@ -431,6 +432,57 @@ def generate_pipe_candidates(ctx: PipeContext) -> list[LayoutCandidate]:
         cand = _build_candidate(f"C{len(out) + 1}", strategy, why, xs, ctx.run, ctx.zones, plan, probe)
         cand.spacing_ok = all(b.station - a.station <= p.max_spacing_m + 1e-9 for a, b in zip(cand.supports, cand.supports[1:]) if chain_of(chains, a.station) == chain_of(chains, b.station))
         out.append(cand)
+    # A spacing-only layout can leave both sides of a 90-degree elbow several
+    # metres from a clamp. Offer an explicit, assumption-tagged layout with a
+    # clamp on each adjacent straight pipe. The fitting body is never usable.
+    elbow_stations = []
+    for i, el in enumerate(ctx.run.elements):
+        if el.kind != RunElementKind.ELBOW or fitting_type(ctx.run, i) != "ELBOW_90":
+            continue
+        before, after = ctx.run.elements[i - 1], ctx.run.elements[i + 1]
+        if before.kind != RunElementKind.LINEAR_SEGMENT or after.kind != RunElementKind.LINEAR_SEGMENT:
+            continue
+        pair = []
+        for target, segment in ((before.station_end - p.end_offset_m, before),
+                                (after.station_start + p.end_offset_m, after)):
+            if any(lo - 1e-9 <= target <= hi + 1e-9
+                   and segment.station_start - 1e-9 <= target <= segment.station_end + 1e-9
+                   for lo, hi in ivs):
+                pair.append(target)
+        if len(pair) == 2:
+            elbow_stations.extend(pair)
+    if elbow_stations:
+        xs = sorted(set(round(x, 4) for x in elbow_stations))
+        for c0, c1 in chains:
+            part = _plan_chain(c0, c1, ivs, p.max_spacing_m, p.max_end_overhang_m, "GREEDY_FARTHEST")
+            if part:
+                xs.extend(part)
+        xs = sorted(set(xs))
+        # Fill any new gap created by the elbow anchors, staying on straight
+        # usable intervals. An unfillable gap remains visible to validation.
+        filled = list(xs)
+        for a, b in zip(xs, xs[1:]):
+            if chain_of(chains, a) != chain_of(chains, b):
+                continue
+            while b - a > p.max_spacing_m + 1e-9:
+                options = [min(hi, a + p.max_spacing_m) for lo, hi in ivs
+                           if lo <= a + p.max_spacing_m + 1e-9 and hi > a + 1e-9]
+                if not options:
+                    break
+                nxt = max(options)
+                if nxt <= a + 1e-9:
+                    break
+                filled.append(nxt)
+                a = nxt
+        key = tuple(round(x, 2) for x in sorted(filled))
+        if key not in seen:
+            cand = _build_candidate(f"C{len(out) + 1}", "ELBOW_BRACKET",
+                                    "clamps on adjacent straight pipes at the registered edge offset; experimental placement assumption, fitting support rule unresolved",
+                                    filled, ctx.run, ctx.zones, plan, probe)
+            cand.spacing_ok = all(b.station - a.station <= p.max_spacing_m + 1e-9
+                                  for a, b in zip(cand.supports, cand.supports[1:])
+                                  if chain_of(chains, a.station) == chain_of(chains, b.station))
+            out.append(cand)
     return out
 
 

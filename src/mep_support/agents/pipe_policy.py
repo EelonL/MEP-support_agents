@@ -69,8 +69,10 @@ class PipeManagerPolicy:
             return Action("generate_support_stations", {}, "generate several candidate gravity-support layouts per design chain")
         if not s.layouts:
             usable = [c for c in s.candidates if c.spacing_ok] or s.candidates
-            best = min(usable, key=lambda c: (c.n_host_infeasible, len(c.supports), c.candidate_id))
-            return Action("start_layout", {"candidate_id": best.candidate_id}, f"{best.candidate_id}: fewest supports without a feasible host/attachment path ({best.n_host_infeasible}) among spacing-satisfying candidates")
+            best = min(usable, key=lambda c: (c.n_host_infeasible, c.strategy != "ELBOW_BRACKET", len(c.supports), c.candidate_id))
+            placement_note = ("; elbow-side placement is a registered assumption" if best.strategy == "ELBOW_BRACKET" else "")
+            return Action("start_layout", {"candidate_id": best.candidate_id},
+                          f"{best.candidate_id}: {best.strategy}, {best.n_host_infeasible} stations without a feasible host/attachment path{placement_note}")
         lid = s.current_layout
         val = s.validations.get(lid)
         done = {tc["tool"] for tc in s.tool_calls if tc["args"].get("layout_id") == lid}

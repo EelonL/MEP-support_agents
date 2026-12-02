@@ -205,6 +205,77 @@ def test_other_support_is_considered_by_r02(tmp_path):
         assert other.GlobalId in r02["reason"]
 
 
+def test_r02_tessellates_shared_obstacle_once(monkeypatch):
+    from mep_support.supports import checker
+
+    model = SyntheticModel(unit="METRE")
+    duct = model.duct("Supply duct", [0, 0, 2], [4, 0, 2])
+    obstacle = model.host_box("IfcCableCarrierSegment", "Cable tray",
+                              [0, 1, 1.5], [4, 1.2, 1.8])
+    for x in (1, 2, 3):
+        hanger = model.block("IfcDiscreteAccessory", "duct hanger", [x, 0, 1.7])
+        _connect(model, hanger, duct)
+    original = checker._mesh
+    calls = []
+
+    def counting_mesh(entity, settings):
+        calls.append(entity.GlobalId)
+        return original(entity, settings)
+
+    monkeypatch.setattr(checker, "_mesh", counting_mesh)
+    rows = checker.check_duct_supports(model.f)["supports"]
+    assert len(rows) == 3
+    assert calls.count(obstacle.GlobalId) == 1
+
+
+def test_r02_reuses_identified_support_meshes(monkeypatch):
+    import mep_support.supports.checker as checker
+    import mep_support.supports.identify as identify
+
+    model = SyntheticModel(unit="METRE")
+    duct = model.duct("Supply duct", [0, 0, 2], [4, 0, 2])
+    hangers = [model.block("IfcDiscreteAccessory", "duct hanger", [x, 0, 1.7]) for x in (1, 3)]
+    for hanger in hangers:
+        _connect(model, hanger, duct)
+    original = identify._mesh
+    calls = []
+
+    def counting_mesh(entity, settings):
+        calls.append(entity.GlobalId)
+        return original(entity, settings)
+
+    monkeypatch.setattr(identify, "_mesh", counting_mesh)
+    monkeypatch.setattr(checker, "_mesh", counting_mesh)
+    progress = []
+    rows = checker.check_duct_supports(model.f, progress=progress.append)["supports"]
+    assert len(rows) == 2
+    assert all(calls.count(hanger.GlobalId) == 1 for hanger in hangers)
+    assert progress[-1] == "Checking R01–R06: support 2/2"
+
+
+def test_r01_reuses_shared_duct_and_host_meshes(monkeypatch):
+    import mep_support.supports.checker as checker
+
+    model = SyntheticModel(unit="METRE")
+    duct = model.duct("Supply duct", [0, 0, 2], [4, 0, 2])
+    slab = model.host_box("IfcSlab", "Shared slab", [-1, -1, 3], [5, 1, 3.2])
+    hangers = [model.block("IfcDiscreteAccessory", "duct hanger", [x, 0, 1.7]) for x in (1, 3)]
+    for hanger in hangers:
+        _connect(model, hanger, duct)
+    original = checker._mesh
+    calls = []
+
+    def counting_mesh(entity, settings):
+        calls.append(entity.GlobalId)
+        return original(entity, settings)
+
+    monkeypatch.setattr(checker, "_mesh", counting_mesh)
+    assert len(checker.check_duct_supports(model.f)["supports"]) == 2
+    assert calls.count(duct.GlobalId) == 1
+    # R01 and R02 keep separate caches because their geometry checks differ.
+    assert calls.count(slab.GlobalId) == 2
+
+
 def test_available_uc1_study_ifc_is_kept_as_candidates():
     fixture = Path(__file__).resolve().parents[1] / "outputs/bim4lca_uc1_round_support_check.ifc"
     rows = check_duct_supports(fixture)["supports"]
