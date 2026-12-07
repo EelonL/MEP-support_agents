@@ -174,3 +174,10 @@ CadQuery (optional extra `cad`: `.\.venv\Scripts\python.exe -m pip install -e ".
 `outputs/manufacturer_sprint35/` (evidence matrix, family comparison, traced calculations, BOM, verification queue, spacing evidence, test cases, readiness).
 Result: Sprint 4 readiness **NOT_READY** - read `outputs/manufacturer_sprint35/findings.md`. Human verification of extracted values goes through
 `catalog/verification.py` (append-only log in `data/manufacturers/walraven/verification/`). The extra optional dependency group `catalog` / `cad` is listed in `pyproject.toml`.
+
+
+## License
+
+The source code is licensed under the Apache License 2.0. See [LICENSE](LICENSE).
+
+This license applies to the source code in this repository. Research data, IFC models, manufacturer documents, images, and other third-party materials are not covered unless explicitly stated; their respective terms and copyright notices apply. Third-party license and copyright notices must be retained.
