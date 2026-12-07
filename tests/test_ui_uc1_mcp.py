@@ -1,9 +1,11 @@
 """UC1 calls the deterministic study through real MCP tool messages."""
 
 import asyncio
+import base64
 
 from mcp import Client
 
+from tests.fixtures.builder import SyntheticModel, run
 from ui_uc1 import design_case
 from ui_uc1.mcp_study import call_study, create_study_server
 
@@ -32,7 +34,7 @@ def test_uc1_study_tools_are_discoverable_and_return_structured_results(monkeypa
     async def exercise():
         async with Client(create_study_server(analysis, messages.append, caches)) as client:
             listed = await client.list_tools()
-            assert {tool.name for tool in listed.tools} == {"list_study_segments", "run_area_study", "run_segment_study", "check_support_collisions"}
+            assert {tool.name for tool in listed.tools} == {"list_study_segments", "run_area_study", "run_segment_study", "check_support_constructability", "check_support_collisions"}
             listing = await client.call_tool("list_study_segments", {})
             assert listing.structured_content["payload"]["element_uids"] == ["model:duct"]
             result = await client.call_tool("run_segment_study", {"element_uid": "model:duct"})
@@ -46,6 +48,50 @@ def test_uc1_study_tools_are_discoverable_and_return_structured_results(monkeypa
     area = call_study(analysis, messages.append, caches)
     assert area["scope"] == "AREA"
     assert messages[-1] == "area measured"
+
+
+def test_constructability_tool_returns_checks_and_rejects_untrusted_inputs(monkeypatch, tmp_path):
+    monkeypatch.setattr("ui_uc1.focus.duct_choices", lambda _analysis: [])
+    model = SyntheticModel(unit="METRE")
+    duct = model.duct("Supply duct", [0, 0, 2], [4, 0, 2])
+    support = run("root.create_entity", model.f, ifc_class="IfcElementAssembly",
+                  name="Ventilation duct support")
+    rail = model.block("IfcMember", "Crossrail", [1, 0, 1.8])
+    run("aggregate.assign_object", model.f, products=[rail], relating_object=support)
+    model.relate_elements(support, duct)
+    encoded = base64.b64encode(model.f.to_string().encode()).decode("ascii")
+    source_path = tmp_path / "source.ifc"
+    model.save(source_path)
+    monkeypatch.setattr("ui_uc1.data.resolve_ifcs", lambda _names: [source_path])
+
+    async def exercise():
+        async with Client(create_study_server({"file_states": []}, lambda _: None, {})) as client:
+            result = await client.call_tool("check_support_constructability",
+                                            {"study_ifc_base64": encoded})
+            assert not result.is_error
+            row = result.structured_content["payload"]["supports"][0]
+            assert row["support_id"] == support.GlobalId
+            assert {check["rule_id"] for check in row["checks"]} == {
+                "R01", "R02", "R03", "R04", "R05", "R06"}
+            assert row["overall_status"] == "REVIEW"
+
+            invalid = await client.call_tool("check_support_constructability",
+                                             {"study_ifc_base64": "not-base64"})
+            assert invalid.is_error
+            outside = await client.call_tool("check_support_constructability",
+                                             {"study_ifc_base64": encoded,
+                                              "source_hvac_name": "source.ifc"})
+            assert outside.is_error
+        state = source_path.stat()
+        analysis = {"file_states": [(str(source_path), state.st_mtime_ns, state.st_size)]}
+        async with Client(create_study_server(analysis, lambda _: None, {})) as client:
+            allowed = await client.call_tool("check_support_constructability",
+                                             {"study_ifc_base64": encoded,
+                                              "source_hvac_name": "source.ifc"})
+            assert not allowed.is_error
+            assert allowed.structured_content["payload"]["supports"][0]["support_id"] == support.GlobalId
+
+    asyncio.run(exercise())
 
 
 def test_direct_area_uses_one_area_tool_call(monkeypatch):

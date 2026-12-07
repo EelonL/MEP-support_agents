@@ -354,7 +354,8 @@ def _with_source_pipes(supports_ifc, paths: list[Path],
                        progress: Callable[[str], None] | None = None,
                        area_boxes: list[tuple[np.ndarray, np.ndarray]] | None = None,
                        source_ducts: list[tuple[Path, str, str, str, dict]] | None = None,
-                       output_path: Path | None = None
+                       output_path: Path | None = None,
+                       duct_bend_reviews: list[dict] | None = None
                        ) -> tuple[bytes | None, dict]:
     """Add whole source pieces intersecting the measured focused duct area."""
     if not area_boxes:
@@ -717,8 +718,9 @@ def _with_source_pipes(supports_ifc, paths: list[Path],
     for path, _guid, _cls, _name, _mesh in source_ducts or []:
         if path not in source_models:
             source_models[path] = ifcopenshell.open(str(path))
-    duct_bend_reviews = _duct_bend_previews(file, body, storey, source_ducts or [],
-                                            source_models, review_style)
+    if duct_bend_reviews is None:
+        duct_bend_reviews = _duct_bend_previews(file, body, storey, source_ducts or [],
+                                                source_models, review_style)
     if progress is not None:
         progress("Serializing optional pipe IFC; this large write may take several minutes")
     if output_path is None:
@@ -788,6 +790,47 @@ def _new_source_study_ifc():
     building = ifcopenshell.api.run("root.create_entity", file, ifc_class="IfcBuilding", name="Study building")
     ifcopenshell.api.run("aggregate.assign_object", file, products=[site], relating_object=project)
     ifcopenshell.api.run("aggregate.assign_object", file, products=[building], relating_object=site)
+    return file
+
+
+def _individual_from_combined(file, combined, guid: str):
+    """Copy one duct and its final support objects, retaining their IFC GUIDs."""
+    for existing in [*file.by_type("IfcElementAssembly"), *file.by_type("IfcAnnotation")]:
+        props = ifcopenshell.util.element.get_psets(existing).get("Pset_UC1SupportStudy", {})
+        if props.get("SourceDuctGUID") != guid:
+            continue
+        if existing.is_a("IfcElementAssembly"):
+            _remove_schematic_assembly(file, existing)
+        else:
+            ifcopenshell.api.run("root.remove_product", file, product=existing)
+    storey = next((item for item in file.by_type("IfcBuildingStorey")
+                   if item.Name == "Focused source ducts (world coordinates)"), None)
+    if storey is None:
+        building = file.by_type("IfcBuilding")[0]
+        storey = ifcopenshell.api.run("root.create_entity", file,
+                                      ifc_class="IfcBuildingStorey",
+                                      name="Focused source ducts (world coordinates)")
+        ifcopenshell.api.run("aggregate.assign_object", file, products=[storey],
+                             relating_object=building)
+    identities: dict[int, object] = {}
+    for source in [*combined.by_type("IfcElementAssembly"),
+                   *combined.by_type("IfcAnnotation")]:
+        props = ifcopenshell.util.element.get_psets(source).get("Pset_UC1SupportStudy", {})
+        if props.get("SourceDuctGUID") != guid:
+            continue
+        copied = ifcopenshell.api.run("project.append_asset", file, library=combined,
+                                     element=source, reuse_identities=identities)
+        if source.is_a("IfcElementAssembly"):
+            parts = [ifcopenshell.api.run("project.append_asset", file, library=combined,
+                                         element=part, reuse_identities=identities)
+                     for relation in source.IsDecomposedBy or ()
+                     for part in relation.RelatedObjects]
+            if parts:
+                ifcopenshell.api.run("aggregate.assign_object", file, products=parts,
+                                     relating_object=copied)
+        if ifcopenshell.util.element.get_container(copied) is None:
+            ifcopenshell.api.run("spatial.assign_container", file, products=[copied],
+                                 relating_structure=storey)
     return file
 
 
@@ -904,7 +947,7 @@ def export_area_study_zip(area: dict, analysis: dict, *, structural_path: Path |
                 "terminal_elements": 0, "terminal_end_preview_clamps": 0,
                 "terminal_end_support_reviews": [], "missing_terminal_geometry": [],
                 "missing_duct_geometry": [], "missing_pipe_geometry": [],
-                "segments": []}
+                "segments": [], "context_support_files": []}
     sources = {}
     wanted_by_path = {}
     source_by_guid = {}
@@ -949,6 +992,7 @@ def export_area_study_zip(area: dict, analysis: dict, *, structural_path: Path |
     source_host_indices = {}
     covering_cache = {}
     combined_ifc = None
+    individual_files = {}
     output = io.BytesIO()
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=1) as archive:
         for index, result in enumerate(area["results"], 1):
@@ -1013,7 +1057,7 @@ def export_area_study_zip(area: dict, analysis: dict, *, structural_path: Path |
                             segment_ifc = ifcopenshell.file.from_string(content.decode("utf-8"))
                             _add_studied_duct(segment_ifc, Path(source[1]),
                                                source[0].source.guid, meshes[uid], result["status"])
-                            archive.writestr(filename, segment_ifc.to_string().encode("utf-8"))
+                            individual_files[filename] = (segment_ifc, source[0].source.guid)
                         except Exception as exc:
                             record["reasons"] = [f"Source duct export failed: {exc}"]
                         else:
@@ -1026,7 +1070,7 @@ def export_area_study_zip(area: dict, analysis: dict, *, structural_path: Path |
                     _add_studied_duct(source_only, Path(source[1]), source[0].source.guid,
                                        meshes[uid], result["status"])
                     filename = f"duct_{index:03d}_{source[0].source.guid}.ifc"
-                    archive.writestr(filename, source_only.to_string().encode("utf-8"))
+                    individual_files[filename] = (source_only, source[0].source.guid)
                 except Exception as exc:
                     record["reasons"] = [*record["reasons"], f"Source duct export failed: {exc}"]
                 else:
@@ -1069,6 +1113,65 @@ def export_area_study_zip(area: dict, analysis: dict, *, structural_path: Path |
                 "the measured focused duct boxes with a 0.30 m margin")
             for path, guid, cls, name, mesh in context_rows:
                 _add_studied_duct(combined_ifc, path, guid, mesh, "CONTEXT", cls, name)
+            duct_bend_rows = list(context_rows)
+            for result in area["results"]:
+                uid = result["element_uid"]
+                if uid in exported_uids:
+                    source = sources[uid]
+                    duct_bend_rows.append((Path(source[1]), source[0].source.guid,
+                                           "IfcDuctSegment",
+                                           getattr(source[0].source, "name", None) or "Focused source duct",
+                                           meshes[uid]))
+            source_models = {path: source_ifcs.get(path) or ifcopenshell.open(str(path))
+                             for path in exported_source_paths if path.is_file()}
+            body = next(context for context in combined_ifc.by_type(
+                "IfcGeometricRepresentationSubContext") if context.ContextIdentifier == "Body")
+            building = combined_ifc.by_type("IfcBuilding")[0]
+            preview_storey = ifcopenshell.api.run("root.create_entity", combined_ifc,
+                                                   ifc_class="IfcBuildingStorey",
+                                                   name="Schematic bend support candidates")
+            ifcopenshell.api.run("aggregate.assign_object", combined_ifc,
+                                 products=[preview_storey], relating_object=building)
+            review_colour = combined_ifc.create_entity(
+                "IfcColourRgb", Red=0.22, Green=0.25, Blue=0.28)
+            review_shading = combined_ifc.create_entity(
+                "IfcSurfaceStyleShading", SurfaceColour=review_colour)
+            review_style = combined_ifc.create_entity(
+                "IfcSurfaceStyle", Name="UC1 dark support candidate",
+                Side="BOTH", Styles=[review_shading])
+            duct_bend_reviews = _duct_bend_previews(
+                combined_ifc, body, preview_storey,
+                [row for row in duct_bend_rows if row[0] in source_models],
+                source_models, review_style)
+            manifest["duct_bend_support_reviews"] = duct_bend_reviews
+            manifest["duct_bend_preview_clamps"] = sum(
+                row["preview_clamps"] for row in duct_bend_reviews)
+            for filename, (individual, guid) in individual_files.items():
+                individual = _individual_from_combined(individual, combined_ifc, guid)
+                archive.writestr(filename, individual.to_string().encode("utf-8"))
+            studied_guids = {source[0].source.guid for uid, source in sources.items()
+                             if uid in exported_uids}
+            generated_guids = {
+                props["SourceDuctGUID"]
+                for item in [*combined_ifc.by_type("IfcElementAssembly"),
+                             *combined_ifc.by_type("IfcAnnotation")]
+                if (props := ifcopenshell.util.element.get_psets(item).get(
+                    "Pset_UC1SupportStudy", {})).get("SourceDuctGUID")}
+            context_supports = generated_guids - studied_guids
+            context_by_guid = {guid: (path, mesh) for path, guid, cls, _name, mesh in context_rows
+                               if cls == "IfcDuctSegment" and guid in context_supports}
+            if context_supports != context_by_guid.keys():
+                missing = sorted(context_supports - context_by_guid.keys())
+                raise ValueError(f"Generated supports have no exportable source duct: {missing[:5]}")
+            for index, guid in enumerate(sorted(context_supports), 1):
+                path, mesh = context_by_guid[guid]
+                individual = _new_source_study_ifc()
+                _add_studied_duct(individual, path, guid, mesh, "CONTEXT")
+                _individual_from_combined(individual, combined_ifc, guid)
+                filename = f"duct_context_{index:03d}_{guid}.ifc"
+                archive.writestr(filename, individual.to_string().encode("utf-8"))
+                manifest["context_support_files"].append(
+                    {"source_guid": guid, "source_file": path.name, "file": filename})
             if progress is not None:
                 progress("Writing combined all.ifc")
             archive.writestr("all.ifc", combined_ifc.to_string().encode("utf-8"))
@@ -1098,21 +1201,12 @@ def export_area_study_zip(area: dict, analysis: dict, *, structural_path: Path |
                     raise ValueError("Measured focused duct bounds are required for source geometry export")
                 if progress is not None and selected_storeys is not None:
                     progress("Screening studied-storey pipes against focused duct geometry")
-                duct_bend_rows = list(context_rows)
-                for result in area["results"]:
-                    uid = result["element_uid"]
-                    if uid not in exported_uids:
-                        continue
-                    source = sources[uid]
-                    duct_bend_rows.append((Path(source[1]), source[0].source.guid,
-                                           "IfcDuctSegment",
-                                           getattr(source[0].source, "name", None) or "Focused source duct",
-                                           meshes[uid]))
                 with tempfile.TemporaryDirectory(prefix="uc1_pipe_export_") as temp_dir:
                     pipe_ifc_path = Path(temp_dir) / "all_with_pipes.ifc"
                     _content, pipe_report = _with_source_pipes(
                         combined_ifc, pipe_paths, selected_storeys, progress, area_boxes,
-                        duct_bend_rows, output_path=pipe_ifc_path)
+                        duct_bend_rows, output_path=pipe_ifc_path,
+                        duct_bend_reviews=duct_bend_reviews)
                     if progress is not None:
                         progress("Adding optional pipe IFC to ZIP without compression")
                     archive.write(pipe_ifc_path, "all_with_pipes.ifc",

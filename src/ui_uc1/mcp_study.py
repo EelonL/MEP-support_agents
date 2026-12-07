@@ -59,6 +59,49 @@ def create_study_server(analysis: dict, progress: Callable[[str], None], caches:
         return StudyEnvelope(payload=design_case_area(analysis, progress, **caches))
 
     @server.tool()
+    async def check_support_constructability(study_ifc_base64: str, source_hvac_name: str | None = None,
+                                             structural_name: str | None = None) -> StudyEnvelope:
+        """Return deterministic R01–R06 checks for a generated support IFC."""
+        import base64
+        import binascii
+
+        import ifcopenshell
+
+        from mep_support.supports.checker import check_duct_supports
+        from .data import MAX_UPLOAD_BYTES, resolve_ifcs
+
+        loaded_paths = set()
+        for filename, mtime_ns, size in analysis.get("file_states") or ():
+            path = Path(filename).resolve()
+            if not path.is_file() or (path.stat().st_mtime_ns, path.stat().st_size) != (mtime_ns, size):
+                raise ValueError("An IFC file changed after analysis; reload the BIM4LCA case")
+            loaded_paths.add(path)
+        source_hvac = None
+        if source_hvac_name is not None:
+            source_hvac = resolve_ifcs([source_hvac_name])[0]
+            if source_hvac not in loaded_paths:
+                raise ValueError("Source HVAC IFC is outside the analysed case")
+        structural = resolve_ifcs([structural_name])[0] if structural_name is not None else None
+        if structural is not None and source_hvac is None:
+            raise ValueError("Source HVAC IFC is required to assess structural alignment")
+        if len(study_ifc_base64) > 4 * ((MAX_UPLOAD_BYTES + 2) // 3):
+            raise ValueError("Generated study IFC exceeds the 100 MB limit")
+        try:
+            content = base64.b64decode(study_ifc_base64, validate=True)
+        except (binascii.Error, ValueError) as exc:
+            raise ValueError("Generated study IFC is invalid") from exc
+        if len(content) > MAX_UPLOAD_BYTES:
+            raise ValueError("Generated study IFC exceeds the 100 MB limit")
+        if not content.startswith(b"ISO-10303-21;"):
+            raise ValueError("Generated study IFC is invalid")
+        try:
+            study = ifcopenshell.file.from_string(content.decode("utf-8"))
+        except (UnicodeError, ValueError) as exc:
+            raise ValueError("Generated study IFC is invalid") from exc
+        return StudyEnvelope(payload=check_duct_supports(
+            study, source_hvac=source_hvac, structural=structural, progress=progress))
+
+    @server.tool()
     async def check_support_collisions(study_ifc_base64: str, structural_name: str | None = None) -> StudyEnvelope:
         """Check generated IFC parts against loaded BIM models and return BCF 2.1 issues."""
         from pathlib import Path
@@ -123,5 +166,17 @@ def call_collision_check(analysis: dict, progress: Callable[[str], None], caches
     server = create_study_server(analysis, progress, caches)
     return asyncio.run(_call(server, "check_support_collisions", {
         "study_ifc_base64": base64.b64encode(study_ifc).decode("ascii"),
+        "structural_name": structural_name,
+    }))
+
+
+def call_constructability_check(analysis: dict, progress: Callable[[str], None], caches: dict,
+                                study_ifc: bytes, source_hvac_name: str | None = None,
+                                structural_name: str | None = None) -> dict:
+    """Call the R01–R06 MCP tool for a generated support IFC."""
+    server = create_study_server(analysis, progress, caches)
+    return asyncio.run(_call(server, "check_support_constructability", {
+        "study_ifc_base64": base64.b64encode(study_ifc).decode("ascii"),
+        "source_hvac_name": source_hvac_name,
         "structural_name": structural_name,
     }))

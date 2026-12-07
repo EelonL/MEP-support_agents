@@ -875,7 +875,10 @@ def create_app() -> Dash:
                      f"{sum(row['status'] == 'NOT_FIT' for row in manifest['pipe_bend_support_reviews'] + manifest['duct_bend_support_reviews'])} bends did not fit the two-side rule; "
                      f"{len(manifest['missing_duct_geometry'])} focused pieces lacked usable geometry)"
                      if manifest["all_with_pipes_file"] else "")
-        message = (f"Exported {manifest['exported_segments']}/{manifest['requested_segments']} source duct segments "
+        context_note = (f" plus {len(manifest['context_support_files'])} context ducts with bend support candidates"
+                        if manifest.get("context_support_files") else "")
+        message = (f"Exported {manifest['exported_segments']}/{manifest['requested_segments']} source duct segments"
+                   f"{context_note} "
                    f"with support candidates on {manifest['supported_segments']}. "
                    f"The ZIP includes combined all.ifc{pipe_note} and constructability_report.json "
                    f"({manifest['checked_supports']} supports checked against R01–R06: "

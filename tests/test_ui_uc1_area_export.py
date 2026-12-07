@@ -146,6 +146,60 @@ def test_optional_ifc_marks_two_sides_of_measured_duct_bend(tmp_path):
     assert indexes == {1, 2}
 
 
+@pytest.mark.parametrize("second_studied", [True, False])
+def test_area_zip_uses_same_final_duct_supports_in_all_ifc_views(
+        tmp_path, monkeypatch, second_studied):
+    source = SyntheticModel(unit="METRE")
+    first = source.pipe("First round duct side", [0, 0, 2], [0.95, 0, 2],
+                        cls="IfcDuctSegment")
+    second = source.pipe("Second round duct side", [1.05, 0, 2], [1.05, 1, 2],
+                         cls="IfcDuctSegment")
+    bend = source.block("IfcDuctFitting", "90 degree duct bend", [1, 0, 2], size=0.1)
+    bend.PredefinedType = "BEND"
+    path = tmp_path / "source.ifc"
+    source.save(path)
+    monkeypatch.setattr(area_export, "element_for_study", lambda _analysis, uid: (
+        SimpleNamespace(source=SimpleNamespace(guid=uid.split(":")[1])), path, "source"))
+
+    def result(duct, station, centre, start, end):
+        return {"status": "UNRESOLVED", "element_uid": f"source:{duct.GlobalId}",
+                "design": {"n_supports": 1, "assembly": None,
+                           "design_status": "DESIGN_GENERATED_UNVERIFIED",
+                           "supports": [{"index": 0, "station_m": station, "centre": centre,
+                                         "status": "NO_HOST_CANDIDATE_ABOVE",
+                                         "host_candidate": None}],
+                           "duct": {"name": duct.Name, "storey": "Level 1",
+                                    "diameter_mm": 100,
+                                    "centreline": {"start": start, "end": end}}}}
+
+    results = [result(first, 0.8, [0.8, 0, 2], [0, 0, 2], [0.95, 0, 2])]
+    if second_studied:
+        results.append(result(second, 0.2, [1.05, 0.2, 2],
+                              [1.05, 0, 2], [1.05, 1, 2]))
+    area = {"scope": "AREA", "results": results, "duct_count": len(results)}
+    content = area_export.export_area_study_zip(area, {}, include_source_pipes=True)
+    with zipfile.ZipFile(io.BytesIO(content)) as archive:
+        manifest = json.loads(archive.read("manifest.json"))
+        combined = ifcopenshell.file.from_string(archive.read("all.ifc").decode())
+        with_pipes = ifcopenshell.file.from_string(archive.read("all_with_pipes.ifc").decode())
+        individual = [ifcopenshell.file.from_string(archive.read(row["file"]).decode())
+                      for row in [*manifest["segments"], *manifest["context_support_files"]]]
+    assert manifest["duct_bend_preview_clamps"] == 2
+    assert sum(len(row.get("replaced_preview_support_guids", []))
+               for row in manifest["duct_bend_support_reviews"]) == 1 + int(second_studied)
+    assert len(manifest["context_support_files"]) == int(not second_studied)
+
+    def generated_guids(file):
+        return {item.GlobalId for cls in ("IfcElementAssembly", "IfcMember",
+                                          "IfcDiscreteAccessory", "IfcAnnotation")
+                for item in file.by_type(cls)}
+
+    combined_guids = generated_guids(combined)
+    assert combined_guids == generated_guids(with_pipes)
+    assert combined_guids == set.union(*(generated_guids(file) for file in individual))
+    assert all(len(generated_guids(file)) > 0 for file in individual)
+
+
 def test_short_elbow_collar_cannot_set_clamp_angle(tmp_path):
     source = SyntheticModel(unit="METRE")
     long_side = source.pipe("Long straight side", [0, 0, 2], [0.8, 0, 2],
